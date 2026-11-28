@@ -147,7 +147,8 @@ costs more to name δ: at B = 251 the loss per step grows from 2.9 bits (R = 1) 
 number of steps falls, and the total stays at 1.22–1.32× the input. The smallest search (B = 7, R = 1), the one
 closest to writing plain base-2 digits, wastes least.
 The cheapest-step rule beats the original rule (1.094 against 1.210 on text) and still loses. The planted number
-falls to 17% of its size with every setting.
+(built from primes up to 53) falls to 17% of its size with the cheapest-step rule and B ≥ 251, and to 28–45% with
+the other two rules. With B = 7 or 31, too small to divide out its larger primes, it ends between 0.57 and 1.22.
 
 ## 1.3 Pipeline B: bits → matrices → cellular automaton → compression
 
@@ -282,11 +283,11 @@ rule and step costs 24 bits per block ([tournament](../research/matrix-cellular/
 <!-- BEGIN CH1-TOURNAMENT -->
 | Input | Blocks | Ones per block: before → best rule (median rule; pipeline B rule) | Saving of the best of 8.4 M tries (bits/block) | Price of naming it | Net bits, all blocks | Blocks that win | One rule for the file, held-out half |
 |---|---:|---|---:|---:|---:|---:|---:|
-| planted | 48 | 26.4 → **5.8** (19.9; 19.6) | 30.4 | 24 | **+360** | 43 | -27 |
-| random | 48 | 32.9 → **11.9** (22.0; 22.0) | 18.4 | 24 | **-46** | 1 | -40 |
-| archive Q | 48 | 30.8 → **11.8** (22.0; 21.9) | 18.9 | 24 | **-45** | 1 | -38 |
-| text | 48 | 30.5 → **11.2** (21.7; 21.0) | 19.8 | 24 | **-45** | 0 | -16 |
-| xz output | 48 | 31.4 → **11.7** (22.0; 21.5) | 19.3 | 24 | **-47** | 0 | -40 |
+| planted | 48 | 26.4 → **5.8** (19.9; 19.6) | 29.0 | 24 | **+292** | 43 | -29 |
+| random | 48 | 32.9 → **11.9** (22.0; 22.0) | 16.5 | 24 | **-48** | 0 | -40 |
+| archive Q | 48 | 30.8 → **11.8** (22.0; 21.9) | 16.9 | 24 | **-48** | 0 | -40 |
+| text | 48 | 30.5 → **11.2** (21.7; 21.0) | 17.7 | 24 | **-48** | 0 | -32 |
+| xz output | 48 | 31.4 → **11.7** (22.0; 21.5) | 17.1 | 24 | **-48** | 0 | -40 |
 
 Planted blocks: the true rule takes 48 of 48 blocks back to a state at least as sparse as the 6-one seed (it can only be sparser if the orbit passes a sparser state).
 
@@ -296,11 +297,11 @@ Planted blocks: the true rule takes 48 of 48 blocks back to a state at least as 
 <!-- END CH1-TOURNAMENT -->
 
 The search finds the hidden rule: in all 48 planted blocks the true rule leads back to the 6-one seed. On real
-data the best of 8.4 million tries reaches 11–12 ones instead of about 31, which saves 18–20 bits, 4–6 bits short of
-the 24 it costs to say which rule and how many steps. One block in 48 wins on random bytes and on Q, as luck
-predicts. Choosing one rule for the whole file does not help either: picked on half the blocks, it loses on the
-other half for every input. Pipeline B's own rule is an ordinary member of the family: its sparsest state
-(21–22 ones) matches the median rule.
+data the best of 8.4 million tries reaches about 12 ones instead of about 31, which saves 16.5–17.7 bits, 6–8 bits
+short of the 24 it costs to say which rule and how many steps; not one of the 192 real blocks wins. Choosing one
+rule for the whole file does not help either: picked on half the blocks, it loses on the other half for every
+input. Pipeline B's own rule is an ordinary member of the family: its sparsest state (21–22 ones) matches the
+median rule.
 
 ### The same pipeline on data that really is two-dimensional
 
@@ -311,25 +312,25 @@ on three pages of a scanned manual, against JBIG (the fax standard's bilevel cod
 | 3 pages of a scanned manual (1728 × 2237 px each) | Black pixels | Order-0 cost (bytes) | xz -9e (bytes) | JBIG (bytes) |
 |---|---:|---:|---:|---:|
 | page as is | 360,363 (—) | 280,432 (—) | 78,276 (—) | **52,197** (—) |
-| rank-1 factors: E | 360,363 (—) | 281,919 (+0.5%) | 78,280 (+0.0%) | **53,685** (+2.9%) |
-| rank-2 factors: E | 358,248 (-0.6%) | 282,239 (+0.6%) | 79,120 (+1.1%) | **57,403** (+10.0%) |
-| rank-4 factors: E | 347,633 (-3.5%) | 277,459 (-1.1%) | 81,348 (+3.9%) | **65,444** (+25.4%) |
-| rank-8 factors: E | 344,337 (-4.4%) | 281,221 (+0.3%) | 81,536 (+4.2%) | **72,207** (+38.3%) |
-| reverse automaton: sparsest blocks | 258,285 (-28.3%) | 240,031 (-14.4%) | 139,392 (+78.1%) | **287,642** (+451.1%) |
+| rank-1 factors: E | 360,363 (—) | 281,919 (+0.5%) | 78,280 (+0.0%) | **52,413** (+0.4%) |
+| rank-2 factors: E | 358,248 (-0.6%) | 282,239 (+0.6%) | 79,120 (+1.1%) | **54,807** (+5.0%) |
+| rank-4 factors: E | 347,633 (-3.5%) | 277,459 (-1.1%) | 81,348 (+3.9%) | **60,307** (+15.5%) |
+| rank-8 factors: E | 344,337 (-4.4%) | 281,221 (+0.3%) | 81,536 (+4.2%) | **61,248** (+17.3%) |
+| reverse automaton: sparsest blocks | 258,285 (-28.3%) | 240,031 (-14.4%) | 139,392 (+78.1%) | **124,898** (+139.3%) |
 | scanline XOR (row above) | 215,976 (-40.1%) | 190,363 (-32.1%) | 88,812 (+13.5%) | **63,464** (+21.6%) |
 
-*Order-0 cost = $\log_2(n+1) + \log_2\binom{n}{m}$ for the $n$ pixels with $m$ black, plus the side information (U and V; which blocks moved and their step counts). xz and JBIG sizes include the side information too. Every transform was inverted and compared with the page. Code: [`pages.py`](../research/matrix-cellular/pages.py).*
+Order-0 cost = $\log_2(n+1) + \log_2\binom{n}{m}$ for the $n$ pixels with $m$ black, plus the side information (U and V; which blocks moved and their step counts). xz compresses the stream and its side information together; for JBIG the side information is xz-compressed and added. Every transform was inverted and compared with the page. Code: [`pages.py`](../research/matrix-cellular/pages.py).
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="figures/page-transforms-dark.svg"><img alt="Four crops of the same scanned page: as is, the rank-4 GF(2) residual (almost unchanged), the reverse automaton (fewer black pixels but letters broken into scattered dots) and scanline XOR (letter outlines only)." src="figures/page-transforms-light.svg"></picture>
 <!-- END CH1-PAGES -->
 
 **Lower entropy, larger file.** The automaton removes 28% of the black pixels and lowers the order-0 cost by
-14%, yet JBIG needs 4.6–10× more bytes per page: it predicts each pixel from its neighbours above and to the
+14%, yet JBIG needs 1.9–2.5× more bytes per page (2.4× in total): it predicts each pixel from its neighbours above and to the
 left, and the automaton breaks letters into scattered dots that no neighbour predicts. Order-0 entropy measures
 the wrong model for a page. A text page is not low-rank over GF(2) either: rank 1 finds nothing (U = 0), rank 4
-and 8 remove 3–4% of the black pixels and every real coder gets larger. XOR with the row above, the idea behind
-the transforms that win on whole books against xz and CM3 in [chapter 4](4-preprocessing.md), does not help JBIG:
-JBIG already uses the row above as context.
+and 8 remove 3–4% of the black pixels and every real coder gets larger. XOR with the row above does not help
+JBIG either (JBIG already uses the row above as context). The transform that does win on whole books in
+[chapter 4](4-preprocessing.md) owes its gain to re-laying the pixels as 8×8 tiles, not to the XOR.
 
 ## 1.4 Whole-number formulas and best blocks on Q
 

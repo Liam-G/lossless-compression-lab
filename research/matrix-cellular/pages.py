@@ -6,8 +6,9 @@ For each page M (H x 1728 bits, 1 = black):
     scanline XOR           E = M xor (M shifted down one row)       (the transform of chapter 4)
 Each result is costed two ways: the order-0 combinatorial cost of its bits,
     L = log2(n + 1) + log2 C(n, m)            (n bits, m ones),
-plus the side information (U, V, step counts), and the real size of the stream through xz -9e and through
-JBIG (the fax standard's lossless bilevel coder, which models each pixel from its 2-D neighbourhood).
+plus the side information (U, V, step counts), and the real size of the stream through xz -9e (stream and side
+information compressed together) and through JBIG (the fax standard's lossless bilevel coder, which models each
+pixel from its 2-D neighbourhood; side information added after xz).
 Every transform is inverted and compared with the page.
 
 Usage: python3 pages.py <raster> <documents.json> <name> <out.json> [--pages 3]
@@ -43,7 +44,8 @@ def measure(name, grid, side_bits=0, side_blob=b""):
     return {"stream": name, "ones": int(grid.sum()),
             "order0_bits": round(mask_cost_bits(grid) + side_bits, 1),
             "xz": xz_bytes(np.packbits(grid, axis=1).tobytes() + side_blob),
-            "jbig": jbig_bytes(grid) + len(side_blob)}
+            "jbig": jbig_bytes(grid) + (xz_bytes(side_blob) if side_blob else 0),   # side information xz-compressed
+            "side_xz": xz_bytes(side_blob) if side_blob else 0}
 
 
 def page_study(m):

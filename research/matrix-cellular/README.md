@@ -3,9 +3,9 @@
 > **Verdict: exact, finds planted structure, adds nothing on real or compressed data.** A real file's bit grid is full
 > rank over GF(2); rank-k factors leave about half the bits to correct on compressed data; running the automaton
 > backwards lowers the bit entropy of each block but the stored step counts make the total larger. Trying all
-> 65,536 reversible rules of the same family saves 18–20 bits per block on real data, 4–6 bits less than naming the
+> 65,536 reversible rules of the same family saves 16–18 bits per block on real data, 6–8 bits less than naming the
 > rule costs (the hidden rule of every planted block is found). On scanned pages, where the data really is 2-D,
-> the automaton removes 28% of the black pixels and makes the JBIG file 5.5× larger.
+> the automaton removes 28% of the black pixels and makes the JBIG file 2.4× larger.
 >
 > Part of [chapter 1](../../report/1-record-archive.md#13-pipeline-b-bits--matrices--cellular-automaton--compression) of the [report](../../report/README.md).
 
@@ -86,7 +86,7 @@ table, so there are $2^{16} = 65{,}536$ such rules; pipeline B's $f = (L \wedge 
 For each block every rule is run **backwards** up to 128 steps and the sparsest state is kept:
 
 $$
-\underbrace{\log_2 65 + \log_2\tbinom{64}{m_0}}_{\text{block as it is}}
+\underbrace{\min\!\big(64,\ \log_2 65 + \log_2\tbinom{64}{m_0}\big)}_{\text{block as it is}}
 \quad\text{vs}\quad
 \underbrace{1 + 16 + 7}_{\text{flag, rule, steps}} + \log_2 65 + \log_2\tbinom{64}{m},
 $$
@@ -110,7 +110,7 @@ block (31 ones)        rule 15,808, 127 steps back (12 ones)
   ·■■■··■■             ·■■·■··■
   ·■■··■·■             ····■···
 
-cost: 66.6 bits as it is;  47.6 + 24 = 71.6 bits as rule + steps + sparse state  ->  5 bits worse
+cost: 64 bits as it is (literal);  47.6 + 24 = 71.6 bits as rule + steps + sparse state  ->  7.6 bits worse
 (the median rule reaches 22 ones; pipeline B's rule reaches 24)
 ```
 
@@ -134,11 +134,11 @@ planted block (24 ones)   rule 62,794, 65 steps back (6 ones = the seed)
 <!-- BEGIN TOURNAMENT -->
 | Input | Blocks | Ones per block: before → best rule (median rule; pipeline B rule) | Saving of the best of 8.4 M tries (bits/block) | Price of naming it | Net bits, all blocks | Blocks that win | One rule for the file, held-out half |
 |---|---:|---|---:|---:|---:|---:|---:|
-| planted | 48 | 26.4 → **5.8** (19.9; 19.6) | 30.4 | 24 | **+360** | 43 | -27 |
-| random | 48 | 32.9 → **11.9** (22.0; 22.0) | 18.4 | 24 | **-46** | 1 | -40 |
-| archive Q | 48 | 30.8 → **11.8** (22.0; 21.9) | 18.9 | 24 | **-45** | 1 | -38 |
-| text | 48 | 30.5 → **11.2** (21.7; 21.0) | 19.8 | 24 | **-45** | 0 | -16 |
-| xz output | 48 | 31.4 → **11.7** (22.0; 21.5) | 19.3 | 24 | **-47** | 0 | -40 |
+| planted | 48 | 26.4 → **5.8** (19.9; 19.6) | 29.0 | 24 | **+292** | 43 | -29 |
+| random | 48 | 32.9 → **11.9** (22.0; 22.0) | 16.5 | 24 | **-48** | 0 | -40 |
+| archive Q | 48 | 30.8 → **11.8** (22.0; 21.9) | 16.9 | 24 | **-48** | 0 | -40 |
+| text | 48 | 30.5 → **11.2** (21.7; 21.0) | 17.7 | 24 | **-48** | 0 | -32 |
+| xz output | 48 | 31.4 → **11.7** (22.0; 21.5) | 17.1 | 24 | **-48** | 0 | -40 |
 
 Planted blocks: the true rule takes 48 of 48 blocks back to a state at least as sparse as the 6-one seed (it can only be sparser if the orbit passes a sparser state).
 
@@ -155,14 +155,14 @@ The pipeline on data that really is two-dimensional: three pages of a scanned ma
 | 3 pages of a scanned manual (1728 × 2237 px each) | Black pixels | Order-0 cost (bytes) | xz -9e (bytes) | JBIG (bytes) |
 |---|---:|---:|---:|---:|
 | page as is | 360,363 (—) | 280,432 (—) | 78,276 (—) | **52,197** (—) |
-| rank-1 factors: E | 360,363 (—) | 281,919 (+0.5%) | 78,280 (+0.0%) | **53,685** (+2.9%) |
-| rank-2 factors: E | 358,248 (-0.6%) | 282,239 (+0.6%) | 79,120 (+1.1%) | **57,403** (+10.0%) |
-| rank-4 factors: E | 347,633 (-3.5%) | 277,459 (-1.1%) | 81,348 (+3.9%) | **65,444** (+25.4%) |
-| rank-8 factors: E | 344,337 (-4.4%) | 281,221 (+0.3%) | 81,536 (+4.2%) | **72,207** (+38.3%) |
-| reverse automaton: sparsest blocks | 258,285 (-28.3%) | 240,031 (-14.4%) | 139,392 (+78.1%) | **287,642** (+451.1%) |
+| rank-1 factors: E | 360,363 (—) | 281,919 (+0.5%) | 78,280 (+0.0%) | **52,413** (+0.4%) |
+| rank-2 factors: E | 358,248 (-0.6%) | 282,239 (+0.6%) | 79,120 (+1.1%) | **54,807** (+5.0%) |
+| rank-4 factors: E | 347,633 (-3.5%) | 277,459 (-1.1%) | 81,348 (+3.9%) | **60,307** (+15.5%) |
+| rank-8 factors: E | 344,337 (-4.4%) | 281,221 (+0.3%) | 81,536 (+4.2%) | **61,248** (+17.3%) |
+| reverse automaton: sparsest blocks | 258,285 (-28.3%) | 240,031 (-14.4%) | 139,392 (+78.1%) | **124,898** (+139.3%) |
 | scanline XOR (row above) | 215,976 (-40.1%) | 190,363 (-32.1%) | 88,812 (+13.5%) | **63,464** (+21.6%) |
 
-*Order-0 cost = $\log_2(n+1) + \log_2\binom{n}{m}$ for the $n$ pixels with $m$ black, plus the side information (U and V; which blocks moved and their step counts). xz and JBIG sizes include the side information too. Every transform was inverted and compared with the page. Code: [`pages.py`](pages.py).*
+Order-0 cost = $\log_2(n+1) + \log_2\binom{n}{m}$ for the $n$ pixels with $m$ black, plus the side information (U and V; which blocks moved and their step counts). xz compresses the stream and its side information together; for JBIG the side information is xz-compressed and added. Every transform was inverted and compared with the page. Code: [`pages.py`](pages.py).
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="../../report/figures/page-transforms-dark.svg"><img alt="Four crops of the same scanned page: as is, the rank-4 GF(2) residual (almost unchanged), the reverse automaton (fewer black pixels but letters broken into scattered dots) and scanline XOR (letter outlines only)." src="../../report/figures/page-transforms-light.svg"></picture>
 <!-- END PAGES -->

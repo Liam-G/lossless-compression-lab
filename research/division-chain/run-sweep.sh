@@ -14,7 +14,11 @@ while n.bit_length() < 8 * 2048 - 64:
     n *= rng.choice(book)
 open(sys.argv[1], "wb").write(n.to_bytes(2048, "big"))
 PY
-for n in planted-2k random text xz-output record-archive-q; do
-  [ -f "$OUT/inputs/$n" ] && python3 "$R/sweep.py" "$OUT/inputs/$n" "$OUT/sweep/$n.json" > "$OUT/sweep/$n.log"
+for n in planted-2k random; do              # full grid, radius up to 100,000
+  python3 "$R/sweep.py" "$OUT/inputs/$n" "$OUT/sweep/$n.json" > "$OUT/sweep/$n.log"
+done
+for n in text xz-output record-archive-q; do  # radius up to 10,000 (the 100,000 runs take hours)
+  [ -f "$OUT/inputs/$n" ] && python3 "$R/sweep.py" "$OUT/inputs/$n" "$OUT/sweep/$n.json" --radii 1,10,100,1000,10000 \
+    > "$OUT/sweep/$n.log"
 done
 echo ALL DONE

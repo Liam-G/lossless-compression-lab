@@ -5,7 +5,7 @@
    0x00, 0xFF, printable ASCII, control, high (128-254).
 2. Entropy map. Same layout; each 16 x 16 square is coloured by the order-0 entropy of its 256 bytes,
        H0 = -sum_b p_b log2 p_b      (at most log2 256 = 8; a random 256-byte window gives about 7.2).
-3. Archive profile. The whole record archive in 1 MiB windows: the entropy deficit 8 - H0 of each window,
+3. Archive profile. The whole Neif archive (a Hutter Prize entry, 89 MB) in 1 MiB windows: the entropy deficit 8 - H0 of each window,
    divided by the deficit expected from pure chance for N uniform random bytes,
        E[8 - H0] ~ (256 - 1) / (2 N ln 2)          (1.75e-4 bits/byte for N = 2^20).
    (2 N ln 2)(8 - H0) is approximately chi-square with 255 degrees of freedom, so for random bytes the
@@ -38,7 +38,7 @@ PANELS = [
     ("Program archive (Samba)", RAW / "samba", None),
     ("Photo, grey levels", RAW / "luma-jake", None),
     ("xz output of text", None, None),
-    ("Record archive (Hutter)", EXT / "neif-archive9", None),
+    ("Hutter entry archive (Neif)", EXT / "neif-archive9", None),
     ("Random bytes", None, None),
 ]
 
@@ -182,7 +182,7 @@ def archive_profile(data):
         ax.set_ylim(0, max(2.0, max(y) * 1.15))
         ax.text(0, 1 + band + 0.04, "grey band: where 95% of random files of the same length fall", fontsize=8.5,
                 color=t["muted"])
-        ax.set_xlabel("position in the record archive (MiB); one point per 1 MiB window")
+        ax.set_xlabel("position in the Neif archive (MiB); one point per 1 MiB window")
         ax.set_ylabel("entropy deficit ÷ chance level")
         style(ax, t, grid_axis="y")
 

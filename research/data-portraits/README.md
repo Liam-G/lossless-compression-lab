@@ -1,11 +1,11 @@
 # Data portraits: what high entropy looks like
 
-> **Verdict: the record archive cannot be told apart from random bytes, at any position.** Drawn as a picture,
-> 64 KiB of the archive looks like 64 KiB of random bytes and like the output of xz; text, tables, a program
-> archive and a photo all show visible texture. Measured over the whole 89 MB archive in 1 MiB windows, the
-> byte statistics stay at the level pure chance gives (86 windows, mean 1.005× the chance level). The windows
-> are a little more uneven than random (p = 0.007), but that is worth at most 89 bytes in total, less than the
-> cost of describing it. xz makes every window larger.
+> **Verdict: a Hutter Prize archive looks like random bytes at every position.** Drawn as a picture, 64 KiB of
+> the Neif archive (89 MB, an entry for the Hutter Prize) looks like 64 KiB of random bytes and like the output of
+> xz; text, tables, a program archive and a photo all show visible texture. Scanned in 1 MiB windows, its byte
+> statistics sit at the level pure chance gives (86 windows, mean 1.005× the chance level). A variance test finds
+> the windows a little more uneven than random (p = 0.007), worth at most 89 bytes in total, less than the cost of
+> describing it. xz makes every window larger.
 >
 > Part of [chapter 0](../../report/0-mission-and-theory.md) and [chapter 1](../../report/1-record-archive.md) of the [report](../../report/README.md).
 
@@ -27,7 +27,7 @@ $$
 
 At most 8 bits per byte; 256 random bytes give about 7.2 because a short window cannot contain every value.
 
-**Archive profile.** The whole record archive in 1 MiB windows. For $N$ uniform random bytes the plug-in entropy
+**Archive profile.** The whole Neif archive in 1 MiB windows. For $N$ uniform random bytes the plug-in entropy
 falls short of 8 by chance alone:
 
 $$
@@ -49,7 +49,7 @@ Forest table (Covertype)     30 2c 30 2c 30 2c 30 2c 30 2c 30 2c  |0,0,0,0,0,0,0
 Program archive (Samba)      78 37 35 30 35 09 23 43 4a 4b 20 55  |x7505·#CJK UNIFIED IDEOG|
 Photo, grey levels           2c 2c 2c 2c 2b 2b 2c 2c 2c 2c 2c 2c  |,,,,++,,,,,,,,,,,,,-----|
 xz output of text            4d cf 4f 97 0b 75 44 5f b6 13 2a ec  |M·O··uD_··*··(·*··_/···=|
-Record archive (Hutter)      7b 0e 23 2e 02 82 86 fa e7 54 b1 ef  |{·#.·····T··~···}···F(··|
+Hutter entry archive (Neif)  7b 0e 23 2e 02 82 86 fa e7 54 b1 ef  |{·#.·····T··~···}···F(··|
 Random bytes                 e4 b0 03 07 98 95 47 e8 62 d9 ca b5  |······G·b·······y·······|
 ```
 
@@ -60,11 +60,11 @@ One 256-byte window of the weather table uses 23 distinct byte values and has $H
 
 ### Byte maps
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="../../report/figures/portrait-bytes-dark.svg"><img alt="Eight 256 by 256 pixel maps of 64 KiB each. Text, tables, a program archive and a photo show texture; xz output, the record archive and random bytes look identical, like static." src="../../report/figures/portrait-bytes-light.svg"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="../../report/figures/portrait-bytes-dark.svg"><img alt="Eight 256 by 256 pixel maps of 64 KiB each. Text, tables, a program archive and a photo show texture; xz output, the Neif Hutter-entry archive and random bytes look identical, like static." src="../../report/figures/portrait-bytes-light.svg"></picture>
 
 ### Entropy maps
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="../../report/figures/portrait-entropy-dark.svg"><img alt="The same eight samples coloured by the entropy of each 256-byte square. Structured files are dark to mid-grey; xz output, the record archive and random bytes are uniformly bright." src="../../report/figures/portrait-entropy-light.svg"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="../../report/figures/portrait-entropy-dark.svg"><img alt="The same eight samples coloured by the entropy of each 256-byte square. Structured files are dark to mid-grey; xz output, the Neif Hutter-entry archive and random bytes are uniformly bright." src="../../report/figures/portrait-entropy-light.svg"></picture>
 
 | 64 KiB sample | $H_0$ (bits/byte) | xz -9e (bits/byte) |
 |---|---:|---:|
@@ -74,17 +74,17 @@ One 256-byte window of the weather table uses 23 distinct byte values and has $H
 | Program archive (Samba) | 4.79 | 0.51 |
 | Photo, grey levels | 3.94 | 1.09 |
 | xz output of text | 8.00 | 8.01 |
-| **Record archive (Hutter)** | **8.00** | **8.01** |
+| **Hutter entry archive (Neif)** | **8.00** | **8.01** |
 | Random bytes | 8.00 | 8.01 |
 
 $H_0$ alone misleads: the program archive has $H_0 = 4.79$, close to text, yet xz needs only 0.51 bits per byte
 because the structure is in long repeats, not in byte frequencies.
 
-### The whole record archive, 1 MiB at a time
+### The whole Neif archive, 1 MiB at a time
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="../../report/figures/archive-profile-dark.svg"><img alt="Line chart over 86 one-MiB windows of the record archive. The entropy deficit divided by its chance level wanders between 0.72 and 1.28, inside or just at the edge of the grey band where random files fall." src="../../report/figures/archive-profile-light.svg"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="../../report/figures/archive-profile-dark.svg"><img alt="Line chart over 86 one-MiB windows of the Neif archive. The entropy deficit divided by its chance level wanders between 0.72 and 1.28, inside or just at the edge of the grey band where random files fall." src="../../report/figures/archive-profile-light.svg"></picture>
 
-| | Record archive (86 windows) | Random bytes (400 windows of 1 MiB, measured) |
+| | Neif archive (86 windows) | Random bytes (400 windows of 1 MiB, measured) |
 |---|---:|---:|
 | Mean of deficit ÷ chance | 1.005 | 1.002 |
 | Standard deviation | 0.107 | 0.090 (theory: 0.089) |
@@ -93,8 +93,9 @@ because the structure is in long repeats, not in byte frequencies.
 
 **The archive is slightly more uneven than random bytes, and it does not matter.** The spread of the windows is
 larger than chance (variance test: $\chi^2 = 120.8$ with 85 degrees of freedom, p = 0.007; 8 windows outside the
-band, binomial p = 0.04). Different stretches of Wikipedia are predicted with different confidence, and that
-leaves a faint trace in the byte counts. How much could it be worth? Adding up every window's deficit above its
+band, binomial p = 0.04; both tests were chosen after looking at the chart, so read them as indicative). The
+cause is not tested; one guess is that stretches of Wikipedia the model predicts well and badly leave slightly
+different byte counts. How much could it be worth? Adding up every window's deficit above its
 chance level gives **89 bytes for the whole 89 MB archive**, while telling a decoder one byte-frequency table
 costs about $\tfrac{255}{2}\log_2 N \approx 320$ bytes **per window**. The trace is measurable and worth less
 than nothing.

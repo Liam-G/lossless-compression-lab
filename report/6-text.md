@@ -73,26 +73,26 @@ after 'th' (134,544 times):
 ### Which ideas paid (same 10 MB, same table budget)
 
 <!-- BEGIN CM-HISTORY-10MB -->
-| Version | What changed | Bytes for 10 MB | bits/char | vs previous | Time (s) | Results |
-|---|---|---:|---:|---:|---:|---|
-| CM v1 | orders 1–6, word, match, 2 mixers | 2,222,042 | 1.778 |  | 54 | [log](../research/context-mixer/history/results/cmlab-v1.log) |
-| CM2 v2 | + longer orders, word pairs, markup | 2,099,999 | 1.680 | -5.49% | 156 | [log](../research/context-mixer/history/results/cm2lab-v2.log) |
-| CM2 v3 | bit-history states, indirect context | 2,071,923 | 1.657 | -1.34% | 184 | [log](../research/context-mixer/history/results/cm2lab-v3.log) |
-| CM2 v4 | number and line-format contexts | 2,059,464 | 1.648 | -0.60% | 187 | [log](../research/context-mixer/history/results/cm2lab-v4.log) |
-| CM2 v5 | mixer chosen by order-2 node | 2,053,742 | 1.643 | -0.28% | 210 | [log](../research/context-mixer/history/results/cm2lab-v5.log) |
-| CM2 v6 | indirect contexts on byte and word history | 2,044,166 | 1.635 | -0.47% | 262 | [log](../research/context-mixer/history/results/cm2lab-v6.log) |
-| CM2 v7 | confidence input to the mixer removed | 2,043,593 | 1.635 | -0.03% | 223 | [log](../research/context-mixer/history/results/cm2lab-v7.log) |
-| CM2 v8 | more indirect contexts, faster decay | 2,040,680 | 1.633 | -0.14% | 252 | [log](../research/context-mixer/history/results/cm2lab-v8.log) |
-| CM2 v9 | tuned knobs (coordinate descent) | 2,031,248 | 1.625 | -0.46% | 304 | [log](../research/context-mixer/history/results/cm2lab-v9.log) |
-| CM2 v10 | word-skip and 12-byte contexts | 2,027,636 | 1.622 | -0.18% | 317 | [log](../research/context-mixer/history/results/cm2lab-v10.log) |
-| CM3 v5 | cache-line tables + LSTM 192 | 1,958,354 | 1.567 | -3.42% | 1,984 | [log](../research/context-mixer/history/results/cm3-v5.log) |
-| CM3 v7 | LSTM learning-rate decay | 1,958,075 | 1.567 | -0.01% | 1,510 | [log](../research/context-mixer/history/results/cm3-v7.log) |
-| CM3 v8 | best of 32 earlier matches | 1,952,701 | 1.562 | -0.27% | 1,272 | [log](../research/context-mixer/history/results/cm3-v8.log) |
-| CM3 v9 | 2nd mixing layer, 2nd match, stems | 1,944,515 | 1.556 | -0.42% | 1,334 | [log](../research/context-mixer/history/results/cm3-v9.log) |
-| *xz -9e* | reference | 2,720,256 | 2.176 | | | |
-| *PPMd order 10* | reference | 2,302,200 | 1.842 | | | |
+| Version | What changed | Coding cost for 10 MB (bytes) | bits/char | vs previous | Results |
+|---|---|---:|---:|---:|---|
+| CM v1 | orders 1–6, word, match, 2 mixers | 2,222,042 | 1.778 |  | [log](../research/context-mixer/history/results/cmlab-v1.log) |
+| CM2 v2 | + longer orders, word pairs, markup | 2,099,999 | 1.680 | -5.49% | [log](../research/context-mixer/history/results/cm2lab-v2.log) |
+| CM2 v3 | bit-history states, indirect context | 2,071,923 | 1.657 | -1.34% | [log](../research/context-mixer/history/results/cm2lab-v3.log) |
+| CM2 v4 | number and line-format contexts | 2,059,464 | 1.648 | -0.60% | [log](../research/context-mixer/history/results/cm2lab-v4.log) |
+| CM2 v5 | mixer chosen by order-2 node | 2,053,742 | 1.643 | -0.28% | [log](../research/context-mixer/history/results/cm2lab-v5.log) |
+| CM2 v6 | indirect contexts on byte and word history | 2,044,166 | 1.635 | -0.47% | [log](../research/context-mixer/history/results/cm2lab-v6.log) |
+| CM2 v7 | confidence input to the mixer removed | 2,043,593 | 1.635 | -0.03% | [log](../research/context-mixer/history/results/cm2lab-v7.log) |
+| CM2 v8 | more indirect contexts, faster decay | 2,040,680 | 1.633 | -0.14% | [log](../research/context-mixer/history/results/cm2lab-v8.log) |
+| CM2 v9 | tuned knobs (coordinate descent) | 2,031,248 | 1.625 | -0.46% | [log](../research/context-mixer/history/results/cm2lab-v9.log) |
+| CM2 v10 | word-skip and 12-byte contexts | 2,027,636 | 1.622 | -0.18% | [log](../research/context-mixer/history/results/cm2lab-v10.log) |
+| CM3 v5 | cache-line tables + LSTM 192 | 1,958,354 | 1.567 | -3.42% | [log](../research/context-mixer/history/results/cm3-v5.log) |
+| CM3 v7 | LSTM learning-rate decay | 1,958,075 | 1.567 | -0.01% | [log](../research/context-mixer/history/results/cm3-v7.log) |
+| CM3 v8 | best of 32 earlier matches | 1,952,701 | 1.562 | -0.27% | [log](../research/context-mixer/history/results/cm3-v8.log) |
+| CM3 v9 | 2nd mixing layer, 2nd match, stems | 1,944,515 | 1.556 | -0.42% | [log](../research/context-mixer/history/results/cm3-v9.log) |
+| *xz -9e* | reference (real archive) | 2,720,256 | 2.176 | | |
+| *PPMd order 10* | reference (real archive) | 2,302,200 | 1.842 | | |
 
-Same input (first 10,000,000 bytes of enwik8), same table budget per family (CM3: `BITS=20`). From the first mixer to CM3 v9 the size falls 12.5% (2,222,042 → 1,944,515); CM3 v9 is 15.5% smaller than PPMd.
+Same input (first 10,000,000 bytes of enwik8), same table budget per family (CM3: `BITS=20`). Sizes are exact coding costs ($\sum -\log_2 p$ over every bit), which an arithmetic coder reaches within a few bytes; run times were not comparable (other jobs shared the machine) and are left out. From the first mixer to CM3 v9 the size falls 12.5% (2,222,042 → 1,944,515); CM3 v9 is 15.5% smaller than PPMd.
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="figures/cm-history-dark.svg"><img alt="Size of the first 10 MB of enwik8 for every context-mixer version" src="figures/cm-history-light.svg"></picture>
 <!-- END CM-HISTORY-10MB -->
