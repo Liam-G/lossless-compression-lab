@@ -1,0 +1,59 @@
+{
+ "input_bytes": 65536,
+ "steps": 13385,
+ "radius": 10000,
+ "distinct_primes_per_step": 8.24,
+ "bits_removed_per_step": 39.168,
+ "bits_needed_per_step": 45.379,
+ "bits_needed_delta": 14.288,
+ "bits_needed_exponents": 31.091,
+ "bits_removed_total": 524258.7,
+ "bits_needed_total": 607393.6,
+ "exact_steps": 0,
+ "original": {
+  "raw": 65536,
+  "gzip -9": 65562,
+  "xz -9e": 65600,
+  "bzip2 -9": 66160,
+  "zstd -19": 65550,
+  "PPMd": 67094
+ },
+ "encodings": {
+  "text (one line per step)": {
+   "raw": 464819,
+   "gzip -9": 129213,
+   "xz -9e": 112864,
+   "bzip2 -9": 89783,
+   "zstd -19": 114378,
+   "PPMd": 87881
+  },
+  "binary (16-bit delta + 4-bit exponents)": {
+   "raw": 388189,
+   "gzip -9": 114876,
+   "xz -9e": 102124,
+   "bzip2 -9": 103903,
+   "zstd -19": 106287,
+   "PPMd": 94682
+  },
+  "columns (all deltas, then each prime's exponents)": {
+   "raw": 749572,
+   "gzip -9": 97317,
+   "xz -9e": 86352,
+   "bzip2 -9": 96545,
+   "zstd -19": 91758,
+   "PPMd": 83870
+  }
+ },
+ "sample": [
+  "x = 2^3*3*11^2*13*17*29*37*47*163 * x -6065",
+  "x = 2*3*5*7^2*11*19*23*31 * x -1019",
+  "x = 2*5*7^3*13*17*53*137*191 * x +8761",
+  "x = 2*3*5*7*11*17*29*79*109 * x +4577",
+  "x = 2*3*5*7*11*13*23*101 * x +4673",
+  "x = 2^2*3*17*47*107*109*137*241 * x -5461",
+  "x = 2^6*5*11*97*139*157*223 * x -9793",
+  "x = 3^8*5*11*23*37*97*157*229 * x +854"
+ ],
+ "verified": true,
+ "literal_bits": 524288
+}

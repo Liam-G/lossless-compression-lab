@@ -8,6 +8,8 @@ Every method in this repository, grouped by the [report](../report/README.md) ch
 |---|---|---|
 | [Arithmetic packages that include their decoder](portable-arithmetic/README.md) | no meaningful gain on real data | Best real input: Q: the record archive as an integer, −0.0022% vs zstd -19. |
 | [Conditional patches after arithmetic alignment](arithmetic-references/README.md) | no meaningful gain on real data | Best real input: Q: the record archive as an integer, −0.0004% vs zstd -19. |
+| [Division chain: file → number → small divisions → encoding → compression](division-chain/README.md) | exact, and never shorter than the input unless the number was built by the rule | Each step removes about 39 bits from a random-looking number but needs about 45 bits to describe; on the 89 MB Neif archive the best encoding of 219 million steps is 107 bytes larger than the archive. A planted number built from recurring factors shrinks by 70%. |
+| [Matrices and cellular automata: bits → U·V ⊕ E → reverse automaton → compression](matrix-cellular/README.md) | exact, finds planted structure, adds nothing on real or compressed data | A real file's bit grid is full rank over GF(2); rank-k factors leave about half the bits to correct on compressed data; running the automaton backwards lowers the bit entropy of each block but the stored step counts make the total larger. |
 
 ## 2 · Formulas, numbers and coincidences
 

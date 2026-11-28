@@ -183,6 +183,52 @@ def ladder_tables():
          "(negative = more compressible). Entropies in bits per original byte.*")
 
 
+SAMPLE_NAMES = {"text": "Wikipedia text (enwik8)", "xz-output": "xz output of enwik8 (already compressed)",
+                "random": "random bytes (seeded)", "record-archive-q": "record archive Q",
+                "planted": "planted: number built from 4 recurring factors",
+                "planted-low-rank": "planted: rank-4 bit grid, 0.5% noise",
+                "planted-automaton": "planted: sparse blocks run forward by the automaton"}
+
+
+def pipeline_tables():
+    report = ROOT / "report"
+    order = ["text", "xz-output", "random", "record-archive-q", "planted", "planted-low-rank", "planted-automaton"]
+    folder = DATA / "division-chain"
+    rows = [(n, json.loads((folder / f"{n}.json").read_text())) for n in order if (folder / f"{n}.json").exists()]
+    if rows:
+        lines = ["| 64 KiB sample | Steps | Bits removed / step | Bits needed / step | Best tool on the original | "
+                 "Best tool on the chain (encoding) | Chain vs original |", "|---|---:|---:|---:|---:|---:|---:|"]
+        for n, d in rows:
+            best_o = min((v, k) for k, v in d["original"].items() if k != "raw")
+            best_c = min((v, k, e) for e, s in d["encodings"].items() for k, v in s.items() if k != "raw")
+            lines.append(f"| {SAMPLE_NAMES.get(n, n)} | {d['steps']:,} | {d['bits_removed_per_step']:.1f} | "
+                         f"{d['bits_needed_per_step']:.1f} | {best_o[0]:,} ({best_o[1]}) | {best_c[0]:,} ({best_c[1]}, "
+                         f"{best_c[2].split(' (')[0]}) | {pct(best_c[0], best_o[0])} |")
+        lines.append("\n*Every chain was decoded back to the sample and compared byte for byte. Bits needed per step = "
+                     "log₂ 20,001 for δ + the empirical entropy of each prime's exponent (an optimistic bound).*")
+        fill(report / "1-record-archive.md", "PIPE1-TABLE", "\n".join(lines))
+    folder = DATA / "matrix-cellular"
+    rows = [(n, json.loads((folder / f"{n}.json").read_text())) for n in order if (folder / f"{n}.json").exists()]
+    if rows:
+        lines = ["| 64 KiB sample | GF(2) rank / rows | Ones in E (best k) | Best tool on the original | "
+                 "Best tool on U, V, E | Block entropy before → after automaton | Best tool on blocks → on seeds + steps |",
+                 "|---|---:|---:|---:|---:|---:|---:|"]
+        for n, d in rows:
+            best_o = min((v, k) for k, v in d["original"].items() if k != "raw")
+            bf = min(d["factors"], key=lambda f: min(v for k, v in f["serialised"].items() if k != "raw"))
+            bfs = min((v, k) for k, v in bf["serialised"].items() if k != "raw")
+            ca = d["cellular"][0]
+            ob = min(v for k, v in ca["original_blocks"].items() if k != "raw")
+            sb = min(v for k, v in ca["seeds_plus_steps"].items() if k != "raw")
+            lines.append(f"| {SAMPLE_NAMES.get(n, n)} | {d['gf2_rank']} / {d['grid'][0]} | {bf['e_ones_share']:.1%} "
+                         f"(k = {bf['k']}) | {best_o[0]:,} ({best_o[1]}) | {bfs[0]:,} ({bfs[1]}) | "
+                         f"{ca['mean_block_entropy_before']:.3f} → {ca['mean_block_entropy_after']:.3f} | "
+                         f"{ob:,} → {sb:,} ({pct(sb, ob)}) |")
+        lines.append("\n*Every factorisation and every automaton run was inverted and compared bit for bit. Block "
+                     "entropy = mean binary entropy of the 64 bits of each 8×8 block.*")
+        fill(report / "1-record-archive.md", "PIPE2-TABLE", "\n".join(lines))
+
+
 def rerun_summary():
     """report/data/rerun-summary.md from rerun-status.jsonl."""
     rows = jsonl(DATA / "rerun-status.jsonl")
@@ -273,3 +319,4 @@ if __name__ == "__main__":
     main()
     rerun_summary()
     ladder_tables()
+    pipeline_tables()
