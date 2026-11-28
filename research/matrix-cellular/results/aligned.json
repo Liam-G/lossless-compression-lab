@@ -1,0 +1,452 @@
+[
+ {
+  "width_bits": 224,
+  "rows_in_grid": 37449,
+  "bytes": 1048572,
+  "results": [
+   {
+    "k": 0,
+    "e_ones": 4095274,
+    "order0_bytes": 1048152,
+    "xz": 650272,
+    "PPMd": 695156
+   },
+   {
+    "k": 1,
+    "e_ones": 3177758,
+    "order0_bytes": 1008408,
+    "xz": 659232,
+    "PPMd": 703472
+   },
+   {
+    "k": 2,
+    "e_ones": 3030212,
+    "order0_bytes": 998957,
+    "xz": 681828,
+    "PPMd": 718975
+   },
+   {
+    "k": 4,
+    "e_ones": 2810383,
+    "order0_bytes": 983501,
+    "xz": 728752,
+    "PPMd": 750584
+   },
+   {
+    "k": 8,
+    "e_ones": 2541685,
+    "order0_bytes": 965576,
+    "xz": 804188,
+    "PPMd": 812178
+   }
+  ],
+  "input": "sao",
+  "period_bytes": 28,
+  "grid": "aligned"
+ },
+ {
+  "width_bits": 512,
+  "rows_in_grid": 16384,
+  "bytes": 1048576,
+  "results": [
+   {
+    "k": 0,
+    "e_ones": 4095289,
+    "order0_bytes": 1048156,
+    "xz": 650276,
+    "PPMd": 695160
+   },
+   {
+    "k": 1,
+    "e_ones": 3608883,
+    "order0_bytes": 1035906,
+    "xz": 684792,
+    "PPMd": 723928
+   },
+   {
+    "k": 2,
+    "e_ones": 3426768,
+    "order0_bytes": 1027329,
+    "xz": 756272,
+    "PPMd": 789881
+   },
+   {
+    "k": 4,
+    "e_ones": 3251811,
+    "order0_bytes": 1018505,
+    "xz": 776788,
+    "PPMd": 817380
+   },
+   {
+    "k": 8,
+    "e_ones": 3128271,
+    "order0_bytes": 1016072,
+    "xz": 844716,
+    "PPMd": 885250
+   }
+  ],
+  "input": "sao",
+  "period_bytes": 28,
+  "grid": "width 512"
+ },
+ {
+  "width_bits": 104,
+  "rows_in_grid": 79211,
+  "bytes": 1029743,
+  "results": [
+   {
+    "k": 0,
+    "e_ones": 1324756,
+    "order0_bytes": 655173,
+    "xz": 51868,
+    "PPMd": 134386
+   },
+   {
+    "k": 1,
+    "e_ones": 1276852,
+    "order0_bytes": 650626,
+    "xz": 62856,
+    "PPMd": 143460
+   },
+   {
+    "k": 2,
+    "e_ones": 1229277,
+    "order0_bytes": 645799,
+    "xz": 60552,
+    "PPMd": 149918
+   },
+   {
+    "k": 4,
+    "e_ones": 1134857,
+    "order0_bytes": 635202,
+    "xz": 71768,
+    "PPMd": 159237
+   },
+   {
+    "k": 8,
+    "e_ones": 987913,
+    "order0_bytes": 624192,
+    "xz": 77940,
+    "PPMd": 169343
+   }
+  ],
+  "input": "kennedy.xls",
+  "period_bytes": 13,
+  "grid": "aligned"
+ },
+ {
+  "width_bits": 512,
+  "rows_in_grid": 16089,
+  "bytes": 1029696,
+  "results": [
+   {
+    "k": 0,
+    "e_ones": 1324693,
+    "order0_bytes": 655142,
+    "xz": 51868,
+    "PPMd": 134383
+   },
+   {
+    "k": 1,
+    "e_ones": 1280629,
+    "order0_bytes": 643929,
+    "xz": 64708,
+    "PPMd": 151557
+   },
+   {
+    "k": 2,
+    "e_ones": 1235913,
+    "order0_bytes": 632189,
+    "xz": 72288,
+    "PPMd": 159819
+   },
+   {
+    "k": 4,
+    "e_ones": 1148217,
+    "order0_bytes": 608237,
+    "xz": 88860,
+    "PPMd": 173118
+   },
+   {
+    "k": 8,
+    "e_ones": 998532,
+    "order0_bytes": 565275,
+    "xz": 106324,
+    "PPMd": 186536
+   }
+  ],
+  "input": "kennedy.xls",
+  "period_bytes": 13,
+  "grid": "width 512"
+ },
+ {
+  "width_bits": 1728,
+  "rows_in_grid": 2376,
+  "bytes": 513216,
+  "results": [
+   {
+    "k": 0,
+    "e_ones": 317707,
+    "order0_bytes": 201636,
+    "xz": 39860,
+    "PPMd": 48586
+   },
+   {
+    "k": 1,
+    "e_ones": 276219,
+    "order0_bytes": 183054,
+    "xz": 41080,
+    "PPMd": 50476
+   },
+   {
+    "k": 2,
+    "e_ones": 271630,
+    "order0_bytes": 181383,
+    "xz": 41532,
+    "PPMd": 50971
+   },
+   {
+    "k": 4,
+    "e_ones": 252078,
+    "order0_bytes": 172936,
+    "xz": 44428,
+    "PPMd": 54510
+   },
+   {
+    "k": 8,
+    "e_ones": 241412,
+    "order0_bytes": 169699,
+    "xz": 44712,
+    "PPMd": 55257
+   }
+  ],
+  "input": "ptt5",
+  "period_bytes": 216,
+  "grid": "aligned"
+ },
+ {
+  "width_bits": 512,
+  "rows_in_grid": 8019,
+  "bytes": 513216,
+  "results": [
+   {
+    "k": 0,
+    "e_ones": 317707,
+    "order0_bytes": 201636,
+    "xz": 39860,
+    "PPMd": 48586
+   },
+   {
+    "k": 1,
+    "e_ones": 287519,
+    "order0_bytes": 188921,
+    "xz": 44132,
+    "PPMd": 50860
+   },
+   {
+    "k": 2,
+    "e_ones": 285653,
+    "order0_bytes": 189116,
+    "xz": 45952,
+    "PPMd": 52352
+   },
+   {
+    "k": 4,
+    "e_ones": 259149,
+    "order0_bytes": 178608,
+    "xz": 46404,
+    "PPMd": 52797
+   },
+   {
+    "k": 8,
+    "e_ones": 258528,
+    "order0_bytes": 182571,
+    "xz": 46432,
+    "PPMd": 52638
+   }
+  ],
+  "input": "ptt5",
+  "period_bytes": 216,
+  "grid": "width 512"
+ },
+ {
+  "width_bits": 560,
+  "rows_in_grid": 14979,
+  "bytes": 1048530,
+  "results": [
+   {
+    "k": 0,
+    "e_ones": 1894201,
+    "order0_bytes": 808047,
+    "xz": 64576,
+    "PPMd": 75801
+   },
+   {
+    "k": 1,
+    "e_ones": 947735,
+    "order0_bytes": 535489,
+    "xz": 66664,
+    "PPMd": 77357
+   },
+   {
+    "k": 2,
+    "e_ones": 940344,
+    "order0_bytes": 534679,
+    "xz": 74916,
+    "PPMd": 85371
+   },
+   {
+    "k": 4,
+    "e_ones": 820336,
+    "order0_bytes": 492160,
+    "xz": 100360,
+    "PPMd": 113031
+   },
+   {
+    "k": 8,
+    "e_ones": 758715,
+    "order0_bytes": 474765,
+    "xz": 109736,
+    "PPMd": 132935
+   }
+  ],
+  "input": "nci",
+  "period_bytes": 70,
+  "grid": "aligned"
+ },
+ {
+  "width_bits": 512,
+  "rows_in_grid": 16384,
+  "bytes": 1048576,
+  "results": [
+   {
+    "k": 0,
+    "e_ones": 1894279,
+    "order0_bytes": 808082,
+    "xz": 64580,
+    "PPMd": 75804
+   },
+   {
+    "k": 1,
+    "e_ones": 947677,
+    "order0_bytes": 535645,
+    "xz": 66552,
+    "PPMd": 77422
+   },
+   {
+    "k": 2,
+    "e_ones": 940331,
+    "order0_bytes": 535021,
+    "xz": 74692,
+    "PPMd": 85025
+   },
+   {
+    "k": 4,
+    "e_ones": 840417,
+    "order0_bytes": 500843,
+    "xz": 117136,
+    "PPMd": 131091
+   },
+   {
+    "k": 8,
+    "e_ones": 756231,
+    "order0_bytes": 475093,
+    "xz": 118408,
+    "PPMd": 135019
+   }
+  ],
+  "input": "nci",
+  "period_bytes": 70,
+  "grid": "width 512"
+ },
+ {
+  "width_bits": 8192,
+  "rows_in_grid": 1024,
+  "bytes": 1048576,
+  "results": [
+   {
+    "k": 0,
+    "e_ones": 1052766,
+    "order0_bytes": 571439,
+    "xz": 264592,
+    "PPMd": 231420
+   },
+   {
+    "k": 1,
+    "e_ones": 1016655,
+    "order0_bytes": 559819,
+    "xz": 277748,
+    "PPMd": 254012
+   },
+   {
+    "k": 2,
+    "e_ones": 992192,
+    "order0_bytes": 552170,
+    "xz": 285044,
+    "PPMd": 262641
+   },
+   {
+    "k": 4,
+    "e_ones": 965550,
+    "order0_bytes": 544749,
+    "xz": 289800,
+    "PPMd": 268698
+   },
+   {
+    "k": 8,
+    "e_ones": 936536,
+    "order0_bytes": 538596,
+    "xz": 291300,
+    "PPMd": 271824
+   }
+  ],
+  "input": "mr",
+  "period_bytes": 1024,
+  "grid": "aligned"
+ },
+ {
+  "width_bits": 512,
+  "rows_in_grid": 16384,
+  "bytes": 1048576,
+  "results": [
+   {
+    "k": 0,
+    "e_ones": 1052766,
+    "order0_bytes": 571439,
+    "xz": 264592,
+    "PPMd": 231420
+   },
+   {
+    "k": 1,
+    "e_ones": 1007898,
+    "order0_bytes": 557643,
+    "xz": 274500,
+    "PPMd": 242795
+   },
+   {
+    "k": 2,
+    "e_ones": 1007698,
+    "order0_bytes": 559683,
+    "xz": 274284,
+    "PPMd": 243370
+   },
+   {
+    "k": 4,
+    "e_ones": 956381,
+    "order0_bytes": 545208,
+    "xz": 290020,
+    "PPMd": 263699
+   },
+   {
+    "k": 8,
+    "e_ones": 888873,
+    "order0_bytes": 528198,
+    "xz": 297940,
+    "PPMd": 273853
+   }
+  ],
+  "input": "mr",
+  "period_bytes": 1024,
+  "grid": "width 512"
+ }
+]

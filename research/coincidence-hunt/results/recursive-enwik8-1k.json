@@ -1,0 +1,413 @@
+{
+ "input_bits": 8190,
+ "stages": 40,
+ "formulas_tried_per_stage": 268435456,
+ "explained_bits": 1157,
+ "cost_bits": 1524,
+ "net_bits": -367,
+ "net_if_only_formula_paid": 37,
+ "verified": true,
+ "rows": [
+  {
+   "stage": 1,
+   "formula": "5755^14690",
+   "bits_before": 8190,
+   "bits_after": 8162,
+   "explained_bits": 28,
+   "cost_bits": 38,
+   "net_bits": -10,
+   "net_if_only_formula_paid": 0
+  },
+  {
+   "stage": 2,
+   "formula": "351^4464",
+   "bits_before": 8162,
+   "bits_after": 8135,
+   "explained_bits": 27,
+   "cost_bits": 38,
+   "net_bits": -11,
+   "net_if_only_formula_paid": -1
+  },
+  {
+   "stage": 3,
+   "formula": "1193^48",
+   "bits_before": 8135,
+   "bits_after": 8109,
+   "explained_bits": 26,
+   "cost_bits": 38,
+   "net_bits": -12,
+   "net_if_only_formula_paid": -2
+  },
+  {
+   "stage": 4,
+   "formula": "15107^11745",
+   "bits_before": 8109,
+   "bits_after": 8078,
+   "explained_bits": 31,
+   "cost_bits": 38,
+   "net_bits": -7,
+   "net_if_only_formula_paid": 3
+  },
+  {
+   "stage": 5,
+   "formula": "8873^10256",
+   "bits_before": 8078,
+   "bits_after": 8047,
+   "explained_bits": 31,
+   "cost_bits": 38,
+   "net_bits": -7,
+   "net_if_only_formula_paid": 3
+  },
+  {
+   "stage": 6,
+   "formula": "4109^6687",
+   "bits_before": 8047,
+   "bits_after": 8019,
+   "explained_bits": 28,
+   "cost_bits": 38,
+   "net_bits": -10,
+   "net_if_only_formula_paid": 0
+  },
+  {
+   "stage": 7,
+   "formula": "1545^1923",
+   "bits_before": 8019,
+   "bits_after": 7991,
+   "explained_bits": 28,
+   "cost_bits": 38,
+   "net_bits": -10,
+   "net_if_only_formula_paid": 0
+  },
+  {
+   "stage": 8,
+   "formula": "3673^1577",
+   "bits_before": 7991,
+   "bits_after": 7960,
+   "explained_bits": 31,
+   "cost_bits": 38,
+   "net_bits": -7,
+   "net_if_only_formula_paid": 3
+  },
+  {
+   "stage": 9,
+   "formula": "5454^2724",
+   "bits_before": 7960,
+   "bits_after": 7931,
+   "explained_bits": 29,
+   "cost_bits": 38,
+   "net_bits": -9,
+   "net_if_only_formula_paid": 1
+  },
+  {
+   "stage": 10,
+   "formula": "3551^7426",
+   "bits_before": 7931,
+   "bits_after": 7903,
+   "explained_bits": 28,
+   "cost_bits": 38,
+   "net_bits": -10,
+   "net_if_only_formula_paid": 0
+  },
+  {
+   "stage": 11,
+   "formula": "15397^10298",
+   "bits_before": 7903,
+   "bits_after": 7874,
+   "explained_bits": 29,
+   "cost_bits": 38,
+   "net_bits": -9,
+   "net_if_only_formula_paid": 1
+  },
+  {
+   "stage": 12,
+   "formula": "16125^9426",
+   "bits_before": 7874,
+   "bits_after": 7844,
+   "explained_bits": 30,
+   "cost_bits": 38,
+   "net_bits": -8,
+   "net_if_only_formula_paid": 2
+  },
+  {
+   "stage": 13,
+   "formula": "16255^10185",
+   "bits_before": 7844,
+   "bits_after": 7815,
+   "explained_bits": 29,
+   "cost_bits": 38,
+   "net_bits": -9,
+   "net_if_only_formula_paid": 1
+  },
+  {
+   "stage": 14,
+   "formula": "6221^15255",
+   "bits_before": 7815,
+   "bits_after": 7787,
+   "explained_bits": 28,
+   "cost_bits": 38,
+   "net_bits": -10,
+   "net_if_only_formula_paid": 0
+  },
+  {
+   "stage": 15,
+   "formula": "13595^7359",
+   "bits_before": 7787,
+   "bits_after": 7757,
+   "explained_bits": 30,
+   "cost_bits": 38,
+   "net_bits": -8,
+   "net_if_only_formula_paid": 2
+  },
+  {
+   "stage": 16,
+   "formula": "9295^13650",
+   "bits_before": 7757,
+   "bits_after": 7729,
+   "explained_bits": 28,
+   "cost_bits": 38,
+   "net_bits": -10,
+   "net_if_only_formula_paid": 0
+  },
+  {
+   "stage": 17,
+   "formula": "3183^16059",
+   "bits_before": 7729,
+   "bits_after": 7698,
+   "explained_bits": 31,
+   "cost_bits": 38,
+   "net_bits": -7,
+   "net_if_only_formula_paid": 3
+  },
+  {
+   "stage": 18,
+   "formula": "12079^7270",
+   "bits_before": 7698,
+   "bits_after": 7668,
+   "explained_bits": 30,
+   "cost_bits": 38,
+   "net_bits": -8,
+   "net_if_only_formula_paid": 2
+  },
+  {
+   "stage": 19,
+   "formula": "4745^5702",
+   "bits_before": 7668,
+   "bits_after": 7640,
+   "explained_bits": 28,
+   "cost_bits": 38,
+   "net_bits": -10,
+   "net_if_only_formula_paid": 0
+  },
+  {
+   "stage": 20,
+   "formula": "1323^2060",
+   "bits_before": 7640,
+   "bits_after": 7612,
+   "explained_bits": 28,
+   "cost_bits": 38,
+   "net_bits": -10,
+   "net_if_only_formula_paid": 0
+  },
+  {
+   "stage": 21,
+   "formula": "15655^8641",
+   "bits_before": 7612,
+   "bits_after": 7585,
+   "explained_bits": 27,
+   "cost_bits": 38,
+   "net_bits": -11,
+   "net_if_only_formula_paid": -1
+  },
+  {
+   "stage": 22,
+   "formula": "1577^16335",
+   "bits_before": 7585,
+   "bits_after": 7557,
+   "explained_bits": 28,
+   "cost_bits": 38,
+   "net_bits": -10,
+   "net_if_only_formula_paid": 0
+  },
+  {
+   "stage": 23,
+   "formula": "2799^2746",
+   "bits_before": 7557,
+   "bits_after": 7529,
+   "explained_bits": 28,
+   "cost_bits": 38,
+   "net_bits": -10,
+   "net_if_only_formula_paid": 0
+  },
+  {
+   "stage": 24,
+   "formula": "12163^9796",
+   "bits_before": 7529,
+   "bits_after": 7501,
+   "explained_bits": 28,
+   "cost_bits": 38,
+   "net_bits": -10,
+   "net_if_only_formula_paid": 0
+  },
+  {
+   "stage": 25,
+   "formula": "12951^773",
+   "bits_before": 7501,
+   "bits_after": 7474,
+   "explained_bits": 27,
+   "cost_bits": 38,
+   "net_bits": -11,
+   "net_if_only_formula_paid": -1
+  },
+  {
+   "stage": 26,
+   "formula": "3899^12330",
+   "bits_before": 7474,
+   "bits_after": 7442,
+   "explained_bits": 32,
+   "cost_bits": 40,
+   "net_bits": -8,
+   "net_if_only_formula_paid": 4
+  },
+  {
+   "stage": 27,
+   "formula": "6495^15325",
+   "bits_before": 7442,
+   "bits_after": 7412,
+   "explained_bits": 30,
+   "cost_bits": 38,
+   "net_bits": -8,
+   "net_if_only_formula_paid": 2
+  },
+  {
+   "stage": 28,
+   "formula": "2811^4759",
+   "bits_before": 7412,
+   "bits_after": 7384,
+   "explained_bits": 28,
+   "cost_bits": 38,
+   "net_bits": -10,
+   "net_if_only_formula_paid": 0
+  },
+  {
+   "stage": 29,
+   "formula": "3217^9467",
+   "bits_before": 7384,
+   "bits_after": 7357,
+   "explained_bits": 27,
+   "cost_bits": 38,
+   "net_bits": -11,
+   "net_if_only_formula_paid": -1
+  },
+  {
+   "stage": 30,
+   "formula": "12953^11217",
+   "bits_before": 7357,
+   "bits_after": 7330,
+   "explained_bits": 27,
+   "cost_bits": 38,
+   "net_bits": -11,
+   "net_if_only_formula_paid": -1
+  },
+  {
+   "stage": 31,
+   "formula": "71^6312",
+   "bits_before": 7330,
+   "bits_after": 7301,
+   "explained_bits": 29,
+   "cost_bits": 38,
+   "net_bits": -9,
+   "net_if_only_formula_paid": 1
+  },
+  {
+   "stage": 32,
+   "formula": "4083^216",
+   "bits_before": 7301,
+   "bits_after": 7272,
+   "explained_bits": 29,
+   "cost_bits": 38,
+   "net_bits": -9,
+   "net_if_only_formula_paid": 1
+  },
+  {
+   "stage": 33,
+   "formula": "12907^3370",
+   "bits_before": 7272,
+   "bits_after": 7242,
+   "explained_bits": 30,
+   "cost_bits": 38,
+   "net_bits": -8,
+   "net_if_only_formula_paid": 2
+  },
+  {
+   "stage": 34,
+   "formula": "335^4751",
+   "bits_before": 7242,
+   "bits_after": 7212,
+   "explained_bits": 30,
+   "cost_bits": 38,
+   "net_bits": -8,
+   "net_if_only_formula_paid": 2
+  },
+  {
+   "stage": 35,
+   "formula": "4049^13469",
+   "bits_before": 7212,
+   "bits_after": 7182,
+   "explained_bits": 30,
+   "cost_bits": 38,
+   "net_bits": -8,
+   "net_if_only_formula_paid": 2
+  },
+  {
+   "stage": 36,
+   "formula": "10254^5010",
+   "bits_before": 7182,
+   "bits_after": 7154,
+   "explained_bits": 28,
+   "cost_bits": 38,
+   "net_bits": -10,
+   "net_if_only_formula_paid": 0
+  },
+  {
+   "stage": 37,
+   "formula": "16063^11118",
+   "bits_before": 7154,
+   "bits_after": 7120,
+   "explained_bits": 34,
+   "cost_bits": 40,
+   "net_bits": -6,
+   "net_if_only_formula_paid": 6
+  },
+  {
+   "stage": 38,
+   "formula": "10967^15216",
+   "bits_before": 7120,
+   "bits_after": 7092,
+   "explained_bits": 28,
+   "cost_bits": 38,
+   "net_bits": -10,
+   "net_if_only_formula_paid": 0
+  },
+  {
+   "stage": 39,
+   "formula": "12525^3382",
+   "bits_before": 7092,
+   "bits_after": 7061,
+   "explained_bits": 31,
+   "cost_bits": 38,
+   "net_bits": -7,
+   "net_if_only_formula_paid": 3
+  },
+  {
+   "stage": 40,
+   "formula": "13947^7806",
+   "bits_before": 7061,
+   "bits_after": 7033,
+   "explained_bits": 28,
+   "cost_bits": 38,
+   "net_bits": -10,
+   "net_if_only_formula_paid": 0
+  }
+ ],
+ "input": "enwik8"
+}

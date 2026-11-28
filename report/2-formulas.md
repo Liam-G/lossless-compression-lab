@@ -89,6 +89,45 @@ The only meaningful savings on Q (up to 73 kB) came from recognising what Q *con
 neural-network weights, and coding those parts with format-aware models. That is ordinary modelling, not a
 formula. It is described in [chapter 1](1-record-archive.md).
 
+### Why not keep going: formula on formula on formula?
+
+Instead of storing the correction $R$, approximate $R$ by a second formula, its correction by a third, and so on:
+
+$$
+N = F_1 + R_1,\quad R_1 = F_2 + R_2,\quad \dots \quad\Longrightarrow\quad N = F_1 \pm F_2 \pm \dots \pm F_k \pm R_k .
+$$
+
+Each $F_i$ only fixes the **leading** bits of what is left: subtracting it leaves a number $m_i$ bits shorter,
+where $m_i$ is how many leading bits it got right. So the chain writes the number about 28 bits at a time,
+like digits in a base where every "digit" is a formula. Each digit costs what it takes to say which formula it
+is. Measured on 1 KiB of Wikipedia (8,190 bits), searching all $2^{28}$ formulas $a^x$ ($a, x < 2^{14}$,
+scaled to the residual's length) at every stage:
+
+```text
+  stage  1: N  ≈ 5755^14690   (scaled)    8190 →  8162 bits   explained 28, cost 38
+  stage  2: R1 ≈ 351^4464     (scaled)    8162 →  8135 bits   explained 27, cost 38
+  stage  3: R2 ≈ 1193^48      (scaled)    8135 →  8109 bits   explained 26, cost 38
+  stage  4: R3 ≈ 15107^11745  (scaled)    8109 →  8078 bits   explained 31, cost 38
+  stage  5: R4 ≈ 8873^10256   (scaled)    8078 →  8047 bits   explained 31, cost 38
+  stage  6: R5 ≈ 4109^6687    (scaled)    8047 →  8019 bits   explained 28, cost 38
+  ...
+  40 stages: 1,157 bits explained (28.9 per stage), 1,524 bits of formulas, signs and lengths
+```
+
+| Per stage | Bits |
+|---|---:|
+| Leading bits explained (mean of 40 stages) | 28.9 |
+| Which formula: $\log_2 2^{28}$ | 28 |
+| Sign of the correction | 1 |
+| New length of the residual (Elias gamma) | 9 |
+| **Net** | **−9.2** |
+
+Even with the length given for free, formula + sign cost 29 bits and explain 28.9: a search over $G$
+candidates (here $2^{28}$ formulas × 2 signs) explains about $\log_2 G$ bits, and naming the winner costs
+$\log_2 G$. The formula above is the same: its six numbers take about 90 bits to write and explain 65.
+Chaining cannot change the balance; it just repeats it once per stage. Code:
+[`recursive.py`](../research/coincidence-hunt/recursive.py); every chain is decoded back to the input.
+
 ## 2.3 Whole file or best block?
 
 The repdigit ratio can be applied in two ways: to the **whole file** as one number, or to the **best
