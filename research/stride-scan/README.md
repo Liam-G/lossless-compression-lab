@@ -35,8 +35,9 @@ flowchart LR
 ## Results
 
 First MiB of each file. Shape-search sizes are **exact code lengths** (no decoder was written); every other
-number is a real archive. Carried over from November 23, 2026; the rerun of this step is listed in
-[`research/lab-reruns.sh`](../lab-reruns.sh) and [`lab-reruns-2.sh`](../lab-reruns-2.sh).
+number is a real archive. The twelve real files were re-run on November 28, 2026 and every shape-search size
+matches ([log](results/shapes.log), [data](results/shapes.json)); the planted rows are carried over from
+November 23 and are re-run by [`lab-reruns-2.sh`](../lab-reruns-2.sh).
 
 | File | xz -9e | Best of gzip/bzip2/zstd/brotli/xz | Shape search (estimate) | What it found |
 |---|---:|---:|---:|---|

@@ -31,7 +31,30 @@ flowchart LR
 
 ## Results
 
-<!-- TC-RERUN -->
+**Rerun of November 28, 2026** ([data](results/)). Every candidate below was written, compressed, decoded and
+compared with the input.
+
+| Target | Back end | No transform | Real archives measured | Best transform | Best − none |
+|---|---|---:|---:|---|---:|
+| 8 MiB random bytes | xz -9e | 8,389,088 | 89 | 16-bit symbols (= the same bytes) | +2 B |
+| 8 MiB random bytes | zstd -19 | 8,388,813 | 89 | 16-bit symbols | +2 B |
+| xz output of *dickens* (2,831,212 B) | xz -9e | 2,831,416 | 89 | 16-bit symbols | +2 B |
+| xz output of *dickens* | zstd -19 | 2,831,291 | 89 | 16-bit symbols | +2 B |
+
+The 2 bytes are the transform's header: out of 2,064 candidates (delta widths, column regroupings, k-bit
+symbols), the ones ranked best by the entropy estimates and then measured for real all lose, and the best of
+them is the one that changes nothing.
+
+**Sorting is not free.** Sorting the bytes of *dickens* (10,192,446 B) leaves a file xz stores in **1,932 bytes**.
+But the decoder must also learn where every byte goes. For a file with byte counts $c_b$ the number of
+arrangements is the multinomial coefficient, so naming one costs
+
+$$
+\log_2 \frac{n!}{\prod_b c_b!} = 46{,}194{,}860 \text{ bits} = 5{,}774{,}357 \text{ bytes} \;\approx\; n H_0 ,
+$$
+
+and sorted + arrangement = 5,776,289 bytes, twice what xz needs for the file as it is (2,831,212) and 2.5× PPMd
+order 8 (2,272,524). Sorting moved the cost into the permutation; it did not remove it.
 
 **Alphabets** (carried over from November 18, 2026; [raw rows](alphabet/results-2026-11-18)). Ratio = archive
 with the transform (header included) ÷ archive without it, same back end.

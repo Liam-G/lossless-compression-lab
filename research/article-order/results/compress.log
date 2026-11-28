@@ -1,0 +1,15 @@
+{"order": "title", "tool": "ppmd", "bytes": 21563187, "roundtrip": true}
+{"order": "random", "tool": "ppmd", "bytes": 21663029, "roundtrip": true}
+{"order": "original", "tool": "ppmd", "bytes": 21568890, "roundtrip": true}
+{"order": "category", "tool": "ppmd", "bytes": 21514114, "roundtrip": true}
+{"order": "redirects_first+similarity", "tool": "ppmd", "bytes": 21574595, "roundtrip": true}
+{"order": "original", "tool": "xz", "bytes": 24766840, "roundtrip": true}
+{"order": "title", "tool": "xz", "bytes": 24713464, "roundtrip": true}
+{"order": "random", "tool": "xz", "bytes": 24877632, "roundtrip": true}
+{"order": "category", "tool": "xz", "bytes": 24606200, "roundtrip": true}
+{"order": "original", "tool": "zstd", "bytes": 25273903, "roundtrip": true}
+{"order": "redirects_first+similarity", "tool": "xz", "bytes": 24732732, "roundtrip": true}
+{"order": "random", "tool": "zstd", "bytes": 25385713, "roundtrip": true}
+{"order": "title", "tool": "zstd", "bytes": 25217936, "roundtrip": true}
+{"order": "category", "tool": "zstd", "bytes": 25103825, "roundtrip": true}
+{"order": "redirects_first+similarity", "tool": "zstd", "bytes": 25229210, "roundtrip": true}

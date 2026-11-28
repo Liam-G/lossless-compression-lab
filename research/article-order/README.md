@@ -27,8 +27,9 @@ the same settings.
 
 ## Results
 
-Full enwik8 (100,000,000 bytes). Carried over from November 18, 2026
-([data](results-2026-11-18/order_results.json)); the rerun is part of [`lab-reruns.sh`](../lab-reruns.sh).
+Full enwik8 (100,000,000 bytes). Re-verified November 28, 2026: every order was written, compressed, decompressed
+and sorted back to enwik8 byte for byte ([data](results/order_results.json), [log](results/compress.log)). The
+greedy similarity order differs slightly from the November 18 run; all other sizes are identical.
 
 | Order | xz | zstd | PPMd |
 |---|---:|---:|---:|
@@ -36,7 +37,7 @@ Full enwik8 (100,000,000 bytes). Carried over from November 18, 2026
 | Random | 24,877,632 (+0.45%) | 25,385,713 (+0.44%) | 21,663,029 (+0.44%) |
 | By title | 24,713,464 (−0.22%) | 25,217,936 (−0.22%) | 21,563,187 (−0.03%) |
 | **By first category** | **24,606,200 (−0.65%)** | **25,103,825 (−0.67%)** | **21,514,114 (−0.25%)** |
-| Redirects first, then similarity | 24,745,592 (−0.09%) | 25,241,301 (−0.13%) | 21,575,159 (+0.03%) |
+| Redirects first, then similarity | 24,732,732 (−0.14%) | 25,229,210 (−0.18%) | 21,574,595 (+0.03%) |
 
 The stronger the compressor, the less the order matters: PPMd already finds related text far apart.
 

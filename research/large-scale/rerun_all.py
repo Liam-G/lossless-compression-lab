@@ -31,6 +31,9 @@ def main():
     p.add_argument("--workspace", type=Path, default=Path(".."))
     p.add_argument("--skip", nargs="*", default=["enwik9"])
     p.add_argument("--only", nargs="*")
+    p.add_argument("--retry-failed", action="store_true",
+                   help="run only the trials whose latest verdict in status.jsonl is 'failed' (matched by dataset, "
+                        "codec and published size, so it does not depend on row numbers)")
     a = p.parse_args()
 
     rows = [json.loads(line) for line in (HERE / "results/archives.jsonl").open()]
@@ -43,10 +46,22 @@ def main():
     status = a.output / "status.jsonl"
     log = a.output / "progress.log"
     done = 0
+    retry = None
+    if a.retry_failed:
+        latest = {}
+        for line in status.open():
+            x = json.loads(line)
+            latest[(x["dataset"], x["codec"], x["published_bytes"])] = x["verdict"]
+        retry = {k for k, v in latest.items() if v == "failed"}
     for n, i in enumerate(order):
         r = rows[i]
         out = a.output / r["dataset"] / f"{i:03}-{r['codec']}.jsonl"
-        if out.exists():
+        if retry is not None:
+            if (r["dataset"], r["codec"], r["archive_bytes"]) not in retry:
+                continue
+            if out.exists():
+                out.rename(out.with_suffix(".old"))
+        elif out.exists():
             done += 1
             continue
         out.parent.mkdir(parents=True, exist_ok=True)

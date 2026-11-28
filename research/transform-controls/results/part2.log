@@ -1,0 +1,66 @@
+{
+ "file": "dickens",
+ "n": 10192446,
+ "n_bits": 81539568,
+ "sha256": "b24c37886142e11d0ee687db6ab06f936207aa7f2ea1fd1d9a36763c7a507e6a",
+ "distinct_byte_values": 100,
+ "log2_multinomial_bits_lgamma": 46194859.587476514,
+ "log2_multinomial_bits_directsum": 46194859.58747658,
+ "log2_multinomial_bytes": 5774357.448434564,
+ "H0_bits_per_byte": 4.532332261326247,
+ "nH0_bits": 46195551.82762566,
+ "nH0_bytes": 5774443.978453208,
+ "nH0_minus_log2multinomial_bits": 692.2401491478086,
+ "log2_nfact_bits_lgamma": 222585726.1878724,
+ "log2_nfact_bits_directsum": 222585726.18787244,
+ "log2_nfact_bytes": 27823215.77348405,
+ "log2_nfact_over_file_bits": 2.729787901106766,
+ "log2_nfact_bits_per_position": 21.83830320885413,
+ "factorial_formula_check": [
+  {
+   "n": 10,
+   "exact_log2_factorial": 21.791061114716953,
+   "lgamma": 21.791061114716953
+  },
+  {
+   "n": 1000,
+   "exact_log2_factorial": 8529.398004204773,
+   "lgamma": 8529.398004204773
+  },
+  {
+   "n": 100000,
+   "exact_log2_factorial": 1516704.173924289,
+   "lgamma": 1516704.1739242892
+  }
+ ],
+ "sorted_xz_bytes": 1932,
+ "histogram_as_256_uint32_bytes": 1024,
+ "shuffled_xz_bytes": 5952908,
+ "orig_xz_bytes": 2831212,
+ "orig_bzip2_bytes": 2799520,
+ "bzip2_bwt_blocks": 12,
+ "bzip2_bwt_side_info_bits": 288,
+ "orig_ppmd_best_order": 8,
+ "orig_ppmd_best_bytes": 2272524,
+ "all_rt_ok": true,
+ "compare_bytes": {
+  "arrangement_index": 5774357.448434564,
+  "nH0": 5774443.978453208,
+  "sorted_xz": 1932,
+  "sorted_xz_plus_arrangement": 5776289.448434564,
+  "hist1024_plus_arrangement": 5775381.448434564,
+  "orig_xz": 2831212,
+  "orig_bzip2": 2799520,
+  "orig_ppmd_best": 2272524,
+  "shuffled_xz": 5952908,
+  "arbitrary_permutation": 27823215.77348405,
+  "file": 10192446
+ }
+}
+{"name": "sorted|xz-9e", "cmd": "xz -9e -T1 -c < p2_sorted.bin", "dec_cmd": "xz -dc -T1", "size": 1932, "rt_ok": true, "cpu_s": 0.28618099999999996, "maxrss_kb": 248184, "note": "round trip reproduces the SORTED file only; it is not a compressed form of the original (the arrangement is missing)"}
+{"name": "randomly-permuted|xz-9e", "cmd": "xz -9e -T1 -c < p2_shuffled.bin", "dec_cmd": "xz -dc -T1", "size": 5952908, "rt_ok": true, "cpu_s": 12.265206000000001, "maxrss_kb": 248184, "note": "round trip reproduces the SHUFFLED file only; the permutation (default_rng(12345).permutation(n)) is regenerated from the seed"}
+{"name": "orig|xz-9e", "cmd": "xz -9e -T1 -c < dickens", "dec_cmd": "xz -dc -T1", "size": 2831212, "rt_ok": true, "cpu_s": 12.009936, "maxrss_kb": 248184}
+{"name": "orig|bzip2-9", "cmd": "bzip2 -9 -c < dickens", "dec_cmd": "bzip2 -dc", "size": 2799520, "rt_ok": true, "cpu_s": 0.86718, "maxrss_kb": 248184, "bwt_blocks": 12, "eos_markers": 1, "origin_pointer_bits_total": 288}
+{"name": "orig|7z-PPMd-o4", "cmd": "7z a -t7z -mmt=1 -m0=PPMd:o=4:mem=256m -bso0 -bsp0 ARCHIVE dickens", "dec_cmd": "7z x -so -mmt=1 ARCHIVE", "size": 2498671, "rt_ok": true, "cpu_s": 0.671209, "maxrss_kb": 248184, "packed_stream_bytes": 2498549, "note": "size = whole .7z archive (packed stream + container headers incl. file name)"}
+{"name": "orig|7z-PPMd-o8", "cmd": "7z a -t7z -mmt=1 -m0=PPMd:o=8:mem=256m -bso0 -bsp0 ARCHIVE dickens", "dec_cmd": "7z x -so -mmt=1 ARCHIVE", "size": 2272524, "rt_ok": true, "cpu_s": 2.757816, "maxrss_kb": 248184, "packed_stream_bytes": 2272402, "note": "size = whole .7z archive (packed stream + container headers incl. file name)"}
+{"name": "orig|7z-PPMd-o16", "cmd": "7z a -t7z -mmt=1 -m0=PPMd:o=16:mem=256m -bso0 -bsp0 ARCHIVE dickens", "dec_cmd": "7z x -so -mmt=1 ARCHIVE", "size": 2279663, "rt_ok": true, "cpu_s": 3.97988, "maxrss_kb": 248184, "packed_stream_bytes": 2279541, "note": "size = whole .7z archive (packed stream + container headers incl. file name)"}

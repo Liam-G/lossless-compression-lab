@@ -1,0 +1,381 @@
+{"chain": "none", "steps": 0, "reshaped": 10000000, "roundtrip": true, "zstd": 2793624, "bzip2": 2916026, "xz": 2720256, "secs": 28.6}
+{"chain": "bwt", "steps": 1, "reshaped": 10000008, "roundtrip": true, "zstd": 2781511, "bzip2": 3090296, "xz": 2629496, "secs": 22.4}
+{"chain": "mtf", "steps": 1, "reshaped": 10000000, "roundtrip": true, "zstd": 6333624, "bzip2": 6811945, "xz": 6255984, "secs": 22.3}
+{"chain": "delta", "steps": 1, "reshaped": 10000000, "roundtrip": true, "zstd": 3222589, "bzip2": 3325837, "xz": 3163008, "secs": 22.4}
+{"chain": "xorprev", "steps": 1, "reshaped": 10000000, "roundtrip": true, "zstd": 3202900, "bzip2": 3356783, "xz": 3143780, "secs": 21.5}
+{"chain": "reverse", "steps": 1, "reshaped": 10000000, "roundtrip": true, "zstd": 2802832, "bzip2": 2940020, "xz": 2735720, "secs": 26.8}
+{"chain": "bitplanes", "steps": 1, "reshaped": 10000008, "roundtrip": true, "zstd": 7143028, "bzip2": 7453077, "xz": 7075448, "secs": 12.1}
+{"chain": "base2", "steps": 1, "reshaped": 80000000, "roundtrip": true, "zstd": 3554001, "bzip2": 4305089, "xz": 2880016, "secs": 333.8}
+{"chain": "base3", "steps": 1, "reshaped": 60000000, "roundtrip": true, "zstd": 3422804, "bzip2": 3845602, "xz": 3058660, "secs": 230.9}
+{"chain": "base4", "steps": 1, "reshaped": 40000000, "roundtrip": true, "zstd": 3187661, "bzip2": 3560262, "xz": 2801056, "secs": 148.9}
+{"chain": "transpose:4", "steps": 1, "reshaped": 10000008, "roundtrip": true, "zstd": 5611548, "bzip2": 6189759, "xz": 5582784, "secs": 23.6}
+{"chain": "transpose:16", "steps": 1, "reshaped": 10000008, "roundtrip": true, "zstd": 6255453, "bzip2": 6905064, "xz": 6186332, "secs": 22.2}
+{"chain": "transpose:80", "steps": 1, "reshaped": 10000008, "roundtrip": true, "zstd": 6468732, "bzip2": 7106527, "xz": 6457952, "secs": 21.1}
+{"chain": "caps", "steps": 1, "reshaped": 10336766, "roundtrip": true, "zstd": 2773210, "bzip2": 2914017, "xz": 2706244, "secs": 28.4}
+{"chain": "words", "steps": 1, "reshaped": 6567626, "roundtrip": true, "zstd": 2740943, "bzip2": 2755698, "xz": 2639496, "secs": 19.1}
+{"chain": "split", "steps": 1, "reshaped": 10026986, "roundtrip": true, "zstd": 2773283, "bzip2": 2894456, "xz": 2704960, "secs": 31.8}
+{"chain": "xz", "steps": 1, "reshaped": 2720256, "roundtrip": true, "zstd": 2720332, "bzip2": 2732712, "xz": 2720452, "secs": 16.9}
+{"chain": "zstd", "steps": 1, "reshaped": 2793624, "roundtrip": true, "zstd": 2793703, "bzip2": 2807308, "xz": 2793828, "secs": 14.4}
+{"chain": "bzip2", "steps": 1, "reshaped": 2916026, "roundtrip": true, "zstd": 2916108, "bzip2": 2929913, "xz": 2916232, "secs": 4.9}
+{"chain": "ppmd", "steps": 1, "reshaped": 2302168, "roundtrip": true, "zstd": 2302235, "bzip2": 2312942, "xz": 2302344, "secs": 9.9}
+{"chain": "bwt+bwt", "steps": 2, "reshaped": 10000016, "roundtrip": true, "zstd": 3225111, "bzip2": 3556180, "xz": 2901768, "secs": 19.6}
+{"chain": "bwt+mtf", "steps": 2, "reshaped": 10000008, "roundtrip": true, "zstd": 2732767, "bzip2": 3010920, "xz": 2690108, "secs": 25.9}
+{"chain": "bwt+delta", "steps": 2, "reshaped": 10000008, "roundtrip": true, "zstd": 3413302, "bzip2": 3495036, "xz": 3265556, "secs": 20.5}
+{"chain": "bwt+xorprev", "steps": 2, "reshaped": 10000008, "roundtrip": true, "zstd": 3308202, "bzip2": 3491492, "xz": 3157700, "secs": 22.7}
+{"chain": "bwt+reverse", "steps": 2, "reshaped": 10000008, "roundtrip": true, "zstd": 2783628, "bzip2": 3089762, "xz": 2627196, "secs": 18.4}
+{"chain": "bwt+bitplanes", "steps": 2, "reshaped": 10000016, "roundtrip": true, "zstd": 3776642, "bzip2": 4240522, "xz": 3526740, "secs": 21.0}
+{"chain": "bwt+base2", "steps": 2, "reshaped": 80000064, "roundtrip": true, "zstd": 3639643, "bzip2": 3581615, "xz": 2978616, "secs": 225.4}
+{"chain": "bwt+base3", "steps": 2, "reshaped": 60000048, "roundtrip": true, "zstd": 3522230, "bzip2": 3336307, "xz": 3183080, "secs": 161.4}
+{"chain": "bwt+base4", "steps": 2, "reshaped": 40000032, "roundtrip": true, "zstd": 3348304, "bzip2": 3269592, "xz": 2906988, "secs": 107.6}
+{"chain": "bwt+transpose:4", "steps": 2, "reshaped": 10000016, "roundtrip": true, "zstd": 3212361, "bzip2": 3648017, "xz": 2989344, "secs": 20.5}
+{"chain": "bwt+transpose:16", "steps": 2, "reshaped": 10000016, "roundtrip": true, "zstd": 3567283, "bzip2": 4106812, "xz": 3207204, "secs": 25.4}
+{"chain": "bwt+transpose:80", "steps": 2, "reshaped": 10000016, "roundtrip": true, "zstd": 3880490, "bzip2": 4471019, "xz": 3398748, "secs": 28.9}
+{"chain": "bwt+caps", "steps": 2, "reshaped": 10013403, "roundtrip": true, "zstd": 2785088, "bzip2": 3092392, "xz": 2634544, "secs": 23.8}
+{"chain": "bwt+words", "steps": 2, "reshaped": 10002709, "roundtrip": true, "zstd": 2872288, "bzip2": 3155741, "xz": 2681792, "secs": 18.4}
+{"chain": "bwt+split", "steps": 2, "reshaped": 10062189, "roundtrip": true, "zstd": 2782609, "bzip2": 3096150, "xz": 2631084, "secs": 19.5}
+{"chain": "bwt+xz", "steps": 2, "reshaped": 2629496, "roundtrip": true, "zstd": 2629572, "bzip2": 2641802, "xz": 2629692, "secs": 12.8}
+{"chain": "bwt+zstd", "steps": 2, "reshaped": 2781511, "roundtrip": true, "zstd": 2781590, "bzip2": 2794951, "xz": 2781712, "secs": 9.1}
+{"chain": "bwt+bzip2", "steps": 2, "reshaped": 3090296, "roundtrip": true, "zstd": 3090381, "bzip2": 3105565, "xz": 3090512, "secs": 4.3}
+{"chain": "bwt+ppmd", "steps": 2, "reshaped": 2802227, "roundtrip": true, "zstd": 2802306, "bzip2": 2814650, "xz": 2802432, "secs": 6.7}
+{"chain": "mtf+bwt", "steps": 2, "reshaped": 10000008, "roundtrip": true, "zstd": 6367552, "bzip2": 6855138, "xz": 6279052, "secs": 19.2}
+{"chain": "mtf+mtf", "steps": 2, "reshaped": 10000000, "roundtrip": true, "zstd": 6912447, "bzip2": 7373833, "xz": 6821608, "secs": 16.5}
+{"chain": "mtf+delta", "steps": 2, "reshaped": 10000000, "roundtrip": true, "zstd": 7335355, "bzip2": 7337904, "xz": 7008912, "secs": 15.4}
+{"chain": "mtf+xorprev", "steps": 2, "reshaped": 10000000, "roundtrip": true, "zstd": 6849833, "bzip2": 7095212, "xz": 6676560, "secs": 16.8}
+{"chain": "mtf+reverse", "steps": 2, "reshaped": 10000000, "roundtrip": true, "zstd": 6329318, "bzip2": 6798459, "xz": 6247744, "secs": 20.8}
+{"chain": "mtf+bitplanes", "steps": 2, "reshaped": 10000008, "roundtrip": true, "zstd": 6602822, "bzip2": 6888638, "xz": 6609144, "secs": 13.7}
+{"chain": "mtf+base2", "steps": 2, "reshaped": 80000000, "roundtrip": true, "zstd": 7615686, "bzip2": 8839830, "xz": 6774780, "secs": 392.9}
+{"chain": "mtf+base3", "steps": 2, "reshaped": 60000000, "roundtrip": true, "zstd": 7563529, "bzip2": 8345614, "xz": 7172904, "secs": 284.4}
+{"chain": "mtf+base4", "steps": 2, "reshaped": 40000000, "roundtrip": true, "zstd": 7462346, "bzip2": 7684353, "xz": 6686512, "secs": 165.5}
+{"chain": "mtf+transpose:4", "steps": 2, "reshaped": 10000008, "roundtrip": true, "zstd": 6554359, "bzip2": 7046042, "xz": 6490956, "secs": 18.4}
+{"chain": "mtf+transpose:16", "steps": 2, "reshaped": 10000008, "roundtrip": true, "zstd": 6671559, "bzip2": 7154741, "xz": 6642016, "secs": 18.5}
+{"chain": "mtf+transpose:80", "steps": 2, "reshaped": 10000008, "roundtrip": true, "zstd": 6713990, "bzip2": 7187206, "xz": 6725564, "secs": 18.5}
+{"chain": "mtf+caps", "steps": 2, "error": "ValueError: only 23 unused byte values"}
+{"chain": "mtf+words", "steps": 2, "error": "ValueError: only 23 unused byte values"}
+{"chain": "mtf+split", "steps": 2, "error": "ValueError: only 23 unused byte values"}
+{"chain": "mtf+xz", "steps": 2, "reshaped": 6255984, "roundtrip": true, "zstd": 6256141, "bzip2": 6283992, "xz": 6256360, "secs": 14.9}
+{"chain": "mtf+zstd", "steps": 2, "reshaped": 6333624, "roundtrip": true, "zstd": 6333784, "bzip2": 6365511, "xz": 6334000, "secs": 12.2}
+{"chain": "mtf+bzip2", "steps": 2, "reshaped": 6811945, "roundtrip": true, "zstd": 6812117, "bzip2": 6842584, "xz": 6812348, "secs": 8.1}
+{"chain": "mtf+ppmd", "steps": 2, "reshaped": 6289583, "roundtrip": true, "zstd": 6289740, "bzip2": 6316325, "xz": 6289956, "secs": 16.9}
+{"chain": "delta+bwt", "steps": 2, "reshaped": 10000008, "roundtrip": true, "zstd": 3113483, "bzip2": 3458138, "xz": 2902356, "secs": 17.2}
+{"chain": "delta+mtf", "steps": 2, "reshaped": 10000000, "roundtrip": true, "zstd": 8183806, "bzip2": 8594872, "xz": 8069196, "secs": 11.3}
+{"chain": "delta+delta", "steps": 2, "reshaped": 10000000, "roundtrip": true, "zstd": 3876382, "bzip2": 4025548, "xz": 3770276, "secs": 17.6}
+{"chain": "delta+xorprev", "steps": 2, "reshaped": 10000000, "roundtrip": true, "zstd": 3825620, "bzip2": 4095425, "xz": 3740248, "secs": 18.4}
+{"chain": "delta+reverse", "steps": 2, "reshaped": 10000000, "roundtrip": true, "zstd": 3227857, "bzip2": 3359102, "xz": 3171596, "secs": 19.7}
+{"chain": "delta+bitplanes", "steps": 2, "reshaped": 10000008, "roundtrip": true, "zstd": 9116536, "bzip2": 9720366, "xz": 8929028, "secs": 10.1}
+{"chain": "delta+base2", "steps": 2, "reshaped": 80000000, "roundtrip": true, "zstd": 4058465, "bzip2": 5446140, "xz": 3360376, "secs": 347.7}
+{"chain": "delta+base3", "steps": 2, "reshaped": 60000000, "roundtrip": true, "zstd": 3926082, "bzip2": 5052757, "xz": 3538100, "secs": 252.2}
+{"chain": "delta+base4", "steps": 2, "reshaped": 40000000, "roundtrip": true, "zstd": 3676941, "bzip2": 4634190, "xz": 3258852, "secs": 141.6}
+{"chain": "delta+transpose:4", "steps": 2, "reshaped": 10000008, "roundtrip": true, "zstd": 7109152, "bzip2": 7746833, "xz": 7025748, "secs": 15.9}
+{"chain": "delta+transpose:16", "steps": 2, "reshaped": 10000008, "roundtrip": true, "zstd": 8040788, "bzip2": 8597452, "xz": 7934544, "secs": 14.3}
+{"chain": "delta+transpose:80", "steps": 2, "reshaped": 10000008, "roundtrip": true, "zstd": 8290396, "bzip2": 8780456, "xz": 8242740, "secs": 14.8}
+{"chain": "delta+caps", "steps": 2, "error": "ValueError: only 0 unused byte values"}
+{"chain": "delta+words", "steps": 2, "error": "ValueError: only 0 unused byte values"}
+{"chain": "delta+split", "steps": 2, "error": "ValueError: only 0 unused byte values"}
+{"chain": "delta+xz", "steps": 2, "reshaped": 3163008, "roundtrip": true, "zstd": 3163096, "bzip2": 3177222, "xz": 3163228, "secs": 15.8}
+{"chain": "delta+zstd", "steps": 2, "reshaped": 3222589, "roundtrip": true, "zstd": 3222677, "bzip2": 3237837, "xz": 3222812, "secs": 14.4}
+{"chain": "delta+bzip2", "steps": 2, "reshaped": 3325837, "roundtrip": true, "zstd": 3325928, "bzip2": 3341414, "xz": 3326064, "secs": 6.9}
+{"chain": "delta+ppmd", "steps": 2, "reshaped": 2498342, "roundtrip": true, "zstd": 2498415, "bzip2": 2510321, "xz": 2498532, "secs": 13.6}
+{"chain": "xorprev+bwt", "steps": 2, "reshaped": 10000008, "roundtrip": true, "zstd": 3172576, "bzip2": 3498147, "xz": 2915668, "secs": 24.4}
+{"chain": "xorprev+mtf", "steps": 2, "reshaped": 10000000, "roundtrip": true, "zstd": 7718923, "bzip2": 8133852, "xz": 7613840, "secs": 16.3}
+{"chain": "xorprev+delta", "steps": 2, "reshaped": 10000000, "roundtrip": true, "zstd": 3822675, "bzip2": 4053041, "xz": 3746732, "secs": 23.0}
+{"chain": "xorprev+xorprev", "steps": 2, "reshaped": 10000000, "roundtrip": true, "zstd": 3750110, "bzip2": 4113320, "xz": 3658408, "secs": 22.8}
+{"chain": "xorprev+reverse", "steps": 2, "reshaped": 10000000, "roundtrip": true, "zstd": 3208202, "bzip2": 3391519, "xz": 3152540, "secs": 26.7}
+{"chain": "xorprev+bitplanes", "steps": 2, "reshaped": 10000008, "roundtrip": true, "zstd": 7365999, "bzip2": 7540547, "xz": 7256880, "secs": 15.8}
+{"chain": "xorprev+base2", "steps": 2, "reshaped": 80000000, "roundtrip": true, "zstd": 4030059, "bzip2": 5521976, "xz": 3330424, "secs": 331.1}
+{"chain": "xorprev+base3", "steps": 2, "reshaped": 60000000, "roundtrip": true, "zstd": 3890683, "bzip2": 5016237, "xz": 3529264, "secs": 223.7}
+{"chain": "xorprev+base4", "steps": 2, "reshaped": 40000000, "roundtrip": true, "zstd": 3656076, "bzip2": 4630967, "xz": 3224692, "secs": 147.4}
+{"chain": "xorprev+transpose:4", "steps": 2, "reshaped": 10000008, "roundtrip": true, "zstd": 6813489, "bzip2": 7418508, "xz": 6735072, "secs": 14.3}
+{"chain": "xorprev+transpose:16", "steps": 2, "reshaped": 10000008, "roundtrip": true, "zstd": 7562936, "bzip2": 8102497, "xz": 7489340, "secs": 11.5}
+{"chain": "xorprev+transpose:80", "steps": 2, "reshaped": 10000008, "roundtrip": true, "zstd": 7760944, "bzip2": 8247151, "xz": 7759268, "secs": 11.7}
+{"chain": "xorprev+caps", "steps": 2, "error": "ValueError: only 0 unused byte values"}
+{"chain": "xorprev+words", "steps": 2, "error": "ValueError: only 0 unused byte values"}
+{"chain": "xorprev+split", "steps": 2, "error": "ValueError: only 0 unused byte values"}
+{"chain": "xorprev+xz", "steps": 2, "reshaped": 3143780, "roundtrip": true, "zstd": 3143865, "bzip2": 3158016, "xz": 3144000, "secs": 11.3}
+{"chain": "xorprev+zstd", "steps": 2, "reshaped": 3202900, "roundtrip": true, "zstd": 3202988, "bzip2": 3217462, "xz": 3203120, "secs": 12.7}
+{"chain": "xorprev+bzip2", "steps": 2, "reshaped": 3356783, "roundtrip": true, "zstd": 3356874, "bzip2": 3372609, "xz": 3357012, "secs": 3.5}
+{"chain": "xorprev+ppmd", "steps": 2, "reshaped": 2512540, "roundtrip": true, "zstd": 2512613, "bzip2": 2523883, "xz": 2512728, "secs": 8.6}
+{"chain": "reverse+bwt", "steps": 2, "reshaped": 10000008, "roundtrip": true, "zstd": 2828879, "bzip2": 3087413, "xz": 2647104, "secs": 18.5}
+{"chain": "reverse+mtf", "steps": 2, "reshaped": 10000000, "roundtrip": true, "zstd": 6342520, "bzip2": 6811474, "xz": 6249000, "secs": 17.7}
+{"chain": "reverse+delta", "steps": 2, "reshaped": 10000000, "roundtrip": true, "zstd": 3227770, "bzip2": 3358668, "xz": 3171732, "secs": 18.2}
+{"chain": "reverse+xorprev", "steps": 2, "reshaped": 10000000, "roundtrip": true, "zstd": 3207899, "bzip2": 3391512, "xz": 3152544, "secs": 17.6}
+{"chain": "reverse+reverse", "steps": 2, "reshaped": 10000000, "roundtrip": true, "zstd": 2793624, "bzip2": 2916026, "xz": 2720256, "secs": 22.1}
+{"chain": "reverse+bitplanes", "steps": 2, "reshaped": 10000008, "roundtrip": true, "zstd": 7144430, "bzip2": 7451396, "xz": 7073504, "secs": 10.7}
+{"chain": "reverse+base2", "steps": 2, "reshaped": 80000000, "roundtrip": true, "zstd": 3583538, "bzip2": 4369226, "xz": 2891996, "secs": 323.5}
+{"chain": "reverse+base3", "steps": 2, "reshaped": 60000000, "roundtrip": true, "zstd": 3442648, "bzip2": 3879398, "xz": 3069748, "secs": 242.9}
+{"chain": "reverse+base4", "steps": 2, "reshaped": 40000000, "roundtrip": true, "zstd": 3213759, "bzip2": 3607358, "xz": 2813828, "secs": 140.4}
+{"chain": "reverse+transpose:4", "steps": 2, "reshaped": 10000008, "roundtrip": true, "zstd": 5612329, "bzip2": 6210205, "xz": 5586384, "secs": 24.5}
+{"chain": "reverse+transpose:16", "steps": 2, "reshaped": 10000008, "roundtrip": true, "zstd": 6254710, "bzip2": 6905520, "xz": 6180780, "secs": 24.6}
+{"chain": "reverse+transpose:80", "steps": 2, "reshaped": 10000008, "roundtrip": true, "zstd": 6467334, "bzip2": 7104017, "xz": 6456552, "secs": 19.8}
+{"chain": "reverse+caps", "steps": 2, "reshaped": 10032771, "roundtrip": true, "zstd": 2803947, "bzip2": 2942529, "xz": 2738224, "secs": 23.6}
+{"chain": "reverse+words", "steps": 2, "reshaped": 6567713, "roundtrip": true, "zstd": 2748435, "bzip2": 2778923, "xz": 2654456, "secs": 15.9}
+{"chain": "reverse+split", "steps": 2, "reshaped": 10642663, "roundtrip": true, "zstd": 2896679, "bzip2": 3052674, "xz": 2821192, "secs": 26.6}
+{"chain": "reverse+xz", "steps": 2, "reshaped": 2735720, "roundtrip": true, "zstd": 2735796, "bzip2": 2748630, "xz": 2735920, "secs": 14.9}
+{"chain": "reverse+zstd", "steps": 2, "reshaped": 2802832, "roundtrip": true, "zstd": 2802911, "bzip2": 2815612, "xz": 2803036, "secs": 11.9}
+{"chain": "reverse+bzip2", "steps": 2, "reshaped": 2940020, "roundtrip": true, "zstd": 2940102, "bzip2": 2953739, "xz": 2940228, "secs": 4.6}
+{"chain": "reverse+ppmd", "steps": 2, "reshaped": 2304012, "roundtrip": true, "zstd": 2304079, "bzip2": 2314940, "xz": 2304192, "secs": 10.3}
+{"chain": "bitplanes+bwt", "steps": 2, "reshaped": 10000016, "roundtrip": true, "zstd": 7535558, "bzip2": 7825485, "xz": 7420304, "secs": 14.2}
+{"chain": "bitplanes+mtf", "steps": 2, "reshaped": 10000008, "roundtrip": true, "zstd": 7753992, "bzip2": 7984714, "xz": 7754704, "secs": 12.8}
+{"chain": "bitplanes+delta", "steps": 2, "reshaped": 10000008, "roundtrip": true, "zstd": 7763975, "bzip2": 7867096, "xz": 7788944, "secs": 11.4}
+{"chain": "bitplanes+xorprev", "steps": 2, "reshaped": 10000008, "roundtrip": true, "zstd": 7740703, "bzip2": 7865333, "xz": 7745772, "secs": 10.2}
+{"chain": "bitplanes+reverse", "steps": 2, "reshaped": 10000008, "roundtrip": true, "zstd": 7142196, "bzip2": 7434039, "xz": 7110620, "secs": 10.4}
+{"chain": "bitplanes+bitplanes", "steps": 2, "reshaped": 10000016, "roundtrip": true, "zstd": 7729413, "bzip2": 8224644, "xz": 7707832, "secs": 15.6}
+{"chain": "bitplanes+base2", "steps": 2, "reshaped": 80000064, "roundtrip": true, "zstd": 7914524, "bzip2": 9061792, "xz": 7622408, "secs": 353.3}
+{"chain": "bitplanes+base3", "steps": 2, "reshaped": 60000048, "roundtrip": true, "zstd": 8557776, "bzip2": 9238797, "xz": 8227404, "secs": 245.0}
+{"chain": "bitplanes+base4", "steps": 2, "reshaped": 40000032, "roundtrip": true, "zstd": 7493501, "bzip2": 8173986, "xz": 7601672, "secs": 159.9}
+{"chain": "bitplanes+transpose:4", "steps": 2, "reshaped": 10000016, "roundtrip": true, "zstd": 7485262, "bzip2": 7935119, "xz": 7463360, "secs": 12.4}
+{"chain": "bitplanes+transpose:16", "steps": 2, "reshaped": 10000016, "roundtrip": true, "zstd": 7652104, "bzip2": 8105129, "xz": 7617040, "secs": 13.4}
+{"chain": "bitplanes+transpose:80", "steps": 2, "reshaped": 10000016, "roundtrip": true, "zstd": 7810190, "bzip2": 8151067, "xz": 7778504, "secs": 13.5}
+{"chain": "bitplanes+caps", "steps": 2, "error": "ValueError: only 0 unused byte values"}
+{"chain": "bitplanes+words", "steps": 2, "error": "ValueError: only 0 unused byte values"}
+{"chain": "bitplanes+split", "steps": 2, "error": "ValueError: only 0 unused byte values"}
+{"chain": "bitplanes+xz", "steps": 2, "reshaped": 7075448, "roundtrip": true, "zstd": 7075623, "bzip2": 7107274, "xz": 7075860, "secs": 11.6}
+{"chain": "bitplanes+zstd", "steps": 2, "reshaped": 7143028, "roundtrip": true, "zstd": 7143206, "bzip2": 7176394, "xz": 7141096, "secs": 9.7}
+{"chain": "bitplanes+bzip2", "steps": 2, "reshaped": 7453077, "roundtrip": true, "zstd": 7453264, "bzip2": 7486646, "xz": 7453508, "secs": 8.5}
+{"chain": "bitplanes+ppmd", "steps": 2, "reshaped": 7244224, "roundtrip": true, "zstd": 7244405, "bzip2": 7276608, "xz": 7244648, "secs": 15.7}
+{"chain": "base2+bwt", "steps": 2, "reshaped": 80000008, "roundtrip": true, "zstd": 3227260, "bzip2": 3257889, "xz": 3009940, "secs": 174.4}
+{"chain": "base2+mtf", "steps": 2, "reshaped": 80000000, "roundtrip": true, "zstd": 3606517, "bzip2": 4447113, "xz": 2901724, "secs": 349.7}
+{"chain": "base2+delta", "steps": 2, "reshaped": 80000000, "roundtrip": true, "zstd": 3622651, "bzip2": 4240790, "xz": 2905584, "secs": 358.0}
+{"chain": "base2+xorprev", "steps": 2, "reshaped": 80000000, "roundtrip": true, "zstd": 3606517, "bzip2": 4447113, "xz": 2901724, "secs": 358.3}
+{"chain": "base2+reverse", "steps": 2, "reshaped": 80000000, "roundtrip": true, "zstd": 3550033, "bzip2": 4331751, "xz": 2883384, "secs": 362.0}
+{"chain": "base2+bitplanes", "steps": 2, "reshaped": 80000008, "roundtrip": true, "zstd": 2796532, "bzip2": 2992076, "xz": 2770356, "secs": 39.1}
+{"chain": "base2+base2", "steps": 2, "error": "would grow past 100,000,000 bytes"}
+{"chain": "base2+base3", "steps": 2, "error": "would grow past 100,000,000 bytes"}
+{"chain": "base2+base4", "steps": 2, "error": "would grow past 100,000,000 bytes"}
+{"chain": "base2+transpose:4", "steps": 2, "reshaped": 80000008, "roundtrip": true, "zstd": 6735447, "bzip2": 7955177, "xz": 6349664, "secs": 365.6}
+{"chain": "base2+transpose:16", "steps": 2, "reshaped": 80000008, "roundtrip": true, "zstd": 7902326, "bzip2": 9205190, "xz": 7843168, "secs": 380.3}
+{"chain": "base2+transpose:80", "steps": 2, "reshaped": 80000008, "roundtrip": true, "zstd": 8380853, "bzip2": 9676360, "xz": 8325584, "secs": 411.5}
+{"chain": "base2+caps", "steps": 2, "reshaped": 80000063, "roundtrip": true, "zstd": 3559279, "bzip2": 4305277, "xz": 2874348, "secs": 424.2}
+{"chain": "base2+words", "steps": 2, "reshaped": 80000063, "roundtrip": true, "zstd": 3559279, "bzip2": 4305280, "xz": 2873196, "secs": 432.8}
+{"chain": "base2+split", "steps": 2, "reshaped": 80000101, "roundtrip": true, "zstd": 3559456, "bzip2": 4305294, "xz": 2875096, "secs": 436.0}
+{"chain": "base2+xz", "steps": 2, "reshaped": 2881872, "roundtrip": true, "zstd": 2881951, "bzip2": 2895241, "xz": 2882080, "secs": 249.8}
+{"chain": "base2+zstd", "steps": 2, "reshaped": 3554001, "roundtrip": true, "zstd": 3554098, "bzip2": 3567348, "xz": 3554240, "secs": 168.5}
+{"chain": "base2+bzip2", "steps": 2, "reshaped": 4305089, "roundtrip": true, "zstd": 3939301, "bzip2": 3942181, "xz": 3944932, "secs": 31.2}
+{"chain": "base2+ppmd", "steps": 2, "reshaped": 6192067, "roundtrip": true, "zstd": 6192224, "bzip2": 6219924, "xz": 6192440, "secs": 12.6}
+{"chain": "base3+bwt", "steps": 2, "reshaped": 60000008, "roundtrip": true, "zstd": 3084397, "bzip2": 3171259, "xz": 2947144, "secs": 121.5}
+{"chain": "base3+mtf", "steps": 2, "reshaped": 60000000, "roundtrip": true, "zstd": 3547865, "bzip2": 4150302, "xz": 3206884, "secs": 256.4}
+{"chain": "base3+delta", "steps": 2, "reshaped": 60000000, "roundtrip": true, "zstd": 3470211, "bzip2": 3877177, "xz": 3076412, "secs": 239.2}
+{"chain": "base3+xorprev", "steps": 2, "reshaped": 60000000, "roundtrip": true, "zstd": 3478042, "bzip2": 3919119, "xz": 3075820, "secs": 266.4}
+{"chain": "base3+reverse", "steps": 2, "reshaped": 60000000, "roundtrip": true, "zstd": 3426997, "bzip2": 3988850, "xz": 3063736, "secs": 288.3}
+{"chain": "base3+bitplanes", "steps": 2, "reshaped": 60000008, "roundtrip": true, "zstd": 6281341, "bzip2": 6483731, "xz": 6160280, "secs": 59.9}
+{"chain": "base3+base2", "steps": 2, "error": "would grow past 100,000,000 bytes"}
+{"chain": "base3+base3", "steps": 2, "error": "would grow past 100,000,000 bytes"}
+{"chain": "base3+base4", "steps": 2, "error": "would grow past 100,000,000 bytes"}
+{"chain": "base3+transpose:4", "steps": 2, "reshaped": 60000008, "roundtrip": true, "zstd": 7902501, "bzip2": 9069975, "xz": 7717472, "secs": 383.8}
+{"chain": "base3+transpose:16", "steps": 2, "reshaped": 60000008, "roundtrip": true, "zstd": 9826185, "bzip2": 10406703, "xz": 9413984, "secs": 426.8}
+{"chain": "base3+transpose:80", "steps": 2, "reshaped": 60000008, "roundtrip": true, "zstd": 10415973, "bzip2": 10922902, "xz": 9928876, "secs": 439.4}
+{"chain": "base3+caps", "steps": 2, "reshaped": 60000063, "roundtrip": true, "zstd": 3420478, "bzip2": 3845816, "xz": 3057732, "secs": 370.2}
+{"chain": "base3+words", "steps": 2, "reshaped": 60000063, "roundtrip": true, "zstd": 3420478, "bzip2": 3845817, "xz": 3057732, "secs": 358.4}
+{"chain": "base3+split", "steps": 2, "reshaped": 60000101, "roundtrip": true, "zstd": 3420526, "bzip2": 3845888, "xz": 3061704, "secs": 323.8}
+{"chain": "base3+xz", "steps": 2, "reshaped": 3058660, "roundtrip": true, "zstd": 3058745, "bzip2": 3072745, "xz": 3058876, "secs": 194.5}
+{"chain": "base3+zstd", "steps": 2, "reshaped": 3422804, "roundtrip": true, "zstd": 3422898, "bzip2": 3437622, "xz": 3423036, "secs": 158.4}
+{"chain": "base3+bzip2", "steps": 2, "reshaped": 3845602, "roundtrip": true, "zstd": 3692378, "bzip2": 3682036, "xz": 3708452, "secs": 25.6}
+{"chain": "base3+ppmd", "steps": 2, "reshaped": 4561656, "roundtrip": true, "zstd": 4561774, "bzip2": 4582385, "xz": 4561948, "secs": 8.6}
+{"chain": "base4+bwt", "steps": 2, "reshaped": 40000008, "roundtrip": true, "zstd": 3088017, "bzip2": 3166049, "xz": 2952828, "secs": 96.5}
+{"chain": "base4+mtf", "steps": 2, "reshaped": 40000000, "roundtrip": true, "zstd": 3539826, "bzip2": 4276519, "xz": 3186852, "secs": 154.5}
+{"chain": "base4+delta", "steps": 2, "reshaped": 40000000, "roundtrip": true, "zstd": 3316236, "bzip2": 3601098, "xz": 2912368, "secs": 134.8}
+{"chain": "base4+xorprev", "steps": 2, "reshaped": 40000000, "roundtrip": true, "zstd": 3292804, "bzip2": 3765996, "xz": 2895588, "secs": 147.4}
+{"chain": "base4+reverse", "steps": 2, "reshaped": 40000000, "roundtrip": true, "zstd": 3189629, "bzip2": 3641498, "xz": 2822488, "secs": 159.2}
+{"chain": "base4+bitplanes", "steps": 2, "reshaped": 40000008, "roundtrip": true, "zstd": 4875391, "bzip2": 5199015, "xz": 4793688, "secs": 30.0}
+{"chain": "base4+base2", "steps": 2, "error": "would grow past 100,000,000 bytes"}
+{"chain": "base4+base3", "steps": 2, "error": "would grow past 100,000,000 bytes"}
+{"chain": "base4+base4", "steps": 2, "error": "would grow past 100,000,000 bytes"}
+{"chain": "base4+transpose:4", "steps": 2, "reshaped": 40000008, "roundtrip": true, "zstd": 6225560, "bzip2": 7145670, "xz": 6206432, "secs": 174.7}
+{"chain": "base4+transpose:16", "steps": 2, "reshaped": 40000008, "roundtrip": true, "zstd": 7974434, "bzip2": 8567279, "xz": 7924896, "secs": 194.6}
+{"chain": "base4+transpose:80", "steps": 2, "reshaped": 40000008, "roundtrip": true, "zstd": 8444383, "bzip2": 8962561, "xz": 8373836, "secs": 196.6}
+{"chain": "base4+caps", "steps": 2, "reshaped": 40000063, "roundtrip": true, "zstd": 3190200, "bzip2": 3560267, "xz": 2801156, "secs": 148.5}
+{"chain": "base4+words", "steps": 2, "reshaped": 40000063, "roundtrip": true, "zstd": 3190201, "bzip2": 3560261, "xz": 2800564, "secs": 149.7}
+{"chain": "base4+split", "steps": 2, "reshaped": 40000101, "roundtrip": true, "zstd": 3190160, "bzip2": 3560339, "xz": 2801616, "secs": 152.5}
+{"chain": "base4+xz", "steps": 2, "reshaped": 2801056, "roundtrip": true, "zstd": 2801135, "bzip2": 2813963, "xz": 2801260, "secs": 78.5}
+{"chain": "base4+zstd", "steps": 2, "reshaped": 3187661, "roundtrip": true, "zstd": 3187755, "bzip2": 3202717, "xz": 3187884, "secs": 56.3}
+{"chain": "base4+bzip2", "steps": 2, "reshaped": 3560262, "roundtrip": true, "zstd": 3557889, "bzip2": 3492473, "xz": 3509384, "secs": 10.7}
+{"chain": "base4+ppmd", "steps": 2, "reshaped": 3589958, "roundtrip": true, "zstd": 3590055, "bzip2": 3605738, "xz": 3590200, "secs": 8.6}
+{"chain": "transpose:4+bwt", "steps": 2, "reshaped": 10000016, "roundtrip": true, "zstd": 5647468, "bzip2": 6262420, "xz": 5543848, "secs": 21.5}
+{"chain": "transpose:4+mtf", "steps": 2, "reshaped": 10000008, "roundtrip": true, "zstd": 6827211, "bzip2": 7289909, "xz": 6768040, "secs": 17.0}
+{"chain": "transpose:4+delta", "steps": 2, "reshaped": 10000008, "roundtrip": true, "zstd": 7108755, "bzip2": 7223457, "xz": 6910872, "secs": 14.6}
+{"chain": "transpose:4+xorprev", "steps": 2, "reshaped": 10000008, "roundtrip": true, "zstd": 6954661, "bzip2": 7248210, "xz": 6823520, "secs": 14.2}
+{"chain": "transpose:4+reverse", "steps": 2, "reshaped": 10000008, "roundtrip": true, "zstd": 5612542, "bzip2": 6210131, "xz": 5585724, "secs": 22.9}
+{"chain": "transpose:4+bitplanes", "steps": 2, "reshaped": 10000016, "roundtrip": true, "zstd": 7575856, "bzip2": 7973571, "xz": 7598536, "secs": 11.4}
+{"chain": "transpose:4+base2", "steps": 2, "reshaped": 80000064, "roundtrip": true, "zstd": 6969945, "bzip2": 7981772, "xz": 5975172, "secs": 401.9}
+{"chain": "transpose:4+base3", "steps": 2, "reshaped": 60000048, "roundtrip": true, "zstd": 6814213, "bzip2": 7183829, "xz": 6386332, "secs": 267.1}
+{"chain": "transpose:4+base4", "steps": 2, "reshaped": 40000032, "roundtrip": true, "zstd": 6561808, "bzip2": 6854636, "xz": 5888680, "secs": 162.7}
+{"chain": "transpose:4+transpose:4", "steps": 2, "reshaped": 10000016, "roundtrip": true, "zstd": 6255175, "bzip2": 6905276, "xz": 6187068, "secs": 21.7}
+{"chain": "transpose:4+transpose:16", "steps": 2, "reshaped": 10000016, "roundtrip": true, "zstd": 6462284, "bzip2": 7087204, "xz": 6442376, "secs": 20.8}
+{"chain": "transpose:4+transpose:80", "steps": 2, "reshaped": 10000016, "roundtrip": true, "zstd": 6480776, "bzip2": 7155902, "xz": 6498696, "secs": 19.6}
+{"chain": "transpose:4+caps", "steps": 2, "reshaped": 10120590, "roundtrip": true, "zstd": 5642409, "bzip2": 6204031, "xz": 5605336, "secs": 28.1}
+{"chain": "transpose:4+words", "steps": 2, "reshaped": 9731762, "roundtrip": true, "zstd": 5862695, "bzip2": 6311505, "xz": 5727180, "secs": 26.8}
+{"chain": "transpose:4+split", "steps": 2, "reshaped": 10265278, "roundtrip": true, "zstd": 5696686, "bzip2": 6271435, "xz": 5655232, "secs": 24.1}
+{"chain": "transpose:4+xz", "steps": 2, "reshaped": 5582784, "roundtrip": true, "zstd": 5582926, "bzip2": 5607798, "xz": 5583124, "secs": 16.0}
+{"chain": "transpose:4+zstd", "steps": 2, "reshaped": 5611548, "roundtrip": true, "zstd": 5611690, "bzip2": 5639778, "xz": 5611888, "secs": 15.2}
+{"chain": "transpose:4+bzip2", "steps": 2, "reshaped": 6189759, "roundtrip": true, "zstd": 6189919, "bzip2": 6219215, "xz": 6190132, "secs": 8.7}
+{"chain": "transpose:4+ppmd", "steps": 2, "reshaped": 5435833, "roundtrip": true, "zstd": 5435972, "bzip2": 5459651, "xz": 5436164, "secs": 16.1}
+{"chain": "transpose:16+bwt", "steps": 2, "reshaped": 10000016, "roundtrip": true, "zstd": 6232829, "bzip2": 6899321, "xz": 6195032, "secs": 21.9}
+{"chain": "transpose:16+mtf", "steps": 2, "reshaped": 10000008, "roundtrip": true, "zstd": 6987600, "bzip2": 7495116, "xz": 6973060, "secs": 17.2}
+{"chain": "transpose:16+delta", "steps": 2, "reshaped": 10000008, "roundtrip": true, "zstd": 8016503, "bzip2": 7935854, "xz": 7818372, "secs": 13.9}
+{"chain": "transpose:16+xorprev", "steps": 2, "reshaped": 10000008, "roundtrip": true, "zstd": 7782674, "bzip2": 7928075, "xz": 7669768, "secs": 14.0}
+{"chain": "transpose:16+reverse", "steps": 2, "reshaped": 10000008, "roundtrip": true, "zstd": 6254377, "bzip2": 6905536, "xz": 6180944, "secs": 25.2}
+{"chain": "transpose:16+bitplanes", "steps": 2, "reshaped": 10000016, "roundtrip": true, "zstd": 7684574, "bzip2": 8082158, "xz": 7688548, "secs": 17.2}
+{"chain": "transpose:16+base2", "steps": 2, "reshaped": 80000064, "roundtrip": true, "zstd": 7855572, "bzip2": 8772404, "xz": 6853500, "secs": 535.6}
+{"chain": "transpose:16+base3", "steps": 2, "reshaped": 60000048, "roundtrip": true, "zstd": 7719726, "bzip2": 7865322, "xz": 7313848, "secs": 340.3}
+{"chain": "transpose:16+base4", "steps": 2, "reshaped": 40000032, "roundtrip": true, "zstd": 7431736, "bzip2": 7532542, "xz": 6786708, "secs": 206.0}
+{"chain": "transpose:16+transpose:4", "steps": 2, "reshaped": 10000016, "roundtrip": true, "zstd": 6460357, "bzip2": 7087101, "xz": 6441976, "secs": 24.3}
+{"chain": "transpose:16+transpose:16", "steps": 2, "reshaped": 10000016, "roundtrip": true, "zstd": 6475933, "bzip2": 7149622, "xz": 6497400, "secs": 27.9}
+{"chain": "transpose:16+transpose:80", "steps": 2, "reshaped": 10000016, "roundtrip": true, "zstd": 6476950, "bzip2": 7181501, "xz": 6508832, "secs": 25.6}
+{"chain": "transpose:16+caps", "steps": 2, "reshaped": 10104871, "roundtrip": true, "zstd": 6309955, "bzip2": 6912518, "xz": 6211956, "secs": 33.2}
+{"chain": "transpose:16+words", "steps": 2, "reshaped": 9836766, "roundtrip": true, "zstd": 6557131, "bzip2": 7034932, "xz": 6366936, "secs": 31.0}
+{"chain": "transpose:16+split", "steps": 2, "reshaped": 10166860, "roundtrip": true, "zstd": 6344356, "bzip2": 6972901, "xz": 6260400, "secs": 28.4}
+{"chain": "transpose:16+xz", "steps": 2, "reshaped": 6186332, "roundtrip": true, "zstd": 6186489, "bzip2": 6213816, "xz": 6186704, "secs": 20.5}
+{"chain": "transpose:16+zstd", "steps": 2, "reshaped": 6255453, "roundtrip": true, "zstd": 6255610, "bzip2": 6287787, "xz": 6255824, "secs": 17.9}
+{"chain": "transpose:16+bzip2", "steps": 2, "reshaped": 6905064, "roundtrip": true, "zstd": 6905236, "bzip2": 6937494, "xz": 6905468, "secs": 9.8}
+{"chain": "transpose:16+ppmd", "steps": 2, "reshaped": 6261383, "roundtrip": true, "zstd": 6261540, "bzip2": 6288210, "xz": 6261756, "secs": 24.3}
+{"chain": "transpose:80+bwt", "steps": 2, "reshaped": 10000016, "roundtrip": true, "zstd": 6432082, "bzip2": 7136974, "xz": 6436148, "secs": 29.3}
+{"chain": "transpose:80+mtf", "steps": 2, "reshaped": 10000008, "roundtrip": true, "zstd": 7097826, "bzip2": 7625252, "xz": 7106320, "secs": 22.5}
+{"chain": "transpose:80+delta", "steps": 2, "reshaped": 10000008, "roundtrip": true, "zstd": 8332856, "bzip2": 8146419, "xz": 8145760, "secs": 19.2}
+{"chain": "transpose:80+xorprev", "steps": 2, "reshaped": 10000008, "roundtrip": true, "zstd": 8171666, "bzip2": 8120333, "xz": 7969216, "secs": 20.7}
+{"chain": "transpose:80+reverse", "steps": 2, "reshaped": 10000008, "roundtrip": true, "zstd": 6466658, "bzip2": 7104084, "xz": 6456312, "secs": 33.9}
+{"chain": "transpose:80+bitplanes", "steps": 2, "reshaped": 10000016, "roundtrip": true, "zstd": 7677175, "bzip2": 8124123, "xz": 7701048, "secs": 22.5}
+{"chain": "transpose:80+base2", "steps": 2, "reshaped": 80000064, "roundtrip": true, "zstd": 8117439, "bzip2": 8964066, "xz": 7138724, "secs": 599.5}
+{"chain": "transpose:80+base3", "steps": 2, "reshaped": 60000048, "roundtrip": true, "zstd": 7999696, "bzip2": 8031885, "xz": 7619812, "secs": 462.2}
+{"chain": "transpose:80+base4", "steps": 2, "reshaped": 40000032, "roundtrip": true, "zstd": 7719770, "bzip2": 7699498, "xz": 7085068, "secs": 295.5}
+{"chain": "transpose:80+transpose:4", "steps": 2, "reshaped": 10000016, "roundtrip": true, "zstd": 6477565, "bzip2": 7154807, "xz": 6497804, "secs": 32.2}
+{"chain": "transpose:80+transpose:16", "steps": 2, "reshaped": 10000016, "roundtrip": true, "zstd": 6478840, "bzip2": 7181547, "xz": 6508004, "secs": 27.3}
+{"chain": "transpose:80+transpose:80", "steps": 2, "reshaped": 10000016, "roundtrip": true, "zstd": 6478482, "bzip2": 7190167, "xz": 6513704, "secs": 29.9}
+{"chain": "transpose:80+caps", "steps": 2, "reshaped": 10105603, "roundtrip": true, "zstd": 6521297, "bzip2": 7111435, "xz": 6484100, "secs": 39.3}
+{"chain": "transpose:80+words", "steps": 2, "reshaped": 9860306, "roundtrip": true, "zstd": 6785202, "bzip2": 7230817, "xz": 6634784, "secs": 36.1}
+{"chain": "transpose:80+split", "steps": 2, "reshaped": 10425832, "roundtrip": true, "zstd": 6717186, "bzip2": 7313620, "xz": 6606292, "secs": 33.9}
+{"chain": "transpose:80+xz", "steps": 2, "reshaped": 6457952, "roundtrip": true, "zstd": 6458115, "bzip2": 6486813, "xz": 6458336, "secs": 29.5}
+{"chain": "transpose:80+zstd", "steps": 2, "reshaped": 6468732, "roundtrip": true, "zstd": 6468895, "bzip2": 6502207, "xz": 6469116, "secs": 29.4}
+{"chain": "transpose:80+bzip2", "steps": 2, "reshaped": 7106527, "roundtrip": true, "zstd": 7106010, "bzip2": 7139397, "xz": 7106944, "secs": 21.9}
+{"chain": "transpose:80+ppmd", "steps": 2, "reshaped": 6564666, "roundtrip": true, "zstd": 6564832, "bzip2": 6594296, "xz": 6565056, "secs": 33.8}
+{"chain": "caps+bwt", "steps": 2, "reshaped": 10336774, "roundtrip": true, "zstd": 2775000, "bzip2": 3073994, "xz": 2632696, "secs": 35.9}
+{"chain": "caps+mtf", "steps": 2, "reshaped": 10336766, "roundtrip": true, "zstd": 6313288, "bzip2": 6730470, "xz": 6276640, "secs": 35.5}
+{"chain": "caps+delta", "steps": 2, "reshaped": 10336766, "roundtrip": true, "zstd": 3197779, "bzip2": 3280817, "xz": 3135452, "secs": 35.3}
+{"chain": "caps+xorprev", "steps": 2, "reshaped": 10336766, "roundtrip": true, "zstd": 3174961, "bzip2": 3317162, "xz": 3117788, "secs": 36.8}
+{"chain": "caps+reverse", "steps": 2, "reshaped": 10336766, "roundtrip": true, "zstd": 2780827, "bzip2": 2930196, "xz": 2715940, "secs": 42.0}
+{"chain": "caps+bitplanes", "steps": 2, "reshaped": 10336776, "roundtrip": true, "zstd": 7363257, "bzip2": 7709130, "xz": 7292548, "secs": 20.3}
+{"chain": "caps+base2", "steps": 2, "reshaped": 82694128, "roundtrip": true, "zstd": 3572528, "bzip2": 4241663, "xz": 2861512, "secs": 492.7}
+{"chain": "caps+base3", "steps": 2, "reshaped": 62020596, "roundtrip": true, "zstd": 3408935, "bzip2": 3823344, "xz": 3037032, "secs": 324.6}
+{"chain": "caps+base4", "steps": 2, "reshaped": 41347064, "roundtrip": true, "zstd": 3191640, "bzip2": 3558662, "xz": 2784096, "secs": 198.8}
+{"chain": "caps+transpose:4", "steps": 2, "reshaped": 10336774, "roundtrip": true, "zstd": 5645997, "bzip2": 6180799, "xz": 5638080, "secs": 38.1}
+{"chain": "caps+transpose:16", "steps": 2, "reshaped": 10336774, "roundtrip": true, "zstd": 6303561, "bzip2": 6882718, "xz": 6244828, "secs": 37.0}
+{"chain": "caps+transpose:80", "steps": 2, "reshaped": 10336774, "roundtrip": true, "zstd": 6515171, "bzip2": 7079909, "xz": 6509656, "secs": 40.7}
+{"chain": "caps+caps", "steps": 2, "error": "ValueError: only 5 unused byte values"}
+{"chain": "caps+words", "steps": 2, "error": "ValueError: only 5 unused byte values"}
+{"chain": "caps+split", "steps": 2, "error": "ValueError: only 5 unused byte values"}
+{"chain": "caps+xz", "steps": 2, "reshaped": 2706244, "roundtrip": true, "zstd": 2706320, "bzip2": 2719116, "xz": 2706440, "secs": 27.3}
+{"chain": "caps+zstd", "steps": 2, "reshaped": 2773210, "roundtrip": true, "zstd": 2773289, "bzip2": 2785020, "xz": 2773412, "secs": 25.3}
+{"chain": "caps+bzip2", "steps": 2, "reshaped": 2914017, "roundtrip": true, "zstd": 2914099, "bzip2": 2928032, "xz": 2914224, "secs": 12.9}
+{"chain": "caps+ppmd", "steps": 2, "reshaped": 2294839, "roundtrip": true, "zstd": 2294906, "bzip2": 2305853, "xz": 2295016, "secs": 20.1}
+{"chain": "words+bwt", "steps": 2, "reshaped": 6567634, "roundtrip": true, "zstd": 2713163, "bzip2": 2913909, "xz": 2564696, "secs": 22.7}
+{"chain": "words+mtf", "steps": 2, "reshaped": 6567626, "roundtrip": true, "zstd": 4737689, "bzip2": 5033509, "xz": 4657052, "secs": 19.6}
+{"chain": "words+delta", "steps": 2, "reshaped": 6567626, "roundtrip": true, "zstd": 3219386, "bzip2": 3375599, "xz": 3160908, "secs": 24.6}
+{"chain": "words+xorprev", "steps": 2, "reshaped": 6567626, "roundtrip": true, "zstd": 3219046, "bzip2": 3354622, "xz": 3140976, "secs": 24.9}
+{"chain": "words+reverse", "steps": 2, "reshaped": 6567626, "roundtrip": true, "zstd": 2755980, "bzip2": 2761621, "xz": 2663476, "secs": 27.6}
+{"chain": "words+bitplanes", "steps": 2, "reshaped": 6567640, "roundtrip": true, "zstd": 5682953, "bzip2": 6053938, "xz": 5575244, "secs": 18.2}
+{"chain": "words+base2", "steps": 2, "reshaped": 52541008, "roundtrip": true, "zstd": 3330927, "bzip2": 3957715, "xz": 2813024, "secs": 417.3}
+{"chain": "words+base3", "steps": 2, "reshaped": 39405756, "roundtrip": true, "zstd": 3235716, "bzip2": 3591279, "xz": 2991628, "secs": 289.3}
+{"chain": "words+base4", "steps": 2, "reshaped": 26270504, "roundtrip": true, "zstd": 3077788, "bzip2": 3371604, "xz": 2736600, "secs": 184.9}
+{"chain": "words+transpose:4", "steps": 2, "reshaped": 6567634, "roundtrip": true, "zstd": 4345184, "bzip2": 4743517, "xz": 4207080, "secs": 28.5}
+{"chain": "words+transpose:16", "steps": 2, "reshaped": 6567634, "roundtrip": true, "zstd": 4780564, "bzip2": 5274090, "xz": 4698664, "secs": 25.1}
+{"chain": "words+transpose:80", "steps": 2, "reshaped": 6567634, "roundtrip": true, "zstd": 4940986, "bzip2": 5419571, "xz": 4889636, "secs": 25.5}
+{"chain": "words+caps", "steps": 2, "error": "ValueError: only 5 unused byte values"}
+{"chain": "words+words", "steps": 2, "error": "ValueError: only 5 unused byte values"}
+{"chain": "words+split", "steps": 2, "error": "ValueError: only 5 unused byte values"}
+{"chain": "words+xz", "steps": 2, "reshaped": 2639496, "roundtrip": true, "zstd": 2639572, "bzip2": 2651063, "xz": 2639692, "secs": 28.1}
+{"chain": "words+zstd", "steps": 2, "reshaped": 2740943, "roundtrip": true, "zstd": 2741019, "bzip2": 2753007, "xz": 2741144, "secs": 26.2}
+{"chain": "words+bzip2", "steps": 2, "reshaped": 2755698, "roundtrip": true, "zstd": 2755777, "bzip2": 2769230, "xz": 2755900, "secs": 16.1}
+{"chain": "words+ppmd", "steps": 2, "reshaped": 2327583, "roundtrip": true, "zstd": 2327650, "bzip2": 2337838, "xz": 2327764, "secs": 24.1}
+{"chain": "split+bwt", "steps": 2, "reshaped": 10026994, "roundtrip": true, "zstd": 2782053, "bzip2": 3090394, "xz": 2628436, "secs": 42.2}
+{"chain": "split+mtf", "steps": 2, "reshaped": 10026986, "roundtrip": true, "zstd": 6218385, "bzip2": 6661472, "xz": 6160572, "secs": 36.9}
+{"chain": "split+delta", "steps": 2, "reshaped": 10026986, "roundtrip": true, "zstd": 3201171, "bzip2": 3294830, "xz": 3143436, "secs": 33.9}
+{"chain": "split+xorprev", "steps": 2, "reshaped": 10026986, "roundtrip": true, "zstd": 3180995, "bzip2": 3325107, "xz": 3125668, "secs": 40.7}
+{"chain": "split+reverse", "steps": 2, "reshaped": 10026986, "roundtrip": true, "zstd": 2780497, "bzip2": 2918358, "xz": 2718792, "secs": 51.7}
+{"chain": "split+bitplanes", "steps": 2, "reshaped": 10027000, "roundtrip": true, "zstd": 7046947, "bzip2": 7350356, "xz": 6988856, "secs": 33.7}
+{"chain": "split+base2", "steps": 2, "reshaped": 80215888, "roundtrip": true, "zstd": 3515448, "bzip2": 4212456, "xz": 2843724, "secs": 486.4}
+{"chain": "split+base3", "steps": 2, "reshaped": 60161916, "roundtrip": true, "zstd": 3387784, "bzip2": 3776010, "xz": 3025072, "secs": 333.6}
+{"chain": "split+base4", "steps": 2, "reshaped": 40107944, "roundtrip": true, "zstd": 3160007, "bzip2": 3503321, "xz": 2782800, "secs": 228.4}
+{"chain": "split+transpose:4", "steps": 2, "reshaped": 10026994, "roundtrip": true, "zstd": 5577576, "bzip2": 6148512, "xz": 5546504, "secs": 62.5}
+{"chain": "split+transpose:16", "steps": 2, "reshaped": 10026994, "roundtrip": true, "zstd": 6147423, "bzip2": 6786575, "xz": 6070132, "secs": 36.4}
+{"chain": "split+transpose:80", "steps": 2, "reshaped": 10026994, "roundtrip": true, "zstd": 6758379, "bzip2": 6929562, "xz": 6255416, "secs": 28.5}
+{"chain": "split+caps", "steps": 2, "error": "ValueError: only 3 unused byte values"}
+{"chain": "split+words", "steps": 2, "error": "ValueError: only 3 unused byte values"}
+{"chain": "split+split", "steps": 2, "error": "ValueError: only 3 unused byte values"}
+{"chain": "split+xz", "steps": 2, "reshaped": 2704960, "roundtrip": true, "zstd": 2705036, "bzip2": 2717158, "xz": 2705156, "secs": 19.6}
+{"chain": "split+zstd", "steps": 2, "reshaped": 2773283, "roundtrip": true, "zstd": 2773362, "bzip2": 2785162, "xz": 2773484, "secs": 16.5}
+{"chain": "split+bzip2", "steps": 2, "reshaped": 2894456, "roundtrip": true, "zstd": 2894538, "bzip2": 2908340, "xz": 2894664, "secs": 9.3}
+{"chain": "split+ppmd", "steps": 2, "reshaped": 2300871, "roundtrip": true, "zstd": 2300938, "bzip2": 2311758, "xz": 2301048, "secs": 14.2}
+{"chain": "xz+bwt", "steps": 2, "reshaped": 2720264, "roundtrip": true, "zstd": 2720340, "bzip2": 2732471, "xz": 2720460, "secs": 17.3}
+{"chain": "xz+mtf", "steps": 2, "reshaped": 2720256, "roundtrip": true, "zstd": 2720332, "bzip2": 2732562, "xz": 2720452, "secs": 17.6}
+{"chain": "xz+delta", "steps": 2, "reshaped": 2720256, "roundtrip": true, "zstd": 2720332, "bzip2": 2732598, "xz": 2720452, "secs": 16.4}
+{"chain": "xz+xorprev", "steps": 2, "reshaped": 2720256, "roundtrip": true, "zstd": 2720332, "bzip2": 2732949, "xz": 2720452, "secs": 16.2}
+{"chain": "xz+reverse", "steps": 2, "reshaped": 2720256, "roundtrip": true, "zstd": 2720332, "bzip2": 2732982, "xz": 2720452, "secs": 16.1}
+{"chain": "xz+bitplanes", "steps": 2, "reshaped": 2720264, "roundtrip": true, "zstd": 2720340, "bzip2": 2732552, "xz": 2720460, "secs": 23.6}
+{"chain": "xz+base2", "steps": 2, "reshaped": 21762048, "roundtrip": true, "zstd": 2738046, "bzip2": 3367640, "xz": 2923632, "secs": 205.5}
+{"chain": "xz+base3", "steps": 2, "reshaped": 16321536, "roundtrip": true, "zstd": 3173808, "bzip2": 3434874, "xz": 3129968, "secs": 150.9}
+{"chain": "xz+base4", "steps": 2, "reshaped": 10881024, "roundtrip": true, "zstd": 2729548, "bzip2": 2943319, "xz": 2963444, "secs": 105.3}
+{"chain": "xz+transpose:4", "steps": 2, "reshaped": 2720264, "roundtrip": true, "zstd": 2720340, "bzip2": 2733102, "xz": 2720460, "secs": 19.0}
+{"chain": "xz+transpose:16", "steps": 2, "reshaped": 2720264, "roundtrip": true, "zstd": 2720340, "bzip2": 2732852, "xz": 2720460, "secs": 18.6}
+{"chain": "xz+transpose:80", "steps": 2, "reshaped": 2720264, "roundtrip": true, "zstd": 2720340, "bzip2": 2732679, "xz": 2720460, "secs": 19.2}
+{"chain": "xz+caps", "steps": 2, "error": "ValueError: only 0 unused byte values"}
+{"chain": "xz+words", "steps": 2, "error": "ValueError: only 0 unused byte values"}
+{"chain": "xz+split", "steps": 2, "error": "ValueError: only 0 unused byte values"}
+{"chain": "xz+xz", "steps": 2, "reshaped": 2720452, "roundtrip": true, "zstd": 2720528, "bzip2": 2732568, "xz": 2720648, "secs": 23.9}
+{"chain": "xz+zstd", "steps": 2, "reshaped": 2720332, "roundtrip": true, "zstd": 2720408, "bzip2": 2732963, "xz": 2720528, "secs": 23.2}
+{"chain": "xz+bzip2", "steps": 2, "reshaped": 2732712, "roundtrip": true, "zstd": 2732791, "bzip2": 2744875, "xz": 2732912, "secs": 23.9}
+{"chain": "xz+ppmd", "steps": 2, "reshaped": 2774420, "roundtrip": true, "zstd": 2774499, "bzip2": 2787266, "xz": 2774620, "secs": 29.9}
+{"chain": "zstd+bwt", "steps": 2, "reshaped": 2793632, "roundtrip": true, "zstd": 2793711, "bzip2": 2805766, "xz": 2793760, "secs": 20.0}
+{"chain": "zstd+mtf", "steps": 2, "reshaped": 2793624, "roundtrip": true, "zstd": 2793703, "bzip2": 2805501, "xz": 2793828, "secs": 20.1}
+{"chain": "zstd+delta", "steps": 2, "reshaped": 2793624, "roundtrip": true, "zstd": 2793703, "bzip2": 2805917, "xz": 2793828, "secs": 19.8}
+{"chain": "zstd+xorprev", "steps": 2, "reshaped": 2793624, "roundtrip": true, "zstd": 2793703, "bzip2": 2805698, "xz": 2793828, "secs": 19.9}
+{"chain": "zstd+reverse", "steps": 2, "reshaped": 2793624, "roundtrip": true, "zstd": 2793703, "bzip2": 2804986, "xz": 2793828, "secs": 19.7}
+{"chain": "zstd+bitplanes", "steps": 2, "reshaped": 2793632, "roundtrip": true, "zstd": 2793711, "bzip2": 2806532, "xz": 2793836, "secs": 20.0}
+{"chain": "zstd+base2", "steps": 2, "reshaped": 22348992, "roundtrip": true, "zstd": 2812275, "bzip2": 3458043, "xz": 3002136, "secs": 179.7}
+{"chain": "zstd+base3", "steps": 2, "reshaped": 16761744, "roundtrip": true, "zstd": 3255371, "bzip2": 3525937, "xz": 3208472, "secs": 126.7}
+{"chain": "zstd+base4", "steps": 2, "reshaped": 11174496, "roundtrip": true, "zstd": 2805875, "bzip2": 3022658, "xz": 3042220, "secs": 84.9}
+{"chain": "zstd+transpose:4", "steps": 2, "reshaped": 2793632, "roundtrip": true, "zstd": 2793711, "bzip2": 2806384, "xz": 2793836, "secs": 19.5}
+{"chain": "zstd+transpose:16", "steps": 2, "reshaped": 2793632, "roundtrip": true, "zstd": 2793711, "bzip2": 2805232, "xz": 2793836, "secs": 17.0}
+{"chain": "zstd+transpose:80", "steps": 2, "reshaped": 2793632, "roundtrip": true, "zstd": 2793711, "bzip2": 2806067, "xz": 2793836, "secs": 18.1}
+{"chain": "zstd+caps", "steps": 2, "error": "ValueError: only 0 unused byte values"}
+{"chain": "zstd+words", "steps": 2, "error": "ValueError: only 0 unused byte values"}
+{"chain": "zstd+split", "steps": 2, "error": "ValueError: only 0 unused byte values"}
+{"chain": "zstd+xz", "steps": 2, "reshaped": 2793828, "roundtrip": true, "zstd": 2793907, "bzip2": 2806675, "xz": 2794032, "secs": 20.8}
+{"chain": "zstd+zstd", "steps": 2, "reshaped": 2793703, "roundtrip": true, "zstd": 2793782, "bzip2": 2806372, "xz": 2793908, "secs": 19.9}
+{"chain": "zstd+bzip2", "steps": 2, "reshaped": 2807308, "roundtrip": true, "zstd": 2807066, "bzip2": 2820411, "xz": 2807512, "secs": 21.6}
+{"chain": "zstd+ppmd", "steps": 2, "reshaped": 2847475, "roundtrip": true, "zstd": 2847554, "bzip2": 2859560, "xz": 2847680, "secs": 25.3}
+{"chain": "bzip2+bwt", "steps": 2, "reshaped": 2916034, "roundtrip": true, "zstd": 2915917, "bzip2": 2929750, "xz": 2916216, "secs": 8.0}
+{"chain": "bzip2+mtf", "steps": 2, "reshaped": 2916026, "roundtrip": true, "zstd": 2916108, "bzip2": 2928489, "xz": 2916236, "secs": 8.3}
+{"chain": "bzip2+delta", "steps": 2, "reshaped": 2916026, "roundtrip": true, "zstd": 2916108, "bzip2": 2929519, "xz": 2916236, "secs": 7.8}
+{"chain": "bzip2+xorprev", "steps": 2, "reshaped": 2916026, "roundtrip": true, "zstd": 2916108, "bzip2": 2928899, "xz": 2916236, "secs": 7.8}
+{"chain": "bzip2+reverse", "steps": 2, "reshaped": 2916026, "roundtrip": true, "zstd": 2916108, "bzip2": 2930350, "xz": 2916232, "secs": 7.8}
+{"chain": "bzip2+bitplanes", "steps": 2, "reshaped": 2916040, "roundtrip": true, "zstd": 2916122, "bzip2": 2929970, "xz": 2916248, "secs": 8.8}
+{"chain": "bzip2+base2", "steps": 2, "reshaped": 23328208, "roundtrip": true, "zstd": 3119932, "bzip2": 3588899, "xz": 3116688, "secs": 184.9}
+{"chain": "bzip2+base3", "steps": 2, "reshaped": 17496156, "roundtrip": true, "zstd": 3405951, "bzip2": 3674286, "xz": 3344376, "secs": 128.1}
+{"chain": "bzip2+base4", "steps": 2, "reshaped": 11664104, "roundtrip": true, "zstd": 2935669, "bzip2": 3148261, "xz": 3137348, "secs": 77.8}
+{"chain": "bzip2+transpose:4", "steps": 2, "reshaped": 2916034, "roundtrip": true, "zstd": 2916116, "bzip2": 2930104, "xz": 2916244, "secs": 6.1}
+{"chain": "bzip2+transpose:16", "steps": 2, "reshaped": 2916034, "roundtrip": true, "zstd": 2916116, "bzip2": 2929983, "xz": 2916244, "secs": 7.5}
+{"chain": "bzip2+transpose:80", "steps": 2, "reshaped": 2916034, "roundtrip": true, "zstd": 2916116, "bzip2": 2929807, "xz": 2916244, "secs": 7.6}
+{"chain": "bzip2+caps", "steps": 2, "error": "ValueError: only 0 unused byte values"}
+{"chain": "bzip2+words", "steps": 2, "error": "ValueError: only 0 unused byte values"}
+{"chain": "bzip2+split", "steps": 2, "error": "ValueError: only 0 unused byte values"}
+{"chain": "bzip2+xz", "steps": 2, "reshaped": 2916232, "roundtrip": true, "zstd": 2916314, "bzip2": 2930280, "xz": 2916440, "secs": 9.8}
+{"chain": "bzip2+zstd", "steps": 2, "reshaped": 2916108, "roundtrip": true, "zstd": 2916190, "bzip2": 2930101, "xz": 2916316, "secs": 10.4}
+{"chain": "bzip2+bzip2", "steps": 2, "reshaped": 2929913, "roundtrip": true, "zstd": 2929556, "bzip2": 2943627, "xz": 2930124, "secs": 8.8}
+{"chain": "bzip2+ppmd", "steps": 2, "reshaped": 2957811, "roundtrip": true, "zstd": 2957893, "bzip2": 2971448, "xz": 2958020, "secs": 14.8}
+{"chain": "ppmd+bwt", "steps": 2, "reshaped": 2302176, "roundtrip": true, "zstd": 2302243, "bzip2": 2312693, "xz": 2302352, "secs": 16.2}
+{"chain": "ppmd+mtf", "steps": 2, "reshaped": 2302168, "roundtrip": true, "zstd": 2302235, "bzip2": 2312816, "xz": 2302344, "secs": 16.7}
+{"chain": "ppmd+delta", "steps": 2, "reshaped": 2302168, "roundtrip": true, "zstd": 2302235, "bzip2": 2313004, "xz": 2302344, "secs": 18.2}
+{"chain": "ppmd+xorprev", "steps": 2, "reshaped": 2302168, "roundtrip": true, "zstd": 2302235, "bzip2": 2313305, "xz": 2302344, "secs": 19.3}
+{"chain": "ppmd+reverse", "steps": 2, "reshaped": 2302168, "roundtrip": true, "zstd": 2302235, "bzip2": 2312983, "xz": 2302344, "secs": 19.8}
+{"chain": "ppmd+bitplanes", "steps": 2, "reshaped": 2302176, "roundtrip": true, "zstd": 2302243, "bzip2": 2312591, "xz": 2302352, "secs": 18.8}
+{"chain": "ppmd+base2", "steps": 2, "reshaped": 18417344, "roundtrip": true, "zstd": 2317921, "bzip2": 2849785, "xz": 2476720, "secs": 161.8}
+{"chain": "ppmd+base3", "steps": 2, "reshaped": 13813008, "roundtrip": true, "zstd": 2686176, "bzip2": 2907218, "xz": 2648580, "secs": 117.7}
+{"chain": "ppmd+base4", "steps": 2, "reshaped": 9208672, "roundtrip": true, "zstd": 2310276, "bzip2": 2491273, "xz": 2488944, "secs": 78.4}
+{"chain": "ppmd+transpose:4", "steps": 2, "reshaped": 2302176, "roundtrip": true, "zstd": 2302243, "bzip2": 2313106, "xz": 2302352, "secs": 16.0}
+{"chain": "ppmd+transpose:16", "steps": 2, "reshaped": 2302176, "roundtrip": true, "zstd": 2302243, "bzip2": 2313117, "xz": 2302352, "secs": 16.6}
+{"chain": "ppmd+transpose:80", "steps": 2, "reshaped": 2302176, "roundtrip": true, "zstd": 2302243, "bzip2": 2312356, "xz": 2302352, "secs": 16.5}
+{"chain": "ppmd+caps", "steps": 2, "error": "ValueError: only 0 unused byte values"}
+{"chain": "ppmd+words", "steps": 2, "error": "ValueError: only 0 unused byte values"}
+{"chain": "ppmd+split", "steps": 2, "error": "ValueError: only 0 unused byte values"}
+{"chain": "ppmd+xz", "steps": 2, "reshaped": 2302344, "roundtrip": true, "zstd": 2302411, "bzip2": 2313329, "xz": 2302520, "secs": 17.6}
+{"chain": "ppmd+zstd", "steps": 2, "reshaped": 2302235, "roundtrip": true, "zstd": 2302302, "bzip2": 2313275, "xz": 2302412, "secs": 17.5}
+{"chain": "ppmd+bzip2", "steps": 2, "reshaped": 2312942, "roundtrip": true, "zstd": 2313009, "bzip2": 2323719, "xz": 2313120, "secs": 17.2}
+{"chain": "ppmd+ppmd", "steps": 2, "reshaped": 2349998, "roundtrip": true, "zstd": 2350065, "bzip2": 2360400, "xz": 2350176, "secs": 19.4}

@@ -1,0 +1,996 @@
+[
+ {
+  "file": "alice29.txt",
+  "bytes": 152089,
+  "xz": 48528,
+  "runs": [
+   {
+    "view": "u8",
+    "shape": "grid(152089,)/raster",
+    "pred": "none",
+    "rule": [
+     "W>>0",
+     "WW>>0"
+    ],
+    "bytes": 53676,
+    "determinism": null
+   },
+   {
+    "view": "u8",
+    "shape": "rows L(r)=1+1r",
+    "pred": "none",
+    "rule": [
+     "T1>>0",
+     "T2>>0"
+    ],
+    "bytes": 53676,
+    "determinism": null
+   },
+   {
+    "view": "bit",
+    "shape": "grid(2300, 529)/raster",
+    "pred": "none",
+    "rule": [
+     "NE",
+     "f:x^y",
+     "NW",
+     "N"
+    ],
+    "bytes": 127314,
+    "determinism": 0.6976082847045286
+   },
+   {
+    "view": "bit",
+    "shape": "grid(2265, 537)/raster",
+    "pred": "none",
+    "rule": [
+     "NE",
+     "f:x^y",
+     "NW",
+     "N"
+    ],
+    "bytes": 127408,
+    "determinism": 0.697515836899462
+   }
+  ],
+  "lfsr": {
+   "linear_complexity_8192": 4095,
+   "bytes": null
+  },
+  "formula": {
+   "formula": "x*x+y*y",
+   "width": 8192,
+   "exceptions": 146662,
+   "bytes": 466910
+  },
+  "best": 53676,
+  "best_run": {
+   "view": "u8",
+   "shape": "grid(152089,)/raster",
+   "pred": "none",
+   "rule": [
+    "W>>0",
+    "WW>>0"
+   ],
+   "bytes": 53676,
+   "determinism": null
+  }
+ },
+ {
+  "file": "kennedy.xls",
+  "bytes": 1029744,
+  "xz": 51868,
+  "runs": [
+   {
+    "view": "u8",
+    "shape": "grid(79211, 13)/colmajor",
+    "pred": "none",
+    "rule": [
+     "N>>0",
+     "NN>>0",
+     "act"
+    ],
+    "bytes": 39925,
+    "determinism": null
+   },
+   {
+    "view": "u8",
+    "shape": "grid(79211, 13)/spiral",
+    "pred": "none",
+    "rule": [
+     "T1>>0",
+     "T2>>0"
+    ],
+    "bytes": 45398,
+    "determinism": null
+   },
+   {
+    "view": "bit",
+    "shape": "grid(39605, 208)/raster",
+    "pred": "none",
+    "rule": [
+     "N",
+     "NN",
+     "NE",
+     "NEE"
+    ],
+    "bytes": 150067,
+    "determinism": 0.969696061103396
+   },
+   {
+    "view": "bit",
+    "shape": "grid(78456, 105)/raster",
+    "pred": "none",
+    "rule": [
+     "NE",
+     "T1",
+     "N",
+     "f:x^y"
+    ],
+    "bytes": 144256,
+    "determinism": 0.9769940810014227
+   }
+  ],
+  "lfsr": {
+   "linear_complexity_8192": 4096,
+   "bytes": null
+  },
+  "formula": {
+   "formula": "x&y",
+   "width": 8,
+   "exceptions": 810881,
+   "bytes": 2835458
+  },
+  "best": 39925,
+  "best_run": {
+   "view": "u8",
+   "shape": "grid(79211, 13)/colmajor",
+   "pred": "none",
+   "rule": [
+    "N>>0",
+    "NN>>0",
+    "act"
+   ],
+   "bytes": 39925,
+   "determinism": null
+  }
+ },
+ {
+  "file": "ptt5",
+  "bytes": 513216,
+  "xz": 39860,
+  "runs": [
+   {
+    "view": "u8",
+    "shape": "grid(2376, 216)/spiral",
+    "pred": "none",
+    "rule": [
+     "T1>>0"
+    ],
+    "bytes": 33171,
+    "determinism": null
+   },
+   {
+    "view": "u8",
+    "shape": "grid(2376, 216)/colmajor",
+    "pred": "none",
+    "rule": [
+     "T1>>0",
+     "act"
+    ],
+    "bytes": 32189,
+    "determinism": null
+   },
+   {
+    "view": "bit",
+    "shape": "grid(2374, 1729)/raster",
+    "pred": "none",
+    "rule": [
+     "NE",
+     "T1",
+     "NEE",
+     "NN"
+    ],
+    "bytes": 29745,
+    "determinism": 0.986044837971411
+   },
+   {
+    "view": "bit",
+    "shape": "grid(2376, 1728)/raster",
+    "pred": "none",
+    "rule": [
+     "N",
+     "T1",
+     "NE",
+     "NWW"
+    ],
+    "bytes": 29987,
+    "determinism": 0.9856502914951989
+   }
+  ],
+  "lfsr": {
+   "linear_complexity_8192": 0,
+   "taps": [],
+   "exceptions": 317707,
+   "bytes": 872496
+  },
+  "formula": {
+   "formula": "x&y",
+   "width": 8,
+   "exceptions": 323700,
+   "bytes": 1091266
+  },
+  "best": 29745,
+  "best_run": {
+   "view": "bit",
+   "shape": "grid(2374, 1729)/raster",
+   "pred": "none",
+   "rule": [
+    "NE",
+    "T1",
+    "NEE",
+    "NN"
+   ],
+   "bytes": 29745,
+   "determinism": 0.986044837971411
+  }
+ },
+ {
+  "file": "sum",
+  "bytes": 38240,
+  "xz": 9500,
+  "runs": [
+   {
+    "view": "u8",
+    "shape": "grid(38240,)/raster",
+    "pred": "none",
+    "rule": [
+     "W>>0",
+     "WW>>3"
+    ],
+    "bytes": 17117,
+    "determinism": null
+   },
+   {
+    "view": "u8",
+    "shape": "rows L(r)=1+1r",
+    "pred": "none",
+    "rule": [
+     "T1>>0",
+     "T2>>3"
+    ],
+    "bytes": 17117,
+    "determinism": null
+   },
+   {
+    "view": "bit",
+    "shape": "grid(796, 384)/raster",
+    "pred": "none",
+    "rule": [
+     "N",
+     "NN",
+     "WW",
+     "W"
+    ],
+    "bytes": 26294,
+    "determinism": 0.7605802449748744
+   },
+   {
+    "view": "bit",
+    "shape": "grid(794, 385)/raster",
+    "pred": "none",
+    "rule": [
+     "NE",
+     "T1",
+     "T2",
+     "NW"
+    ],
+    "bytes": 27148,
+    "determinism": 0.7527004481664431
+   }
+  ],
+  "lfsr": {
+   "linear_complexity_8192": 4095,
+   "bytes": null
+  },
+  "formula": {
+   "formula": "x&y",
+   "width": 8192,
+   "exceptions": 24999,
+   "bytes": 78065
+  },
+  "best": 17117,
+  "best_run": {
+   "view": "u8",
+   "shape": "grid(38240,)/raster",
+   "pred": "none",
+   "rule": [
+    "W>>0",
+    "WW>>3"
+   ],
+   "bytes": 17117,
+   "determinism": null
+  }
+ },
+ {
+  "file": "dickens",
+  "bytes": 1048576,
+  "xz": 310240,
+  "runs": [
+   {
+    "view": "u8",
+    "shape": "grid(1048576,)/raster",
+    "pred": "none",
+    "rule": [
+     "W>>0",
+     "WW>>0"
+    ],
+    "bytes": 363634,
+    "determinism": null
+   },
+   {
+    "view": "u8",
+    "shape": "rows L(r)=1+1r",
+    "pred": "none",
+    "rule": [
+     "T1>>0",
+     "T2>>0"
+    ],
+    "bytes": 363634,
+    "determinism": null
+   },
+   {
+    "view": "bit",
+    "shape": "grid(493447, 17)/raster",
+    "pred": "none",
+    "rule": [
+     "NE",
+     "f:x^y",
+     "N",
+     "NW"
+    ],
+    "bytes": 870103,
+    "determinism": 0.7048067263675376
+   },
+   {
+    "view": "bit",
+    "shape": "grid(15169, 553)/raster",
+    "pred": "none",
+    "rule": [
+     "NE",
+     "f:x^y",
+     "NW",
+     "N"
+    ],
+    "bytes": 867771,
+    "determinism": 0.7032178861976642
+   }
+  ],
+  "lfsr": {
+   "linear_complexity_8192": 4097,
+   "bytes": null
+  },
+  "formula": {
+   "formula": "x&y",
+   "width": 64,
+   "exceptions": 1037056,
+   "bytes": 3629720
+  },
+  "best": 363634,
+  "best_run": {
+   "view": "u8",
+   "shape": "grid(1048576,)/raster",
+   "pred": "none",
+   "rule": [
+    "W>>0",
+    "WW>>0"
+   ],
+   "bytes": 363634,
+   "determinism": null
+  }
+ },
+ {
+  "file": "mr",
+  "bytes": 1048576,
+  "xz": 264592,
+  "runs": [
+   {
+    "view": "u8",
+    "shape": "grid(524288, 2)/spiral",
+    "pred": "none",
+    "rule": [
+     "T1>>0",
+     "T2>>3"
+    ],
+    "bytes": 228122,
+    "determinism": null
+   },
+   {
+    "view": "u8",
+    "shape": "grid(524288, 2)/raster",
+    "pred": "none",
+    "rule": [
+     "N>>0",
+     "NN>>3",
+     "act"
+    ],
+    "bytes": 221969,
+    "determinism": null
+   },
+   {
+    "view": "u16le",
+    "shape": "rows L(r)=1+1r",
+    "pred": "T1",
+    "rule": [
+     "act"
+    ],
+    "bytes": 262251,
+    "determinism": null
+   },
+   {
+    "view": "u16le",
+    "shape": "rows L(r)=1+2r",
+    "pred": "T1",
+    "rule": [
+     "act"
+    ],
+    "bytes": 265638,
+    "determinism": null
+   },
+   {
+    "view": "bit",
+    "shape": "grid(524288, 16)/raster",
+    "pred": "none",
+    "rule": [
+     "N",
+     "NN",
+     "NE",
+     "NW"
+    ],
+    "bytes": 319408,
+    "determinism": 0.8946322202682495
+   },
+   {
+    "view": "bit",
+    "shape": "grid(493447, 17)/raster",
+    "pred": "none",
+    "rule": [
+     "NE",
+     "N",
+     "NEE",
+     "T1"
+    ],
+    "bytes": 338824,
+    "determinism": 0.8998211739528853
+   }
+  ],
+  "lfsr": {
+   "linear_complexity_8192": 4096,
+   "bytes": null
+  },
+  "formula": {
+   "formula": "x&y",
+   "width": 8,
+   "exceptions": 810775,
+   "bytes": 2837737
+  },
+  "best": 221969,
+  "best_run": {
+   "view": "u8",
+   "shape": "grid(524288, 2)/raster",
+   "pred": "none",
+   "rule": [
+    "N>>0",
+    "NN>>3",
+    "act"
+   ],
+   "bytes": 221969,
+   "determinism": null
+  }
+ },
+ {
+  "file": "x-ray",
+  "bytes": 1048576,
+  "xz": 536956,
+  "runs": [
+   {
+    "view": "u8",
+    "shape": "grid(524288, 2)/spiral",
+    "pred": "T1",
+    "rule": [
+     "N>>0",
+     "T2>>0"
+    ],
+    "bytes": 479676,
+    "determinism": null
+   },
+   {
+    "view": "u8",
+    "shape": "grid(524288, 2)/morton",
+    "pred": "N",
+    "rule": [
+     "NW>>3",
+     "W>>6",
+     "NE>>0"
+    ],
+    "bytes": 440150,
+    "determinism": null
+   },
+   {
+    "view": "u16le",
+    "shape": "grid(524288,)/raster",
+    "pred": "T1",
+    "rule": [
+     "WW>>8"
+    ],
+    "bytes": 438613,
+    "determinism": null
+   },
+   {
+    "view": "u16le",
+    "shape": "rows L(r)=1+1r",
+    "pred": "T1",
+    "rule": [
+     "T2>>8"
+    ],
+    "bytes": 438613,
+    "determinism": null
+   },
+   {
+    "view": "bit",
+    "shape": "grid(524288, 16)/raster",
+    "pred": "none",
+    "rule": [
+     "N",
+     "NN",
+     "NWW",
+     "T2"
+    ],
+    "bytes": 677905,
+    "determinism": 0.7871628999710083
+   },
+   {
+    "view": "bit",
+    "shape": "grid(493447, 17)/raster",
+    "pred": "none",
+    "rule": [
+     "NE",
+     "N",
+     "T1",
+     "NWW"
+    ],
+    "bytes": 703553,
+    "determinism": 0.7827069812253512
+   }
+  ],
+  "lfsr": {
+   "linear_complexity_8192": 4099,
+   "bytes": null
+  },
+  "formula": {
+   "formula": "x",
+   "width": 8,
+   "exceptions": 1013208,
+   "bytes": 3546252
+  },
+  "best": 438613,
+  "best_run": {
+   "view": "u16le",
+   "shape": "grid(524288,)/raster",
+   "pred": "T1",
+   "rule": [
+    "WW>>8"
+   ],
+   "bytes": 438613,
+   "determinism": null
+  }
+ },
+ {
+  "file": "sao",
+  "bytes": 1048576,
+  "xz": 650276,
+  "runs": [
+   {
+    "view": "u8",
+    "shape": "grid(1048576,)/raster",
+    "pred": "none",
+    "rule": [
+     "W>>0",
+     "WW>>3"
+    ],
+    "bytes": 732108,
+    "determinism": null
+   },
+   {
+    "view": "u8",
+    "shape": "rows L(r)=1+1r",
+    "pred": "none",
+    "rule": [
+     "T1>>0",
+     "T2>>3"
+    ],
+    "bytes": 732108,
+    "determinism": null
+   },
+   {
+    "view": "u16le",
+    "shape": "grid(37449, 14)/raster",
+    "pred": "none",
+    "rule": [
+     "f:x",
+     "W>>11"
+    ],
+    "bytes": 639923,
+    "determinism": null
+   },
+   {
+    "view": "u16le",
+    "shape": "grid(37449, 14)/morton",
+    "pred": "none",
+    "rule": [
+     "f:x",
+     "W>>11"
+    ],
+    "bytes": 639923,
+    "determinism": null
+   },
+   {
+    "view": "bit",
+    "shape": "grid(37449, 224)/raster",
+    "pred": "none",
+    "rule": [
+     "N",
+     "NN"
+    ],
+    "bytes": 953215,
+    "determinism": 0.6408749232289247
+   },
+   {
+    "view": "bit",
+    "shape": "grid(37282, 225)/raster",
+    "pred": "none",
+    "rule": [
+     "NE"
+    ],
+    "bytes": 987775,
+    "determinism": 0.6402729944149396
+   }
+  ],
+  "lfsr": {
+   "linear_complexity_8192": 4096,
+   "bytes": null
+  },
+  "formula": {
+   "formula": "x",
+   "width": 8,
+   "exceptions": 1027516,
+   "bytes": 3596330
+  },
+  "best": 639923,
+  "best_run": {
+   "view": "u16le",
+   "shape": "grid(37449, 14)/raster",
+   "pred": "none",
+   "rule": [
+    "f:x",
+    "W>>11"
+   ],
+   "bytes": 639923,
+   "determinism": null
+  }
+ },
+ {
+  "file": "osdb",
+  "bytes": 1048576,
+  "xz": 314072,
+  "runs": [
+   {
+    "view": "u8",
+    "shape": "grid(1048576,)/raster",
+    "pred": "none",
+    "rule": [
+     "W>>0",
+     "WW>>0"
+    ],
+    "bytes": 397494,
+    "determinism": null
+   },
+   {
+    "view": "u8",
+    "shape": "rows L(r)=1+1r",
+    "pred": "none",
+    "rule": [
+     "T1>>0",
+     "T2>>0"
+    ],
+    "bytes": 397494,
+    "determinism": null
+   },
+   {
+    "view": "bit",
+    "shape": "grid(524288, 16)/raster",
+    "pred": "none",
+    "rule": [
+     "N",
+     "NW",
+     "T1",
+     "NN"
+    ],
+    "bytes": 943443,
+    "determinism": 0.643150806427002
+   },
+   {
+    "view": "bit",
+    "shape": "grid(493447, 17)/raster",
+    "pred": "none",
+    "rule": [
+     "NE",
+     "f:x^y",
+     "T1",
+     "N"
+    ],
+    "bytes": 967491,
+    "determinism": 0.640856238330143
+   }
+  ],
+  "lfsr": {
+   "linear_complexity_8192": 4096,
+   "bytes": null
+  },
+  "formula": {
+   "formula": "x&y",
+   "width": 8,
+   "exceptions": 1017855,
+   "bytes": 3562517
+  },
+  "best": 397494,
+  "best_run": {
+   "view": "u8",
+   "shape": "grid(1048576,)/raster",
+   "pred": "none",
+   "rule": [
+    "W>>0",
+    "WW>>0"
+   ],
+   "bytes": 397494,
+   "determinism": null
+  }
+ },
+ {
+  "file": "nci",
+  "bytes": 1048576,
+  "xz": 64580,
+  "runs": [
+   {
+    "view": "u8",
+    "shape": "grid(14979, 70)/raster",
+    "pred": "none",
+    "rule": [
+     "N>>0",
+     "T1>>0",
+     "T2>>0",
+     "NWW>>3"
+    ],
+    "bytes": 108099,
+    "determinism": null
+   },
+   {
+    "view": "u8",
+    "shape": "grid(14979, 70)/morton",
+    "pred": "none",
+    "rule": [
+     "N>>0",
+     "W>>0",
+     "WW>>0",
+     "NWW>>3"
+    ],
+    "bytes": 108834,
+    "determinism": null
+   },
+   {
+    "view": "bit",
+    "shape": "grid(14979, 560)/raster",
+    "pred": "none",
+    "rule": [
+     "N",
+     "NN",
+     "W",
+     "NW"
+    ],
+    "bytes": 322179,
+    "determinism": 0.9301802285103907
+   },
+   {
+    "view": "bit",
+    "shape": "grid(14952, 561)/raster",
+    "pred": "none",
+    "rule": [
+     "NE",
+     "N",
+     "T1",
+     "f:x^y"
+    ],
+    "bytes": 341120,
+    "determinism": 0.9274416099432623
+   }
+  ],
+  "lfsr": {
+   "linear_complexity_8192": 4095,
+   "bytes": null
+  },
+  "formula": {
+   "formula": "x&y",
+   "width": 64,
+   "exceptions": 1009654,
+   "bytes": 3533813
+  },
+  "best": 108099,
+  "best_run": {
+   "view": "u8",
+   "shape": "grid(14979, 70)/raster",
+   "pred": "none",
+   "rule": [
+    "N>>0",
+    "T1>>0",
+    "T2>>0",
+    "NWW>>3"
+   ],
+   "bytes": 108099,
+   "determinism": null
+  }
+ },
+ {
+  "file": "ooffice",
+  "bytes": 1048576,
+  "xz": 481080,
+  "runs": [
+   {
+    "view": "u8",
+    "shape": "grid(1048576,)/raster",
+    "pred": "none",
+    "rule": [
+     "W>>0",
+     "WW>>3"
+    ],
+    "bytes": 562763,
+    "determinism": null
+   },
+   {
+    "view": "u8",
+    "shape": "rows L(r)=1+1r",
+    "pred": "none",
+    "rule": [
+     "T1>>0",
+     "T2>>3"
+    ],
+    "bytes": 562763,
+    "determinism": null
+   },
+   {
+    "view": "bit",
+    "shape": "grid(1048576, 8)/raster",
+    "pred": "none",
+    "rule": [
+     "T2",
+     "NW",
+     "T1",
+     "NE"
+    ],
+    "bytes": 964510,
+    "determinism": 0.6475775241851807
+   },
+   {
+    "view": "bit",
+    "shape": "grid(1198372, 7)/raster",
+    "pred": "none",
+    "rule": [
+     "T2",
+     "T1",
+     "NW",
+     "N"
+    ],
+    "bytes": 983309,
+    "determinism": 0.6281128540577192
+   }
+  ],
+  "lfsr": {
+   "linear_complexity_8192": 4097,
+   "bytes": null
+  },
+  "formula": {
+   "formula": "x&y",
+   "width": 8,
+   "exceptions": 1002367,
+   "bytes": 3508309
+  },
+  "best": 562763,
+  "best_run": {
+   "view": "u8",
+   "shape": "grid(1048576,)/raster",
+   "pred": "none",
+   "rule": [
+    "W>>0",
+    "WW>>3"
+   ],
+   "bytes": 562763,
+   "determinism": null
+  }
+ },
+ {
+  "file": "e1m",
+  "bytes": 1048576,
+  "xz": 302792,
+  "runs": [
+   {
+    "view": "u8",
+    "shape": "grid(1048576,)/raster",
+    "pred": "none",
+    "rule": [
+     "W>>0",
+     "WW>>0"
+    ],
+    "bytes": 407245,
+    "determinism": null
+   },
+   {
+    "view": "u8",
+    "shape": "rows L(r)=1+1r",
+    "pred": "none",
+    "rule": [
+     "T1>>0",
+     "T2>>0"
+    ],
+    "bytes": 407245,
+    "determinism": null
+   },
+   {
+    "view": "bit",
+    "shape": "grid(1198372, 7)/raster",
+    "pred": "none",
+    "rule": [
+     "NW",
+     "f:x^y",
+     "T2",
+     "NE"
+    ],
+    "bytes": 903630,
+    "determinism": 0.6607080272236
+   },
+   {
+    "view": "bit",
+    "shape": "grid(932067, 9)/raster",
+    "pred": "none",
+    "rule": [
+     "NE",
+     "f:x^y",
+     "N",
+     "NW"
+    ],
+    "bytes": 903724,
+    "determinism": 0.6763217904101553
+   }
+  ],
+  "lfsr": {
+   "linear_complexity_8192": 4096,
+   "bytes": null
+  },
+  "formula": {
+   "formula": "x&y",
+   "width": 64,
+   "exceptions": 1039564,
+   "bytes": 3638498
+  },
+  "best": 407245,
+  "best_run": {
+   "view": "u8",
+   "shape": "grid(1048576,)/raster",
+   "pred": "none",
+   "rule": [
+    "W>>0",
+    "WW>>0"
+   ],
+   "bytes": 407245,
+   "determinism": null
+  }
+ }
+]
