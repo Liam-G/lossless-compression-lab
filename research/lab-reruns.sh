@@ -106,7 +106,7 @@ fi
 
 # ---- 10. transform controls on random and already-compressed data ---------------------------------
 if step transform-controls; then
-  D=$OUT/transform-controls
+  D=$OUT/transform-controls; mkdir -p "$D/work"
   python3 "$R/transform-controls/part1_search.py" --dickens "$CORPUS/silesia/dickens" --work "$D/work" --outdir "$D" > "$D/part1.log" 2>&1
   python3 "$R/transform-controls/part2_perm.py" --file "$CORPUS/silesia/dickens" --work "$D/work" --out "$D/part2.json" > "$D/part2.log" 2>&1
   rm -rf "$D/work"; done_ transform-controls
