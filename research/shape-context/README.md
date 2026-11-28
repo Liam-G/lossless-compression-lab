@@ -40,6 +40,29 @@ $$P(x_{r,c}=1 \mid x_{r,c-1}, x_{r,c-2}, x_{r-1,c-1..c+1}, x_{r-2,c}),\qquad L =
 
 In a fax, a black pixel whose left and upper neighbours are black is black again with high probability: it costs a fraction of a bit.
 
+## Example with real data
+
+**Real data: one connected component (a printed letter) cut from a scanned manual page.** The page holds 131 components; this exact bitmap occurs 3 times in this strip, so it is stored once and then only its positions are sent.
+
+```text
+···■■··
+■■■■■··
+·■■■■■·
+··■■■··
+··■■■··
+··■■■··
+··■■■··
+··■■■··
+··■■■··
+··■■■··
+··■■■··
+··■■■··
+··■■■··
+··■■■··
+··■■■··
+■■■■■■■
+```
+
 ## Entropy before and after
 
 *Not applicable or not yet measured: this method writes its own archive rather than a reshaped stream for another compressor, or the entropy run has not reached it yet.*
@@ -58,7 +81,13 @@ Every archive below decoded byte-exact. *Our archive* is this project's own form
 | Silesia samba (source tarball) | real | 21,606,400 | 15,955,462 (`shape`) | — | 3,739,524 (xz -9e) | 4.3× larger |
 | Wikipedia text, another 24 MiB | real | 25,165,824 | 20,974,546 (`shape`) | — | 5,635,275 (PPMd) | 3.7× larger |
 
-<details><summary>All profiles, timings and entropy measurements</summary>
+### Charts
+
+*Left chart: every measured profile on every input, as a percentage of the raw size (lower is better; standard tools below the line). Other charts: entropy before and after the transform and the change in size with gzip, Zstandard and xz.*
+
+![Delivered size by profile and input, expressed as a percentage of the original. Exact bytes follow in the tables.](figures/archives.svg)
+
+<details><summary>All profiles, timings and entropy tables</summary>
 
 <!-- BEGIN generated project measurements -->
 

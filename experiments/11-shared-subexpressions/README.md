@@ -40,6 +40,19 @@ $$L(\text{rule}) + \sum_{\text{uses}} L(\text{reference}) \;<\; \text{uses}\time
 
 If `(x*240+3)` occurs 100 times, defining it once (≈ 12 bytes) and referring to it with a 1-byte index saves about 100 × 11 bytes. Used twice, the rule does not pay.
 
+## Example with real data
+
+**Real data: the start of the project's instruction listing (each line maps x to a new x; the chain starts at 0 and ends at the target number).**
+
+```text
+x=0
+x=(3*(80*x+1))
+x=(3*(20*(4*x+1)+1))
+x=(3*(10*(4*(2*x+1)+1)-1))
+x=(2*(60*(2*x+1)+1))
+x=(20*(12*x-1)-1)
+```
+
 ## Entropy before and after
 
 *Not applicable or not yet measured: this method writes its own archive rather than a reshaped stream for another compressor, or the entropy run has not reached it yet.*
@@ -52,7 +65,15 @@ Every archive below decoded byte-exact. *Our archive* is this project's own form
 |---|---|---:|---:|---:|---:|---:|
 | Our formula listing as text | derived from real | 25,165,824 | 9,357,678 (`pilot11-dag`) | 1,322,434 (`pilot11-dag → PPMd`) | 1,409,680 (PPMd) | **−6.2%** |
 
-<details><summary>All profiles, timings and entropy measurements</summary>
+### Charts
+
+*Left chart: every measured profile on every input, as a percentage of the raw size (lower is better; standard tools below the line). Other charts: entropy before and after the transform and the change in size with gzip, Zstandard and xz.*
+
+![Delivered size by profile and input, expressed as a percentage of the original. Exact bytes follow in the tables.](figures/archives.svg)
+
+![Normalized H0 and H1 before and after and compressed savings for each measured profile on formula-text.](figures/paired-formula-text.svg)
+
+<details><summary>All profiles, timings and entropy tables</summary>
 
 <!-- BEGIN generated project measurements -->
 

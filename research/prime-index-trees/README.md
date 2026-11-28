@@ -36,6 +36,19 @@ $$w = p_k \;\Rightarrow\; \text{store } k,\qquad \log_2 k \approx \log_2 w - \lo
 
 The 32-bit prime 4,294,967,291 is the 203,280,221st prime: its index needs 28 bits instead of 32, a 4-bit gain, but only about 1 word in 22 is prime and the decoder must be told which words are.
 
+## Example with real data
+
+**Real data: the first 16 bytes of Q as an integer.**
+
+```text
+bytes: 0a 9b 1b b0 80 2a c0 15 55 55 55 55 55 55 55 55
+N     = 14097647579803721346536395006480307541   (124 bits)
+factors below 1000: 3^2 · 7; cofactor 118 bits
+square:    N = 3754683419384878225² + 5904961208401156916
+           root 62 bits + remainder 63 bits = more than N
+factoring and formulas re-express N; the parts together never need fewer bits than N
+```
+
 ## Entropy before and after
 
 *Not applicable or not yet measured: this method writes its own archive rather than a reshaped stream for another compressor, or the entropy run has not reached it yet.*
@@ -49,7 +62,13 @@ Every archive below decoded byte-exact. *Our archive* is this project's own form
 | Q: the record archive as an integer | derived from real | 96,994,187 | 97,005,287 (`prime-fixed`) | — | 96,994,649 (zstd -19) | +0.0110% |
 | Uniform random bytes | control | 25,165,824 | 25,168,750 (`prime-fixed`) | — | 25,165,869 (brotli -11) | +0.0114% |
 
-<details><summary>All profiles, timings and entropy measurements</summary>
+### Charts
+
+*Left chart: every measured profile on every input, as a percentage of the raw size (lower is better; standard tools below the line). Other charts: entropy before and after the transform and the change in size with gzip, Zstandard and xz.*
+
+![Delivered size by profile and input, expressed as a percentage of the original. Exact bytes follow in the tables.](figures/archives.svg)
+
+<details><summary>All profiles, timings and entropy tables</summary>
 
 <!-- BEGIN generated project measurements -->
 

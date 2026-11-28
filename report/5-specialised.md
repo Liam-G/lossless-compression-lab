@@ -30,6 +30,29 @@ flowchart TB
     end
 ```
 
+<!-- BEGIN EX:glyph-residuals -->
+**Real data: one connected component (a printed letter) cut from a scanned manual page.** The page holds 131 components; this exact bitmap occurs 3 times in this strip, so it is stored once and then only its positions are sent.
+
+```text
+···■■··
+■■■■■··
+·■■■■■·
+··■■■··
+··■■■··
+··■■■··
+··■■■··
+··■■■··
+··■■■··
+··■■■··
+··■■■··
+··■■■··
+··■■■··
+··■■■··
+··■■■··
+■■■■■■■
+```
+<!-- END EX:glyph-residuals -->
+
 ## Results
 
 | Input | Kind | Ours | Best other tool | Difference |
@@ -52,6 +75,18 @@ Per-input details: [glyph residuals](../research/glyph-residuals/README.md) ·
 [reversible wavelets](../research/reversible-wavelets/README.md) · [motion residuals](../research/motion-residuals/README.md) ·
 [reference patches](../research/arithmetic-references/README.md). Fax tools measured for this report:
 [data/fax.json](data/fax.json).
+
+<!-- BEGIN EX:reversible-wavelets -->
+**Real data: a 4×4 patch of green values from a photo and one level of the integer Haar step (average, difference).**
+
+```text
+pixels             averages    differences
+ 19  19  19  19     19  19       0   0    
+ 19  19  19  19     19  19       0   0    
+ 19  19  19  19     19  19       0   0    
+ 19  19  19  19     19  19       0   0    
+```
+<!-- END EX:reversible-wavelets -->
 
 ## Why (interpretation)
 

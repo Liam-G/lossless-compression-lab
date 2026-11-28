@@ -22,6 +22,29 @@ every compressed size except CM3's (an exact coding cost) was decoded and compar
 *Each cell: change in compressed size when the tool gets the transformed stream instead of the original (negative = more compressible). Entropies in bits per original byte.*
 <!-- END LADDER-TABLE -->
 
+<!-- BEGIN EX:preprocessing-fields -->
+**Real data: six NOAA weather records, as stored and after routing each field to its own stream.**
+
+```text
+records (one per line):
+  CAN05031301,19900101,TMAX,-20,,,C,
+  CAN05031301,19900101,TMIN,-260,,,C,
+  CAN05031301,19900101,PRCP,0,,,C,
+  CAN05031301,19900101,SNOW,0,,,C,
+  CAN05031301,19900101,SNWD,280,,,C,
+  CAN05031301,19900101,TAVG,-140,,,C,
+
+after splitting into field streams:
+  field 1: CAN05031301 | CAN05031301 | CAN05031301 | CAN05031301 | CAN05031301 | CAN05031301
+  field 2: 19900101 | 19900101 | 19900101 | 19900101 | 19900101 | 19900101
+  field 3: TMAX | TMIN | PRCP | SNOW | SNWD | TAVG
+  field 4: -20 | -260 | 0 | 0 | 280 | -140
+  field 5:  |  |  |  |  | 
+
+field 1 and 2 are now runs of one value; field 3 cycles through 6 codes; only field 4 varies
+```
+<!-- END EX:preprocessing-fields -->
+
 ## Same compressor before and after (gzip, zstd, xz)
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="figures/reshape-dark.svg"><img alt="Grouped bar chart of the change in compressed size after reshaping, for gzip, zstd and xz. NOAA 1990 and 2020 weather fields: about minus 42 to 47 percent with every compressor. Forest-cover table: minus 35 to 38 percent. Silesia numerical with lattice prediction: minus 24 percent for gzip and zstd, minus 10 percent for xz. Scanned manual with scanline XOR and quadtree: minus 32 to 39 percent. Wikipedia BWT views: minus 8 percent gzip, minus 3 percent zstd, plus 9 percent xz. Silesia webster: no change. Silesia nci: minus 26 percent gzip, minus 12 zstd, minus 0.5 xz. Control nci with characters shuffled within rows: minus 6 to 7 percent. Control manual with shuffled scanlines: plus 27 to 34 percent." src="figures/reshape-light.svg"></picture>
@@ -29,6 +52,46 @@ every compressed size except CM3's (an exact coding cost) was decoded and compar
 *Same compressor and settings on the original bytes and on the reshaped stream (which includes everything needed
 to undo the reshape). Every pair decoded byte-exact. Carried over; the underlying archives were re-verified in the
 rerun.*
+
+<!-- BEGIN EX:preprocessing-scanlines -->
+**Real data: 10 scanlines × 48 pixels of a scanned manual page, before and after XOR with the row above.**
+
+```text
+original                                            after XOR                                       
+················································    ················································
+············■■■■■■■■■■■■■■■■■■■·················    ············■■■■■■■■■■■■■■■■■■■·················
+···············■■■■■■■■■■■■■■■■■■■■·············    ············■■■················■■■■·············
+················■■■■■·········■■■■■■■···········    ···············■·····■■■■■■■■■·····■■···········
+················■■■■■···········■■■■■■■·········    ······························■■·····■■·········
+················■■■■■·············■■■■■■········    ································■■·····■········
+················■■■■■··············■■■■■■·······    ··································■·····■·······
+················■■■■■···············■■■■■·······    ···································■············
+················■■■■■················■■■■■······    ····································■····■······
+················■■■■■················■■■■■■·····    ··········································■·····
+
+black pixels: 116 -> 51
+```
+<!-- END EX:preprocessing-scanlines -->
+
+## Entropy estimate versus real size (all 178 transform pairs)
+
+![All matched preprocessing trials, with normalized zero-order entropy reduction on the horizontal axis and compressed size reduction on the vertical axis for gzip, Zstandard and xz.](../research/large-scale/results/entropy-agreement.svg)
+
+*Each point is one input and one transform. Right of zero: the transform lowered the order-0 entropy per original
+byte. Above zero: the compressed file got smaller. Points in the upper-left and lower-right are where the entropy
+estimate and the real size disagree: a lower $H_0$ does not guarantee a smaller file.*
+
+![Byte entropy before and after preprocessing, alongside measured Zstandard savings, for weather fields, a manual raster, Wikipedia BWT and numerical lattice prediction.](../research/large-scale/results/preprocessing.png)
+
+<!-- BEGIN EX:13 -->
+**Real data: 60 characters of Wikipedia and their Burrows–Wheeler transform (last column of the sorted rotations).**
+
+```text
+input: "'''Anarchism''' originated as a term of abuse first used aga"
+BWT:   "asfddem'at''m$'''g   n nareesstto aicrgfhrsAi  aoeiauuirsa b "
+runs of equal characters: input 57, BWT 50
+```
+<!-- END EX:13 -->
 
 ## The idea in one picture
 

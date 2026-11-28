@@ -36,6 +36,18 @@ $$Y = \lfloor (R+2G+B)/4 \rfloor,\;C_b = B-G,\;C_r = R-G;\quad s = \lfloor (a+b)
 
 Two neighbouring pixels 200 and 202 become average 201 and difference 2: smooth images turn into many small differences.
 
+## Example with real data
+
+**Real data: a 4×4 patch of green values from a photo and one level of the integer Haar step (average, difference).**
+
+```text
+pixels             averages    differences
+ 19  19  19  19     19  19       0   0    
+ 19  19  19  19     19  19       0   0    
+ 19  19  19  19     19  19       0   0    
+ 19  19  19  19     19  19       0   0    
+```
+
 ## Entropy before and after
 
 *Not applicable or not yet measured: this method writes its own archive rather than a reshaped stream for another compressor, or the entropy run has not reached it yet.*
@@ -50,7 +62,13 @@ Every archive below decoded byte-exact. *Our archive* is this project's own form
 | Photo 2 (RGB) | real | 99,532,817 | 644,213 (`wavelet-color`) | — | 383,782 (bzip2 -9) | +67.9% |
 | Photo 3 (RGB) | real | 96,560,657 | 32,392,630 (`wavelet-joint`) | — | 21,138,142 (JPEG XL) | +53.2% |
 
-<details><summary>All profiles, timings and entropy measurements</summary>
+### Charts
+
+*Left chart: every measured profile on every input, as a percentage of the raw size (lower is better; standard tools below the line). Other charts: entropy before and after the transform and the change in size with gzip, Zstandard and xz.*
+
+![Delivered size by profile and input, expressed as a percentage of the original. Exact bytes follow in the tables.](figures/archives.svg)
+
+<details><summary>All profiles, timings and entropy tables</summary>
 
 <!-- BEGIN generated project measurements -->
 

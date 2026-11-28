@@ -204,13 +204,16 @@ def pipeline_tables():
             lines.append(f"| {SAMPLE_NAMES.get(n, n)} | {d['steps']:,} | {d['bits_removed_per_step']:.1f} | "
                          f"{d['bits_needed_per_step']:.1f} | {best_o[0]:,} ({best_o[1]}) | {best_c[0]:,} ({best_c[1]}, "
                          f"{best_c[2].split(' (')[0]}) | {pct(best_c[0], best_o[0])} |")
+        lines.append("\nThe number of steps depends only on the size of the number, not on what the bytes mean: every 64 KiB "
+                     "input needs about 13,380 steps, and each step costs about 6 bits more than it removes. Only the "
+                     "planted number, built from recurring factors, has steps that remove more than they cost.")
         lines.append("\n*Every chain was decoded back to the sample and compared byte for byte. Bits needed per step = "
                      "log₂ 20,001 for δ + the empirical entropy of each prime's exponent (an optimistic bound).*")
         fill(report / "1-record-archive.md", "PIPE1-TABLE", "\n".join(lines))
     folder = DATA / "matrix-cellular"
     rows = [(n, json.loads((folder / f"{n}.json").read_text())) for n in order if (folder / f"{n}.json").exists()]
     if rows:
-        lines = ["| 64 KiB sample | GF(2) rank / rows | Ones in E (best k) | Best tool on the original | "
+        lines = ["| 64 KiB sample | GF(2) rank (max 512) | Ones in E (best k) | Best tool on the original | "
                  "Best tool on U, V, E | Block entropy before → after automaton | Best tool on blocks → on seeds + steps |",
                  "|---|---:|---:|---:|---:|---:|---:|"]
         for n, d in rows:
@@ -224,9 +227,23 @@ def pipeline_tables():
                          f"(k = {bf['k']}) | {best_o[0]:,} ({best_o[1]}) | {bfs[0]:,} ({bfs[1]}) | "
                          f"{ca['mean_block_entropy_before']:.3f} → {ca['mean_block_entropy_after']:.3f} | "
                          f"{ob:,} → {sb:,} ({pct(sb, ob)}) |")
+        lines.append("\nThe automaton always lowers the bit entropy of the blocks (0.99 → 0.91 on every real input), "
+                     "yet the files grow: the step count costs a byte per block and the sparser states are no easier "
+                     "for xz, zstd or PPMd. Only the planted inputs, made by a low-rank product or by the automaton "
+                     "itself, shrink.")
         lines.append("\n*Every factorisation and every automaton run was inverted and compared bit for bit. Block "
                      "entropy = mean binary entropy of the 64 bits of each 8×8 block.*")
         fill(report / "1-record-archive.md", "PIPE2-TABLE", "\n".join(lines))
+
+
+def scrub_status():
+    """Keep machine-specific absolute paths out of the copied rerun log."""
+    import re
+    path = DATA / "rerun-status.jsonl"
+    if path.exists():
+        text = re.sub(r"/[\w./-]*lossless-compression-lab/", "", path.read_text())
+        text = re.sub(r"/home/[\w./-]+", "<path>", text)
+        path.write_text(text)
 
 
 def rerun_summary():
@@ -266,6 +283,7 @@ def rerun_summary():
 def main():
     receipts = jsonl(ROOT / "research/large-scale/results/archives.jsonl")
     panel = jsonl(DATA / "baseline-panel.jsonl")
+    scrub_status()
     rerun = {(r["dataset"], r["codec"]): r["verdict"] for r in jsonl(DATA / "rerun-status.jsonl")}
     std = collections.defaultdict(dict)
     ours = collections.defaultdict(list)

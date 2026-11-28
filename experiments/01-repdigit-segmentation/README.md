@@ -47,6 +47,22 @@ $$G(b,c,r)=c\,\frac{b^{r}-1}{b-1},\qquad L(\text{interval})=L(\text{offset})+L(\
 
 The bytes `0xFF 0xFF 0xFF` are the number 2²⁴−1 = G(2,1,24): 24 ones in base 2. Stored literally they cost 24 bits; as a recipe they cost the offset and width plus (b=2, c=1, r=24), about 6 + 5 + 1 + 0 + 5 = 17 bits with small integer codes. The recipe wins by a few bits, and only because the stretch happens to be all ones.
 
+## Example with real data
+
+**The formula on numbers.** $G(b,c,r)=c\,(b^r-1)/(b-1)$ is the digit $c$ repeated $r$ times in base $b$; $d = G(b_1,c_1,r_1)/G(b_2,c_2,r_2)$.
+
+```text
+G(10,7,4) = 7777            (7777 in base 10)
+G(2,1,24) = 16777215        (111111111111111111111111 in base 2)
+G(3,1,15) / G(2,1,1) = 7174453  = 111111111111111 in base 3
+  this 23-bit number costs 16 bits as six parameters: one of only 171 numbers below 2^24 that get shorter
+first 8 bytes of Q:  0a 9b 1b b0 80 2a c0 15  = 764235006647910421
+  in base 2:  101010011011000110111011000010000000001010101100000000010101
+  in base 3:  12002110211200121010002211002000000111
+  in base 10: 764235006647910421
+  -> no base shows a repeated digit
+```
+
 ## Entropy before and after
 
 *Not applicable or not yet measured: this method writes its own archive rather than a reshaped stream for another compressor, or the entropy run has not reached it yet.*
@@ -59,7 +75,15 @@ Every archive below decoded byte-exact. *Our archive* is this project's own form
 |---|---|---:|---:|---:|---:|---:|
 | Wikipedia text, another 24 MiB | real | 25,165,824 | 25,178,126 (`pilot01-adaptive-ratios`) | — | 5,635,275 (PPMd) | 4.5× larger |
 
-<details><summary>All profiles, timings and entropy measurements</summary>
+### Charts
+
+*Left chart: every measured profile on every input, as a percentage of the raw size (lower is better; standard tools below the line). Other charts: entropy before and after the transform and the change in size with gzip, Zstandard and xz.*
+
+![Delivered size by profile and input, expressed as a percentage of the original. Exact bytes follow in the tables.](figures/archives.svg)
+
+![Normalized H0 and H1 before and after and compressed savings for each measured profile on wiki-transfer.](figures/paired-wiki-transfer.svg)
+
+<details><summary>All profiles, timings and entropy tables</summary>
 
 <!-- BEGIN generated project measurements -->
 

@@ -40,6 +40,16 @@ $$S=\sum_i c_i\,\alpha_i,\quad c_i\in\{-1,0,1\},\qquad \text{digits}_k = \big\lf
 
 √2 + √3 = 3.14626…, close to π for two digits. A sum of up to 4 roots from a catalogue of 32 has about 3⁴·C(32,4) ≈ 2.9 million variants (21 bits): enough to match about 21 bits, i.e. 6 decimal digits, of an arbitrary target.
 
+## Example with real data
+
+**Digits of a sum of roots compared with a target.**
+
+```text
+√2 + √3       = 3.146264369941…
+π             = 3.14159265358…
+matching digits: 3.14 (3 digits) out of a catalogue of millions of sums
+```
+
 ## Entropy before and after
 
 *Not applicable or not yet measured: this method writes its own archive rather than a reshaped stream for another compressor, or the entropy run has not reached it yet.*
@@ -52,7 +62,13 @@ Every archive below decoded byte-exact. *Our archive* is this project's own form
 |---|---|---:|---:|---:|---:|---:|
 | Wikipedia text, another 24 MiB | real | 25,165,824 | 27,248,340 (`pilot04-10-2-signed-checkpoints`) | — | 5,635,275 (PPMd) | 4.8× larger |
 
-<details><summary>All profiles, timings and entropy measurements</summary>
+### Charts
+
+*Left chart: every measured profile on every input, as a percentage of the raw size (lower is better; standard tools below the line). Other charts: entropy before and after the transform and the change in size with gzip, Zstandard and xz.*
+
+![Delivered size by profile and input, expressed as a percentage of the original. Exact bytes follow in the tables.](figures/archives.svg)
+
+<details><summary>All profiles, timings and entropy tables</summary>
 
 <!-- BEGIN generated project measurements -->
 

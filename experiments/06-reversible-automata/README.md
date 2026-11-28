@@ -40,6 +40,39 @@ $$x = F^{\,t}(s),\qquad L = L(s) + L(t),\quad \text{worth it only if } L(s)+L(t)
 
 An 8×8 bit grid with 32 ones costs about log₂C(64,32) ≈ 61 bits. If running the reversible rule backwards 5 steps gives a seed with 4 ones (log₂C(64,4) ≈ 19 bits), the archive is 19 bits + 3 bits for t = 5. On random grids the backward search finds no sparser seed.
 
+## Example with real data
+
+**Real data: one 8×8 block of Wikipedia bits through the reversible checkerboard automaton c ← c ⊕ ((L∧R) ⊕ (U∨D)).** The search keeps the sparsest state within 255 steps back; the block needs its 8 bytes of state *plus* one byte for t.
+
+```text
+8 bytes of text    sparsest state,      t steps forward
+"'''Anarc"         t = 12 steps back    (decoder)      
+··■··■■■           ·····■··             ··■··■■■       
+··■··■■■           ■·■■···■             ··■··■■■       
+··■··■■■           ··■■····             ··■··■■■       
+·■·····■           ■··■■···             ·■·····■       
+·■■·■■■·           ··■·■·■·             ·■■·■■■·       
+·■■····■           ·······■             ·■■····■       
+·■■■··■·           ··■·■■·■             ·■■■··■·       
+·■■···■■           ■■····■■             ·■■···■■       
+30 ones            22 ones              identical: True
+```
+
+**Planted control: a sparse seed evolved 9 steps is recovered exactly.**
+
+```text
+planted seed    after 9 steps    found by the 
+(4 ones)        forward          search: t = 9
+·····■··        ■·■■···■         ·····■··     
+···■···■        ····■■■·         ···■···■     
+········        ····■■■·         ········     
+········        ·■·■·■·■         ········     
+········        ····■·■·         ········     
+········        ········         ········     
+·■······        ■·■·■■■·         ·■······     
+········        ■·■■···■         ········     
+```
+
 ## Entropy before and after
 
 *Not applicable or not yet measured: this method writes its own archive rather than a reshaped stream for another compressor, or the entropy run has not reached it yet.*
@@ -52,7 +85,15 @@ Every archive below decoded byte-exact. *Our archive* is this project's own form
 |---|---|---:|---:|---:|---:|---:|
 | Matrices 1,000 automaton steps from simple | planted | 25,165,824 | 22,274,238 (`pilot06-checker-3-fixed`) | 21,470,554 (`pilot06-checker-3-fixed → gzip-6`) | 18,676,609 (PPMd) | +15.0% |
 
-<details><summary>All profiles, timings and entropy measurements</summary>
+### Charts
+
+*Left chart: every measured profile on every input, as a percentage of the raw size (lower is better; standard tools below the line). Other charts: entropy before and after the transform and the change in size with gzip, Zstandard and xz.*
+
+![Delivered size by profile and input, expressed as a percentage of the original. Exact bytes follow in the tables.](figures/archives.svg)
+
+![Normalized H0 and H1 before and after and compressed savings for each measured profile on shared-orbit-1000.](figures/paired-shared-orbit-1000.svg)
+
+<details><summary>All profiles, timings and entropy tables</summary>
 
 <!-- BEGIN generated project measurements -->
 

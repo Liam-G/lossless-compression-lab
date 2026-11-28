@@ -53,7 +53,13 @@ Every archive below decoded byte-exact. *Our archive* is this project's own form
 | Scanned manual: Graphviz library | real | 24,283,584 | 2,157,752 (`pilot16-intervals-regions`) | — | 175,164 (DjVu) | 12.3× larger |
 | Wikipedia text, another 24 MiB | real | 25,165,824 | 33,206,752 (`pilot16-fixed`) | — | 5,635,275 (PPMd) | 5.9× larger |
 
-<details><summary>All profiles, timings and entropy measurements</summary>
+### Charts
+
+*Left chart: every measured profile on every input, as a percentage of the raw size (lower is better; standard tools below the line). Other charts: entropy before and after the transform and the change in size with gzip, Zstandard and xz.*
+
+![Delivered size by profile and input, expressed as a percentage of the original. Exact bytes follow in the tables.](figures/archives.svg)
+
+<details><summary>All profiles, timings and entropy tables</summary>
 
 <!-- BEGIN generated project measurements -->
 

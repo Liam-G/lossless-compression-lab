@@ -54,6 +54,22 @@ can be rebuilt from a 15–48-byte descriptor plus the enumerator program (re-ve
 the output of a program can be re-run. When the witness records are shuffled, the advantage disappears
 ([repdigit census](../research/repdigit-census/README.md)).
 
+<!-- BEGIN EX:repdigit-census -->
+**The formula on numbers.** $G(b,c,r)=c\,(b^r-1)/(b-1)$ is the digit $c$ repeated $r$ times in base $b$; $d = G(b_1,c_1,r_1)/G(b_2,c_2,r_2)$.
+
+```text
+G(10,7,4) = 7777            (7777 in base 10)
+G(2,1,24) = 16777215        (111111111111111111111111 in base 2)
+G(3,1,15) / G(2,1,1) = 7174453  = 111111111111111 in base 3
+  this 23-bit number costs 16 bits as six parameters: one of only 171 numbers below 2^24 that get shorter
+first 8 bytes of Q:  0a 9b 1b b0 80 2a c0 15  = 764235006647910421
+  in base 2:  101010011011000110111011000010000000001010101100000000010101
+  in base 3:  12002110211200121010002211002000000111
+  in base 10: 764235006647910421
+  -> no base shows a repeated digit
+```
+<!-- END EX:repdigit-census -->
+
 ## 2.2 Whole files as one integer
 
 | Target | Method | Result | Status |
@@ -87,7 +103,7 @@ $$
 and the search over $N$ offsets and $G$ recipes finds, by luck, a block of about $\log_2 N + \log_2 G$ matching
 bits. The offset you gain freedom from is exactly the offset you must pay for. In a 97 MB file, $\log_2 N \approx 27$
 bits, so a block must beat 27 bits *before* the recipe is even counted. On Q, the best blocks the search found
-saved 86 bytes in total, from runs of zeros and a few repdigits ([chapter 1](1-record-archive.md#11-q-as-a-number-whole-file-and-best-blocks)).
+saved 86 bytes in total, from runs of zeros and a few repdigits ([chapter 1](1-record-archive.md#14-whole-number-formulas-and-best-blocks-on-q)).
 
 ## 2.4 The sixteen thesis experiments
 
@@ -149,6 +165,17 @@ plain letter statistics (1,438 bits) capture far better. The best rule of all, f
 | A formula written as letters | exactly | 35 |
 | The primes written out with ", " | exactly | 35 |
 | Binary digits of √1234 with 72 bits flipped | the root and every flip | 503 |
+
+<!-- BEGIN EX:coincidence-hunt -->
+**Real data: the first 48 characters of the target and the best formula f(i) = 100 XOR gcd(i, 5).**
+
+```text
+target  '''Anarchism''' originated as a term of abuse fi
+formula aeeeeaeeeeaeeeeaeeeeaeeeeaeeeeaeeeeaeeeeaeeeeaee
+        ^^^^^ ^^^^^^^^^^^^^^^^^^ ^^^^^ ^^ ^^^^^^ ^^^ ^^^
+wrong bits: 96 of 384 (25%); the formula is mostly the letter 'd' (0x64), right only where ASCII bits are fixed
+```
+<!-- END EX:coincidence-hunt -->
 
 Four planted controls, each made by one member of a family, are found exactly (for example the xorshift
 generator with seed 123,456,789 regenerates all 2,400 bits from a 48-bit description).

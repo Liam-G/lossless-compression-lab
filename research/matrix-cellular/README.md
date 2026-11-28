@@ -28,6 +28,41 @@ A 4×4 grid whose rows are `1010, 1010, 0101, 1111` has rank 2: with $V = \binom
 $(1,0), (1,0), (0,1), (1,1)$ it is rebuilt exactly, 8 + 8 bits instead of 16, no gain at this size but a factor
 $k(H+W)/(HW)$ in general. A random grid has full rank, so $U$ and $V$ are as large as $M$, or $E$ is half ones.
 
+## Example with real data
+
+<!-- BEGIN EX:matrix-cellular -->
+**Real data: one 8×8 block of Wikipedia bits through the reversible checkerboard automaton c ← c ⊕ ((L∧R) ⊕ (U∨D)).** The search keeps the sparsest state within 255 steps back; the block needs its 8 bytes of state *plus* one byte for t.
+
+```text
+8 bytes of text    sparsest state,      t steps forward
+"'''Anarc"         t = 12 steps back    (decoder)      
+··■··■■■           ·····■··             ··■··■■■       
+··■··■■■           ■·■■···■             ··■··■■■       
+··■··■■■           ··■■····             ··■··■■■       
+·■·····■           ■··■■···             ·■·····■       
+·■■·■■■·           ··■·■·■·             ·■■·■■■·       
+·■■····■           ·······■             ·■■····■       
+·■■■··■·           ··■·■■·■             ·■■■··■·       
+·■■···■■           ■■····■■             ·■■···■■       
+30 ones            22 ones              identical: True
+```
+
+**Planted control: a sparse seed evolved 9 steps is recovered exactly.**
+
+```text
+planted seed    after 9 steps    found by the 
+(4 ones)        forward          search: t = 9
+·····■··        ■·■■···■         ·····■··     
+···■···■        ····■■■·         ···■···■     
+········        ····■■■·         ········     
+········        ·■·■·■·■         ········     
+········        ····■·■·         ········     
+········        ········         ········     
+·■······        ■·■·■■■·         ·■······     
+········        ■·■■···■         ········     
+```
+<!-- END EX:matrix-cellular -->
+
 ## Results
 
 64 KiB samples (text, xz output, random bytes, a piece of Q, a planted rank-4 grid, planted automaton blocks) and

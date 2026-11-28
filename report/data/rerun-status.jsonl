@@ -385,7 +385,7 @@
 {"index": 508, "dataset": "numpy-update", "codec": "relative-patch", "verdict": "identical", "published_bytes": 1347467, "new_bytes": 1347467, "seconds": 1.9, "error": ""}
 {"index": 409, "dataset": "nci-row-shuffled", "codec": "lattice-rows-select", "verdict": "identical", "published_bytes": 11837029, "new_bytes": 11837029, "seconds": 3.7, "error": ""}
 {"index": 345, "dataset": "modular-free", "codec": "modular-orbit", "verdict": "identical", "published_bytes": 24347838, "new_bytes": 24347838, "seconds": 2.9, "error": ""}
-{"index": 758, "dataset": "wiki-transfer", "codec":"repdigit-tree", "verdict": "identical", "published_bytes": 25165837, "new_bytes": 25165837, "seconds": 3.3, "error": ""}
+{"index": 758, "dataset": "wiki-transfer", "codec": "repdigit-tree", "verdict": "identical", "published_bytes": 25165837, "new_bytes": 25165837, "seconds": 3.3, "error": ""}
 {"index": 143, "dataset": "learned-field", "codec": "learned-basis", "verdict": "identical", "published_bytes": 29325778, "new_bytes": 29325778, "seconds": 2.1, "error": ""}
 {"index": 536, "dataset": "samba", "codec": "four-equivalent", "verdict": "identical", "published_bytes": 5843228, "new_bytes": 5843228, "seconds": 1.4, "error": ""}
 {"index": 648, "dataset": "wall2.ppm", "codec": "wavelet-color", "verdict": "identical", "published_bytes": 37365473, "new_bytes": 37365473, "seconds": 3.0, "error": ""}
@@ -503,7 +503,7 @@
 {"index": 344, "dataset": "modular-free", "codec": "modular-joint", "verdict": "identical", "published_bytes": 20947779, "new_bytes": 20947779, "seconds": 8.4, "error": ""}
 {"index": 42, "dataset": "cofattore-Q.base256", "codec": "relative-exact", "verdict": "identical", "published_bytes": 46, "new_bytes": 46, "seconds": 13.8, "error": ""}
 {"index": 35, "dataset": "cofattore-Q.base256", "codec": "prime-tree", "verdict": "identical", "published_bytes": 97006292, "new_bytes": 97006292, "seconds": 18.8, "error": ""}
-{"index": 57, "dataset": "cofattore-Q.base256", "codec":"repdigit-tree", "verdict": "identical", "published_bytes": 96994200, "new_bytes": 96994200, "seconds": 16.7, "error": ""}
+{"index": 57, "dataset": "cofattore-Q.base256", "codec": "repdigit-tree", "verdict": "identical", "published_bytes": 96994200, "new_bytes": 96994200, "seconds": 16.7, "error": ""}
 {"index": 96, "dataset": "evolved-volume", "codec": "xz9e", "verdict": "identical", "published_bytes": 24885056, "new_bytes": 24885056, "seconds": 14.5, "error": ""}
 {"index": 397, "dataset": "nci", "codec": "xz9e", "verdict": "identical", "published_bytes": 1449272, "new_bytes": 1449272, "seconds": 48.0, "error": ""}
 {"index": 221, "dataset": "manual-graphs", "codec": "djvu-wide", "verdict": "identical", "published_bytes": 191132, "new_bytes": 191132, "seconds": 4.2, "error": ""}
@@ -614,3 +614,84 @@
 {"index": 271, "dataset": "manual-library", "codec": "pilot16-fixed", "verdict": "identical", "published_bytes": 10520316, "new_bytes": 10520316, "seconds": 17.5, "error": ""}
 {"index": 386, "dataset": "nci", "codec": "shape", "verdict": "identical", "published_bytes": 8743426, "new_bytes": 8743426, "seconds": 115.9, "error": ""}
 {"index": 183, "dataset": "luma-kath", "codec": "xz9e", "verdict": "identical", "published_bytes": 553924, "new_bytes": 553924, "seconds": 34.8, "error": ""}
+{"index": 134, "dataset": "hidden-products", "codec": "study17-arithmetic-leaves", "verdict": "identical", "published_bytes": 30671807, "new_bytes": 30671807, "seconds": 30.8, "error": ""}
+{"index": 234, "dataset": "manual-graphs", "codec": "pilot09-direct", "verdict": "identical", "published_bytes": 12437412, "new_bytes": 12437412, "seconds": 18.6, "error": ""}
+{"index": 563, "dataset": "shuffled-witnesses", "codec": "regenerate-generic", "verdict": "identical", "published_bytes": 3589802, "new_bytes": 3589802, "seconds": 42.4, "error": ""}
+{"index": 332, "dataset": "mesa-update", "codec": "zstd19", "verdict": "identical", "published_bytes": 17697935, "new_bytes": 17697935, "seconds": 56.9, "error": ""}
+{"index": 174, "dataset": "luma-kath", "codec": "learned-joint", "verdict": "identical", "published_bytes": 1350637, "new_bytes": 1350637, "seconds": 20.9, "error": ""}
+{"index": 682, "dataset": "repdigit-witnesses", "codec": "regenerate-native", "verdict": "identical", "published_bytes": 48, "new_bytes": 48, "seconds": 39.1, "error": ""}
+{"index": 313, "dataset": "manual-valgrind", "codec": "djvu-wide", "verdict": "identical", "published_bytes": 828622, "new_bytes": 828622, "seconds": 16.6, "error": ""}
+{"index": 136, "dataset": "hidden-products", "codec": "study17-literal-leaves", "verdict": "identical", "published_bytes": 30671807, "new_bytes": 30671807, "seconds": 28.9, "error": ""}
+{"index": 693, "dataset": "repdigit-witnesses", "codec": "witnessapp-source", "verdict": "identical", "published_bytes": 6068, "new_bytes": 6068, "seconds": 37.1, "error": ""}
+{"index": 685, "dataset": "repdigit-witnesses", "codec": "shared-inline", "verdict": "identical", "published_bytes": 4460659, "new_bytes": 4460659, "seconds": 45.7, "error": ""}
+{"index": 674, "dataset": "repdigit-costs", "codec": "tensor-combined", "verdict": "identical", "published_bytes": 3090273, "new_bytes": 3090273, "seconds": 48.1, "error": ""}
+{"index": 465, "dataset": "numerical", "codec": "checker-individual", "verdict": "identical", "published_bytes": 15272238, "new_bytes": 15272238, "seconds": 53.2, "error": ""}
+{"index": 656, "dataset": "webster", "codec": "xz9e", "verdict": "identical", "published_bytes": 8368672, "new_bytes": 8368672, "seconds": 94.7, "error": ""}
+{"index": 450, "dataset": "noisy-spacetime", "codec": "four-joint", "verdict": "identical", "published_bytes": 9414787, "new_bytes": 9414787, "seconds": 37.8, "error": ""}
+{"index": 558, "dataset": "shared-orbit-1000", "codec": "checker-individual", "verdict": "identical", "published_bytes": 13612025, "new_bytes": 13612025, "seconds": 57.0, "error": ""}
+{"index": 691, "dataset": "repdigit-witnesses", "codec": "witnessapp-binary", "verdict": "identical", "published_bytes": 11723, "new_bytes": 11723, "seconds": 42.7, "error": ""}
+{"index": 260, "dataset": "manual-library", "codec": "glyph-position", "verdict": "identical", "published_bytes": 160297, "new_bytes": 160297, "seconds": 35.3, "error": ""}
+{"index": 695, "dataset": "repdigit-witnesses", "codec": "zstd19", "verdict": "identical", "published_bytes": 3705005, "new_bytes": 3705005, "seconds": 33.3, "error": ""}
+{"index": 6, "dataset": "affine-pairs", "codec": "shared-inline", "verdict": "identical", "published_bytes": 9445541, "new_bytes": 9445541, "seconds": 47.5, "error": ""}
+{"index": 104, "dataset": "field-transfer", "codec": "learned-coupled", "verdict": "identical", "published_bytes": 11045164, "new_bytes": 11045164, "seconds": 27.0, "error": ""}
+{"index": 701, "dataset": "wiki-dev", "codec": "pilot13-bwt-64", "verdict": "identical", "published_bytes": 27549525, "new_bytes": 27549525, "seconds": 22.0, "error": ""}
+{"index": 166, "dataset": "luma-jake", "codec": "xz9e", "verdict": "identical", "published_bytes": 956552, "new_bytes": 956552, "seconds": 31.2, "error": ""}
+{"index": 191, "dataset": "luma-rei", "codec": "learned-joint", "verdict": "identical", "published_bytes": 4139127, "new_bytes": 4139127, "seconds": 25.3, "error": ""}
+{"index": 742, "dataset": "wiki-transfer", "codec": "pilot12-copies", "verdict": "identical", "published_bytes": 15112062, "new_bytes": 15112062, "seconds": 53.4, "error": ""}
+{"index": 692, "dataset": "repdigit-witnesses", "codec": "witnessapp-generic", "verdict": "failed", "published_bytes": 29100, "new_bytes": null, "seconds": 1.4, "error": "codec exited with an error"}
+{"index": 511, "dataset": "numpy-update", "codec": "zstd19", "verdict": "identical", "published_bytes": 9104011, "new_bytes": 9104011, "seconds": 31.3, "error": ""}
+{"index": 112, "dataset": "formula-text", "codec": "xz9e", "verdict": "identical", "published_bytes": 1773272, "new_bytes": 1773272, "seconds": 53.2, "error": ""}
+{"index": 59, "dataset": "cofattore-Q.base256", "codec": "zstd19", "verdict": "identical", "published_bytes": 96994649, "new_bytes": 96994649, "seconds": 41.3, "error": ""}
+{"index": 387, "dataset": "nci", "codec": "statico", "verdict": "identical", "published_bytes": 1686759, "new_bytes": 1686759, "seconds": 62.3, "error": ""}
+{"index": 317, "dataset": "manual-valgrind", "codec": "xz9e", "verdict": "identical", "published_bytes": 1795240, "new_bytes": 1795240, "seconds": 24.9, "error": ""}
+{"index": 458, "dataset": "nonunit-witnesses", "codec": "xz9e", "verdict": "identical", "published_bytes": 4844832, "new_bytes": 4844832, "seconds": 40.2, "error": ""}
+{"index": 157, "dataset": "luma-jake", "codec": "learned-joint", "verdict": "identical", "published_bytes": 1647841, "new_bytes": 1647841, "seconds": 17.2, "error": ""}
+{"index": 296, "dataset": "manual-transfer", "codec": "glyph-position", "verdict": "identical", "published_bytes": 195223, "new_bytes": 195223, "seconds": 20.7, "error": ""}
+{"index": 686, "dataset": "repdigit-witnesses", "codec": "shared-shared", "verdict": "identical", "published_bytes": 4460659, "new_bytes": 4460659, "seconds": 46.7, "error": ""}
+{"index": 125, "dataset": "hidden-products", "codec": "forest-leaf-factor", "verdict": "identical", "published_bytes": 22469215, "new_bytes": 22469215, "seconds": 58.6, "error": ""}
+{"index": 614, "dataset": "uniform", "codec": "shared-inline", "verdict": "identical", "published_bytes": 25166508, "new_bytes": 25166508, "seconds": 24.1, "error": ""}
+{"index": 315, "dataset": "manual-valgrind", "codec": "glyph-position", "verdict": "identical", "published_bytes": 394104, "new_bytes": 394104, "seconds": 15.1, "error": ""}
+{"index": 470, "dataset": "numerical", "codec": "four-joint", "verdict": "identical", "published_bytes": 16013206, "new_bytes": 16013206, "seconds": 18.9, "error": ""}
+{"index": 263, "dataset": "manual-library", "codec": "integer-modular-adjusted", "verdict": "failed", "published_bytes": 24209213, "new_bytes": null, "seconds": 0.4, "error": "codec exited with an error"}
+{"index": 331, "dataset": "mesa-update", "codec": "xz9e", "verdict": "identical", "published_bytes": 16198184, "new_bytes": 16198184, "seconds": 66.5, "error": ""}
+{"index": 560, "dataset": "shared-orbit-1000", "codec": "checker-shared", "verdict": "identical", "published_bytes": 12415836, "new_bytes": 12415836, "seconds": 62.2, "error": ""}
+{"index": 646, "dataset": "wall2.ppm", "codec": "jxl", "verdict": "identical", "published_bytes": 21138142, "new_bytes": 21138142, "seconds": 46.3, "error": ""}
+{"index": 133, "dataset": "hidden-products", "codec": "shared-shared", "verdict": "identical", "published_bytes": 13097327, "new_bytes": 13097327, "seconds": 41.6, "error": ""}
+{"index": 144, "dataset": "learned-field", "codec": "learned-coupled", "verdict": "identical", "published_bytes": 11051733, "new_bytes": 11051733, "seconds": 17.9, "error": ""}
+{"index": 592, "dataset": "uniform", "codec": "integer-modular-adjusted", "verdict": "failed", "published_bytes": 25165838, "new_bytes": null, "seconds": 0.3, "error": "codec exited with an error"}
+{"index": 135, "dataset": "hidden-products", "codec": "study17-combined", "verdict": "identical", "published_bytes": 20296188, "new_bytes": 20296188, "seconds": 14.6, "error": ""}
+{"index": 172, "dataset": "luma-kath", "codec": "learned-coupled", "verdict": "identical", "published_bytes": 1350637, "new_bytes": 1350637, "seconds": 19.6, "error": ""}
+{"index": 626, "dataset": "walk-distances", "codec": "lattice-joint19", "verdict": "identical", "published_bytes": 8773798, "new_bytes": 8773798, "seconds": 52.7, "error": ""}
+{"index": 299, "dataset": "manual-transfer", "codec": "xz9e", "verdict": "identical", "published_bytes": 1354964, "new_bytes": 1354964, "seconds": 24.9, "error": ""}
+{"index": 493, "dataset": "numerical", "codec": "shared-shared", "verdict": "identical", "published_bytes": 15271526, "new_bytes": 15271526, "seconds": 51.9, "error": ""}
+{"index": 585, "dataset": "uniform", "codec": "checker-shared", "verdict": "identical", "published_bytes": 25166508, "new_bytes": 25166508, "seconds": 39.1, "error": ""}
+{"index": 236, "dataset": "manual-graphs", "codec": "shape", "verdict": "identical", "published_bytes": 901604, "new_bytes": 901604, "seconds": 57.0, "error": ""}
+{"index": 24, "dataset": "cofattore-Q.base256", "codec": "integer-floor", "verdict": "failed", "published_bytes": 96994288, "new_bytes": null, "seconds": 0.5, "error": "codec exited with an error"}
+{"index": 760, "dataset": "wiki-transfer", "codec": "wiki-direct-xz", "verdict": "identical", "published_bytes": 6939917, "new_bytes": 6939917, "seconds": 25.1, "error": ""}
+{"index": 583, "dataset": "uniform", "codec": "checker-individual", "verdict": "identical", "published_bytes": 25166508, "new_bytes": 25166508, "seconds": 26.9, "error": ""}
+{"index": 709, "dataset": "wiki-dev", "codec": "views-text", "verdict": "identical", "published_bytes": 8795530, "new_bytes": 8795530, "seconds": 51.7, "error": ""}
+{"index": 229, "dataset": "manual-graphs", "codec": "group4", "verdict": "identical", "published_bytes": 1270850, "new_bytes": 1270850, "seconds": 40.1, "error": ""}
+{"index": 518, "dataset": "place-distances", "codec": "lattice-joint19", "verdict": "identical", "published_bytes": 13100968, "new_bytes": 13100968, "seconds": 56.2, "error": ""}
+{"index": 647, "dataset": "wall2.ppm", "codec": "png", "verdict": "identical", "published_bytes": 29015774, "new_bytes": 29015774, "seconds": 57.2, "error": ""}
+{"index": 679, "dataset": "repdigit-costs", "codec": "zstd19", "verdict": "identical", "published_bytes": 2286184, "new_bytes": 2286184, "seconds": 22.4, "error": ""}
+{"index": 739, "dataset": "wiki-transfer", "codec": "pilot03-sum-add-8", "verdict": "identical", "published_bytes": 26751758, "new_bytes": 26751758, "seconds": 44.4, "error": ""}
+{"index": 738, "dataset": "wiki-transfer", "codec": "pilot03-power-add-8", "verdict": "identical", "published_bytes": 26751758, "new_bytes": 26751758, "seconds": 25.4, "error": ""}
+{"index": 711, "dataset": "wiki-dev", "codec": "wiki-direct-xz", "verdict": "identical", "published_bytes": 6914621, "new_bytes": 6914621, "seconds": 23.6, "error": ""}
+{"index": 567, "dataset": "shuffled-witnesses", "codec": "xz9e", "verdict": "identical", "published_bytes": 4237984, "new_bytes": 4237984, "seconds": 39.8, "error": ""}
+{"index": 591, "dataset": "uniform", "codec": "integer-composite-adjusted", "verdict": "failed", "published_bytes": 25165841, "new_bytes": null, "seconds": 0.4, "error": "codec exited with an error"}
+{"index": 155, "dataset": "luma-jake", "codec": "learned-coupled", "verdict": "identical", "published_bytes": 1647841, "new_bytes": 1647841, "seconds": 20.0, "error": ""}
+{"index": 631, "dataset": "wall0.ppm", "codec": "png", "verdict": "identical", "published_bytes": 23521445, "new_bytes": 23521445, "seconds": 65.7, "error": ""}
+{"index": 568, "dataset": "shuffled-witnesses", "codec": "zstd19", "verdict": "identical", "published_bytes": 5252719, "new_bytes": 5252719, "seconds": 23.5, "error": ""}
+{"index": 7, "dataset": "affine-pairs", "codec": "shared-shared", "verdict": "identical", "published_bytes": 9445541, "new_bytes": 9445541, "seconds": 57.9, "error": ""}
+{"index": 712, "dataset": "wiki-dev", "codec": "wiki-joint", "verdict": "identical", "published_bytes": 8223663, "new_bytes": 8223663, "seconds": 28.0, "error": ""}
+{"index": 361, "dataset": "mozilla", "codec": "lattice-joint", "verdict": "identical", "published_bytes": 18528219, "new_bytes": 18528219, "seconds": 99.9, "error": ""}
+{"index": 724, "dataset": "wiki-transfer", "codec": "lattice-joint-xz", "verdict": "identical", "published_bytes": 7602472, "new_bytes": 7602472, "seconds": 78.7, "error": ""}
+{"index": 761, "dataset": "wiki-transfer", "codec": "wiki-joint", "verdict": "identical", "published_bytes": 8223878, "new_bytes": 8223878, "seconds": 22.9, "error": ""}
+{"index": 510, "dataset": "numpy-update", "codec": "xz9e", "verdict": "identical", "published_bytes": 8272288, "new_bytes": 8272288, "seconds": 37.0, "error": ""}
+{"index": 222, "dataset": "manual-graphs", "codec": "gfh-3-1", "verdict": "identical", "published_bytes": 3098408, "new_bytes": 3098408, "seconds": 64.9, "error": ""}
+{"index": 544, "dataset": "samba", "codec": "lattice-joint-xz", "verdict": "identical", "published_bytes": 4239761, "new_bytes": 4239761, "seconds": 57.2, "error": ""}
+{"index": 27, "dataset": "cofattore-Q.base256", "codec": "integer-nearest", "verdict": "failed", "published_bytes": 96994277, "new_bytes": null, "seconds": 0.5, "error": "codec exited with an error"}
+{"index": 189, "dataset": "luma-rei", "codec": "learned-coupled", "verdict": "identical", "published_bytes": 4139127, "new_bytes": 4139127, "seconds": 26.0, "error": ""}
+{"index": 652, "dataset": "wall2.ppm", "codec": "webp", "verdict": "identical", "published_bytes": 23532898, "new_bytes": 23532898, "seconds": 45.5, "error": ""}
+{"index": 749, "dataset": "wiki-transfer", "codec": "statico", "verdict": "identical", "published_bytes": 7063035, "new_bytes": 7063035, "seconds": 98.3, "error": ""}
+{"index": 549, "dataset": "samba", "codec": "statico", "verdict": "identical", "published_bytes": 4760025, "new_bytes": 4760025, "seconds": 69.3, "error": ""}

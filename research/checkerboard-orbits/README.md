@@ -44,6 +44,39 @@ $$c' = c \oplus \big((L \wedge R) \oplus (U \vee D)\big)\;\text{on one parity cl
 
 If 100 matrices were evolved by the same 1,000 steps, one shared clock (10 bits) replaces 100 clocks (1,000 bits). For scanned pages the separate XOR-with-row-above transform makes 95% of a page zero.
 
+## Example with real data
+
+**Real data: one 8×8 block of Wikipedia bits through the reversible checkerboard automaton c ← c ⊕ ((L∧R) ⊕ (U∨D)).** The search keeps the sparsest state within 255 steps back; the block needs its 8 bytes of state *plus* one byte for t.
+
+```text
+8 bytes of text    sparsest state,      t steps forward
+"'''Anarc"         t = 12 steps back    (decoder)      
+··■··■■■           ·····■··             ··■··■■■       
+··■··■■■           ■·■■···■             ··■··■■■       
+··■··■■■           ··■■····             ··■··■■■       
+·■·····■           ■··■■···             ·■·····■       
+·■■·■■■·           ··■·■·■·             ·■■·■■■·       
+·■■····■           ·······■             ·■■····■       
+·■■■··■·           ··■·■■·■             ·■■■··■·       
+·■■···■■           ■■····■■             ·■■···■■       
+30 ones            22 ones              identical: True
+```
+
+**Planted control: a sparse seed evolved 9 steps is recovered exactly.**
+
+```text
+planted seed    after 9 steps    found by the 
+(4 ones)        forward          search: t = 9
+·····■··        ■·■■···■         ·····■··     
+···■···■        ····■■■·         ···■···■     
+········        ····■■■·         ········     
+········        ·■·■·■·■         ········     
+········        ····■·■·         ········     
+········        ········         ········     
+·■······        ■·■·■■■·         ·■······     
+········        ■·■■···■         ········     
+```
+
 ## Entropy before and after
 
 *Not applicable or not yet measured: this method writes its own archive rather than a reshaped stream for another compressor, or the entropy run has not reached it yet.*
@@ -65,7 +98,29 @@ Every archive below decoded byte-exact. *Our archive* is this project's own form
 | Uniform random bytes | control | 25,165,824 | 25,166,508 (`checker-direct`) | — | 25,165,869 (brotli -11) | +0.0025% |
 | rotated-stamps | other | 28,311,552 | 622,587 (`checker-bitmap-rotated-book`) | 560,832 (`checker-bitmap-rotated-book → xz-6`) | 5,354,720 (PPMd) | **−89.5%** |
 
-<details><summary>All profiles, timings and entropy measurements</summary>
+### Charts
+
+*Left chart: every measured profile on every input, as a percentage of the raw size (lower is better; standard tools below the line). Other charts: entropy before and after the transform and the change in size with gzip, Zstandard and xz.*
+
+![Delivered size by profile and input, expressed as a percentage of the original. Exact bytes follow in the tables.](figures/archives.svg)
+
+![Normalized H0 and H1 before and after and compressed savings for each measured profile on evolved-stamps.](figures/paired-evolved-stamps.svg)
+
+![Normalized H0 and H1 before and after and compressed savings for each measured profile on graphs-shuffled-lines.](figures/paired-graphs-shuffled-lines.svg)
+
+![Normalized H0 and H1 before and after and compressed savings for each measured profile on manual-graphs.](figures/paired-manual-graphs.svg)
+
+![Normalized H0 and H1 before and after and compressed savings for each measured profile on manual-library.](figures/paired-manual-library.svg)
+
+![Normalized H0 and H1 before and after and compressed savings for each measured profile on manual-transfer.](figures/paired-manual-transfer.svg)
+
+![Normalized H0 and H1 before and after and compressed savings for each measured profile on manual-valgrind.](figures/paired-manual-valgrind.svg)
+
+![Normalized H0 and H1 before and after and compressed savings for each measured profile on rotated-stamps.](figures/paired-rotated-stamps.svg)
+
+![Normalized H0 and H1 before and after and compressed savings for each measured profile on uniform.](figures/paired-uniform.svg)
+
+<details><summary>All profiles, timings and entropy tables</summary>
 
 <!-- BEGIN generated project measurements -->
 

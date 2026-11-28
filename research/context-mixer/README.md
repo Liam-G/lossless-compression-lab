@@ -38,6 +38,19 @@ $$p = \sigma\Big(\sum_i w_i\,\mathrm{st}(p_i)\Big),\;\mathrm{st}(p)=\ln\tfrac{p}
 
 Predicting the bit after `th`: the order-2 model says 'e' is likely (p = 0.6 for the next bit pattern), the word model agrees (0.8), the mixer weights them by how often each was right recently and outputs 0.85; the arithmetic coder spends −log₂ 0.85 ≈ 0.23 bits if the guess is right.
 
+## Example with real data
+
+**Real data: what follows the two letters 'th' in the first 10 MB of enwik8 (an order-2 model).** A context mixer combines many such tables (orders 1–8, words, matches) into one probability per bit.
+
+```text
+after 'th' (134,544 times):
+  next = 'e'   p = 0.668  cost  0.58 bits
+  next = ' '   p = 0.098  cost  3.35 bits
+  next = 'a'   p = 0.076  cost  3.72 bits
+  next = 'o'   p = 0.038  cost  4.70 bits
+  next = 'i'   p = 0.038  cost  4.73 bits
+```
+
 ## Entropy before and after
 
 *Not applicable or not yet measured: this method writes its own archive rather than a reshaped stream for another compressor, or the entropy run has not reached it yet.*
@@ -50,7 +63,13 @@ Every archive below decoded byte-exact. *Our archive* is this project's own form
 |---|---|---:|---:|---:|---:|---:|
 | Wikipedia text, 24 MiB | real | 25,165,824 | 4,997,716 (`cm3-lstm32`) | — | 5,604,383 (PPMd) | **−10.8%** |
 
-<details><summary>All profiles, timings and entropy measurements</summary>
+### Charts
+
+*Left chart: every measured profile on every input, as a percentage of the raw size (lower is better; standard tools below the line). Other charts: entropy before and after the transform and the change in size with gzip, Zstandard and xz.*
+
+![Delivered size by profile and input, expressed as a percentage of the original. Exact bytes follow in the tables.](figures/archives.svg)
+
+<details><summary>All profiles, timings and entropy tables</summary>
 
 <!-- BEGIN generated project measurements -->
 

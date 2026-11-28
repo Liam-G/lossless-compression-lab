@@ -130,7 +130,7 @@
     "why": "Counting argument in its purest form."
   },
   "repdigit-census": {
-    "formula": "$$F_6(d) = \\min\\big\\{\\,\\textstyle\\sum L(\\text{params}) : d = G(b_1,c_1,r_1)/G(b_2,c_2,r_2)\\big\\},\\qquad \\#\\{d < 2^N : F_6(d) < N\\} \\ll 2^N$$",
+    "formula": "$$F_6(d) = \\min\\big\\{\\,\\textstyle\\sum L(\\text{params}) : d = G(b_1,c_1,r_1)/G(b_2,c_2,r_2)\\big\\},\\qquad \\big\\lvert\\{d < 2^N : F_6(d) < N\\}\\big\\rvert \\ll 2^N$$",
     "toy": "d = 7,174,453 (23 bits) = G(3,1,15)/G(2,1,1): the six parameters cost 16 bits with gamma codes, a 7-bit saving. It is one of only 171 such numbers below 2²⁴.",
     "why": "Six parameters with a total budget of K bits describe at most 2ᴷ numbers; the census counts them exactly."
   },

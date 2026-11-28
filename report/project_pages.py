@@ -280,6 +280,9 @@ def build(folder, groups, receipts, std):
         parts += ["## The formula", "", ex["formula"], ""]
     if ex.get("toy"):
         parts += ["## Worked example", "", ex["toy"], ""]
+    exfile = ROOT / "report/data/examples" / f"{key}.md"
+    if exfile.exists():
+        parts += ["## Example with real data", "", exfile.read_text().strip(), ""]
     parts += [
              "## Entropy before and after", "", entropy_table(folder, groups), "",
              "## Results on 20 MiB inputs", "",
@@ -289,7 +292,14 @@ def build(folder, groups, receipts, std):
              "xz, Zstandard, Brotli and PPMd (plus domain codecs for images, scans and video) on the raw bytes. "
              "*Difference* compares the better of our two columns with it; negative = ours is smaller.", "", results_table(rows), ""]
     if block:
-        parts += ["<details><summary>All profiles, timings and entropy measurements</summary>", "", block, "",
+        figs = re.findall(r"^!\[[^\]]*\]\(figures/[^)]+\.svg\)$", block, flags=re.M)
+        if figs:
+            parts += ["### Charts", "", "*Left chart: every measured profile on every input, as a percentage of the raw "
+                      "size (lower is better; standard tools below the line). Other charts: entropy before and after "
+                      "the transform and the change in size with gzip, Zstandard and xz.*", ""]
+            for f in figs:
+                parts += [f, ""]
+        parts += ["<details><summary>All profiles, timings and entropy tables</summary>", "", block, "",
                   "</details>", ""]
     if ex.get("why"):
         parts += ["## Why it won or lost (theory)", "", ex["why"], ""]

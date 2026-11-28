@@ -95,7 +95,7 @@
   "input_bytes": 33553445,
   "ours_codec": "statico",
   "ours_bytes": 1686759,
-  "ours_status": "carried over",
+  "ours_status": "identical",
   "best_standard": "xz -9e",
   "best_standard_bytes": 1449272,
   "standard": {
@@ -275,7 +275,7 @@
   "input_bytes": 24283584,
   "ours_codec": "glyph-position",
   "ours_bytes": 160297,
-  "ours_status": "carried over",
+  "ours_status": "identical",
   "best_standard": "DjVu",
   "best_standard_bytes": 175164,
   "standard": {
@@ -301,7 +301,7 @@
   "input_bytes": 31809024,
   "ours_codec": "glyph-position",
   "ours_bytes": 195223,
-  "ours_status": "carried over",
+  "ours_status": "identical",
   "best_standard": "DjVu",
   "best_standard_bytes": 189610,
   "standard": {
@@ -324,7 +324,7 @@
   "input_bytes": 30924288,
   "ours_codec": "glyph-position",
   "ours_bytes": 394104,
-  "ours_status": "carried over",
+  "ours_status": "identical",
   "best_standard": "DjVu",
   "best_standard_bytes": 828622,
   "standard": {
@@ -680,7 +680,7 @@
   "input_bytes": 22630320,
   "ours_codec": "regenerate-native",
   "ours_bytes": 48,
-  "ours_status": "carried over",
+  "ours_status": "identical",
   "best_standard": "xz -9e",
   "best_standard_bytes": 2679352,
   "standard": {
@@ -920,7 +920,7 @@
   "input_bytes": 25165824,
   "ours_codec": "integer-modular-adjusted",
   "ours_bytes": 25165838,
-  "ours_status": "carried over",
+  "ours_status": "failed",
   "best_standard": "brotli -11",
   "best_standard_bytes": 25165869,
   "standard": {
