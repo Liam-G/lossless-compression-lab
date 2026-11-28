@@ -410,9 +410,191 @@ def cm_history_table():
     fill(ROOT / "report/6-text.md", "CM-HISTORY-10MB", "\n".join(lines))
 
 
+KIND_LABEL = {"text": "text", "xz-output": "xz output", "random": "random", "record-archive-q": "archive Q",
+              "planted": "planted", "planted-2k": "planted"}
+
+
+def price_points():
+    """(family, input label, bits to name the choice, bits the best choice saves) for every search experiment."""
+    pts = []
+    # division chain, per step: bits removed by dividing vs bits to describe delta and D (honest adaptive code)
+    for f in sorted((ROOT / "research/division-chain/results").glob("sweep-*.json")):
+        d = json.loads(f.read_text())
+        runs = [r for r in d["runs"] if r["bound"] == 251 and r["radius"] == 10000 and r["rule"] == "efficiency"]
+        if runs:
+            r = runs[0]
+            pts.append(("division chain, per step", KIND_LABEL.get(d["input"], d["input"]),
+                        r["needed_per_step"], r["removed_per_step"]))
+    # rule tournament, per 8x8 block: best of 65,536 rules x 128 steps
+    for f in sorted((ROOT / "research/matrix-cellular/results").glob("tournament-*.json")):
+        d = json.loads(f.read_text())
+        s = d["summary"]
+        pts.append(("automaton rule tournament, per block", KIND_LABEL.get(d["input"], d["input"]),
+                    s["choice_bits_per_block"], s["mean_raw_gain_bits"]))
+    # coincidence hunt on 300 characters of Wikipedia: longest exact run from the start vs naming cost
+    log = ROOT / "research/coincidence-hunt/results/anarchism.log"
+    if log.exists():
+        fam = None
+        for line in log.read_text().splitlines():
+            m = re.match(r"=== ([\w+ ]+):", line)
+            if m:
+                fam = m.group(1)
+            m = re.search(r"naming one costs ([0-9.]+) bits", line)
+            if m:
+                cost = float(m.group(1))
+            m = re.search(r"longest exact run from the start: (\d+) bits", line)
+            if m and fam:
+                pts.append(("coincidence hunt on 300 characters (one point per generator family)", fam, cost, float(m.group(1))))
+    return pts
+
+
+
+
+def sweep_runs():
+    out = {}
+    for f in sorted((ROOT / "research/division-chain/results").glob("sweep-*.json")):
+        d = json.loads(f.read_text())
+        out[KIND_LABEL.get(d["input"], d["input"])] = d
+    return out
+
+
+def sweep_table():
+    """Division chain sweep: best and worst setting per input, and per step rule."""
+    runs = sweep_runs()
+    if not runs:
+        return
+    lines = ["| Input (2 KiB) | Settings tried | Best setting (rule, primes ≤ B, radius R) | Chain ÷ input, best | Chain ÷ input, worst | Bits removed / needed per step (best) |",
+             "|---|---:|---|---:|---:|---:|"]
+    for label, d in runs.items():
+        rs = d["runs"]
+        b = min(rs, key=lambda r: r["ratio"])
+        w = max(rs, key=lambda r: r["ratio"])
+        lines.append(f"| {label} | {len(rs)} | {b['rule']}, B = {b['bound']}, R = {b['radius']:,} | **{b['ratio']:.3f}** | "
+                     f"{w['ratio']:.3f} | {b['removed_per_step']:.1f} / {b['needed_per_step']:.1f} |")
+    rules = ["distinct", "product", "efficiency"]
+    lines += ["", "Best chain ÷ input for each way of choosing the step (any B, any R):", "",
+              "| Input | " + " | ".join(rules) + " |", "|---|" + "---:|" * len(rules)]
+    for label, d in runs.items():
+        cells = []
+        for rule in rules:
+            rs = [r for r in d["runs"] if r["rule"] == rule]
+            cells.append(f"{min(r['ratio'] for r in rs):.3f}" if rs else "—")
+        lines.append(f"| {label} | " + " | ".join(cells) + " |")
+    lines += ["", "*Chain size = honest adaptive code length of every δ and every exponent, plus the final number "
+              "and the length. Below 1.000 means smaller than the input. Every chain was decoded and compared with "
+              "the input. Random, text, xz output and archive Q: radius up to 10,000 (random also 100,000).*",
+              "", "<picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"../../report/figures/chain-sweep-dark.svg\">"
+              "<img alt=\"Chain size divided by input size against the search radius R, one line per input. Random, "
+              "text, xz output and archive Q stay between 1.2 and 1.5 for every radius; the planted number stays near 0.17.\" "
+              "src=\"../../report/figures/chain-sweep-light.svg\"></picture>"]
+    body = "\n".join(lines)
+    fill(ROOT / "research/division-chain/README.md", "SWEEP", body)
+    fill(ROOT / "report/1-record-archive.md", "CH1-SWEEP", body.replace("../../report/figures/", "figures/"))
+
+
+def tournament_runs():
+    out = {}
+    for f in sorted((ROOT / "research/matrix-cellular/results").glob("tournament-*.json")):
+        d = json.loads(f.read_text())
+        out[KIND_LABEL.get(d["input"], d["input"])] = d
+    return out
+
+
+def tournament_table():
+    runs = tournament_runs()
+    if not runs:
+        return
+    lines = ["| Input | Blocks | Ones per block: before → best rule (median rule; pipeline B rule) | Saving of the best of 8.4 M tries (bits/block) | Price of naming it | Net bits, all blocks | Blocks that win | One rule for the file, held-out half |",
+             "|---|---:|---|---:|---:|---:|---:|---:|"]
+    for label, d in runs.items():
+        s, h, bl = d["summary"], d["held_out"], d["blocks"]
+        mean = lambda k: sum(b[k] for b in bl) / len(bl)
+        lines.append(f"| {label} | {s['blocks']} | {mean('ones_before'):.1f} → **{mean('ones_after'):.1f}** "
+                     f"({mean('median_rule_ones'):.1f}; {mean('pipeline_b_rule_ones'):.1f}) | {s['mean_raw_gain_bits']:.1f} | "
+                     f"{s['choice_bits_per_block']:.0f} | **{s['net_saving_bits']:+.0f}** | {s['blocks_that_win']} | "
+                     f"{h['test_net_saving_bits']:+.0f} |")
+    planted = runs.get("planted")
+    if planted:
+        hit = sum(1 for b in planted["blocks"] if b["truth_rule_ones"] <= b["truth"]["seed_ones"])
+        lines += ["", f"Planted blocks: the true rule takes {hit} of {len(planted['blocks'])} blocks back to a state "
+                  "at least as sparse as the 6-one seed (it can only be sparser if the orbit passes a sparser state)."]
+    lines += ["", "*Price of naming = 1 flag + 16 bits for the rule + 7 bits for the step count. Net = bits before − "
+              "bits after over all blocks; a block that does not gain keeps its bits and pays the 1-bit flag. "
+              "Held-out: the single rule that scores best on the even blocks, charged on the odd blocks "
+              "(16 bits once).*",
+              "", "<picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"../../report/figures/tournament-dark.svg\">"
+              "<img alt=\"Strip chart: bits saved per block by the best of 65,536 rules, for each input, with a line at "
+              "the 24 bits it costs to name the rule and step. Planted blocks sit above the line; text, xz output, "
+              "archive Q and random sit below it.\" src=\"../../report/figures/tournament-light.svg\"></picture>"]
+    body = "\n".join(lines)
+    fill(ROOT / "research/matrix-cellular/README.md", "TOURNAMENT", body)
+    fill(ROOT / "report/1-record-archive.md", "CH1-TOURNAMENT", body.replace("../../report/figures/", "figures/"))
+
+
+
+def pages_table():
+    """Pipeline B on scanned pages: totals over the measured pages, relative to the page as is."""
+    f = ROOT / "research/matrix-cellular/results/pages-manual-graphs.json"
+    if not f.exists():
+        return
+    d = json.loads(f.read_text())
+    tot = collections.OrderedDict()
+    for page in d["pages"]:
+        for r in page["results"]:
+            a = tot.setdefault(r["stream"], {"ones": 0, "order0_bits": 0, "xz": 0, "jbig": 0})
+            for k in a:
+                a[k] += r[k]
+    base = tot["page as is"]
+    rel = lambda x, y: "—" if x == y else f"{100 * (x - y) / y:+.1f}%"
+    lines = [f"| {len(d['pages'])} pages of a scanned manual (1728 × 2237 px each) | Black pixels | Order-0 cost (bytes) | xz -9e (bytes) | JBIG (bytes) |",
+             "|---|---:|---:|---:|---:|"]
+    for name, a in tot.items():
+        lines.append(f"| {name} | {a['ones']:,} ({rel(a['ones'], base['ones'])}) | "
+                     f"{a['order0_bits'] / 8:,.0f} ({rel(a['order0_bits'], base['order0_bits'])}) | "
+                     f"{a['xz']:,} ({rel(a['xz'], base['xz'])}) | **{a['jbig']:,}** ({rel(a['jbig'], base['jbig'])}) |")
+    lines += ["", "*Order-0 cost = $\\log_2(n+1) + \\log_2\\binom{n}{m}$ for the $n$ pixels with $m$ black, plus "
+              "the side information (U and V; which blocks moved and their step counts). xz and JBIG sizes "
+              "include the side information too. Every transform was inverted and compared with the page. "
+              "Code: [`pages.py`](../research/matrix-cellular/pages.py).*",
+              "", "<picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"figures/page-transforms-dark.svg\">"
+              "<img alt=\"Four crops of the same scanned page: as is, the rank-4 GF(2) residual (almost unchanged), "
+              "the reverse automaton (fewer black pixels but letters broken into scattered dots) and scanline XOR "
+              "(letter outlines only).\" src=\"figures/page-transforms-light.svg\"></picture>"]
+    body = "\n".join(lines)
+    fill(ROOT / "report/1-record-archive.md", "CH1-PAGES", body)
+    fill(ROOT / "research/matrix-cellular/README.md", "PAGES",
+         body.replace("](../research/matrix-cellular/", "](").replace("figures/page-transforms", "../../report/figures/page-transforms"))
+
+
+
+def price_table():
+    """Chapter 0: the price-of-choice points as a table next to the chart."""
+    pts = price_points()
+    if not pts:
+        return
+    lines = ["| Search | Input | Bits to name the choice | Bits the best choice saves | Net per choice |",
+             "|---|---|---:|---:|---:|"]
+    for fam, label, cost, gain in pts:
+        lines.append(f"| {fam} | {label} | {cost:.1f} | {gain:.1f} | **{gain - cost:+.1f}** |")
+    body = ("<picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"figures/price-of-choice-dark.svg\">"
+            "<img alt=\"Scatter plot, log scales: bits needed to name the choice against bits the best choice saves, "
+            "for the division chain, the automaton rule tournament and the coincidence hunt. Planted inputs lie above "
+            "the diagonal; every real input lies on or below it.\" src=\"figures/price-of-choice-light.svg\"></picture>"
+            "\n\n" + "\n".join(lines) + "\n\n*Division chain: per step, radius 10,000, primes up to 251, cheapest "
+            "step rule, honest adaptive code ([sweep](../research/division-chain/README.md#sweep)). Rule "
+            "tournament: per 8×8 block, best of 65,536 rules × 128 steps; saving before naming the rule "
+            "([tournament](../research/matrix-cellular/README.md#all-65536-rules)). Coincidence hunt: bits "
+            "reproduced exactly from the start of 300 characters of Wikipedia ([chapter 2](2-formulas.md)).*")
+    fill(ROOT / "report/0-mission-and-theory.md", "PRICE-OF-CHOICE", body)
+
+
 if __name__ == "__main__":
     main()
     rerun_summary()
     ladder_tables()
     pipeline_tables()
     cm_history_table()
+    price_table()
+    sweep_table()
+    tournament_table()
+    pages_table()

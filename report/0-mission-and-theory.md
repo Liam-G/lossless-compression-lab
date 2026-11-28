@@ -150,6 +150,39 @@ one: $\log_2 G$ bits. On data the rules did not generate, the best of $G$ random
 target on about $\log_2 G$ leading bits by pure luck. The two cancel. [Chapter 2](2-formulas.md) measures this on
 ten billion candidates: every point lands on the line "bits found = bits needed to name".
 
+<!-- BEGIN PRICE-OF-CHOICE -->
+<picture><source media="(prefers-color-scheme: dark)" srcset="figures/price-of-choice-dark.svg"><img alt="Scatter plot, log scales: bits needed to name the choice against bits the best choice saves, for the division chain, the automaton rule tournament and the coincidence hunt. Planted inputs lie above the diagonal; every real input lies on or below it." src="figures/price-of-choice-light.svg"></picture>
+
+| Search | Input | Bits to name the choice | Bits the best choice saves | Net per choice |
+|---|---|---:|---:|---:|
+| division chain, per step | planted | 17.2 | 104.2 | **+87.1** |
+| division chain, per step | random | 36.1 | 29.4 | **-6.7** |
+| division chain, per step | archive Q | 35.4 | 28.8 | **-6.7** |
+| division chain, per step | text | 38.3 | 31.5 | **-6.8** |
+| division chain, per step | xz output | 37.3 | 30.6 | **-6.7** |
+| automaton rule tournament, per block | planted | 24.0 | 30.4 | **+6.4** |
+| automaton rule tournament, per block | random | 24.0 | 18.4 | **-5.6** |
+| automaton rule tournament, per block | archive Q | 24.0 | 18.9 | **-5.1** |
+| automaton rule tournament, per block | text | 24.0 | 19.8 | **-4.2** |
+| automaton rule tournament, per block | xz output | 24.0 | 19.3 | **-4.7** |
+| coincidence hunt on 300 characters (one point per generator family) | digits+sequences | 34.9 | 33.0 | **-1.9** |
+| coincidence hunt on 300 characters (one point per generator family) | roots+fractions | 29.3 | 24.0 | **-5.3** |
+| coincidence hunt on 300 characters (one point per generator family) | random generators | 36.4 | 32.0 | **-4.4** |
+| coincidence hunt on 300 characters (one point per generator family) | formulas | 27.1 | 25.0 | **-2.1** |
+| coincidence hunt on 300 characters (one point per generator family) | recurrences | 29.3 | 25.0 | **-4.3** |
+| coincidence hunt on 300 characters (one point per generator family) | integer sequences | 26.4 | 18.0 | **-8.4** |
+| coincidence hunt on 300 characters (one point per generator family) | Fourier | 3.0 | 0.0 | **-3.0** |
+| coincidence hunt on 300 characters (one point per generator family) | geometry | 32.2 | 23.0 | **-9.2** |
+
+*Division chain: per step, radius 10,000, primes up to 251, cheapest step rule, honest adaptive code ([sweep](../research/division-chain/README.md#sweep)). Rule tournament: per 8×8 block, best of 65,536 rules × 128 steps; saving before naming the rule ([tournament](../research/matrix-cellular/README.md#all-65536-rules)). Coincidence hunt: bits reproduced exactly from the start of 300 characters of Wikipedia ([chapter 2](2-formulas.md)).*
+<!-- END PRICE-OF-CHOICE -->
+
+**Three searches, one law.** Measured on the same inputs, every real input (text, xz output, the archive's
+number Q, random bytes) lands **2–9 bits below the diagonal** in every search: a division-chain step (radius
+10,000, primes ≤ 251) saves about 30 bits and costs about 37; the best of 8.4 million automaton rules saves about 19 bits per block and costs 24;
+the best of billions of generators matches 18–33 bits and costs 26–36. Only planted data, made by the very rule
+being searched for, lands above.
+
 **Reversible transforms do not change K by more than their own size.** For a computable bijection $T$:
 
 $$

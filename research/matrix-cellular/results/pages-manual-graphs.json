@@ -1,0 +1,179 @@
+{
+ "input": "manual-graphs",
+ "pages": [
+  {
+   "page": 5,
+   "height": 2237,
+   "width": 1728,
+   "results": [
+    {
+     "stream": "page as is",
+     "ones": 145577,
+     "order0_bits": 894727.6,
+     "xz": 31128,
+     "jbig": 20653
+    },
+    {
+     "stream": "rank-1 factors: E",
+     "ones": 145577,
+     "order0_bits": 898692.6,
+     "xz": 31132,
+     "jbig": 21149
+    },
+    {
+     "stream": "rank-2 factors: E",
+     "ones": 145577,
+     "order0_bits": 902657.6,
+     "xz": 31132,
+     "jbig": 21645
+    },
+    {
+     "stream": "rank-4 factors: E",
+     "ones": 143228,
+     "order0_bits": 899576.5,
+     "xz": 31984,
+     "jbig": 24620
+    },
+    {
+     "stream": "rank-8 factors: E",
+     "ones": 141704,
+     "order0_bits": 908261.8,
+     "xz": 32496,
+     "jbig": 28083
+    },
+    {
+     "stream": "reverse automaton: sparsest blocks",
+     "ones": 103725,
+     "order0_bits": 764406.1,
+     "xz": 56544,
+     "jbig": 104089,
+     "blocks_moved": 5925,
+     "blocks": 60264
+    },
+    {
+     "stream": "scanline XOR (row above)",
+     "ones": 82642,
+     "order0_bits": 576424.8,
+     "xz": 35304,
+     "jbig": 25162
+    }
+   ]
+  },
+  {
+   "page": 6,
+   "height": 2237,
+   "width": 1728,
+   "results": [
+    {
+     "stream": "page as is",
+     "ones": 40169,
+     "order0_bits": 322313.5,
+     "xz": 10192,
+     "jbig": 7002
+    },
+    {
+     "stream": "rank-1 factors: E",
+     "ones": 40169,
+     "order0_bits": 326278.5,
+     "xz": 10192,
+     "jbig": 7498
+    },
+    {
+     "stream": "rank-2 factors: E",
+     "ones": 40169,
+     "order0_bits": 330243.5,
+     "xz": 10192,
+     "jbig": 7994
+    },
+    {
+     "stream": "rank-4 factors: E",
+     "ones": 33810,
+     "order0_bits": 295598.1,
+     "xz": 10636,
+     "jbig": 9829
+    },
+    {
+     "stream": "rank-8 factors: E",
+     "ones": 32794,
+     "order0_bits": 304502.1,
+     "xz": 10624,
+     "jbig": 11929
+    },
+    {
+     "stream": "reverse automaton: sparsest blocks",
+     "ones": 30363,
+     "order0_bits": 276553.0,
+     "xz": 16412,
+     "jbig": 71512,
+     "blocks_moved": 1385,
+     "blocks": 60264
+    },
+    {
+     "stream": "scanline XOR (row above)",
+     "ones": 33542,
+     "order0_bits": 277907.6,
+     "xz": 11556,
+     "jbig": 8521
+    }
+   ]
+  },
+  {
+   "page": 7,
+   "height": 2237,
+   "width": 1728,
+   "results": [
+    {
+     "stream": "page as is",
+     "ones": 174617,
+     "order0_bits": 1026412.4,
+     "xz": 36956,
+     "jbig": 24542
+    },
+    {
+     "stream": "rank-1 factors: E",
+     "ones": 174617,
+     "order0_bits": 1030377.4,
+     "xz": 36956,
+     "jbig": 25038
+    },
+    {
+     "stream": "rank-2 factors: E",
+     "ones": 172502,
+     "order0_bits": 1025013.4,
+     "xz": 37796,
+     "jbig": 27764
+    },
+    {
+     "stream": "rank-4 factors: E",
+     "ones": 170595,
+     "order0_bits": 1024498.2,
+     "xz": 38728,
+     "jbig": 30995
+    },
+    {
+     "stream": "rank-8 factors: E",
+     "ones": 169839,
+     "order0_bits": 1037001.4,
+     "xz": 38416,
+     "jbig": 32195
+    },
+    {
+     "stream": "reverse automaton: sparsest blocks",
+     "ones": 124197,
+     "order0_bits": 879290.8,
+     "xz": 66436,
+     "jbig": 112041,
+     "blocks_moved": 6978,
+     "blocks": 60264
+    },
+    {
+     "stream": "scanline XOR (row above)",
+     "ones": 99792,
+     "order0_bits": 668569.9,
+     "xz": 41952,
+     "jbig": 29781
+    }
+   ]
+  }
+ ]
+}
