@@ -1,0 +1,203 @@
+# 0 · The mission, and the theory needed to judge it
+
+## The mission
+
+The [Hutter Prize](http://prize.hutter1.net/) pays for compressing **enwik9**, the first 10⁹ bytes of an English
+Wikipedia dump. The score is the size of the archive **plus** the decompressor. When this project started the
+record was **100,424,672 bytes** (fx2-cmix-transformer: a 96,996,198-byte archive and a 3,428,474-byte program).
+
+The project's first idea was not to build a better text compressor. It was to take **the record archive itself**,
+a binary file that is already almost random, and **re-encode it shorter**: read it as one huge number and find a
+formula, a factorisation, an automaton or any other short program that regenerates it, either for the whole file
+or for the best stretch of it. The starting point was this formula:
+
+$$
+G(b,c,r) \;=\; c\sum_{k=0}^{r-1} b^{k} \;=\; c\,\frac{b^{r}-1}{b-1}
+\qquad\text{(the digit } c \text{ repeated } r \text{ times in base } b\text{)}
+$$
+
+$$
+d \;=\; \frac{G(b_1,c_1,r_1)}{G(b_2,c_2,r_2)} \;=\; \frac{c_1}{c_2}\cdot\frac{b_1^{r_1}-1}{b_1-1}\cdot\frac{b_2-1}{b_2^{r_2}-1}
+$$
+
+Six small numbers $(b_1,c_1,r_1,b_2,c_2,r_2)$ would stand for a number $d$ of hundreds of bits.
+
+This page explains the three ideas needed to judge that plan and everything that followed: **Shannon entropy**
+(how many bits data needs *on average* under a model), **Kolmogorov complexity** (the length of the *shortest
+program* for one particular file) and **minimum description length** (how to price a model together with what it
+gets wrong). The last section explains the project's other recurring idea: **preprocessing**, not compressing
+data directly but making it *more compressible* for a compressor that follows.
+
+```mermaid
+flowchart LR
+    A["record archive<br/>≈ 8 bits/byte"] -->|"re-encode? (chapters 1–3)"| B["formulas, factors,<br/>automata, catalogues"]
+    C["any file"] -->|"preprocess (chapter 4)"| D["reversible transform T"] --> E["ordinary compressor"]
+    F["Wikipedia text"] -->|"model it (chapter 6)"| G["context mixing CM3"]
+```
+
+---
+
+## 1. Shannon entropy: the average cost under a model
+
+A source that emits symbol $x$ with probability $p(x)$ has **entropy**
+
+$$
+H(X) \;=\; -\sum_{x} p(x)\,\log_2 p(x) \quad\text{bits per symbol.}
+$$
+
+**Source coding theorem.** No lossless code can use fewer than $H(X)$ bits per symbol on average, and arithmetic
+coding gets arbitrarily close: a symbol predicted with probability $p$ costs $-\log_2 p$ bits. So *a compressor is
+a probability model followed by an arithmetic coder*, and two compressors differ only in their model.
+
+**Worked example.** In `abracadabra` (11 characters) the letters occur 5, 2, 2, 1 and 1 times. With
+$p(a)=5/11$, $p(b)=p(r)=2/11$, $p(c)=p(d)=1/11$:
+
+$$
+H_0 = -\tfrac{5}{11}\log_2\tfrac{5}{11} - 2\cdot\tfrac{2}{11}\log_2\tfrac{2}{11} - 2\cdot\tfrac{1}{11}\log_2\tfrac{1}{11} \approx 2.04 \text{ bits/char},
+$$
+
+so about 22.4 bits instead of 88 for plain 8-bit bytes (not counting the table of counts).
+
+**Empirical entropy of order k.** For real files we estimate the entropy of the next byte given the previous $k$:
+
+$$
+H_k(x) \;=\; -\sum_{w,\,s} \frac{n(ws)}{n}\,\log_2 \frac{n(ws)}{n(w)}
+\qquad (w = \text{the } k \text{ previous bytes},\ s = \text{next byte})
+$$
+
+On the first 10 MB of enwik8: <!-- BEGIN H-E10M --> (measured values appear here when the entropy run finishes)
+<!-- END H-E10M -->
+
+**Cross-entropy is what you pay.** A compressor with model $q$ spends $-\sum_i \log_2 q(x_i \mid x_{<i})$ bits on a
+file. Better prediction means fewer bits; *compression is prediction*. That is why every record holder is a
+prediction engine (PPM, context mixing, neural networks), and why our best result is one too ([chapter 6](6-text.md)).
+
+**Estimates can lie: plug-in entropy ignores the model's own cost.** $H_k$ above assumes the decoder already knows
+the counts $n(ws)$. With many contexts and few samples that is badly optimistic. On 1 MiB of random bytes the
+plug-in $H_2$ is **3.98** bits/byte, which looks compressible, but an *adaptive* coder that must learn the counts as
+it goes (Krichevsky–Trofimov estimator) pays **8.04** bits/byte. The adaptive cost has a closed form per context:
+
+$$
+L_{KT} = \sum_{w}\Big[\log_2\Gamma(N_w + 128) - \log_2\Gamma(128)\Big] - \sum_{w,s}\Big[\log_2\Gamma(n_{ws}+\tfrac12) - \log_2\Gamma(\tfrac12)\Big],
+$$
+
+with $N_w$ the number of bytes seen after context $w$. All entropy tables in this report give both numbers.
+
+---
+
+## 2. Kolmogorov complexity: the shortest program
+
+The **Kolmogorov complexity** $K(x)$ of a file $x$ is the length of the shortest program that prints $x$ and stops.
+It depends on the programming language only up to a constant (*invariance theorem*), and it cannot be computed,
+only bounded from above. Every compressor $C$ gives a bound:
+
+$$
+K(x) \;\le\; |C(x)| + |\text{decompressor}| + O(1).
+$$
+
+The Hutter Prize score is exactly this right-hand side for $x$ = enwik9.
+
+**Most data cannot be compressed (counting).** There are $2^n$ files of $n$ bits but only
+$2^0 + 2^1 + \dots + 2^{n-c-1} < 2^{n-c}$ programs shorter than $n-c$ bits. So
+
+$$
+\Pr\big[K(x) < n - c\big] \;<\; 2^{-c}:
+$$
+
+at most one file in 256 can be shortened by 8 bits, one in 65,536 by 16 bits.
+
+**Searching costs bits.** If an encoder tries $G$ candidate rules and keeps the best, the decoder must be told which
+one: $\log_2 G$ bits. On data the rules did not generate, the best of $G$ random-looking candidates agrees with the
+target on about $\log_2 G$ leading bits by pure luck. The two cancel. [Chapter 2](2-formulas.md) measures this on
+ten billion candidates: every point lands on the line "bits found = bits needed to name".
+
+**Reversible transforms do not change K by more than their own size.** For a computable bijection $T$:
+
+$$
+K(x) \;\le\; K\big(T(x)\big) + K(T^{-1}) + O(1)
+\qquad\text{and}\qquad
+K\big(T(x)\big) \;\le\; K(x) + K(T) + O(1).
+$$
+
+No reordering, change of base, transposition or automaton step can make data *intrinsically* simpler. It can only
+make existing structure **visible to a particular compressor**, one with a short memory or a simple model.
+
+**What this means for the mission.** The record archive is the output of one of the best text models ever built.
+If a short program could regenerate it, that program plus the decompressor would be a shorter description of
+enwik9, i.e. a better compressor of Wikipedia. So the archive can only be shortened where the record compressor
+did *not* use its model: the executable, the stored network weights and the container. That is exactly where the
+0.075% we found came from ([chapter 1](1-record-archive.md)).
+
+---
+
+## 3. Minimum description length: price the model with the data
+
+The **two-part code** of MDL charges a model and the data given the model:
+
+$$
+L(x) \;=\; L(M) + L(x \mid M).
+$$
+
+The project's own form of it, used throughout: the file is rebuilt as $x = T^{-1}\big(G(\theta) \oplus R\big)$, a
+generator $G$ with parameters $\theta$, a residual $R$ of corrections, and a reversible transform $T$, at a cost
+
+$$
+L(x) \;=\; L(T) + L(G) + L(\theta) + L(R).
+$$
+
+**Pricing corrections.** If the generator gets $m$ of $n$ bits wrong, the decoder needs $m$ and *which* bits:
+
+$$
+L(R) = \log_2(n+1) + \log_2\binom{n}{m} \;\approx\; n\,h\!\left(\tfrac{m}{n}\right),
+\qquad h(p) = -p\log_2 p - (1-p)\log_2(1-p).
+$$
+
+Worked example from the coincidence hunt: the best formula found for 300 characters of Wikipedia
+($n = 2400$ bits) gets $m = 709$ bits wrong. Naming it costs 27 bits plus 3 for its family; the corrections cost
+$\log_2 2401 + \log_2\binom{2400}{709} \approx 2{,}107$ bits; the total is 2,134 bits, worse than gzip's 1,760.
+A rule that is right 70% of the time is still a poor model when the corrections are this many.
+
+---
+
+## 4. Preprocessing: making data more compressible
+
+Much of this project does not compress anything directly. It applies a reversible transform $T$ and hands $T(x)$
+to an ordinary compressor $C$. The transform wins when
+
+$$
+L(T) + |C(T(x))| \;<\; |C(x)|.
+$$
+
+Because of the inequality in section 2, this can only happen when $C$ is **missing** some structure that $T$ moves
+within its reach:
+
+| Transform | What it does | Why it can help a compressor |
+|---|---|---|
+| Delta / prediction | $y_i = x_i - \hat x_i$ | Smooth numbers become small residuals: lower $H_0$. |
+| Field split / transpose | put each column of a table in its own stream | Repeats move close together, inside the compressor's window. |
+| Scanline XOR | $y_{r} = x_{r} \oplus x_{r-1}$ (row above) | Most pixels equal the one above: long runs of 0. |
+| BWT | sort rotations, keep the last column | Bytes with the same following context become neighbours; an order-0 coder on the BWT reaches about the order-$k$ entropy $H_k$ of the input (Manzini, 2001). |
+| Word codes, capital flags | replace words by short codes, mark capitals | A short-memory compressor sees longer units. |
+
+The same argument predicts the main experimental pattern: **the stronger the compressor, the smaller the gain**.
+A strong model (PPMd, context mixing) already captures what the transform exposes, so the transform only adds its
+own overhead. [Chapter 4](4-preprocessing.md) measures every transform from gzip up to our context mixer CM3.
+
+**Lower entropy does not guarantee a smaller file.** BWT lowers the order-1 entropy of Wikipedia from 3.88 to 2.80
+bits/byte, yet xz output grows by 9%: xz exploits long repeats, which BWT scatters.
+
+---
+
+## How to read the rest
+
+| You see | It means |
+|---|---|
+| A blue bar left of "same" | Our method beat the best standard tool on that input. |
+| *planted* | The input was generated with the structure the method looks for: a **detector test**, not evidence about real files. |
+| *re-verified* / *carried over* / *published* | Rerun for this report / verified earlier, log kept / third-party number. |
+| *cost* | An exact adaptive coding cost; real archives of the same model are within about 0.02%. |
+| $H_k$ and $L_{KT}$ | Plug-in and adaptive entropy, in bits per **original** byte. |
+
+Measurement rules: [methods](methods.md) · terms: [glossary](glossary.md).
+
+[Contents](README.md) · [1 · The record archive →](1-record-archive.md)
