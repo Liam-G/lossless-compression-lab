@@ -248,7 +248,7 @@ within its reach:
 | Delta / prediction | $y_i = x_i - \hat x_i$ | Smooth numbers become small residuals: lower $H_0$. |
 | Field split / transpose | put each column of a table in its own stream | Repeats move close together, inside the compressor's window. |
 | Scanline XOR | $y_{r} = x_{r} \oplus x_{r-1}$ (row above) | Most pixels equal the one above: long runs of 0. |
-| BWT | sort rotations, keep the last column | Bytes with the same following context become neighbours; an order-0 coder on the BWT reaches about the order-$k$ entropy $H_k$ of the input (Manzini, 2001). |
+| BWT | sort rotations, keep the last column | Bytes with the same following context become neighbours; an order-0 coder on the BWT reaches about the order $k$ entropy $H_k$ of the input (Manzini, 2001). |
 | Word codes, capital flags | replace words by short codes, mark capitals | A short-memory compressor sees longer units. |
 
 The same argument predicts the main experimental pattern: **the stronger the compressor, the smaller the gain**.

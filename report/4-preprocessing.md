@@ -136,9 +136,9 @@ black pixels: 116 -> 51
 
 ![All matched preprocessing trials, with normalized zero-order entropy reduction on the horizontal axis and compressed size reduction on the vertical axis for gzip, Zstandard and xz.](../research/large-scale/results/entropy-agreement.svg)
 
-*Each point is one input and one transform. Right of zero: the transform lowered the order-0 entropy per original
+Each point is one input and one transform. Right of zero: the transform lowered the order-0 entropy per original
 byte. Above zero: the compressed file got smaller. Points in the upper-left and lower-right are where the entropy
-estimate and the real size disagree: a lower $H_0$ does not guarantee a smaller file.*
+estimate and the real size disagree: a lower $H_0$ does not guarantee a smaller file.
 
 ![Byte entropy before and after preprocessing, alongside measured Zstandard savings, for weather fields, a manual raster, Wikipedia BWT and numerical lattice prediction.](../research/large-scale/results/preprocessing.png)
 
