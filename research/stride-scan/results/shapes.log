@@ -1,0 +1,303 @@
+   formula search: best {'formula': 'x*x+y*y', 'width': 8192, 'exceptions': 146662, 'bytes': 466910}
+== alice29.txt  152089 B  xz=48528  BM linear complexity(8192 bits)=4095
+   views: ['u8', 'bit'] (H0 even 4.56 odd 4.58)
+   u8     grid(152089,)/raster               pred=none  rule=['W>>0', 'WW>>0']  2.8264 bits/byte  (6s)
+   u8     rows L(r)=1+1r                     pred=none  rule=['T1>>0', 'T2>>0']  2.8264 bits/byte  (14s)
+   u8     rows L(r)=1+2r                     pred=none  rule=['T1>>0', 'T2>>0']  2.8264 bits/byte  (13s)
+   u8     1d i->93997i mod m                 pred=none  rule=['W>>0', 'E>>0']  3.5968 bits/byte  (3s)
+   u8     1d i->7919i mod m                  pred=none  rule=['E>>0', 'W>>0']  3.5972 bits/byte  (3s)
+   -> FULL u8 grid(152089,)/raster none ['W>>0', 'WW>>0']: 53676 B (xz 48528, +10.6%)
+   -> FULL u8 rows L(r)=1+1r none ['T1>>0', 'T2>>0']: 53676 B (xz 48528, +10.6%)
+   bit    grid(1216712,)/raster              pred=none  rule=[]  7.8903 bits/byte  (4s)
+   bit    grid(71571, 17)/raster             pred=none  rule=['NE', 'f:x^y', 'T2', 'N']  6.7234 bits/byte  (9s)
+   bit    grid(2300, 529)/raster             pred=none  rule=['NE', 'f:x^y', 'NW', 'N']  6.6904 bits/byte  (11s)
+   bit    grid(2265, 537)/raster             pred=none  rule=['NE', 'f:x^y', 'NW', 'N']  6.6958 bits/byte  (10s)
+   bit    rows L(r)=1+1r                     pred=none  rule=[]  7.8903 bits/byte  (3s)
+   -> FULL bit grid(2300, 529)/raster none ['NE', 'f:x^y', 'NW', 'N']: 127314 B (xz 48528, +162.4%)  rule determinism 0.6976
+   -> FULL bit grid(2265, 537)/raster none ['NE', 'f:x^y', 'NW', 'N']: 127408 B (xz 48528, +162.5%)  rule determinism 0.6975
+** alice29.txt: best 53676 B vs xz 48528 (+10.6%)   [u8 grid(152089,)/raster none ['W>>0', 'WW>>0']]
+   formula search: best {'formula': 'x&y', 'width': 8, 'exceptions': 810881, 'bytes': 2835458}
+== kennedy.xls  1029744 B  xz=51868  BM linear complexity(8192 bits)=4096
+   views: ['u8', 'bit'] (H0 even 3.58 odd 3.57)
+   u8     grid(1029744,)/raster              pred=none  rule=['WW>>0', 'W>>0']  1.7722 bits/byte  (8s)
+   u8     grid(79211, 13)/raster             pred=none  rule=['N>>0', 'NN>>0', 'act', 'T1>>6']  0.4261 bits/byte  (27s)
+   u8     grid(504, 2040)/raster             pred=none  rule=['N>>0', 'NW>>0', 'W>>0', 'T2>>3']  1.2365 bits/byte  (30s)
+   u8     grid(508, 2027)/raster             pred=none  rule=['N>>0', 'NW>>0', 'W>>0', 'T2>>3']  1.2385 bits/byte  (29s)
+   u8     grid(79211, 13)/colmajor           pred=none  rule=['N>>0', 'NN>>0', 'act']  0.3825 bits/byte  (27s)
+   u8     grid(79211, 13)/snake              pred=none  rule=['N>>0', 'NN>>0', 'act']  0.4443 bits/byte  (28s)
+   u8     grid(79211, 13)/diagonal           pred=none  rule=['N>>0', 'NN>>0', 'act']  0.4291 bits/byte  (26s)
+   u8     grid(79211, 13)/spiral             pred=none  rule=['T1>>0', 'T2>>0']  0.4067 bits/byte  (29s)
+   u8     grid(79211, 13)/morton             pred=none  rule=['N>>0', 'NN>>0', 'act']  0.4212 bits/byte  (29s)
+   u8     grid(79211, 13)/hilbert            pred=none  rule=['NN>>0', 'S>>0', 'N>>0', 'act']  0.9346 bits/byte  (30s)
+   u8     rows L(r)=13+1r                    pred=none  rule=['T2>>0', 'T1>>0', 'act']  1.7552 bits/byte  (25s)
+   u8     rows L(r)=13+1r                    pred=none  rule=['T2>>0', 'T1>>0', 'act']  1.7552 bits/byte  (27s)
+   u8     rows L(r)=1+1r                     pred=none  rule=['T2>>0', 'T1>>0', 'act']  1.7557 bits/byte  (23s)
+   u8     rows L(r)=1+2r                     pred=none  rule=['T2>>0', 'T1>>0', 'act']  1.7608 bits/byte  (19s)
+   u8     1d i->7919i mod m                  pred=none  rule=['T1>>0', 'T2>>0']  3.1428 bits/byte  (4s)
+   -> FULL u8 grid(79211, 13)/colmajor none ['N>>0', 'NN>>0', 'act']: 39925 B (xz 51868, -23.0%)
+   -> FULL u8 grid(79211, 13)/spiral none ['T1>>0', 'T2>>0']: 45398 B (xz 51868, -12.5%)
+   bit    grid(8237952,)/raster              pred=none  rule=['W', 'f:x', 'WW']  4.5421 bits/byte  (10s)
+   bit    grid(39605, 208)/raster            pred=none  rule=['N', 'NN', 'NE', 'NEE']  1.4677 bits/byte  (21s)
+   bit    grid(39796, 207)/raster            pred=none  rule=['NW', 'N', 'T1', 'NWW']  1.4895 bits/byte  (24s)
+   bit    grid(78456, 105)/raster            pred=none  rule=['NE', 'T1', 'N', 'f:x^y']  1.4693 bits/byte  (25s)
+   bit    rows L(r)=1+1r                     pred=none  rule=['T1', 'T2']  4.6781 bits/byte  (13s)
+   -> FULL bit grid(39605, 208)/raster none ['N', 'NN', 'NE', 'NEE']: 150067 B (xz 51868, +189.3%)  rule determinism 0.9697
+   -> FULL bit grid(78456, 105)/raster none ['NE', 'T1', 'N', 'f:x^y']: 144256 B (xz 51868, +178.1%)  rule determinism 0.9770
+** kennedy.xls: best 39925 B vs xz 51868 (-23.0%)   [u8 grid(79211, 13)/colmajor none ['N>>0', 'NN>>0', 'act']]
+   formula search: best {'formula': 'x&y', 'width': 8, 'exceptions': 323700, 'bytes': 1091266}
+== ptt5  513216 B  xz=39860  BM linear complexity(8192 bits)=0  LFSR cost=872496 B
+   views: ['u8', 'bit'] (H0 even 1.21 odd 1.21)
+   u8     grid(513216,)/raster               pred=none  rule=['W>>0']  1.0192 bits/byte  (8s)
+   u8     grid(2376, 216)/raster             pred=none  rule=['N>>0']  0.6312 bits/byte  (25s)
+   u8     grid(2387, 215)/raster             pred=none  rule=['NW>>0', 'act']  0.6276 bits/byte  (23s)
+   u8     grid(2365, 217)/raster             pred=none  rule=['NE>>0']  0.6356 bits/byte  (25s)
+   u8     grid(2376, 216)/colmajor           pred=none  rule=['T1>>0', 'act']  0.4444 bits/byte  (22s)
+   u8     grid(2376, 216)/snake              pred=none  rule=['N>>0', 'T1>>6']  0.6235 bits/byte  (35s)
+   u8     grid(2376, 216)/diagonal           pred=none  rule=['N>>0']  0.6359 bits/byte  (32s)
+   u8     grid(2376, 216)/spiral             pred=none  rule=['T1>>0']  0.3969 bits/byte  (48s)
+   u8     grid(2376, 216)/morton             pred=none  rule=['N>>0']  0.6377 bits/byte  (32s)
+   u8     grid(2376, 216)/hilbert            pred=none  rule=['T1>>0', 'S>>0', 'N>>3']  0.8503 bits/byte  (39s)
+   u8     rows L(r)=216+1r                   pred=none  rule=['T1>>0']  1.0192 bits/byte  (19s)
+   u8     rows L(r)=216+-1r                  pred=none  rule=['T1>>0', 'W>>0']  1.0134 bits/byte  (17s)
+   u8     rows L(r)=1+1r                     pred=none  rule=['T1>>0']  1.0192 bits/byte  (18s)
+   u8     rows L(r)=1+2r                     pred=none  rule=['T1>>0']  1.0192 bits/byte  (18s)
+   u8     1d i->7919i mod m                  pred=W     rule=['E>>3']  1.0419 bits/byte  (4s)
+   -> FULL u8 grid(2376, 216)/spiral none ['T1>>0']: 33171 B (xz 39860, -16.8%)
+   -> FULL u8 grid(2376, 216)/colmajor none ['T1>>0', 'act']: 32189 B (xz 39860, -19.2%)
+   bit    grid(4105728,)/raster              pred=none  rule=['W', 'WW']  0.7645 bits/byte  (2s)
+   bit    grid(2376, 1728)/raster            pred=none  rule=['N', 'T1', 'NE', 'NWW']  0.3318 bits/byte  (4s)
+   bit    grid(2377, 1727)/raster            pred=none  rule=['NW', 'T1', 'N', 'NWW']  0.3464 bits/byte  (6s)
+   bit    grid(2374, 1729)/raster            pred=none  rule=['NE', 'T1', 'NEE', 'NN']  0.3286 bits/byte  (5s)
+   bit    rows L(r)=1+1r                     pred=none  rule=['T1', 'T2']  0.7645 bits/byte  (2s)
+   -> FULL bit grid(2374, 1729)/raster none ['NE', 'T1', 'NEE', 'NN']: 29745 B (xz 39860, -25.4%)  rule determinism 0.9860
+   -> FULL bit grid(2376, 1728)/raster none ['N', 'T1', 'NE', 'NWW']: 29987 B (xz 39860, -24.8%)  rule determinism 0.9857
+** ptt5: best 29745 B vs xz 39860 (-25.4%)   [bit grid(2374, 1729)/raster none ['NE', 'T1', 'NEE', 'NN']]
+   formula search: best {'formula': 'x&y', 'width': 8192, 'exceptions': 24999, 'bytes': 78065}
+== sum  38240 B  xz=9500  BM linear complexity(8192 bits)=4095
+   views: ['u8', 'bit'] (H0 even 5.04 odd 5.48)
+   u8     grid(38240,)/raster                pred=none  rule=['W>>0', 'WW>>3']  3.5833 bits/byte  (3s)
+   u8     rows L(r)=1+1r                     pred=none  rule=['T1>>0', 'T2>>3']  3.5833 bits/byte  (7s)
+   u8     rows L(r)=1+2r                     pred=none  rule=['T1>>0', 'T2>>3']  3.5833 bits/byte  (7s)
+   u8     1d i->23633i mod m                 pred=none  rule=['W>>0']  4.1916 bits/byte  (1s)
+   u8     1d i->7919i mod m                  pred=none  rule=['W>>0']  4.3755 bits/byte  (2s)
+   -> FULL u8 grid(38240,)/raster none ['W>>0', 'WW>>3']: 17117 B (xz 9500, +80.2%)
+   -> FULL u8 rows L(r)=1+1r none ['T1>>0', 'T2>>3']: 17117 B (xz 9500, +80.2%)
+   bit    grid(305920,)/raster               pred=none  rule=['W', 'WW', 'f:x']  6.4382 bits/byte  (1s)
+   bit    grid(3153, 97)/raster              pred=none  rule=['NE', 'T1', 'T2', 'NW']  5.6907 bits/byte  (1s)
+   bit    grid(794, 385)/raster              pred=none  rule=['NE', 'T1', 'T2', 'NW']  5.6803 bits/byte  (1s)
+   bit    grid(796, 384)/raster              pred=none  rule=['N', 'NN', 'WW', 'W']  5.5020 bits/byte  (1s)
+   bit    rows L(r)=1+1r                     pred=none  rule=['T1', 'T2', 'NE', 'NW']  6.2838 bits/byte  (0s)
+   -> FULL bit grid(796, 384)/raster none ['N', 'NN', 'WW', 'W']: 26294 B (xz 9500, +176.8%)  rule determinism 0.7606
+   -> FULL bit grid(794, 385)/raster none ['NE', 'T1', 'T2', 'NW']: 27148 B (xz 9500, +185.8%)  rule determinism 0.7527
+** sum: best 17117 B vs xz 9500 (+80.2%)   [u8 grid(38240,)/raster none ['W>>0', 'WW>>3']]
+   formula search: best {'formula': 'x&y', 'width': 64, 'exceptions': 1037056, 'bytes': 3629720}
+== dickens  1048576 B  xz=310240  BM linear complexity(8192 bits)=4097
+   views: ['u8', 'bit'] (H0 even 4.50 odd 4.50)
+   u8     grid(1048576,)/raster              pred=none  rule=['W>>0', 'WW>>0']  2.8777 bits/byte  (7s)
+   u8     rows L(r)=1+1r                     pred=none  rule=['T1>>0', 'T2>>0']  2.8777 bits/byte  (19s)
+   u8     rows L(r)=1+2r                     pred=none  rule=['T1>>0', 'T2>>0']  2.8777 bits/byte  (19s)
+   u8     1d i->648055i mod m                pred=W     rule=['W>>0']  4.4935 bits/byte  (3s)
+   u8     1d i->7919i mod m                  pred=none  rule=[]  4.5018 bits/byte  (3s)
+   -> FULL u8 grid(1048576,)/raster none ['W>>0', 'WW>>0']: 363634 B (xz 310240, +17.2%)
+   -> FULL u8 rows L(r)=1+1r none ['T1>>0', 'T2>>0']: 363634 B (xz 310240, +17.2%)
+   bit    grid(8388608,)/raster              pred=none  rule=['WW', 'f:x', 'W', 'f:(x2+y2)>>6']  7.4970 bits/byte  (6s)
+   bit    grid(493447, 17)/raster            pred=none  rule=['NE', 'f:x^y', 'N', 'NW']  6.6588 bits/byte  (19s)
+   bit    grid(15391, 545)/raster            pred=none  rule=['NE', 'f:x^y', 'NW', 'N']  6.6728 bits/byte  (20s)
+   bit    grid(15169, 553)/raster            pred=none  rule=['NE', 'f:x^y', 'NW', 'N']  6.6664 bits/byte  (34s)
+   bit    rows L(r)=1+1r                     pred=none  rule=['T2', 'T1']  7.7847 bits/byte  (21s)
+   -> FULL bit grid(493447, 17)/raster none ['NE', 'f:x^y', 'N', 'NW']: 870103 B (xz 310240, +180.5%)  rule determinism 0.7048
+   -> FULL bit grid(15169, 553)/raster none ['NE', 'f:x^y', 'NW', 'N']: 867771 B (xz 310240, +179.7%)  rule determinism 0.7032
+** dickens: best 363634 B vs xz 310240 (+17.2%)   [u8 grid(1048576,)/raster none ['W>>0', 'WW>>0']]
+   formula search: best {'formula': 'x&y', 'width': 8, 'exceptions': 810775, 'bytes': 2837737}
+== mr  1048576 B  xz=264592  BM linear complexity(8192 bits)=4096
+   views: ['u8', 'u16le', 'bit'] (H0 even 5.17 odd 0.56)
+   u8     grid(1048576,)/raster              pred=none  rule=['WW>>0', 'W>>3']  1.7115 bits/byte  (7s)
+   u8     grid(524288, 2)/raster             pred=none  rule=['N>>0', 'NN>>3', 'act']  1.6587 bits/byte  (17s)
+   u8     grid(512, 2047)/raster             pred=none  rule=['T2>>0', 'T1>>3', 'NN>>6']  1.6984 bits/byte  (24s)
+   u8     grid(1023, 1025)/raster            pred=none  rule=['T2>>0', 'NE>>3', 'T1>>6']  1.6992 bits/byte  (24s)
+   u8     grid(524288, 2)/colmajor           pred=T1    rule=['act', 'NN>>3', 'N>>3']  3.2701 bits/byte  (16s)
+   u8     grid(524288, 2)/snake              pred=none  rule=['N>>0', 'NN>>3', 'NW>>6']  1.6665 bits/byte  (17s)
+   u8     grid(524288, 2)/diagonal           pred=none  rule=['N>>0', 'NN>>3', 'act']  1.6587 bits/byte  (16s)
+   u8     grid(524288, 2)/spiral             pred=none  rule=['T1>>0', 'T2>>3']  0.1369 bits/byte  (17s)
+   u8     grid(524288, 2)/morton             pred=none  rule=['N>>0', 'NN>>3', 'act', 'NW>>6']  1.7473 bits/byte  (20s)
+   u8     grid(524288, 2)/hilbert            pred=N     rule=['NN>>0', 'act', 'NW>>6', 'N>>6']  1.6800 bits/byte  (20s)
+   u8     rows L(r)=2+1r                     pred=none  rule=['T2>>0', 'T1>>3']  1.7115 bits/byte  (14s)
+   u8     rows L(r)=2+1r                     pred=none  rule=['T2>>0', 'T1>>3']  1.7115 bits/byte  (14s)
+   u8     rows L(r)=1+1r                     pred=none  rule=['T2>>0', 'T1>>3']  1.7115 bits/byte  (14s)
+   u8     rows L(r)=1+2r                     pred=none  rule=['T2>>0', 'T1>>3']  1.7115 bits/byte  (14s)
+   u8     1d i->648055i mod m                pred=none  rule=['T1>>0', 'T2>>6']  3.0599 bits/byte  (3s)
+   u8     1d i->7919i mod m                  pred=none  rule=['T1>>0']  3.0898 bits/byte  (3s)
+   -> FULL u8 grid(524288, 2)/spiral none ['T1>>0', 'T2>>3']: 228122 B (xz 264592, -13.8%)
+   -> FULL u8 grid(524288, 2)/raster none ['N>>0', 'NN>>3', 'act']: 221969 B (xz 264592, -16.1%)
+   u16le  grid(524288,)/raster               pred=T1    rule=['W>>8']  2.0434 bits/byte  (10s)
+   u16le  rows L(r)=1+1r                     pred=T1    rule=['act']  1.9371 bits/byte  (16s)
+   u16le  rows L(r)=1+2r                     pred=T1    rule=['act']  1.9548 bits/byte  (17s)
+   u16le  1d i->324027i mod m                pred=none  rule=['E>>8']  2.6407 bits/byte  (3s)
+   u16le  1d i->7919i mod m                  pred=none  rule=['T2>>8']  2.7153 bits/byte  (3s)
+   -> FULL u16le rows L(r)=1+1r T1 ['act']: 262251 B (xz 264592, -0.9%)
+   -> FULL u16le rows L(r)=1+2r T1 ['act']: 265638 B (xz 264592, +0.4%)
+   bit    grid(8388608,)/raster              pred=none  rule=['W', 'WW', 'f:x', 'f:(x2+y2)>>6']  3.1855 bits/byte  (8s)
+   bit    grid(524288, 16)/raster            pred=none  rule=['N', 'NN', 'NE', 'NW']  2.0716 bits/byte  (23s)
+   bit    grid(493447, 17)/raster            pred=none  rule=['NE', 'N', 'NEE', 'T1']  2.1888 bits/byte  (24s)
+   bit    grid(559240, 15)/raster            pred=none  rule=['NW', 'N', 'NWW', 'T1']  2.1926 bits/byte  (22s)
+   bit    rows L(r)=1+1r                     pred=none  rule=['T1', 'T2']  3.2536 bits/byte  (18s)
+   -> FULL bit grid(524288, 16)/raster none ['N', 'NN', 'NE', 'NW']: 319408 B (xz 264592, +20.7%)  rule determinism 0.8946
+   -> FULL bit grid(493447, 17)/raster none ['NE', 'N', 'NEE', 'T1']: 338824 B (xz 264592, +28.1%)  rule determinism 0.8998
+** mr: best 221969 B vs xz 264592 (-16.1%)   [u8 grid(524288, 2)/raster none ['N>>0', 'NN>>3', 'act']]
+   formula search: best {'formula': 'x', 'width': 8, 'exceptions': 1013208, 'bytes': 3546252}
+== x-ray  1048576 B  xz=536956  BM linear complexity(8192 bits)=4099
+   views: ['u8', 'u16le', 'bit'] (H0 even 7.92 odd 2.79)
+   u8     grid(1048576,)/raster              pred=none  rule=['WW>>0', 'W>>6']  3.8900 bits/byte  (8s)
+   u8     grid(524288, 2)/raster             pred=N     rule=['NE>>0', 'NW>>3', 'W>>6']  3.5423 bits/byte  (19s)
+   u8     grid(349525, 3)/raster             pred=none  rule=['T2>>0', 'T1>>6', 'N>>6']  3.8088 bits/byte  (29s)
+   u8     grid(209715, 5)/raster             pred=none  rule=['T2>>0', 'T1>>6']  3.8900 bits/byte  (26s)
+   u8     grid(524288, 2)/colmajor           pred=T1    rule=[]  6.8169 bits/byte  (11s)
+   u8     grid(524288, 2)/snake              pred=N     rule=['NE>>0', 'T2>>3', 'W>>6']  3.5934 bits/byte  (18s)
+   u8     grid(524288, 2)/diagonal           pred=N     rule=['NE>>0', 'NW>>3', 'W>>6']  3.5423 bits/byte  (16s)
+   u8     grid(524288, 2)/spiral             pred=T1    rule=['N>>0', 'T2>>0']  0.3544 bits/byte  (17s)
+   u8     grid(524288, 2)/morton             pred=N     rule=['NW>>3', 'W>>6', 'NE>>0']  3.3991 bits/byte  (20s)
+   u8     grid(524288, 2)/hilbert            pred=N     rule=['N>>3', 'NN>>0', 'NW>>6']  4.0033 bits/byte  (28s)
+   u8     rows L(r)=2+1r                     pred=none  rule=['T2>>0', 'T1>>6']  3.8900 bits/byte  (19s)
+   u8     rows L(r)=2+1r                     pred=none  rule=['T2>>0', 'T1>>6']  3.8900 bits/byte  (19s)
+   u8     rows L(r)=1+1r                     pred=none  rule=['T2>>0', 'T1>>6']  3.8900 bits/byte  (20s)
+   u8     rows L(r)=1+2r                     pred=none  rule=['T2>>0', 'T1>>6']  3.8900 bits/byte  (18s)
+   u8     1d i->648055i mod m                pred=none  rule=['T1>>3']  5.4381 bits/byte  (3s)
+   u8     1d i->7919i mod m                  pred=none  rule=['T1>>3', 'T2>>6']  5.3987 bits/byte  (3s)
+   -> FULL u8 grid(524288, 2)/spiral T1 ['N>>0', 'T2>>0']: 479676 B (xz 536956, -10.7%)
+   -> FULL u8 grid(524288, 2)/morton N ['NW>>3', 'W>>6', 'NE>>0']: 440150 B (xz 536956, -18.0%)
+   u16le  grid(524288,)/raster               pred=T1    rule=['WW>>8']  3.5045 bits/byte  (11s)
+   u16le  rows L(r)=1+1r                     pred=T1    rule=['T2>>8']  3.5045 bits/byte  (18s)
+   u16le  rows L(r)=1+2r                     pred=T1    rule=['T2>>8']  3.5045 bits/byte  (18s)
+   u16le  1d i->324027i mod m                pred=none  rule=['E>>8', 'T2>>8']  4.5055 bits/byte  (3s)
+   u16le  1d i->7919i mod m                  pred=none  rule=['T2>>8', 'T1>>8']  4.8268 bits/byte  (3s)
+   -> FULL u16le grid(524288,)/raster T1 ['WW>>8']: 438613 B (xz 536956, -18.3%)
+   -> FULL u16le rows L(r)=1+1r T1 ['T2>>8']: 438613 B (xz 536956, -18.3%)
+   bit    grid(8388608,)/raster              pred=none  rule=['W', 'f:(x2+y2)>>6', 'f:x', 'WW']  7.3657 bits/byte  (7s)
+   bit    grid(493447, 17)/raster            pred=none  rule=['NE', 'N', 'T1', 'NWW']  5.5326 bits/byte  (35s)
+   bit    grid(524288, 16)/raster            pred=none  rule=['N', 'NN', 'NWW', 'T2']  5.3307 bits/byte  (28s)
+   bit    grid(559240, 15)/raster            pred=none  rule=['NW', 'T1', 'NWW', 'T2']  5.5953 bits/byte  (29s)
+   bit    rows L(r)=1+1r                     pred=none  rule=['T1']  7.5617 bits/byte  (11s)
+   -> FULL bit grid(524288, 16)/raster none ['N', 'NN', 'NWW', 'T2']: 677905 B (xz 536956, +26.2%)  rule determinism 0.7872
+   -> FULL bit grid(493447, 17)/raster none ['NE', 'N', 'T1', 'NWW']: 703553 B (xz 536956, +31.0%)  rule determinism 0.7827
+** x-ray: best 438613 B vs xz 536956 (-18.3%)   [u16le grid(524288,)/raster T1 ['WW>>8']]
+   formula search: best {'formula': 'x', 'width': 8, 'exceptions': 1027516, 'bytes': 3596330}
+== sao  1048576 B  xz=650276  BM linear complexity(8192 bits)=4096
+   views: ['u8', 'u16le', 'bit'] (H0 even 7.65 odd 6.81)
+   u8     grid(1048576,)/raster              pred=none  rule=['W>>0', 'WW>>3']  5.7794 bits/byte  (9s)
+   u8     rows L(r)=1+1r                     pred=none  rule=['T1>>0', 'T2>>3']  5.7794 bits/byte  (25s)
+   u8     rows L(r)=1+2r                     pred=none  rule=['T1>>0', 'T2>>3']  5.7794 bits/byte  (29s)
+   u8     1d i->648055i mod m                pred=none  rule=['T1>>0']  7.3057 bits/byte  (9s)
+   u8     1d i->7919i mod m                  pred=none  rule=['T1>>0']  7.1628 bits/byte  (8s)
+   -> FULL u8 grid(1048576,)/raster none ['W>>0', 'WW>>3']: 732108 B (xz 650276, +12.6%)
+   -> FULL u8 rows L(r)=1+1r none ['T1>>0', 'T2>>3']: 732108 B (xz 650276, +12.6%)
+   u16le  grid(524288,)/raster               pred=none  rule=['W>>8']  5.5264 bits/byte  (21s)
+   u16le  grid(37449, 14)/raster             pred=none  rule=['f:x', 'W>>11']  4.9751 bits/byte  (71s)
+   u16le  grid(374, 1399)/raster             pred=none  rule=['T1>>8', 'NW>>11']  5.4941 bits/byte  (84s)
+   u16le  grid(343, 1527)/raster             pred=none  rule=['T1>>8']  5.5264 bits/byte  (87s)
+   u16le  grid(37449, 14)/colmajor           pred=N     rule=['f:x']  6.3055 bits/byte  (74s)
+   u16le  grid(37449, 14)/snake              pred=none  rule=['f:x', 'W>>11']  5.1536 bits/byte  (80s)
+   u16le  grid(37449, 14)/diagonal           pred=none  rule=['f:x', 'W>>11']  4.9760 bits/byte  (78s)
+   u16le  grid(37449, 14)/spiral             pred=none  rule=['f:x', 'E>>8']  5.1203 bits/byte  (71s)
+   u16le  grid(37449, 14)/morton             pred=none  rule=['f:x', 'W>>11']  4.9755 bits/byte  (86s)
+   u16le  grid(37449, 14)/hilbert            pred=none  rule=['f:x', 'W>>11']  5.1531 bits/byte  (94s)
+   u16le  rows L(r)=14+1r                    pred=none  rule=['T1>>8']  5.5264 bits/byte  (86s)
+   u16le  rows L(r)=14+1r                    pred=none  rule=['T1>>8']  5.5264 bits/byte  (78s)
+   u16le  rows L(r)=1+1r                     pred=none  rule=['T1>>8']  5.5264 bits/byte  (75s)
+   u16le  rows L(r)=1+2r                     pred=none  rule=['T1>>8']  5.5264 bits/byte  (57s)
+   u16le  1d i->324027i mod m                pred=none  rule=['E>>8']  6.1873 bits/byte  (11s)
+   u16le  1d i->7919i mod m                  pred=none  rule=['T2>>11']  6.0944 bits/byte  (9s)
+   -> FULL u16le grid(37449, 14)/raster none ['f:x', 'W>>11']: 639923 B (xz 650276, -1.6%)
+   -> FULL u16le grid(37449, 14)/morton none ['f:x', 'W>>11']: 639923 B (xz 650276, -1.6%)
+   bit    grid(8388608,)/raster              pred=none  rule=[]  7.9969 bits/byte  (17s)
+   bit    grid(37282, 225)/raster            pred=none  rule=['NE']  7.5601 bits/byte  (28s)
+   bit    grid(37449, 224)/raster            pred=none  rule=['N', 'NN']  7.3043 bits/byte  (27s)
+   bit    grid(18682, 449)/raster            pred=none  rule=['NE']  7.5737 bits/byte  (56s)
+   bit    rows L(r)=1+1r                     pred=none  rule=[]  7.9969 bits/byte  (42s)
+   -> FULL bit grid(37449, 224)/raster none ['N', 'NN']: 953215 B (xz 650276, +46.6%)  rule determinism 0.6409
+   -> FULL bit grid(37282, 225)/raster none ['NE']: 987775 B (xz 650276, +51.9%)  rule determinism 0.6403
+** sao: best 639923 B vs xz 650276 (-1.6%)   [u16le grid(37449, 14)/raster none ['f:x', 'W>>11']]
+   formula search: best {'formula': 'x&y', 'width': 8, 'exceptions': 1017855, 'bytes': 3562517}
+== osdb  1048576 B  xz=314072  BM linear complexity(8192 bits)=4096
+   views: ['u8', 'bit'] (H0 even 6.69 odd 6.44)
+   u8     grid(1048576,)/raster              pred=none  rule=['W>>0', 'WW>>0']  3.4191 bits/byte  (9s)
+   u8     rows L(r)=1+1r                     pred=none  rule=['T1>>0', 'T2>>0']  3.4191 bits/byte  (23s)
+   u8     rows L(r)=1+2r                     pred=none  rule=['T1>>0', 'T2>>0']  3.4191 bits/byte  (23s)
+   u8     1d i->648055i mod m                pred=W     rule=['W>>0']  6.5907 bits/byte  (3s)
+   u8     1d i->7919i mod m                  pred=none  rule=[]  6.5976 bits/byte  (3s)
+   -> FULL u8 grid(1048576,)/raster none ['W>>0', 'WW>>0']: 397494 B (xz 314072, +26.6%)
+   -> FULL u8 rows L(r)=1+1r none ['T1>>0', 'T2>>0']: 397494 B (xz 314072, +26.6%)
+   bit    grid(8388608,)/raster              pred=none  rule=['f:x', 'WW', 'W']  7.6394 bits/byte  (8s)
+   bit    grid(493447, 17)/raster            pred=none  rule=['NE', 'f:x^y', 'T1', 'N']  7.3860 bits/byte  (27s)
+   bit    grid(932067, 9)/raster             pred=none  rule=['NE', 'f:x^y', 'T1', 'T2']  7.3984 bits/byte  (24s)
+   bit    grid(524288, 16)/raster            pred=none  rule=['N', 'NW', 'T1', 'NN']  7.1995 bits/byte  (32s)
+   bit    rows L(r)=1+1r                     pred=none  rule=[]  7.8506 bits/byte  (14s)
+   -> FULL bit grid(524288, 16)/raster none ['N', 'NW', 'T1', 'NN']: 943443 B (xz 314072, +200.4%)  rule determinism 0.6432
+   -> FULL bit grid(493447, 17)/raster none ['NE', 'f:x^y', 'T1', 'N']: 967491 B (xz 314072, +208.0%)  rule determinism 0.6409
+** osdb: best 397494 B vs xz 314072 (+26.6%)   [u8 grid(1048576,)/raster none ['W>>0', 'WW>>0']]
+   formula search: best {'formula': 'x&y', 'width': 64, 'exceptions': 1009654, 'bytes': 3533813}
+== nci  1048576 B  xz=64580  BM linear complexity(8192 bits)=4095
+   views: ['u8', 'bit'] (H0 even 2.45 odd 2.43)
+   u8     grid(1048576,)/raster              pred=none  rule=['W>>0', 'WW>>0']  1.3368 bits/byte  (7s)
+   u8     grid(14979, 70)/raster             pred=none  rule=['N>>0', 'T1>>0', 'T2>>0', 'NWW>>3']  0.8772 bits/byte  (23s)
+   u8     grid(349525, 3)/raster             pred=T1    rule=['T1>>0', 'T2>>0', 'N>>0', 'NN>>0']  0.9543 bits/byte  (21s)
+   u8     grid(262144, 4)/raster             pred=none  rule=['T1>>0', 'T2>>0', 'N>>3', 'NN>>3']  0.9399 bits/byte  (21s)
+   u8     grid(14979, 70)/colmajor           pred=none  rule=['N>>0', 'W>>0', 'SW>>3', 'NW>>3']  1.0763 bits/byte  (19s)
+   u8     grid(14979, 70)/snake              pred=none  rule=['N>>0', 'T1>>0', 'T2>>3', 'NE>>3']  1.0155 bits/byte  (22s)
+   u8     grid(14979, 70)/diagonal           pred=none  rule=['N>>0', 'W>>0', 'WW>>0', 'NWW>>3']  0.8825 bits/byte  (19s)
+   u8     grid(14979, 70)/spiral             pred=none  rule=['T1>>0', 'E>>0', 'W>>0', 'NE>>3']  1.3213 bits/byte  (28s)
+   u8     grid(14979, 70)/morton             pred=none  rule=['N>>0', 'W>>0', 'WW>>0', 'NWW>>3']  0.8799 bits/byte  (23s)
+   u8     grid(14979, 70)/hilbert            pred=none  rule=['N>>0', 'S>>0', 'W>>0', 'WW>>3']  1.5897 bits/byte  (26s)
+   u8     rows L(r)=70+1r                    pred=none  rule=['T1>>0', 'T2>>0']  1.3368 bits/byte  (14s)
+   u8     rows L(r)=70+-1r                   pred=none  rule=['T1>>0', 'T2>>0']  1.3368 bits/byte  (14s)
+   u8     rows L(r)=1+1r                     pred=none  rule=['T1>>0', 'T2>>0']  1.3368 bits/byte  (14s)
+   u8     rows L(r)=1+2r                     pred=none  rule=['T1>>0', 'T2>>0']  1.3368 bits/byte  (15s)
+   u8     1d i->648055i mod m                pred=W     rule=['W>>0']  2.4385 bits/byte  (3s)
+   u8     1d i->7919i mod m                  pred=none  rule=[]  2.4437 bits/byte  (3s)
+   -> FULL u8 grid(14979, 70)/raster none ['N>>0', 'T1>>0', 'T2>>0', 'NWW>>3']: 108099 B (xz 64580, +67.4%)
+   -> FULL u8 grid(14979, 70)/morton none ['N>>0', 'W>>0', 'WW>>0', 'NWW>>3']: 108834 B (xz 64580, +68.5%)
+   bit    grid(8388608,)/raster              pred=none  rule=['f:x', 'W', 'WW']  5.1450 bits/byte  (9s)
+   bit    grid(14952, 561)/raster            pred=none  rule=['NE', 'N', 'T1', 'f:x^y']  2.6172 bits/byte  (39s)
+   bit    grid(14979, 560)/raster            pred=none  rule=['N', 'NN', 'W', 'NW']  2.4823 bits/byte  (43s)
+   bit    grid(15006, 559)/raster            pred=none  rule=['NW', 'NWW', 'T1', 'f:x^y']  2.6177 bits/byte  (40s)
+   bit    rows L(r)=1+1r                     pred=none  rule=['T2', 'T1']  5.9482 bits/byte  (23s)
+   -> FULL bit grid(14979, 560)/raster none ['N', 'NN', 'W', 'NW']: 322179 B (xz 64580, +398.9%)  rule determinism 0.9302
+   -> FULL bit grid(14952, 561)/raster none ['NE', 'N', 'T1', 'f:x^y']: 341120 B (xz 64580, +428.2%)  rule determinism 0.9274
+** nci: best 108099 B vs xz 64580 (+67.4%)   [u8 grid(14979, 70)/raster none ['N>>0', 'T1>>0', 'T2>>0', 'NWW>>3']]
+   formula search: best {'formula': 'x&y', 'width': 8, 'exceptions': 1002367, 'bytes': 3508309}
+== ooffice  1048576 B  xz=481080  BM linear complexity(8192 bits)=4097
+   views: ['u8', 'bit'] (H0 even 6.52 odd 6.53)
+   u8     grid(1048576,)/raster              pred=none  rule=['W>>0', 'WW>>3']  4.4303 bits/byte  (9s)
+   u8     rows L(r)=1+1r                     pred=none  rule=['T1>>0', 'T2>>3']  4.4303 bits/byte  (25s)
+   u8     rows L(r)=1+2r                     pred=none  rule=['T1>>0', 'T2>>3']  4.4303 bits/byte  (26s)
+   u8     1d i->648055i mod m                pred=W     rule=['W>>0']  6.5203 bits/byte  (3s)
+   u8     1d i->7919i mod m                  pred=none  rule=[]  6.5307 bits/byte  (3s)
+   -> FULL u8 grid(1048576,)/raster none ['W>>0', 'WW>>3']: 562763 B (xz 481080, +17.0%)
+   -> FULL u8 rows L(r)=1+1r none ['T1>>0', 'T2>>3']: 562763 B (xz 481080, +17.0%)
+   bit    grid(8388608,)/raster              pred=none  rule=['WW', 'W']  7.4705 bits/byte  (10s)
+   bit    grid(2796202, 3)/raster            pred=none  rule=['T2', 'T1']  7.4705 bits/byte  (21s)
+   bit    grid(1048576, 8)/raster            pred=none  rule=['T2', 'NW', 'T1', 'NE']  7.2326 bits/byte  (25s)
+   bit    grid(1198372, 7)/raster            pred=none  rule=['T2', 'T1', 'NW', 'N']  7.3566 bits/byte  (26s)
+   bit    rows L(r)=1+1r                     pred=none  rule=['T2', 'T1']  7.4705 bits/byte  (17s)
+   -> FULL bit grid(1048576, 8)/raster none ['T2', 'NW', 'T1', 'NE']: 964510 B (xz 481080, +100.5%)  rule determinism 0.6476
+   -> FULL bit grid(1198372, 7)/raster none ['T2', 'T1', 'NW', 'N']: 983309 B (xz 481080, +104.4%)  rule determinism 0.6281
+** ooffice: best 562763 B vs xz 481080 (+17.0%)   [u8 grid(1048576,)/raster none ['W>>0', 'WW>>3']]
+   formula search: best {'formula': 'x&y', 'width': 64, 'exceptions': 1039564, 'bytes': 3638498}
+== e1m  1048576 B  xz=302792  BM linear complexity(8192 bits)=4096
+   views: ['u8', 'bit'] (H0 even 5.07 odd 5.08)
+   u8     grid(1048576,)/raster              pred=none  rule=['W>>0', 'WW>>0']  3.1320 bits/byte  (6s)
+   u8     rows L(r)=1+1r                     pred=none  rule=['T1>>0', 'T2>>0']  3.1320 bits/byte  (14s)
+   u8     rows L(r)=1+2r                     pred=none  rule=['T1>>0', 'T2>>0']  3.1320 bits/byte  (14s)
+   u8     1d i->648055i mod m                pred=W     rule=['W>>0']  5.0701 bits/byte  (2s)
+   u8     1d i->7919i mod m                  pred=none  rule=[]  5.0812 bits/byte  (2s)
+   -> FULL u8 grid(1048576,)/raster none ['W>>0', 'WW>>0']: 407245 B (xz 302792, +34.5%)
+   -> FULL u8 rows L(r)=1+1r none ['T1>>0', 'T2>>0']: 407245 B (xz 302792, +34.5%)
+   bit    grid(8388608,)/raster              pred=none  rule=['f:x', 'WW', 'W']  7.5967 bits/byte  (7s)
+   bit    grid(1198372, 7)/raster            pred=none  rule=['NW', 'f:x^y', 'T2', 'NE']  6.8200 bits/byte  (28s)
+   bit    grid(932067, 9)/raster             pred=none  rule=['NE', 'f:x^y', 'N', 'NW']  6.8294 bits/byte  (25s)
+   bit    grid(493447, 17)/raster            pred=none  rule=['NE', 'f:x^y', 'NW', 'N']  6.8514 bits/byte  (29s)
+   bit    rows L(r)=1+1r                     pred=none  rule=['T2', 'T1']  7.8225 bits/byte  (16s)
+   -> FULL bit grid(1198372, 7)/raster none ['NW', 'f:x^y', 'T2', 'NE']: 903630 B (xz 302792, +198.4%)  rule determinism 0.6607
+   -> FULL bit grid(932067, 9)/raster none ['NE', 'f:x^y', 'N', 'NW']: 903724 B (xz 302792, +198.5%)  rule determinism 0.6763
+** e1m: best 407245 B vs xz 302792 (+34.5%)   [u8 grid(1048576,)/raster none ['W>>0', 'WW>>0']]
+98.5%)  rule determinism 0.6763
+** e1m: best 407245 B vs xz 302792 (+34.5%)   [u8 grid(1048576,)/raster none ['W>>0', 'WW>>0']]
