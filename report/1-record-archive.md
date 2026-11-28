@@ -332,6 +332,16 @@ and 8 remove 3–4% of the black pixels and every real coder gets larger. XOR wi
 JBIG either (JBIG already uses the row above as context). The transform that does win on whole books in
 [chapter 4](4-preprocessing.md) owes its gain to re-laying the pixels as 8×8 tiles, not to the XOR.
 
+### Real data with records, and where GF(2) does win
+
+Aligned to the record length of five structured files (star catalogue, spreadsheet, fax page, chemical table,
+MRI scan), the matrices remove 11–60% of the 1-bits, yet xz's output on $U, V, E$ is 1–17% larger than on the
+original every time. GF(2) rank finds one kind of structure, XOR relations between bits. Output of the XOR-based
+generator xorshift32 has rank 32 in a 1024 × 512 grid: exact factors take 6,144 bytes where xz needs 65,600.
+The archive is not of that kind (rank 26,733 of 26,734). Details:
+[aligned grids and linear generators](../research/matrix-cellular/README.md#aligned-to-the-record-length).
+
+
 ## 1.4 Whole-number formulas and best blocks on Q
 
 Q = archive9 ÷ 3,072 (exact), 96,994,187 B. All re-verified.

@@ -65,12 +65,12 @@ def fit(m, k, iters=6, seed=0):
     h, w = m.shape
     C = combos(k)
     v = m[rng.choice(h, k, replace=False)].astype(np.int64)
-    M = m.astype(np.int64)
+    M = m.astype(np.float64)        # 0/1 entries: float products are exact and use fast BLAS
     for _ in range(iters):
-        Q = (C @ v) % 2                                   # every possible row: 2^k x W
+        Q = ((C @ v) % 2).astype(np.float64)              # every possible row: 2^k x W
         err = M @ (1 - Q).T + (1 - M) @ Q.T               # Hamming distance of each row to each candidate: H x 2^k
         u = C[np.argmin(err, axis=1)]                     # H x k
-        P = (u @ C.T) % 2                                 # bit of each row under each column choice: H x 2^k
+        P = ((u @ C.T) % 2).astype(np.float64)            # bit of each row under each column choice: H x 2^k
         errc = M.T @ (1 - P) + (1 - M.T) @ P              # W x 2^k
         v = C[np.argmin(errc, axis=1)].T                  # k x W
     e = (m.astype(np.int64) ^ ((u @ v) % 2)).astype(np.uint8)

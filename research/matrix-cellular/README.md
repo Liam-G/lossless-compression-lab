@@ -167,6 +167,47 @@ Order-0 cost = $\log_2(n+1) + \log_2\binom{n}{m}$ for the $n$ pixels with $m$ bl
 <picture><source media="(prefers-color-scheme: dark)" srcset="../../report/figures/page-transforms-dark.svg"><img alt="Four crops of the same scanned page: as is, the rank-4 GF(2) residual (almost unchanged), the reverse automaton (fewer black pixels but letters broken into scattered dots) and scanline XOR (letter outlines only)." src="../../report/figures/page-transforms-light.svg"></picture>
 <!-- END PAGES -->
 
+## Aligned to the record length
+
+Pipeline B cuts every file into rows of 512 bits. A file of fixed-length records lines up better: with rows of
+8 × (record length) bits, the same field of every record falls in the same columns, which is where low rank
+should appear if it exists anywhere. Five real files with a clear record length (found by the byte lag with
+the most repeats), 1 MiB each:
+
+| 1 MiB of … | Record length | Grid | 1-bits removed (rank 8) | Order-0 cost, best rank | xz on the original | xz on U, V, E (best rank) |
+|---|---:|---|---:|---:|---:|---:|
+| star catalogue (Silesia sao) | 28 B | aligned: 224 bits | 38% | -7.9% | 650,272 | **659,232** (+1.4%, k = 1) |
+| star catalogue (Silesia sao) | 28 B | 512 bits | 24% | -3.1% | 650,276 | **684,792** (+5.3%, k = 1) |
+| spreadsheet (kennedy.xls) | 13 B | aligned: 104 bits | 25% | -4.7% | 51,868 | **60,552** (+16.7%, k = 2) |
+| spreadsheet (kennedy.xls) | 13 B | 512 bits | 25% | -13.7% | 51,868 | **64,708** (+24.8%, k = 1) |
+| fax page (ptt5) | 216 B | aligned: 1728 bits | 24% | -15.8% | 39,860 | **41,080** (+3.1%, k = 1) |
+| fax page (ptt5) | 216 B | 512 bits | 19% | -11.4% | 39,860 | **44,132** (+10.7%, k = 1) |
+| chemical table (Silesia nci) | 70 B | aligned: 560 bits | 60% | -41.2% | 64,576 | **66,664** (+3.2%, k = 1) |
+| chemical table (Silesia nci) | 70 B | 512 bits | 60% | -41.2% | 64,580 | **66,552** (+3.1%, k = 1) |
+| MRI scan (Silesia mr) | 1024 B | aligned: 8192 bits | 11% | -5.7% | 264,592 | **277,748** (+5.0%, k = 1) |
+| MRI scan (Silesia mr) | 1024 B | 512 bits | 16% | -7.6% | 264,592 | **274,284** (+3.7%, k = 2) |
+
+The matrices find real structure: up to 60% fewer 1-bits and up to 41% lower order-0 cost. Yet every
+factorisation makes xz's output larger. Aligning the grid helps on three of the five files (the star
+catalogue: +1.4% instead of +5.3%) but never reaches break-even. The constant and repeating columns that a rank-1 or rank-2 fit captures are the
+same repeats xz and PPMd already find by themselves, and XOR-ing the rest with $UV$ scatters the byte patterns
+they rely on. Code: [`aligned.py`](aligned.py).
+
+## Where it does win: XOR-based generators
+
+GF(2) rank measures exactly one kind of structure: bits that are XOR combinations of other bits. The output
+of xorshift32, a generator built only from shifts and XORs, looks random to every statistical compressor but
+is a linear function of a 32-bit seed, so its grid has rank 32:
+
+| 64 KiB of … | GF(2) rank of the 1024 × 512 grid | xz -9e | Exact $U V$ ($r(H+W)$ bits) |
+|---|---:|---:|---:|
+| xorshift32 output | **32** | 65,600 B (no gain) | **6,144 B (10.7× smaller)** |
+| random bytes | 512 (full) | 65,600 B | 98,304 B |
+
+Code: [`linear.py`](linear.py). A rank this low needs an exact factorisation by elimination (32 basis rows
+and the coefficients of every row); the alternating fit above only tries $k \le 8$. The record archive has rank
+26,733 of 26,734: its arithmetic coder works with carries and multiplications, which are not linear over GF(2).
+
 ## Why (theory)
 
 Low rank and "this block is a few steps from a sparse state" are both rare properties: among all $H \times W$ bit
