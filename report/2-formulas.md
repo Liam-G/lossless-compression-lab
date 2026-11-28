@@ -245,7 +245,7 @@ was described better than by its own letter counts (0 of 7), while four of five 
 
 **Transforms on data that is already random** ([code](../research/transform-controls/README.md)): a search over
 reversible transforms on 8 MiB of random bytes and on xz output of *dickens* is the control for every transform
-in this report. On the xz output of *dickens*, the best of 176 measured transforms (deltas, regroupings, bit-symbol sizes) was 2 bytes *larger* than compressing it directly (carried over; rerun in progress).
+in this report. On the xz output of *dickens*, the best of 178 measured transforms (deltas, regroupings, bit-symbol sizes) was the one that changes nothing, 2 bytes *larger* than compressing it directly because of its header (re-verified).
 
 ## Why it fails: the counting argument
 
