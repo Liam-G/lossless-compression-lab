@@ -236,14 +236,27 @@ def pipeline_tables():
         fill(report / "1-record-archive.md", "PIPE2-TABLE", "\n".join(lines))
 
 
+def error_category(err):
+    """A short public label instead of the raw error text (which can contain local paths)."""
+    if not err:
+        return ""
+    for key, label in (("CalledProcessError", "codec exited with an error"),
+                       ("FileNotFoundError", "input or tool missing"),
+                       ("TimeoutExpired", "timed out"), ("MemoryError", "out of memory"),
+                       ("mismatch", "decoded output differs")):
+        if key in err:
+            return label
+    return "failed"
+
+
 def scrub_status():
-    """Keep machine-specific absolute paths out of the copied rerun log."""
-    import re
+    """Copied rerun log: replace raw error strings by a category, drop anything path-like."""
     path = DATA / "rerun-status.jsonl"
     if path.exists():
-        text = re.sub(r"/[\w./-]*lossless-compression-lab/", "", path.read_text())
-        text = re.sub(r"/home/[\w./-]+", "<path>", text)
-        path.write_text(text)
+        rows = jsonl(path)
+        for r in rows:
+            r["error"] = error_category(r.get("error", ""))
+        path.write_text("".join(json.dumps(r) + "\n" for r in rows))
 
 
 def rerun_summary():
