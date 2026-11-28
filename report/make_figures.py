@@ -479,6 +479,125 @@ def scoreboard_planted():
     ratio_chart("scoreboard-planted", scoreboard_rows({"planted", "control"}))
 
 
+from build_scoreboard import price_points  # noqa: E402
+
+@figure
+def price_of_choice():
+    """Chapter 0: every search pays log2(number of candidates) to name its choice; real data never repays it."""
+    from charts import style
+    pts = price_points()
+    if not pts:
+        return
+    fams = list(dict.fromkeys(p[0] for p in pts))
+
+    def draw(fig, ax, t):
+        cols = [t["ours"], t["standard"], t["published"]]
+        marks = ["o", "D", "s"]
+        lo, hi = 4, 160
+        ax.plot([lo, hi], [lo, hi], color=t["muted"], linewidth=1, linestyle="--")
+        ax.fill_between([lo, hi], [lo, hi], [hi, hi], color=t["win"], alpha=0.07, linewidth=0)
+        ax.text(lo * 1.15, hi * 0.85, "saves more than it costs", fontsize=8.5, color=t["win"], va="top")
+        ax.text(hi * 0.85, lo * 1.15, "costs more than it saves", fontsize=8.5, color=t["loss"], ha="right")
+        for i, fam in enumerate(fams):
+            sel = [p for p in pts if p[0] == fam and p[3] > 0]
+            ax.scatter([p[2] for p in sel], [p[3] for p in sel], s=52, marker=marks[i % 3], color=cols[i % 3],
+                       edgecolors=t["surface"], linewidths=1.2, zorder=3, label=fam)
+            if not fam.startswith("coincidence"):
+                real = [p for p in sel if p[1] != "planted"]
+                for p in sel:
+                    if p[1] == "planted":
+                        ax.annotate("planted", (p[2], p[3]), xytext=(6, 3), textcoords="offset points",
+                                    fontsize=8, color=t["text"])
+                if real:
+                    left = i == 1
+                    x = (min if left else max)(p[2] for p in real)
+                    y = min(p[3] for p in real)
+                    ax.annotate(f"{len(real)} real inputs\n({', '.join(p[1] for p in real)})", (x, y),
+                                xytext=(-8, -6) if left else (8, -14), textcoords="offset points", fontsize=7.5,
+                                color=t["text"], ha="right" if left else "left")
+        ax.set_xscale("log", base=2)
+        ax.set_yscale("log", base=2)
+        ticks = [4, 8, 16, 32, 64, 128]
+        ax.set_xticks(ticks, [str(v) for v in ticks])
+        ax.set_yticks(ticks, [str(v) for v in ticks])
+        ax.set_xlim(lo, hi)
+        ax.set_ylim(lo, hi)
+        ax.set_aspect("equal")
+        ax.set_xlabel("bits needed to name the choice (≈ log₂ of candidates tried)")
+        ax.set_ylabel("bits the best choice saves")
+        style(ax, t, grid_axis="both")
+        ax.legend(loc="lower right", bbox_to_anchor=(1, 0.06), frameon=False, labelcolor=t["text"], fontsize=8)
+
+    render("price-of-choice", draw, size=(7.2, 7.2))
+
+
+
+@figure
+def chain_sweep():
+    """Division chain: chain size / input size against the search radius, per input (primes <= 251, cheapest rule)."""
+    from charts import style
+    from build_scoreboard import sweep_runs
+    runs = sweep_runs()
+    if not runs:
+        return
+
+    def draw(fig, ax, t):
+        cols = {"planted": t["ours"], "random": t["standard"], "archive Q": t["published"], "text": t["loss"],
+                "xz output": t["text"]}
+        ax.axhline(1, color=t["muted"], linewidth=1, linestyle="--")
+        ax.text(1.05, 1.02, "same size as the input", fontsize=8, color=t["muted"], va="bottom")
+        rnd = runs.get("random")
+        if rnd:
+            first = True
+            for b in sorted({r["bound"] for r in rnd["runs"]} - {251}):
+                rs = sorted((r for r in rnd["runs"] if r["bound"] == b and r["rule"] == "efficiency"), key=lambda r: r["radius"])
+                ax.plot([r["radius"] for r in rs], [r["ratio"] for r in rs], color=t["neutral"], linewidth=1.2,
+                        label="random, other prime bounds (B = 7, 31, 1021)" if first else None)
+                first = False
+        for i, (label, d) in enumerate(runs.items()):
+            rs = sorted((r for r in d["runs"] if r["bound"] == 251 and r["rule"] == "efficiency"), key=lambda r: r["radius"])
+            if not rs:
+                continue
+            ax.plot([r["radius"] for r in rs], [r["ratio"] for r in rs], color=cols.get(label, t["muted"]), linewidth=2,
+                    marker="o", markersize=4, label=f"{label} (B = 251)")
+        ax.set_xscale("log")
+        ax.set_ylim(0, 1.6)
+        ax.set_xlabel("search radius R (δ from −R to R)")
+        ax.set_ylabel("chain size ÷ input size")
+        style(ax, t, grid_axis="y")
+        ax.legend(loc="lower right", bbox_to_anchor=(1, 0.16), frameon=False, labelcolor=t["text"], fontsize=8.5)
+
+    render("chain-sweep", draw, size=(8.5, 4.2))
+
+
+@figure
+def tournament():
+    """Rule tournament: saving per block of the best of 65,536 rules x 128 steps, against its 24-bit price."""
+    from charts import style
+    from build_scoreboard import tournament_runs
+    runs = tournament_runs()
+    if not runs:
+        return
+    order = [k for k in ("planted", "text", "xz output", "archive Q", "random") if k in runs]
+
+    def draw(fig, ax, t):
+        rng = np.random.default_rng(0)
+        for i, k in enumerate(order):
+            g = [b["raw_gain_bits"] for b in runs[k]["blocks"]]
+            x = i + rng.uniform(-0.18, 0.18, len(g))
+            ax.scatter(x, g, s=16, color=t["ours"] if k == "planted" else t["standard"], alpha=0.8, linewidths=0)
+            ax.plot([i - 0.28, i + 0.28], [np.mean(g)] * 2, color=t["text"], linewidth=2)
+        price = runs[order[0]]["summary"]["choice_bits_per_block"]
+        ax.axhline(price, color=t["loss"], linewidth=1.2, linestyle="--")
+        ax.text(len(order) - 0.5, price + 0.8, f"price of naming rule + steps: {price:.0f} bits", ha="right",
+                fontsize=8.5, color=t["loss"])
+        ax.set_xticks(range(len(order)), order)
+        ax.set_ylabel("bits saved per 8×8 block by the sparsest state\n(before paying for the rule)")
+        style(ax, t, grid_axis="y")
+
+    render("tournament", draw, size=(8, 4.2))
+
+
 if __name__ == "__main__":
     wanted = sys.argv[1:] or list(FIGS)
     for name in wanted:

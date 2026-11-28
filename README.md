@@ -47,7 +47,7 @@ PNG for photos, H.264 lossless / FFV1 for video, DjVu / JBIG for scanned pages. 
 | Chapter | Question | Answer |
 |---|---|---|
 | [0 · Mission and theory](report/0-mission-and-theory.md) | What does Shannon/Kolmogorov theory say about re-encoding an almost random file, and about preprocessing? | A near-optimal compressor's output has no structure left for a short program; a reversible transform cannot lower Kolmogorov complexity, only expose structure to a weaker compressor. |
-| [1 · The record archive](report/1-record-archive.md) | Can the Hutter-record archive (≈ 8 bits/byte) be re-encoded shorter, as a chain of small divisions (number → factors → list of calculations → encoding → compression) or as matrices plus a cellular automaton (bits → U·V ⊕ E → reverse automaton → compression)? | **No.** Both pipelines are exact and both end at the original size (219 million division steps: +107 B; full-rank bit grid, reverse automaton: 0 B saved). Only the executable and model weights inside it shrank: 73 kB (0.075%). |
+| [1 · The record archive](report/1-record-archive.md) | Can the Hutter-record archive (≈ 8 bits/byte) be re-encoded shorter, as a chain of small divisions (number → factors → list of calculations → encoding → compression) or as matrices plus a cellular automaton (bits → U·V ⊕ E → reverse automaton → compression)? | **No.** Both pipelines are exact and both end at the original size (219 million division steps: +107 B; full-rank bit grid, reverse automaton: 0 B saved). 72 chain settings and all 65,536 automaton rules lose too. Only the executable and model weights inside it shrank: 73 kB (0.075%). |
 | [2 · Formulas](report/2-formulas.md) | Can a formula, digit sequence or seed regenerate a whole file or its best block? | **No.** Planted controls are found; on real data the best formula saved 0–0.004%. A search finds as many bits by luck as it costs to name what it found. |
 | [3 · Automata and factors](report/3-dynamics.md) | Does running a reversible automaton backwards expose low rank? | **Only in data built that way:** 2.6–15× smaller on planted fields, 25% to 65× *larger* on real inputs. |
 | [4 · Preprocessing](report/4-preprocessing.md) | Can a reversible transform make data more compressible? | **Yes for tables and rasters** (weather records, forest-cover table, numerical grids); not for prose. Field splits fade to zero against our context mixer; XOR with the row above keeps −42% to −50% on page images even against it. |
@@ -57,6 +57,13 @@ PNG for photos, H.264 lossless / FFV1 for video, DjVu / JBIG for scanned pages. 
 What survives: **predictive modelling** (chapter 6) and **format-aware preprocessing** (chapters 4–5). What does not:
 **describing real or already-compressed data with formulas, coincidences or automata** (chapters 1–3). Planted controls show those
 detectors work; the data simply does not contain what they look for.
+
+**Why searching cannot win on real data, in one picture.** Each search below tries many candidates (division
+steps, automaton rules, number generators) and keeps the best. The decoder must be told which one was kept,
+about $\log_2(\text{number of candidates})$ bits. Planted data, built by the rule being searched for, lands above
+the diagonal; every real input lands 2–9 bits below it ([chapter 0](report/0-mission-and-theory.md#2-kolmogorov-complexity-the-shortest-program)).
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="report/figures/price-of-choice-dark.svg"><img alt="Scatter plot on log scales: bits needed to name the chosen candidate against bits it saves, for the division chain, the automaton rule tournament and the coincidence hunt. Planted inputs sit above the diagonal; text, xz output, the archive's number Q and random bytes sit 2 to 9 bits below it." src="report/figures/price-of-choice-light.svg" width="520"></picture>
 
 ## Repository map
 
