@@ -10,6 +10,7 @@ Sources
 
 import collections
 import json
+import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -83,6 +84,24 @@ def pct(a, b):
     s = f"{p:+.1f}%" if abs(p) >= 0.1 else f"{p:+.3f}%"
     s = s.replace("-", "−")
     return f"**{s}**" if p < 0 else s
+
+
+CM_STEPS = [  # (log name, 'Version: what changed')
+    ("cmlab-v1", "CM v1: orders 1–6, word, match, 2 mixers"),
+    ("cm2lab-v2", "CM2 v2: + longer orders, word pairs, markup"),
+    ("cm2lab-v3", "CM2 v3: bit-history states, indirect context"),
+    ("cm2lab-v4", "CM2 v4: number and line-format contexts"),
+    ("cm2lab-v5", "CM2 v5: mixer chosen by order-2 node"),
+    ("cm2lab-v6", "CM2 v6: indirect contexts on byte and word history"),
+    ("cm2lab-v7", "CM2 v7: confidence input to the mixer removed"),
+    ("cm2lab-v8", "CM2 v8: more indirect contexts, faster decay"),
+    ("cm2lab-v9", "CM2 v9: tuned knobs (coordinate descent)"),
+    ("cm2lab-v10", "CM2 v10: word-skip and 12-byte contexts"),
+    ("cm3-v5", "CM3 v5: cache-line tables + LSTM 192"),
+    ("cm3-v7", "CM3 v7: LSTM learning-rate decay"),
+    ("cm3-v8", "CM3 v8: best of 32 earlier matches"),
+    ("cm3-v9", "CM3 v9: 2nd mixing layer, 2nd match, stems"),
+]
 
 
 def fill(path, marker, body):
@@ -160,12 +179,22 @@ def ladder_tables():
     # chapter 1: the high-entropy targets
     names = {"fx2-archive9": "record archive (archive9)", "cofattore-Q.base256": "Q = archive9 ÷ 3,072",
              "neif-archive9": "Neif archive"}
-    lines = [head]
+    lines = [head.replace("| Stream |", "| Stream | Bytes |").replace("|---|", "|---|---:|", 1)]
     for d, label in names.items():
         if d in raw:
-            lines.append(f"| {label} | " + " | ".join(entropy_cells(raw[d]) + size_cells(raw[d])) + " |")
+            lines.append(f"| {label} | {raw[d]['original_bytes']:,} | "
+                         + " | ".join(entropy_cells(raw[d]) + size_cells(raw[d])) + " |")
+    smallest = []
+    for d, label in names.items():
+        if d in raw:
+            tool, size = min(raw[d]["sizes"].items(), key=lambda kv: kv[1])
+            if size < raw[d]["original_bytes"]:
+                smallest.append(f"{tool} makes the {label} {raw[d]['original_bytes'] - size:,} bytes smaller "
+                                f"({100 * (raw[d]['original_bytes'] - size) / raw[d]['original_bytes']:.4f}%)")
+    extra = (" The only size below the input: " + "; ".join(smallest) + "; see 1.5 for what in the archive is "
+             "not compressed text.") if smallest else ""
     if len(lines) > 1:
-        fill(report / "1-record-archive.md", "H-ARCHIVE", "\n".join(lines) + note.replace("](../research", "](../research"))
+        fill(report / "1-record-archive.md", "H-ARCHIVE", "\n".join(lines) + note[:-1] + extra + "*")
     # chapter 4: every transform, gain per back end
     lines = ["| Input | Transform | H₀ before → after | adaptive order 2 before → after | "
              + " | ".join(n for _, n in LADDER_TOOLS) + " |", "|---|---|---:|---:|" + "---:|" * len(LADDER_TOOLS)]
@@ -346,8 +375,44 @@ def main():
               f"best std {b or 0:>12,} ({r['best_standard']}) ratio {ratio} panel={r['panel_complete']}")
 
 
+def cm_history_table():
+    """Chapter 6: every context-mixer version on the same first 10 MB of enwik8."""
+    folder = ROOT / "research/context-mixer/history/results"
+    rows = []
+    for key, label in CM_STEPS:
+        log = folder / f"{key}.log"
+        m = re.search(r"(\d+) bytes\s+([0-9.]+) bits/byte\s+\[(\d+)s\]", log.read_text()) if log.exists() else None
+        if m:
+            rows.append((key, label, int(m.group(1)), float(m.group(2)), int(m.group(3))))
+    if not rows:
+        return
+    panel = {r["tool"]: r["archive_bytes"] for r in jsonl(DATA / "baseline-panel.jsonl")
+             if r["dataset"] == "e10m" and r["verified"]}
+    lines = ["| Version | What changed | Bytes for 10 MB | bits/char | vs previous | Time (s) | Results |",
+             "|---|---|---:|---:|---:|---:|---|"]
+    prev = None
+    for key, label, size, bpc, sec in rows:
+        name, _, what = label.partition(": ")
+        step = "" if prev is None else f"{100 * (size - prev) / prev:+.2f}%"
+        lines.append(f"| {name} | {what or '—'} | {size:,} | {bpc:.3f} | {step} | {sec:,} | "
+                     f"[log](../research/context-mixer/history/results/{key}.log) |")
+        prev = size
+    for tool, nice in (("xz-9e", "xz -9e"), ("ppmd-o10", "PPMd order 10")):
+        if tool in panel:
+            lines.append(f"| *{nice}* | reference | {panel[tool]:,} | {8 * panel[tool] / 1e7:.3f} | | | |")
+    first, last = rows[0][2], rows[-1][2]
+    lines += ["", f"Same input (first 10,000,000 bytes of enwik8), same table budget per family (CM3: `BITS=20`). "
+              f"From the first mixer to CM3 v9 the size falls {100 * (first - last) / first:.1f}% "
+              f"({first:,} → {last:,}); CM3 v9 is {100 * (panel.get('ppmd-o10', last) - last) / panel.get('ppmd-o10', last):.1f}% "
+              f"smaller than PPMd.",
+              "", "<picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"figures/cm-history-dark.svg\">"
+              "<img alt=\"Size of the first 10 MB of enwik8 for every context-mixer version\" src=\"figures/cm-history-light.svg\"></picture>"]
+    fill(ROOT / "report/6-text.md", "CM-HISTORY-10MB", "\n".join(lines))
+
+
 if __name__ == "__main__":
     main()
     rerun_summary()
     ladder_tables()
     pipeline_tables()
+    cm_history_table()

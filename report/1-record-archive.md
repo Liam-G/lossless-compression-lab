@@ -9,7 +9,24 @@
 
 ## 1.1 How random is the archive?
 
-<!-- H-ARCHIVE -->
+<!-- BEGIN H-ARCHIVE -->
+| Stream | Bytes | H₀ | H₁ | H₂ | adaptive order 2 | gzip -9 | bzip2 -9 | xz -9e | PPMd | CM3 (ours) |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| record archive (archive9) | 96,994,188 | 8.000 | 8.000 | 7.871 | 8.221 | 97,005,786 | 97,428,340 | 96,995,364 | 99,601,426 | 97,056,747 |
+| Q = archive9 ÷ 3,072 | 96,994,187 | 8.000 | 8.000 | 7.871 | 8.221 | 97,007,989 | 97,428,032 | 96,998,528 | 99,600,449 | 97,059,376 |
+| Neif archive | 89,346,392 | 8.000 | 7.999 | 7.859 | 8.229 | 89,360,630 | 89,741,406 | 89,350,880 | 91,715,169 | 89,409,174 |
+
+*Entropies in bits per original byte (plug-in H, and the adaptive order-2 code length a decoder that learns as it goes really pays); sizes in bytes, CM3 as an exact coding cost. Generated from [`entropy_ladder.py`](../research/large-scale/entropy_ladder.py) output. The only size below the input: zstd-19-long makes the record archive (archive9) 2,308 bytes smaller (0.0024%); see 1.5 for what in the archive is not compressed text.*
+<!-- END H-ARCHIVE -->
+
+**Position by position.** The whole Neif archive in 1 MiB windows: each window's entropy deficit $8 - H_0$ divided
+by the deficit that 1 MiB of random bytes shows by chance, $255/(2N\ln 2)$. Random data gives $1 \pm 0.09$.
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="figures/archive-profile-dark.svg"><img alt="Line chart over 86 one-MiB windows of the record archive: the deficit-to-chance ratio stays between 0.72 and 1.28, around 1, like random bytes." src="figures/archive-profile-light.svg"></picture>
+
+No window stands out. The windows are a little more uneven than random (p = 0.007), but summed over the whole
+archive that is worth 89 bytes, while describing one byte-frequency table costs about 320 bytes per window
+([data portraits](../research/data-portraits/README.md)).
 
 ## 1.2 Pipeline A: number → chain of small divisions → encoding → compression
 

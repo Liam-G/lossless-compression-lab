@@ -65,7 +65,16 @@ H_k(x) \;=\; -\sum_{w,\,s} \frac{n(ws)}{n}\,\log_2 \frac{n(ws)}{n(w)}
 \qquad (w = \text{the } k \text{ previous bytes},\ s = \text{next byte})
 $$
 
-On the first 10 MB of enwik8: <!-- BEGIN H-E10M --> (measured values appear here when the entropy run finishes)
+On the first 10 MB of enwik8: <!-- BEGIN H-E10M -->
+| Stream | H₀ | H₁ | H₂ | adaptive order 2 | gzip -9 | bzip2 -9 | xz -9e | PPMd | CM3 (ours) |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| first 10 MB of enwik8 | 5.099 | 3.867 | 3.051 | 3.219 | 3,685,289 | 2,916,026 | 2,720,256 | 2,302,200 | 1,993,017 |
+| after words | 3.905 | 2.892 | 2.252 | 2.529 | 3,308,872 (**−10.2%**) | 2,755,698 (**−5.5%**) | 2,639,496 (**−3.0%**) | 2,327,583 (+1.1%) | 2,056,061 (+3.2%) |
+| after caps | 5.130 | 3.897 | 3.106 | 3.249 | 3,662,511 (**−0.6%**) | 2,914,017 (**−0.069%**) | 2,706,244 (**−0.5%**) | 2,294,839 (**−0.3%**) | 1,998,357 (+0.3%) |
+| after words+bwt | 3.905 | 2.375 | 2.050 | 2.371 | 2,850,432 (**−22.7%**) | 2,913,909 (**−0.073%**) | 2,564,696 (**−5.7%**) | 2,701,553 (+17.3%) | 2,351,022 (+18.0%) |
+| after bwt | 5.099 | 2.669 | 2.290 | 2.461 | 3,008,690 (**−18.4%**) | 3,090,296 (+6.0%) | 2,629,496 (**−3.3%**) | 2,802,227 (+21.7%) | 2,315,556 (+16.2%) |
+
+*Entropies in bits per original byte (plug-in H, and the adaptive order-2 code length a decoder that learns as it goes really pays); sizes in bytes, CM3 as an exact coding cost. Generated from [`entropy_ladder.py`](../research/large-scale/entropy_ladder.py) output.*
 <!-- END H-E10M -->
 
 <!-- BEGIN EX:theory -->
@@ -103,6 +112,15 @@ L_{KT} = \sum_{w}\Big[\log_2\Gamma(N_w + 128) - \log_2\Gamma(128)\Big] - \sum_{w
 $$
 
 with $N_w$ the number of bytes seen after context $w$. All entropy tables in this report give both numbers.
+
+**What entropy looks like.** 64 KiB of eight files, each byte one pixel along a Hilbert curve (neighbouring bytes
+stay neighbouring pixels). Files with structure show texture; the output of a good compressor, the record
+archive and random bytes are the same static. Details and the whole-archive scan:
+[data portraits](../research/data-portraits/README.md).
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="figures/portrait-bytes-dark.svg"><img alt="Eight 256 by 256 pixel maps of 64 KiB each: Wikipedia text, a weather table, a forest table, a program archive and a photo show texture; xz output, the record archive and random bytes look identical, like static." src="figures/portrait-bytes-light.svg"></picture>
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="figures/portrait-entropy-dark.svg"><img alt="The same eight samples coloured by the order-0 entropy of each 256-byte square: structured files are dark to mid-grey, the three high-entropy files are uniformly bright." src="figures/portrait-entropy-light.svg"></picture>
 
 ---
 

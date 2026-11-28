@@ -1,0 +1,738 @@
+{
+ "panels": [
+  {
+   "label": "Wikipedia text (enwik8)",
+   "H0": 4.828,
+   "xz_bits_per_byte": 2.824
+  },
+  {
+   "label": "Weather table (NOAA)",
+   "H0": 3.779,
+   "xz_bits_per_byte": 0.747
+  },
+  {
+   "label": "Forest table (Covertype)",
+   "H0": 2.291,
+   "xz_bits_per_byte": 0.806
+  },
+  {
+   "label": "Program archive (Samba)",
+   "H0": 4.786,
+   "xz_bits_per_byte": 0.508
+  },
+  {
+   "label": "Photo, grey levels",
+   "H0": 3.943,
+   "xz_bits_per_byte": 1.085
+  },
+  {
+   "label": "xz output of text",
+   "H0": 7.998,
+   "xz_bits_per_byte": 8.008
+  },
+  {
+   "label": "Record archive (Hutter)",
+   "H0": 7.997,
+   "xz_bits_per_byte": 8.008
+  },
+  {
+   "label": "Random bytes",
+   "H0": 7.997,
+   "xz_bits_per_byte": 8.008
+  }
+ ],
+ "archive_profile": {
+  "window_bytes": 1048576,
+  "chance_deficit": 0.0001754223038800648,
+  "rows": [
+   {
+    "window": 0,
+    "bytes": 1048576,
+    "deficit": 0.0001903594031471556,
+    "chance": 0.0001754223038800648,
+    "times_chance": 1.085,
+    "xz_ratio": 1.000107
+   },
+   {
+    "window": 1,
+    "bytes": 1048576,
+    "deficit": 0.00020243962699595386,
+    "chance": 0.0001754223038800648,
+    "times_chance": 1.154,
+    "xz_ratio": 1.000107
+   },
+   {
+    "window": 2,
+    "bytes": 1048576,
+    "deficit": 0.0002049970304707216,
+    "chance": 0.0001754223038800648,
+    "times_chance": 1.169,
+    "xz_ratio": 1.000107
+   },
+   {
+    "window": 3,
+    "bytes": 1048576,
+    "deficit": 0.00019927868793789827,
+    "chance": 0.0001754223038800648,
+    "times_chance": 1.136,
+    "xz_ratio": 1.000107
+   },
+   {
+    "window": 4,
+    "bytes": 1048576,
+    "deficit": 0.00017326373486703517,
+    "chance": 0.0001754223038800648,
+    "times_chance": 0.988,
+    "xz_ratio": 1.000107
+   },
+   {
+    "window": 5,
+    "bytes": 1048576,
+    "deficit": 0.00019493875468867827,
+    "chance": 0.0001754223038800648,
+    "times_chance": 1.111,
+    "xz_ratio": 1.000107
+   },
+   {
+    "window": 6,
+    "bytes": 1048576,
+    "deficit": 0.00015208521800147423,
+    "chance": 0.0001754223038800648,
+    "times_chance": 0.867,
+    "xz_ratio": 1.000107
+   },
+   {
+    "window": 7,
+    "bytes": 1048576,
+    "deficit": 0.00019486808785895704,
+    "chance": 0.0001754223038800648,
+    "times_chance": 1.111,
+    "xz_ratio": 1.000107
+   },
+   {
+    "window": 8,
+    "bytes": 1048576,
+    "deficit": 0.00015967093556135126,
+    "chance": 0.0001754223038800648,
+    "times_chance": 0.91,
+    "xz_ratio": 1.000107
+   },
+   {
+    "window": 9,
+    "bytes": 1048576,
+    "deficit": 0.00016967864515304854,
+    "chance": 0.0001754223038800648,
+    "times_chance": 0.967,
+    "xz_ratio": 1.000107
+   },
+   {
+    "window": 10,
+    "bytes": 1048576,
+    "deficit": 0.00019224509742432616,
+    "chance": 0.0001754223038800648,
+    "times_chance": 1.096,
+    "xz_ratio": 1.000107
+   },
+   {
+    "window": 11,
+    "bytes": 1048576,
+    "deficit": 0.0001857580884614407,
+    "chance": 0.0001754223038800648,
+    "times_chance": 1.059,
+    "xz_ratio": 1.000107
+   },
+   {
+    "window": 12,
+    "bytes": 1048576,
+    "deficit": 0.00017879076420612705,
+    "chance": 0.0001754223038800648,
+    "times_chance": 1.019,
+    "xz_ratio": 1.000107
+   },
+   {
+    "window": 13,
+    "bytes": 1048576,
+    "deficit": 0.00017360808185973298,
+    "chance": 0.0001754223038800648,
+    "times_chance": 0.99,
+    "xz_ratio": 1.000107
+   },
+   {
+    "window": 14,
+    "bytes": 1048576,
+    "deficit": 0.0001781154634823423,
+    "chance": 0.0001754223038800648,
+    "times_chance": 1.015,
+    "xz_ratio": 1.000107
+   },
+   {
+    "window": 15,
+    "bytes": 1048576,
+    "deficit": 0.00015936917744152623,
+    "chance": 0.0001754223038800648,
+    "times_chance": 0.908,
+    "xz_ratio": 1.000107
+   },
+   {
+    "window": 16,
+    "bytes": 1048576,
+    "deficit": 0.00020027716407167162,
+    "chance": 0.0001754223038800648,
+    "times_chance": 1.142,
+    "xz_ratio": 1.000107
+   },
+   {
+    "window": 17,
+    "bytes": 1048576,
+    "deficit": 0.00018995627900864065,
+    "chance": 0.0001754223038800648,
+    "times_chance": 1.083,
+    "xz_ratio": 1.000107
+   },
+   {
+    "window": 18,
+    "bytes": 1048576,
+    "deficit": 0.0001682452409177415,
+    "chance": 0.0001754223038800648,
+    "times_chance": 0.959,
+    "xz_ratio": 1.000107
+   },
+   {
+    "window": 19,
+    "bytes": 1048576,
+    "deficit": 0.00018377195075736097,
+    "chance": 0.0001754223038800648,
+    "times_chance": 1.048,
+    "xz_ratio": 1.000107
+   },
+   {
+    "window": 20,
+    "bytes": 1048576,
+    "deficit": 0.0001429566219375289,
+    "chance": 0.0001754223038800648,
+    "times_chance": 0.815,
+    "xz_ratio": 1.000107
+   },
+   {
+    "window": 21,
+    "bytes": 1048576,
+    "deficit": 0.00016183481132170385,
+    "chance": 0.0001754223038800648,
+    "times_chance": 0.923,
+    "xz_ratio": 1.000107
+   },
+   {
+    "window": 22,
+    "bytes": 1048576,
+    "deficit": 0.00018954542325388957,
+    "chance": 0.0001754223038800648,
+    "times_chance": 1.081,
+    "xz_ratio": 1.000107
+   },
+   {
+    "window": 23,
+    "bytes": 1048576,
+    "deficit": 0.0001646420275029925,
+    "chance": 0.0001754223038800648,
+    "times_chance": 0.939,
+    "xz_ratio": 1.000107
+   },
+   {
+    "window": 24,
+    "bytes": 1048576,
+    "deficit": 0.0001684378716984014,
+    "chance": 0.0001754223038800648,
+    "times_chance": 0.96,
+    "xz_ratio": 1.000107
+   },
+   {
+    "window": 25,
+    "bytes": 1048576,
+    "deficit": 0.00017055772208607323,
+    "chance": 0.0001754223038800648,
+    "times_chance": 0.972,
+    "xz_ratio": 1.000107
+   },
+   {
+    "window": 26,
+    "bytes": 1048576,
+    "deficit": 0.00016009709589503984,
+    "chance": 0.0001754223038800648,
+    "times_chance": 0.913,
+    "xz_ratio": 1.000107
+   },
+   {
+    "window": 27,
+    "bytes": 1048576,
+    "deficit": 0.00018104055273493458,
+    "chance": 0.0001754223038800648,
+    "times_chance": 1.032,
+    "xz_ratio": 1.000107
+   },
+   {
+    "window": 28,
+    "bytes": 1048576,
+    "deficit": 0.00018501945679183507,
+    "chance": 0.0001754223038800648,
+    "times_chance": 1.055,
+    "xz_ratio": 1.000107
+   },
+   {
+    "window": 29,
+    "bytes": 1048576,
+    "deficit": 0.00014081336204441186,
+    "chance": 0.0001754223038800648,
+    "times_chance": 0.803,
+    "xz_ratio": 1.000107
+   },
+   {
+    "window": 30,
+    "bytes": 1048576,
+    "deficit": 0.00019357618653526032,
+    "chance": 0.0001754223038800648,
+    "times_chance": 1.103,
+    "xz_ratio": 1.000107
+   },
+   {
+    "window": 31,
+    "bytes": 1048576,
+    "deficit": 0.0001847475942078347,
+    "chance": 0.0001754223038800648,
+    "times_chance": 1.053,
+    "xz_ratio": 1.000107
+   },
+   {
+    "window": 32,
+    "bytes": 1048576,
+    "deficit": 0.00018595583471547883,
+    "chance": 0.0001754223038800648,
+    "times_chance": 1.06,
+    "xz_ratio": 1.000107
+   },
+   {
+    "window": 33,
+    "bytes": 1048576,
+    "deficit": 0.00015029054645943063,
+    "chance": 0.0001754223038800648,
+    "times_chance": 0.857,
+    "xz_ratio": 1.000107
+   },
+   {
+    "window": 34,
+    "bytes": 1048576,
+    "deficit": 0.0001476348158879759,
+    "chance": 0.0001754223038800648,
+    "times_chance": 0.842,
+    "xz_ratio": 1.000107
+   },
+   {
+    "window": 35,
+    "bytes": 1048576,
+    "deficit": 0.00018183008178862536,
+    "chance": 0.0001754223038800648,
+    "times_chance": 1.037,
+    "xz_ratio": 1.000107
+   },
+   {
+    "window": 36,
+    "bytes": 1048576,
+    "deficit": 0.0001509184147181486,
+    "chance": 0.0001754223038800648,
+    "times_chance": 0.86,
+    "xz_ratio": 1.000107
+   },
+   {
+    "window": 37,
+    "bytes": 1048576,
+    "deficit": 0.0001895579717547946,
+    "chance": 0.0001754223038800648,
+    "times_chance": 1.081,
+    "xz_ratio": 1.000107
+   },
+   {
+    "window": 38,
+    "bytes": 1048576,
+    "deficit": 0.00019078378038450694,
+    "chance": 0.0001754223038800648,
+    "times_chance": 1.088,
+    "xz_ratio": 1.000107
+   },
+   {
+    "window": 39,
+    "bytes": 1048576,
+    "deficit": 0.00019792582108379975,
+    "chance": 0.0001754223038800648,
+    "times_chance": 1.128,
+    "xz_ratio": 1.000107
+   },
+   {
+    "window": 40,
+    "bytes": 1048576,
+    "deficit": 0.00013507122235978386,
+    "chance": 0.0001754223038800648,
+    "times_chance": 0.77,
+    "xz_ratio": 1.000107
+   },
+   {
+    "window": 41,
+    "bytes": 1048576,
+    "deficit": 0.0001907222498500616,
+    "chance": 0.0001754223038800648,
+    "times_chance": 1.087,
+    "xz_ratio": 1.000107
+   },
+   {
+    "window": 42,
+    "bytes": 1048576,
+    "deficit": 0.00020582735287355547,
+    "chance": 0.0001754223038800648,
+    "times_chance": 1.173,
+    "xz_ratio": 1.000107
+   },
+   {
+    "window": 43,
+    "bytes": 1048576,
+    "deficit": 0.00017908273276390219,
+    "chance": 0.0001754223038800648,
+    "times_chance": 1.021,
+    "xz_ratio": 1.000107
+   },
+   {
+    "window": 44,
+    "bytes": 1048576,
+    "deficit": 0.00020026758628244323,
+    "chance": 0.0001754223038800648,
+    "times_chance": 1.142,
+    "xz_ratio": 1.000107
+   },
+   {
+    "window": 45,
+    "bytes": 1048576,
+    "deficit": 0.0001587567094993858,
+    "chance": 0.0001754223038800648,
+    "times_chance": 0.905,
+    "xz_ratio": 1.000107
+   },
+   {
+    "window": 46,
+    "bytes": 1048576,
+    "deficit": 0.0002134572020224823,
+    "chance": 0.0001754223038800648,
+    "times_chance": 1.217,
+    "xz_ratio": 1.000107
+   },
+   {
+    "window": 47,
+    "bytes": 1048576,
+    "deficit": 0.0002130629110848048,
+    "chance": 0.0001754223038800648,
+    "times_chance": 1.215,
+    "xz_ratio": 1.000107
+   },
+   {
+    "window": 48,
+    "bytes": 1048576,
+    "deficit": 0.00019040784945101308,
+    "chance": 0.0001754223038800648,
+    "times_chance": 1.085,
+    "xz_ratio": 1.000107
+   },
+   {
+    "window": 49,
+    "bytes": 1048576,
+    "deficit": 0.00017248383124179867,
+    "chance": 0.0001754223038800648,
+    "times_chance": 0.983,
+    "xz_ratio": 1.000107
+   },
+   {
+    "window": 50,
+    "bytes": 1048576,
+    "deficit": 0.00015235708731076159,
+    "chance": 0.0001754223038800648,
+    "times_chance": 0.869,
+    "xz_ratio": 1.000107
+   },
+   {
+    "window": 51,
+    "bytes": 1048576,
+    "deficit": 0.00017544088377619005,
+    "chance": 0.0001754223038800648,
+    "times_chance": 1.0,
+    "xz_ratio": 1.000107
+   },
+   {
+    "window": 52,
+    "bytes": 1048576,
+    "deficit": 0.0001906157191973179,
+    "chance": 0.0001754223038800648,
+    "times_chance": 1.087,
+    "xz_ratio": 1.000107
+   },
+   {
+    "window": 53,
+    "bytes": 1048576,
+    "deficit": 0.0001735559958939703,
+    "chance": 0.0001754223038800648,
+    "times_chance": 0.989,
+    "xz_ratio": 1.000107
+   },
+   {
+    "window": 54,
+    "bytes": 1048576,
+    "deficit": 0.0001761955533865489,
+    "chance": 0.0001754223038800648,
+    "times_chance": 1.004,
+    "xz_ratio": 1.000107
+   },
+   {
+    "window": 55,
+    "bytes": 1048576,
+    "deficit": 0.0001391906227024009,
+    "chance": 0.0001754223038800648,
+    "times_chance": 0.793,
+    "xz_ratio": 1.000107
+   },
+   {
+    "window": 56,
+    "bytes": 1048576,
+    "deficit": 0.00015623821508370384,
+    "chance": 0.0001754223038800648,
+    "times_chance": 0.891,
+    "xz_ratio": 1.000107
+   },
+   {
+    "window": 57,
+    "bytes": 1048576,
+    "deficit": 0.00018109202715166361,
+    "chance": 0.0001754223038800648,
+    "times_chance": 1.032,
+    "xz_ratio": 1.000107
+   },
+   {
+    "window": 58,
+    "bytes": 1048576,
+    "deficit": 0.00016108548638982256,
+    "chance": 0.0001754223038800648,
+    "times_chance": 0.918,
+    "xz_ratio": 1.000107
+   },
+   {
+    "window": 59,
+    "bytes": 1048576,
+    "deficit": 0.00017157672016399061,
+    "chance": 0.0001754223038800648,
+    "times_chance": 0.978,
+    "xz_ratio": 1.000107
+   },
+   {
+    "window": 60,
+    "bytes": 1048576,
+    "deficit": 0.0001798204361689315,
+    "chance": 0.0001754223038800648,
+    "times_chance": 1.025,
+    "xz_ratio": 1.000107
+   },
+   {
+    "window": 61,
+    "bytes": 1048576,
+    "deficit": 0.00018231139075020053,
+    "chance": 0.0001754223038800648,
+    "times_chance": 1.039,
+    "xz_ratio": 1.000107
+   },
+   {
+    "window": 62,
+    "bytes": 1048576,
+    "deficit": 0.0001941115062784604,
+    "chance": 0.0001754223038800648,
+    "times_chance": 1.107,
+    "xz_ratio": 1.000107
+   },
+   {
+    "window": 63,
+    "bytes": 1048576,
+    "deficit": 0.00018745156021182652,
+    "chance": 0.0001754223038800648,
+    "times_chance": 1.069,
+    "xz_ratio": 1.000107
+   },
+   {
+    "window": 64,
+    "bytes": 1048576,
+    "deficit": 0.00022388069771572816,
+    "chance": 0.0001754223038800648,
+    "times_chance": 1.276,
+    "xz_ratio": 1.000107
+   },
+   {
+    "window": 65,
+    "bytes": 1048576,
+    "deficit": 0.00016598077329632588,
+    "chance": 0.0001754223038800648,
+    "times_chance": 0.946,
+    "xz_ratio": 1.000107
+   },
+   {
+    "window": 66,
+    "bytes": 1048576,
+    "deficit": 0.00015279420912950314,
+    "chance": 0.0001754223038800648,
+    "times_chance": 0.871,
+    "xz_ratio": 1.000107
+   },
+   {
+    "window": 67,
+    "bytes": 1048576,
+    "deficit": 0.0001763096400360098,
+    "chance": 0.0001754223038800648,
+    "times_chance": 1.005,
+    "xz_ratio": 1.000107
+   },
+   {
+    "window": 68,
+    "bytes": 1048576,
+    "deficit": 0.00017954419683618994,
+    "chance": 0.0001754223038800648,
+    "times_chance": 1.023,
+    "xz_ratio": 1.000107
+   },
+   {
+    "window": 69,
+    "bytes": 1048576,
+    "deficit": 0.00016638794506373955,
+    "chance": 0.0001754223038800648,
+    "times_chance": 0.948,
+    "xz_ratio": 1.000107
+   },
+   {
+    "window": 70,
+    "bytes": 1048576,
+    "deficit": 0.0001801366026894513,
+    "chance": 0.0001754223038800648,
+    "times_chance": 1.027,
+    "xz_ratio": 1.000107
+   },
+   {
+    "window": 71,
+    "bytes": 1048576,
+    "deficit": 0.00017677066954924214,
+    "chance": 0.0001754223038800648,
+    "times_chance": 1.008,
+    "xz_ratio": 1.000107
+   },
+   {
+    "window": 72,
+    "bytes": 1048576,
+    "deficit": 0.0001710331312994029,
+    "chance": 0.0001754223038800648,
+    "times_chance": 0.975,
+    "xz_ratio": 1.000107
+   },
+   {
+    "window": 73,
+    "bytes": 1048576,
+    "deficit": 0.00018068048451524987,
+    "chance": 0.0001754223038800648,
+    "times_chance": 1.03,
+    "xz_ratio": 1.000107
+   },
+   {
+    "window": 74,
+    "bytes": 1048576,
+    "deficit": 0.0001738133750679438,
+    "chance": 0.0001754223038800648,
+    "times_chance": 0.991,
+    "xz_ratio": 1.000107
+   },
+   {
+    "window": 75,
+    "bytes": 1048576,
+    "deficit": 0.00016744665682999482,
+    "chance": 0.0001754223038800648,
+    "times_chance": 0.955,
+    "xz_ratio": 1.000107
+   },
+   {
+    "window": 76,
+    "bytes": 1048576,
+    "deficit": 0.00017009777457399622,
+    "chance": 0.0001754223038800648,
+    "times_chance": 0.97,
+    "xz_ratio": 1.000107
+   },
+   {
+    "window": 77,
+    "bytes": 1048576,
+    "deficit": 0.000154514582531462,
+    "chance": 0.0001754223038800648,
+    "times_chance": 0.881,
+    "xz_ratio": 1.000107
+   },
+   {
+    "window": 78,
+    "bytes": 1048576,
+    "deficit": 0.00012708516173276507,
+    "chance": 0.0001754223038800648,
+    "times_chance": 0.724,
+    "xz_ratio": 1.000107
+   },
+   {
+    "window": 79,
+    "bytes": 1048576,
+    "deficit": 0.00017448246412232749,
+    "chance": 0.0001754223038800648,
+    "times_chance": 0.995,
+    "xz_ratio": 1.000107
+   },
+   {
+    "window": 80,
+    "bytes": 1048576,
+    "deficit": 0.00017715713482324702,
+    "chance": 0.0001754223038800648,
+    "times_chance": 1.01,
+    "xz_ratio": 1.000107
+   },
+   {
+    "window": 81,
+    "bytes": 1048576,
+    "deficit": 0.0001762568706729084,
+    "chance": 0.0001754223038800648,
+    "times_chance": 1.005,
+    "xz_ratio": 1.000107
+   },
+   {
+    "window": 82,
+    "bytes": 1048576,
+    "deficit": 0.0001513637070704732,
+    "chance": 0.0001754223038800648,
+    "times_chance": 0.863,
+    "xz_ratio": 1.000107
+   },
+   {
+    "window": 83,
+    "bytes": 1048576,
+    "deficit": 0.0001953988703551346,
+    "chance": 0.0001754223038800648,
+    "times_chance": 1.114,
+    "xz_ratio": 1.000107
+   },
+   {
+    "window": 84,
+    "bytes": 1048576,
+    "deficit": 0.0001560650647052242,
+    "chance": 0.0001754223038800648,
+    "times_chance": 0.89,
+    "xz_ratio": 1.000107
+   },
+   {
+    "window": 85,
+    "bytes": 217432,
+    "deficit": 0.0009405327584914858,
+    "chance": 0.0008459822735997593,
+    "times_chance": 1.112,
+    "xz_ratio": 1.000331
+   }
+  ]
+ }
+}

@@ -63,7 +63,26 @@ field 1 and 2 are now runs of one value; field 3 cycles through 6 codes; only fi
 
 ## Entropy before and after
 
-*Not applicable or not yet measured: this method writes its own archive rather than a reshaped stream for another compressor, or the entropy run has not reached it yet.*
+| Input | Stream | H₀ | H₁ | H₂ | adaptive order-2 | gzip | bzip2 | xz | PPMd | CM3 |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| UCI forest-cover table | original | 2.284 | 1.330 | 1.074 | 1.081 | 3,608,800 | 2,561,779 | 2,420,012 | 2,538,260 | 2,027,683 |
+| UCI forest-cover table | `lattice-rows-field-positions` | 2.307 | 1.069 | 0.926 | 0.934 | 2,314,782 | 1,776,808 | 1,693,852 | 2,183,207 | 1,499,881 |
+| Silesia nci (chemical database) | original | 2.429 | 1.947 | 1.335 | 1.348 | 2,987,529 | 1,812,734 | 1,449,272 | 2,069,623 | 1,227,432 |
+| Silesia nci (chemical database) | `lattice-rows-prefix` | 2.488 | 1.793 | 1.169 | 1.185 | 2,949,059 | 1,793,287 | 1,511,668 | 2,049,280 | 1,221,231 |
+| nci with characters shuffled inside rows | original | 2.429 | 2.319 | 2.265 | 2.286 | 11,899,561 | 11,879,367 | 10,627,876 | 10,196,568 | 9,193,584 |
+| nci with characters shuffled inside rows | `lattice-rows-columns` | 2.478 | 2.176 | 2.122 | 2.146 | 10,979,507 | 11,241,203 | 9,943,296 | 9,598,187 | 8,625,936 |
+| NOAA weather records 1990 | original | 3.976 | 2.685 | 1.766 | 1.787 | 3,097,549 | 2,603,903 | 1,771,300 | 1,662,613 | 760,386 |
+| NOAA weather records 1990 | `lattice-rows-fields` | 3.979 | 2.696 | 1.621 | 1.643 | 1,878,835 | 2,005,361 | 907,168 | 1,366,680 | 760,788 |
+| NOAA weather records 2020 | original | 3.949 | 2.807 | 1.856 | 1.885 | 3,152,348 | 2,594,424 | 1,797,372 | 1,706,267 | 803,038 |
+| NOAA weather records 2020 | `lattice-rows-fields` | 3.951 | 2.816 | 1.722 | 1.750 | 1,885,031 | 1,957,642 | 994,396 | 1,363,787 | 812,062 |
+| Silesia numerical files (mr + x-ray + sao) | original | 6.349 | 5.527 | 3.189 | 3.672 | 15,040,391 | 11,457,963 | 11,662,476 | 11,045,191 | 10,257,505 |
+| Silesia numerical files (mr + x-ray + sao) | `lattice-joint` | 4.933 | 3.705 | 2.965 | 3.534 | 11,442,362 | 11,272,166 | 10,446,104 | 11,117,473 | 10,332,000 |
+| Silesia webster (dictionary) | original | 4.971 | 3.417 | 2.458 | 2.494 | 12,061,616 | 8,644,714 | 8,368,672 | 6,361,989 | 5,586,464 |
+| Silesia webster (dictionary) | `lattice-rows-select` | 4.971 | 3.417 | 2.459 | 2.495 | 12,063,533 | 8,649,464 | 8,369,600 | 6,362,864 | 5,587,531 |
+| Wikipedia text, another 24 MiB | original | 5.085 | 3.881 | 3.073 | 3.170 | 9,214,116 | 7,348,315 | 6,637,336 | 5,635,275 | 4,891,685 |
+| Wikipedia text, another 24 MiB | `lattice-rows-select` | 5.085 | 3.881 | 3.073 | 3.170 | 9,215,319 | 7,348,515 | 6,637,556 | 5,635,779 | 4,892,218 |
+
+*Entropies in bits per **original** byte (H: plug-in, optimistic; adaptive: what a decoder that learns as it goes really pays). Sizes in bytes: gzip -9, bzip2 -9, xz -9e, PPMd order 10 (round-trip checked) and CM3 (our context mixer, cost only). A transform makes data more compressible for a tool when the second row is smaller than the first. Measured November 2026 with [`entropy_ladder.py`](../../research/large-scale/entropy_ladder.py).*
 
 ## Results on 20 MiB inputs
 

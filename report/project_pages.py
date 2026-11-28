@@ -313,7 +313,7 @@ def build(folder, groups, receipts, std):
 
 
 LAB_PORTS = {  # projects recovered from the lab notebooks; their pages are written by hand
-    "division-chain": 1, "matrix-cellular": 1,
+    "division-chain": 1, "matrix-cellular": 1, "data-portraits": 1,
     "coincidence-hunt": 2, "rules-vs-noise": 2, "block-programs": 2, "transform-controls": 4,
     "stride-scan": 4, "reshape-tournament": 4, "article-order": 4, "grammar-probes": 6, "bwt-lab": 6,
 }

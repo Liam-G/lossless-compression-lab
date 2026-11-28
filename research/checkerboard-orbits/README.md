@@ -79,7 +79,20 @@ planted seed    after 9 steps    found by the
 
 ## Entropy before and after
 
-*Not applicable or not yet measured: this method writes its own archive rather than a reshaped stream for another compressor, or the entropy run has not reached it yet.*
+| Input | Stream | H₀ | H₁ | H₂ | adaptive order-2 | gzip | bzip2 | xz | PPMd | CM3 |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Graphviz pages with scanlines shuffled | original | 0.765 | 0.529 | 0.448 | 0.502 | 1,978,447 | 1,461,241 | 1,258,316 | 1,202,180 | 1,189,974 |
+| Graphviz pages with scanlines shuffled | `checker-bitmap-direct-flat` | 0.765 | 0.529 | 0.448 | 0.503 | 1,980,237 | 1,462,606 | 1,271,684 | 1,203,231 | 1,191,067 |
+| Scanned manual: Graphviz guides | original | 0.765 | 0.529 | 0.448 | 0.502 | 1,421,644 | 1,258,983 | 930,864 | 1,143,179 | 992,494 |
+| Scanned manual: Graphviz guides | `checker-bitmap-xor-tree` | 0.436 | 0.351 | 0.279 | 0.340 | 1,001,179 | 772,707 | 612,464 | 591,977 | 576,564 |
+| Scanned manual: Graphviz library | original | 1.090 | 0.769 | 0.640 | 0.700 | 2,078,263 | 1,741,873 | 1,304,420 | 1,465,390 | 1,313,429 |
+| Scanned manual: Graphviz library | `checker-bitmap-xor-tree` | 0.648 | 0.521 | 0.415 | 0.483 | 1,436,982 | 982,957 | 715,252 | 669,031 | 663,108 |
+| Scanned manual: NASM | original | 0.993 | 0.645 | 0.543 | 0.577 | 2,145,609 | 1,789,773 | 1,354,964 | 1,548,118 | 1,361,556 |
+| Scanned manual: NASM | `checker-bitmap-xor-tree` | 0.539 | 0.436 | 0.356 | 0.396 | 1,445,134 | 1,023,085 | 769,956 | 727,104 | 722,457 |
+| Scanned manual: Valgrind | original | 1.304 | 0.809 | 0.659 | 0.719 | 2,831,935 | 2,341,159 | 1,795,240 | 1,911,707 | 1,739,214 |
+| Scanned manual: Valgrind | `checker-bitmap-xor-tree` | 0.903 | 0.715 | 0.548 | 0.614 | 2,112,119 | 1,474,745 | 1,018,696 | 910,571 | 905,043 |
+
+*Entropies in bits per **original** byte (H: plug-in, optimistic; adaptive: what a decoder that learns as it goes really pays). Sizes in bytes: gzip -9, bzip2 -9, xz -9e, PPMd order 10 (round-trip checked) and CM3 (our context mixer, cost only). A transform makes data more compressible for a tool when the second row is smaller than the first. Measured November 2026 with [`entropy_ladder.py`](../../research/large-scale/entropy_ladder.py).*
 
 ## Results on 20 MiB inputs
 

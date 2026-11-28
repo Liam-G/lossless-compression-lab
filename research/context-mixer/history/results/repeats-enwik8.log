@@ -1,0 +1,6 @@
+../corpus/enwik8/enwik8: 100000000 bytes
+  bytes inside repeats of >=    32 bytes: best of 32 candidates  12.5% | most recent only   5.8%
+  bytes inside repeats of >=   100 bytes: best of 32 candidates   1.9% | most recent only   0.9%
+  bytes inside repeats of >=  1000 bytes: best of 32 candidates   0.0% | most recent only   0.0%
+  bytes inside repeats of >= 10000 bytes: best of 32 candidates   0.0% | most recent only   0.0%
+  longest repeated block: 5316 bytes at 89108261 (copy of 26093374)
