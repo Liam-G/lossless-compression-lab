@@ -4,7 +4,8 @@
 > about 39 bits from a random-looking number but needs about 45 bits to describe; on the 89 MB Neif archive the best
 > encoding of 219 million steps is 107 bytes larger than the archive. A planted number built from recurring factors
 > shrinks by 70%. A sweep of 72 settings (search radius, largest prime, three step rules, honest adaptive coding)
-> finds none that helps: the best is still 9–21% larger than each real input, while the planted number falls to 17%.
+> finds none that helps: the best is still 9–21% larger than each real input, while the planted number falls to 17%
+> (when the largest prime allowed covers its factors).
 >
 > Part of [chapter 1](../../report/1-record-archive.md#12-pipeline-a-number--chain-of-small-divisions--encoding--compression) of the [report](../../report/README.md).
 

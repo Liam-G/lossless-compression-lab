@@ -11,42 +11,48 @@
      "ones": 145577,
      "order0_bits": 894727.6,
      "xz": 31128,
-     "jbig": 20653
+     "jbig": 20653,
+     "side_xz": 0
     },
     {
      "stream": "rank-1 factors: E",
      "ones": 145577,
      "order0_bits": 898692.6,
      "xz": 31132,
-     "jbig": 21149
+     "jbig": 20725,
+     "side_xz": 72
     },
     {
      "stream": "rank-2 factors: E",
      "ones": 145577,
      "order0_bits": 902657.6,
      "xz": 31132,
-     "jbig": 21645
+     "jbig": 20729,
+     "side_xz": 76
     },
     {
      "stream": "rank-4 factors: E",
      "ones": 143228,
      "order0_bits": 899576.5,
      "xz": 31984,
-     "jbig": 24620
+     "jbig": 22865,
+     "side_xz": 228
     },
     {
      "stream": "rank-8 factors: E",
      "ones": 141704,
      "order0_bits": 908261.8,
      "xz": 32496,
-     "jbig": 28083
+     "jbig": 24474,
+     "side_xz": 356
     },
     {
      "stream": "reverse automaton: sparsest blocks",
      "ones": 103725,
      "order0_bits": 764406.1,
      "xz": 56544,
-     "jbig": 104089,
+     "jbig": 51209,
+     "side_xz": 7384,
      "blocks_moved": 5925,
      "blocks": 60264
     },
@@ -55,7 +61,8 @@
      "ones": 82642,
      "order0_bits": 576424.8,
      "xz": 35304,
-     "jbig": 25162
+     "jbig": 25162,
+     "side_xz": 0
     }
    ]
   },
@@ -69,42 +76,48 @@
      "ones": 40169,
      "order0_bits": 322313.5,
      "xz": 10192,
-     "jbig": 7002
+     "jbig": 7002,
+     "side_xz": 0
     },
     {
      "stream": "rank-1 factors: E",
      "ones": 40169,
      "order0_bits": 326278.5,
      "xz": 10192,
-     "jbig": 7498
+     "jbig": 7074,
+     "side_xz": 72
     },
     {
      "stream": "rank-2 factors: E",
      "ones": 40169,
      "order0_bits": 330243.5,
      "xz": 10192,
-     "jbig": 7994
+     "jbig": 7078,
+     "side_xz": 76
     },
     {
      "stream": "rank-4 factors: E",
      "ones": 33810,
      "order0_bits": 295598.1,
      "xz": 10636,
-     "jbig": 9829
+     "jbig": 8042,
+     "side_xz": 196
     },
     {
      "stream": "rank-8 factors: E",
      "ones": 32794,
      "order0_bits": 304502.1,
      "xz": 10624,
-     "jbig": 11929
+     "jbig": 8176,
+     "side_xz": 212
     },
     {
      "stream": "reverse automaton: sparsest blocks",
      "ones": 30363,
      "order0_bits": 276553.0,
      "xz": 16412,
-     "jbig": 71512,
+     "jbig": 13276,
+     "side_xz": 2028,
      "blocks_moved": 1385,
      "blocks": 60264
     },
@@ -113,7 +126,8 @@
      "ones": 33542,
      "order0_bits": 277907.6,
      "xz": 11556,
-     "jbig": 8521
+     "jbig": 8521,
+     "side_xz": 0
     }
    ]
   },
@@ -127,42 +141,48 @@
      "ones": 174617,
      "order0_bits": 1026412.4,
      "xz": 36956,
-     "jbig": 24542
+     "jbig": 24542,
+     "side_xz": 0
     },
     {
      "stream": "rank-1 factors: E",
      "ones": 174617,
      "order0_bits": 1030377.4,
      "xz": 36956,
-     "jbig": 25038
+     "jbig": 24614,
+     "side_xz": 72
     },
     {
      "stream": "rank-2 factors: E",
      "ones": 172502,
      "order0_bits": 1025013.4,
      "xz": 37796,
-     "jbig": 27764
+     "jbig": 27000,
+     "side_xz": 228
     },
     {
      "stream": "rank-4 factors: E",
      "ones": 170595,
      "order0_bits": 1024498.2,
      "xz": 38728,
-     "jbig": 30995
+     "jbig": 29400,
+     "side_xz": 388
     },
     {
      "stream": "rank-8 factors: E",
      "ones": 169839,
      "order0_bits": 1037001.4,
      "xz": 38416,
-     "jbig": 32195
+     "jbig": 28598,
+     "side_xz": 368
     },
     {
      "stream": "reverse automaton: sparsest blocks",
      "ones": 124197,
      "order0_bits": 879290.8,
      "xz": 66436,
-     "jbig": 112041,
+     "jbig": 60413,
+     "side_xz": 8636,
      "blocks_moved": 6978,
      "blocks": 60264
     },
@@ -171,7 +191,8 @@
      "ones": 99792,
      "order0_bits": 668569.9,
      "xz": 41952,
-     "jbig": 29781
+     "jbig": 29781,
+     "side_xz": 0
     }
    ]
   }

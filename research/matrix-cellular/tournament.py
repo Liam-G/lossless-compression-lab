@@ -8,7 +8,7 @@ f = (L AND R) XOR (U OR D).
 
 For each block we run every rule BACKWARDS up to T steps and keep the sparsest state. Cost model
 (bits, everything the decoder needs):
-    before = log2(65) + log2 C(64, m0)                                  (m0 ones in the block)
+    before = min(64, log2(65) + log2 C(64, m0))                         (m0 ones; never more than 64 literal bits)
     after  = 1 + 16 + log2(T) + log2(65) + log2 C(64, m)                 (flag, rule, steps, sparse state)
 A block keeps the transform only if after < before; otherwise it pays the 1-bit flag.
 
@@ -154,7 +154,7 @@ def study(blocks, searches, steps, truth=None):
     for i, b in enumerate(blocks):
         m0 = int(b.sum())
         best, when = searches[i]
-        before = mask_bits(m0)
+        before = min(64.0, mask_bits(m0))
         cost = np.array([mask_bits(int(m)) for m in range(65)])[best]
         gain_raw = before - cost                       # bits the sparse state saves, before naming the choice
         k = int(np.argmin(best))
@@ -191,14 +191,15 @@ def held_out(blocks, searches, steps):
     """Pick one rule on the even blocks, charge it on the odd ones (rule paid once, 16 bits)."""
     train, test = range(0, len(blocks), 2), range(1, len(blocks), 2)
     table = np.array([mask_bits(m) for m in range(65)])
+    lit = np.minimum(table, 64.0)          # a block as it is never costs more than its 64 literal bits
     step_bits = math.log2(steps)
     score = np.zeros(N_RULES)
     for i in train:
-        score += np.maximum(table[int(blocks[i].sum())] - table[searches[i][0]] - step_bits - 1, -1)
+        score += np.maximum(lit[int(blocks[i].sum())] - table[searches[i][0]] - step_bits - 1, -1)
     rule = int(np.argmax(score))
     before = after = 0.0
     for i in test:
-        bb, aa = table[int(blocks[i].sum())], table[int(searches[i][0][rule])] + 1 + step_bits
+        bb, aa = lit[int(blocks[i].sum())], table[int(searches[i][0][rule])] + 1 + step_bits
         before += bb
         after += min(aa, bb + 1)
     after += 16

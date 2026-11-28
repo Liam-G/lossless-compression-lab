@@ -118,7 +118,7 @@ stay neighbouring pixels). Files with structure show texture; the output of a go
 archive and random bytes are the same static. Details and the whole-archive scan:
 [data portraits](../research/data-portraits/README.md).
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="figures/portrait-bytes-dark.svg"><img alt="Eight 256 by 256 pixel maps of 64 KiB each: Wikipedia text, a weather table, a forest table, a program archive and a photo show texture; xz output, the record archive and random bytes look identical, like static." src="figures/portrait-bytes-light.svg"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="figures/portrait-bytes-dark.svg"><img alt="Eight 256 by 256 pixel maps of 64 KiB each: Wikipedia text, a weather table, a forest table, a program archive and a photo show texture; xz output, the Neif Hutter-entry archive and random bytes look identical, like static." src="figures/portrait-bytes-light.svg"></picture>
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="figures/portrait-entropy-dark.svg"><img alt="The same eight samples coloured by the order-0 entropy of each 256-byte square: structured files are dark to mid-grey, the three high-entropy files are uniformly bright." src="figures/portrait-entropy-light.svg"></picture>
 
@@ -160,11 +160,11 @@ ten billion candidates: every point lands on the line "bits found = bits needed 
 | division chain, per step | archive Q | 35.4 | 28.8 | **-6.7** |
 | division chain, per step | text | 38.3 | 31.5 | **-6.8** |
 | division chain, per step | xz output | 37.3 | 30.6 | **-6.7** |
-| automaton rule tournament, per block | planted | 24.0 | 30.4 | **+6.4** |
-| automaton rule tournament, per block | random | 24.0 | 18.4 | **-5.6** |
-| automaton rule tournament, per block | archive Q | 24.0 | 18.9 | **-5.1** |
-| automaton rule tournament, per block | text | 24.0 | 19.8 | **-4.2** |
-| automaton rule tournament, per block | xz output | 24.0 | 19.3 | **-4.7** |
+| automaton rule tournament, per block | planted | 24.0 | 29.0 | **+5.0** |
+| automaton rule tournament, per block | random | 24.0 | 16.5 | **-7.5** |
+| automaton rule tournament, per block | archive Q | 24.0 | 16.9 | **-7.1** |
+| automaton rule tournament, per block | text | 24.0 | 17.7 | **-6.3** |
+| automaton rule tournament, per block | xz output | 24.0 | 17.1 | **-6.9** |
 | coincidence hunt on 300 characters (one point per generator family) | digits+sequences | 34.9 | 33.0 | **-1.9** |
 | coincidence hunt on 300 characters (one point per generator family) | roots+fractions | 29.3 | 24.0 | **-5.3** |
 | coincidence hunt on 300 characters (one point per generator family) | random generators | 36.4 | 32.0 | **-4.4** |
@@ -179,7 +179,7 @@ ten billion candidates: every point lands on the line "bits found = bits needed 
 
 **Three searches, one law.** Measured on the same inputs, every real input (text, xz output, the archive's
 number Q, random bytes) lands **2–9 bits below the diagonal** in every search: a division-chain step (radius
-10,000, primes ≤ 251) saves about 30 bits and costs about 37; the best of 8.4 million automaton rules saves about 19 bits per block and costs 24;
+10,000, primes ≤ 251) saves about 30 bits and costs about 37; the best of 8.4 million automaton rules saves about 17 bits per block and costs 24;
 the best of billions of generators matches 18–33 bits and costs 26–36. Only planted data, made by the very rule
 being searched for, lands above.
 

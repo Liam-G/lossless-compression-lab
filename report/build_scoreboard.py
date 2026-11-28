@@ -388,20 +388,22 @@ def cm_history_table():
         return
     panel = {r["tool"]: r["archive_bytes"] for r in jsonl(DATA / "baseline-panel.jsonl")
              if r["dataset"] == "e10m" and r["verified"]}
-    lines = ["| Version | What changed | Bytes for 10 MB | bits/char | vs previous | Time (s) | Results |",
-             "|---|---|---:|---:|---:|---:|---|"]
+    lines = ["| Version | What changed | Coding cost for 10 MB (bytes) | bits/char | vs previous | Results |",
+             "|---|---|---:|---:|---:|---|"]
     prev = None
     for key, label, size, bpc, sec in rows:
         name, _, what = label.partition(": ")
         step = "" if prev is None else f"{100 * (size - prev) / prev:+.2f}%"
-        lines.append(f"| {name} | {what or '—'} | {size:,} | {bpc:.3f} | {step} | {sec:,} | "
+        lines.append(f"| {name} | {what or '—'} | {size:,} | {bpc:.3f} | {step} | "
                      f"[log](../research/context-mixer/history/results/{key}.log) |")
         prev = size
     for tool, nice in (("xz-9e", "xz -9e"), ("ppmd-o10", "PPMd order 10")):
         if tool in panel:
-            lines.append(f"| *{nice}* | reference | {panel[tool]:,} | {8 * panel[tool] / 1e7:.3f} | | | |")
+            lines.append(f"| *{nice}* | reference (real archive) | {panel[tool]:,} | {8 * panel[tool] / 1e7:.3f} | | |")
     first, last = rows[0][2], rows[-1][2]
     lines += ["", f"Same input (first 10,000,000 bytes of enwik8), same table budget per family (CM3: `BITS=20`). "
+              "Sizes are exact coding costs ($\\sum -\\log_2 p$ over every bit), which an arithmetic coder reaches "
+              "within a few bytes; run times were not comparable (other jobs shared the machine) and are left out. "
               f"From the first mixer to CM3 v9 the size falls {100 * (first - last) / first:.1f}% "
               f"({first:,} → {last:,}); CM3 v9 is {100 * (panel.get('ppmd-o10', last) - last) / panel.get('ppmd-o10', last):.1f}% "
               f"smaller than PPMd.",
@@ -552,10 +554,11 @@ def pages_table():
         lines.append(f"| {name} | {a['ones']:,} ({rel(a['ones'], base['ones'])}) | "
                      f"{a['order0_bits'] / 8:,.0f} ({rel(a['order0_bits'], base['order0_bits'])}) | "
                      f"{a['xz']:,} ({rel(a['xz'], base['xz'])}) | **{a['jbig']:,}** ({rel(a['jbig'], base['jbig'])}) |")
-    lines += ["", "*Order-0 cost = $\\log_2(n+1) + \\log_2\\binom{n}{m}$ for the $n$ pixels with $m$ black, plus "
-              "the side information (U and V; which blocks moved and their step counts). xz and JBIG sizes "
-              "include the side information too. Every transform was inverted and compared with the page. "
-              "Code: [`pages.py`](../research/matrix-cellular/pages.py).*",
+    lines += ["", "Order-0 cost = $\\log_2(n+1) + \\log_2\\binom{n}{m}$ for the $n$ pixels with $m$ black, plus "
+              "the side information (U and V; which blocks moved and their step counts). xz compresses the stream and "
+              "its side information together; for JBIG the side information is xz-compressed and added. Every "
+              "transform was inverted and compared with the page. Code: "
+              "[`pages.py`](../research/matrix-cellular/pages.py).",
               "", "<picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"figures/page-transforms-dark.svg\">"
               "<img alt=\"Four crops of the same scanned page: as is, the rank-4 GF(2) residual (almost unchanged), "
               "the reverse automaton (fewer black pixels but letters broken into scattered dots) and scanline XOR "
@@ -564,6 +567,73 @@ def pages_table():
     fill(ROOT / "report/1-record-archive.md", "CH1-PAGES", body)
     fill(ROOT / "research/matrix-cellular/README.md", "PAGES",
          body.replace("](../research/matrix-cellular/", "](").replace("figures/page-transforms", "../../report/figures/page-transforms"))
+
+
+
+LADDER_GROUPS = [
+    ("Does work a context model already does: the gain fades toward CM3",
+     [("noaa-1990-prefix", "lattice-rows-fields"), ("noaa-2020-prefix", "lattice-rows-fields"),
+      ("e10m", "view-words"), ("e10m", "view-caps"), ("numerical", "lattice-joint"),
+      ("affine-pairs", "pilot10-fixed"), ("nci", "lattice-rows-prefix")],
+     "Splitting record fields, word codes, numeric deltas. The measurement says CM3 already gets this "
+     "information from the original order; the transform only moves it."),
+    ("Changes the layout so that 2-D neighbours become neighbours in the byte stream: the gain stays",
+     [("manual-graphs", "checker-bitmap-xor-tree"), ("manual-library", "checker-bitmap-xor-tree"),
+      ("manual-transfer", "checker-bitmap-xor-tree"), ("manual-valgrind", "checker-bitmap-xor-tree"),
+      ("covertype-prefix", "lattice-rows-field-positions")],
+     "Page images: each occupied 8×8 tile is written as 8 consecutive bytes and empty 32×32 squares are skipped, "
+     "so the pixel above is 1 byte back instead of 216. Ablation on the Graphviz guides (zstd, gzip, xz): the tile "
+     "tree alone makes the files 30–37% smaller; XOR with the row above alone makes them 3% larger, 0.5% smaller "
+     "and 11% larger; both together 32–39% smaller. The layout does the work "
+     "([ablation](../research/large-scale/results/preprocessing.md))."),
+    ("Helps weak compressors, hurts strong ones",
+     [("e10m", "view-bwt"), ("e10m", "view-words+bwt")],
+     "The Burrows–Wheeler transform sorts characters by what follows them: it does the context modelling gzip "
+     "lacks, but scrambles the left-to-right order that the word and match models of PPMd and CM3 rely on."),
+    ("Mixed",
+     [("formula-text", "pilot11-dag"), ("luma-jake", "learned-coupled"), ("nci-row-shuffled", "lattice-rows-columns")],
+     "The formula listing keeps a smaller gain with CM3 (−5.4%); the video transform helps gzip, PPMd and CM3 but "
+     "hurts xz; nci with characters shuffled inside rows keeps 5–8% for every tool. Not explained by one rule."),
+    ("No structure to expose: ≈ 0 for every tool",
+     [("graphs-shuffled-lines", "checker-bitmap-direct-flat"), ("samba", "four-direct"),
+      ("webster", "lattice-rows-select"), ("wiki-transfer", "lattice-rows-select")],
+     "Controls and inputs where the transform finds nothing: it costs only its header."),
+]
+
+
+def ladder_groups():
+    """Chapter 4: every ladder row in one of four groups, with gzip and CM3 changes from the data."""
+    rows = ladder_rows()
+    if not rows:
+        return
+    raw = {r["dataset"]: r for r in rows if r["profile"] == "raw"}
+    by = {(r["dataset"], r["profile"]): r for r in rows}
+    sb = {r["dataset"]: r for r in json.loads((DATA / "scoreboard.json").read_text())}
+
+    def change(r, tool):
+        a, b = r["sizes"].get(tool), raw[r["dataset"]]["sizes"].get(tool)
+        return 100 * (a - b) / b if a and b else None
+
+    lines = ["| Group | Input · transform | gzip -9 | xz -9e | CM3 (ours) |", "|---|---|---:|---:|---:|"]
+    notes, seen = [], set()
+    for title, members, why in LADDER_GROUPS:
+        first = True
+        for key in members:
+            r = by.get(key)
+            if not r or key[0] not in raw:
+                continue
+            seen.add(key)
+            label = sb.get(key[0], {}).get("label", "first 10 MB of enwik8" if key[0] == "e10m" else key[0])
+            cells = [change(r, t) for t in ("gzip-9", "xz-9e", "cm3-cost")]
+            fmt = lambda v: "—" if v is None else f"{v:+.1f}%"
+            lines.append(f"| {('**' + title + '**') if first else ''} | {label} · `{key[1]}` | "
+                         + " | ".join(fmt(v) for v in cells) + " |")
+            first = False
+        notes.append(f"- **{title}.** {why}")
+    missing = [k for k in by if k[1] != "raw" and k not in seen]
+    assert not missing, f"ladder rows without a group: {missing}"
+    body = "\n".join(lines) + "\n\n" + "\n".join(notes)
+    fill(ROOT / "report/4-preprocessing.md", "LADDER-GROUPS", body)
 
 
 
@@ -598,3 +668,4 @@ if __name__ == "__main__":
     sweep_table()
     tournament_table()
     pages_table()
+    ladder_groups()

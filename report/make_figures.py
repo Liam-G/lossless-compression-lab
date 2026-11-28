@@ -377,7 +377,7 @@ def cm_history():
             ax.text(v / 1e6, -0.9, name, color=t["standard"], fontsize=8, ha="center")
         lo = min(b for _, b in rows) / 1e6 - 0.1
         ax.set_xlim(lo, max([b for _, b in rows] + [v for _, v in refs]) / 1e6 + 0.25)
-        ax.set_xlabel("Compressed size of the first 10 MB of enwik8, MB (axis does not start at 0)")
+        ax.set_xlabel("Coding cost of the first 10 MB of enwik8, MB (axis does not start at 0)")
         style(ax, t)
 
     render("cm-history", draw, size=(9, 0.36 * len(rows) + 1.6))

@@ -5,27 +5,53 @@
 | **Target** | Real tables (weather records, forest cover), numerical grids, scanned pages, Wikipedia text; shuffled controls. |
 | **Hypothesis** | A reversible transform $T$ makes data more compressible for a compressor $C$: $L(T) + \lvert C(T(x))\rvert < \lvert C(x)\rvert$. |
 | **Prediction from theory** | $K(T(x)) \ge K(x) - K(T^{-1}) - O(1)$: $T$ adds no information, it can only expose structure that $C$ misses. A stronger $C$ misses less, so the gain should shrink as $C$ gets stronger, and vanish when the structure is shuffled away. |
-| **Result** | Two kinds of transform. **(a)** Transforms that do work a good model already does (splitting record fields, word codes, numeric deltas) give −10% to −49% with gzip/bzip2/xz and **≈ 0 with our context mixer**: the prediction holds. **(b)** Transforms that bring together bytes the compressor sees far apart (each scanline XOR the line above in page images; field positions in the forest table) **keep or grow their gain with the strongest compressor**: −42% to −50% with CM3, more than with gzip. Prose and shuffled controls: ≈ 0 for every compressor. |
+| **Result** | Two kinds of transform. **(a)** Transforms that do work a good model already does (splitting record fields, word codes, numeric deltas) give −10% to −49% with gzip/bzip2/xz and **≈ 0 with our context mixer**: the prediction holds. **(b)** Transforms that change the layout so that 2-D neighbours become byte neighbours (page images stored as 8×8 tiles with empty space skipped; field positions in the forest table) **keep their gain with the strongest compressor**: −26% to −50% with CM3. Prose and the shuffled-scanline control: ≈ 0 for every compressor. |
 
 ## The ladder: the same transform, weak to strong compressors
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="figures/ladder-dark.svg"><img alt="Dot chart. For each transform and input, the change in compressed size for gzip, bzip2, xz, PPMd and our context mixer CM3. For field splitting and word codes the gain shrinks to zero toward CM3; for the scanned pages it stays near −45% for every compressor." src="figures/ladder-light.svg"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="figures/ladder-dark.svg"><img alt="Dot chart. For each transform and input, the change in compressed size for gzip, bzip2, xz, PPMd and our context mixer CM3. For field splitting and word codes the gain shrinks to zero toward CM3; for the scanned pages stored as tiles it stays near −45% for every compressor." src="figures/ladder-light.svg"></picture>
 
 *Each row is one reversible transform on one input. Grey dots: ordinary compressors from weak (light) to strong
 (dark); blue diamond: our context mixer CM3. Every transform stream was inverted and compared with the original;
 every compressed size except CM3's (an exact coding cost) was decoded and compared.*
 
-**What the ladder shows.**
+**What the ladder shows.** Every transform in the table below falls in one of five groups:
 
-| Kind of transform | Examples | gzip | CM3 | Why |
-|---|---|---:|---:|---|
-| Does what a context model already does | NOAA fields, enwik8 word codes, numeric `lattice-joint`, formula `pilot10` | −10% to −40% | −0.5% to +3% | CM3 already predicts each field from the same field in the previous record; the split only re-orders information it has. |
-| Brings far-apart bytes together | scanline XOR row above (4 manuals), forest-table field positions | −25% to −36% | −26% to −50% | In a 1-bit page image the pixel above is 200+ bytes back; a byte-oriented model cannot use it unless it is moved next to the pixel. The transform adds a 2-D context the model does not have. |
-| No structure to expose (controls) | shuffled scanlines, samba, webster, shuffled text rows | ≈ 0 | ≈ 0 | Nothing to find, and the transform costs only its header. |
+<!-- BEGIN LADDER-GROUPS -->
+| Group | Input · transform | gzip -9 | xz -9e | CM3 (ours) |
+|---|---|---:|---:|---:|
+| **Does work a context model already does: the gain fades toward CM3** | NOAA weather records 1990 · `lattice-rows-fields` | -39.3% | -48.8% | +0.1% |
+|  | NOAA weather records 2020 · `lattice-rows-fields` | -40.2% | -44.7% | +1.1% |
+|  | first 10 MB of enwik8 · `view-words` | -10.2% | -3.0% | +3.2% |
+|  | first 10 MB of enwik8 · `view-caps` | -0.6% | -0.5% | +0.3% |
+|  | Silesia numerical files (mr + x-ray + sao) · `lattice-joint` | -23.9% | -10.4% | +0.7% |
+|  | Our archived formula instructions · `pilot10-fixed` | -30.8% | -8.2% | -0.5% |
+|  | Silesia nci (chemical database) · `lattice-rows-prefix` | -1.3% | +4.3% | -0.5% |
+| **Changes the layout so that 2-D neighbours become neighbours in the byte stream: the gain stays** | Scanned manual: Graphviz guides · `checker-bitmap-xor-tree` | -29.6% | -34.2% | -41.9% |
+|  | Scanned manual: Graphviz library · `checker-bitmap-xor-tree` | -30.9% | -45.2% | -49.5% |
+|  | Scanned manual: NASM · `checker-bitmap-xor-tree` | -32.6% | -43.2% | -46.9% |
+|  | Scanned manual: Valgrind · `checker-bitmap-xor-tree` | -25.4% | -43.3% | -48.0% |
+|  | UCI forest-cover table · `lattice-rows-field-positions` | -35.9% | -30.0% | -26.0% |
+| **Helps weak compressors, hurts strong ones** | first 10 MB of enwik8 · `view-bwt` | -18.4% | -3.3% | +16.2% |
+|  | first 10 MB of enwik8 · `view-words+bwt` | -22.7% | -5.7% | +18.0% |
+| **Mixed** | Our formula listing as text · `pilot11-dag` | -21.4% | -9.0% | -5.4% |
+|  | Video clip 1 (grayscale frames) · `learned-coupled` | -81.6% | +31.9% | -15.0% |
+|  | nci with characters shuffled inside rows · `lattice-rows-columns` | -7.7% | -6.4% | -6.2% |
+| **No structure to expose: ≈ 0 for every tool** | Graphviz pages with scanlines shuffled · `checker-bitmap-direct-flat` | +0.1% | +1.1% | +0.1% |
+|  | Silesia samba (source tarball) · `four-direct` | +0.0% | +0.1% | +0.1% |
+|  | Silesia webster (dictionary) · `lattice-rows-select` | +0.0% | +0.0% | +0.0% |
+|  | Wikipedia text, another 24 MiB · `lattice-rows-select` | +0.0% | +0.0% | +0.0% |
 
-So the theorem does not say "preprocessing is useless against strong compressors"; it says a transform helps
-exactly by the structure the compressor's own model cannot express. For a byte-stream context mixer that
-structure is geometric (rows of an image, columns of a table), not statistical.
+- **Does work a context model already does: the gain fades toward CM3.** Splitting record fields, word codes, numeric deltas. The measurement says CM3 already gets this information from the original order; the transform only moves it.
+- **Changes the layout so that 2-D neighbours become neighbours in the byte stream: the gain stays.** Page images: each occupied 8×8 tile is written as 8 consecutive bytes and empty 32×32 squares are skipped, so the pixel above is 1 byte back instead of 216. Ablation on the Graphviz guides (zstd, gzip, xz): the tile tree alone makes the files 30–37% smaller; XOR with the row above alone makes them 3% larger, 0.5% smaller and 11% larger; both together 32–39% smaller. The layout does the work ([ablation](../research/large-scale/results/preprocessing.md)).
+- **Helps weak compressors, hurts strong ones.** The Burrows–Wheeler transform sorts characters by what follows them: it does the context modelling gzip lacks, but scrambles the left-to-right order that the word and match models of PPMd and CM3 rely on.
+- **Mixed.** The formula listing keeps a smaller gain with CM3 (−5.4%); the video transform helps gzip, PPMd and CM3 but hurts xz; nci with characters shuffled inside rows keeps 5–8% for every tool. Not explained by one rule.
+- **No structure to expose: ≈ 0 for every tool.** Controls and inputs where the transform finds nothing: it costs only its header.
+<!-- END LADDER-GROUPS -->
+
+So the theorem does not say "preprocessing is useless against strong compressors". It says a transform helps
+only by structure the compressor's own model cannot express. For a byte-stream context mixer that structure is
+geometric (which byte sits next to which), not statistical.
 
 <!-- BEGIN LADDER-TABLE -->
 | Input | Transform | H₀ before → after | adaptive order 2 before → after | gzip -9 | bzip2 -9 | xz -9e | PPMd | CM3 (ours) |
