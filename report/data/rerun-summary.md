@@ -4,20 +4,8 @@ For this report every receipt in [`archives.jsonl`](../../research/large-scale/r
 
 | Outcome | Receipts |
 |---|---:|
-| Identical archive (same size and SHA-256) | 691 |
+| Identical archive (same size and SHA-256) | 769 |
 | Same size, different bytes | 0 |
 | Different size | 0 |
-| Failed (encoder, decoder or comparison) | 6 |
+| Failed (encoder, decoder or comparison) | 0 |
 | Not rerun (enwik9 inputs; this report tests on enwik8) | 5 |
-| Still running when this page was generated | 72 |
-
-## Receipts that did not reproduce identically
-
-| Input | Codec | Published bytes | New bytes | Outcome | Note |
-|---|---|---:|---:|---|---|
-| repdigit-witnesses | `witnessapp-generic` | 29,100 | — | failed | failed |
-| manual-library | `integer-modular-adjusted` | 24,209,213 | — | failed | failed |
-| uniform | `integer-modular-adjusted` | 25,165,838 | — | failed | failed |
-| cofattore-Q.base256 | `integer-floor` | 96,994,288 | — | failed | failed |
-| uniform | `integer-composite-adjusted` | 25,165,841 | — | failed | failed |
-| cofattore-Q.base256 | `integer-nearest` | 96,994,277 | — | failed | failed |

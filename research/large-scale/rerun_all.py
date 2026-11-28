@@ -24,6 +24,9 @@ sys.path.insert(0, str(HERE))
 from replay import resolve  # noqa: E402
 
 
+RENAMED = {"whiteboard-costs": "repdigit-costs", "whiteboard-witnesses": "repdigit-witnesses"}  # older status lines
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("output", type=Path)
@@ -51,7 +54,8 @@ def main():
         latest = {}
         for line in status.open():
             x = json.loads(line)
-            latest[(x["dataset"], x["codec"], x["published_bytes"])] = x["verdict"]
+            name = RENAMED.get(x["dataset"], x["dataset"])
+            latest[(name, x["codec"], x["published_bytes"])] = x["verdict"]
         retry = {k for k, v in latest.items() if v == "failed"}
     for n, i in enumerate(order):
         r = rows[i]

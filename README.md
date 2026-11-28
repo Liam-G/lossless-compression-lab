@@ -109,3 +109,5 @@ not redistributed here; the page says how each is built.
 Every number in the report is labelled **re-verified** (rerun for this report on November 28–29, 2026, with a
 byte-for-byte round trip), **carried over** (verified earlier in the project; original log kept), or
 **published** (third-party, with a link). See [methods](report/methods.md#labels-on-every-number).
+All 769 published benchmark archives (every input except enwik9) were rebuilt from scratch and are byte-identical
+to the published ones ([rerun summary](report/data/rerun-summary.md)).

@@ -7,7 +7,7 @@
   "input_bytes": 25165824,
   "ours_codec": "cm3-lstm32",
   "ours_bytes": 4997716,
-  "ours_status": "carried over",
+  "ours_status": "identical",
   "best_standard": "PPMd",
   "best_standard_bytes": 5604383,
   "standard": {
@@ -29,7 +29,7 @@
   "input_bytes": 25165824,
   "ours_codec": "wcm-similar-template-primed",
   "ours_bytes": 5312277,
-  "ours_status": "carried over",
+  "ours_status": "identical",
   "best_standard": "PPMd",
   "best_standard_bytes": 5635275,
   "standard": {
@@ -51,7 +51,7 @@
   "input_bytes": 100000000,
   "ours_codec": "statico",
   "ours_bytes": 26346968,
-  "ours_status": "carried over",
+  "ours_status": "identical",
   "best_standard": "PPMd",
   "best_standard_bytes": 21242972,
   "standard": {
@@ -73,7 +73,7 @@
   "input_bytes": 25696748,
   "ours_codec": "lattice-joint-xz",
   "ours_bytes": 10421725,
-  "ours_status": "carried over",
+  "ours_status": "identical",
   "best_standard": "PPMd",
   "best_standard_bytes": 11045191,
   "standard": {
@@ -117,7 +117,7 @@
   "input_bytes": 51220480,
   "ours_codec": "lattice-joint-xz",
   "ours_bytes": 14328741,
-  "ours_status": "carried over",
+  "ours_status": "identical",
   "best_standard": "xz -9e",
   "best_standard_bytes": 13376240,
   "standard": {
@@ -516,7 +516,7 @@
   "input_bytes": 67133440,
   "ours_codec": "lattice-joint19",
   "ours_bytes": 18718222,
-  "ours_status": "carried over",
+  "ours_status": "identical",
   "best_standard": "xz -9e",
   "best_standard_bytes": 16198184,
   "standard": {
@@ -702,7 +702,7 @@
   "input_bytes": 32870784,
   "ours_codec": "regenerate-generic",
   "ours_bytes": 48,
-  "ours_status": "carried over",
+  "ours_status": "identical",
   "best_standard": "xz -9e",
   "best_standard_bytes": 4844832,
   "standard": {
@@ -811,7 +811,7 @@
   "input_bytes": 25165824,
   "ours_codec": "checker-joint",
   "ours_bytes": 12415836,
-  "ours_status": "carried over",
+  "ours_status": "identical",
   "best_standard": "PPMd",
   "best_standard_bytes": 18676609,
   "standard": {
@@ -920,7 +920,7 @@
   "input_bytes": 25165824,
   "ours_codec": "integer-modular-adjusted",
   "ours_bytes": 25165838,
-  "ours_status": "failed",
+  "ours_status": "identical",
   "best_standard": "brotli -11",
   "best_standard_bytes": 25165869,
   "standard": {
