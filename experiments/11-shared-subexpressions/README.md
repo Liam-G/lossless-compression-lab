@@ -55,7 +55,12 @@ x=(20*(12*x-1)-1)
 
 ## Entropy before and after
 
-*Not applicable or not yet measured: this method writes its own archive rather than a reshaped stream for another compressor, or the entropy run has not reached it yet.*
+| Input | Stream | H₀ | H₁ | H₂ | adaptive order-2 | gzip | bzip2 | xz | PPMd | CM3 |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Our formula listing as text | original | 3.611 | 1.153 | 0.888 | 0.890 | 2,723,451 | 1,520,262 | 1,773,272 | 1,409,680 | 1,333,802 |
+| Our formula listing as text | `pilot11-dag` | 1.779 | 0.642 | 0.531 | 0.557 | 2,139,467 | 1,446,345 | 1,614,068 | 1,322,434 | 1,261,816 |
+
+*Entropies in bits per **original** byte (H: plug-in, optimistic; adaptive: what a decoder that learns as it goes really pays). Sizes in bytes: gzip -9, bzip2 -9, xz -9e, PPMd order 10 (round-trip checked) and CM3 (our context mixer, cost only). A transform makes data more compressible for a tool when the second row is smaller than the first. Measured November 2026 with [`entropy_ladder.py`](../../research/large-scale/entropy_ladder.py).*
 
 ## Results on 20 MiB inputs
 

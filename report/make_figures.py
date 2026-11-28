@@ -343,22 +343,7 @@ def specialised():
     ratio_chart("specialised", rows)
 
 
-CM_STEPS = [
-    ("cmlab-v1", "CM v1: orders 1–6, word, match, 2 mixers"),
-    ("cm2lab-v2", "CM2 v2: + longer orders, word pairs, markup"),
-    ("cm2lab-v3", "CM2 v3: bit-history states, indirect context"),
-    ("cm2lab-v4", "CM2 v4: number and line-format contexts"),
-    ("cm2lab-v5", "CM2 v5: mixer chosen by order-2 node"),
-    ("cm2lab-v6", "CM2 v6"),
-    ("cm2lab-v7", "CM2 v7"),
-    ("cm2lab-v8", "CM2 v8: more indirect contexts, faster decay"),
-    ("cm2lab-v9", "CM2 v9: tuned knobs (coordinate descent)"),
-    ("cm2lab-v10", "CM2 v10: word-skip and 12-byte contexts"),
-    ("cm3-v5", "CM3 v5: cache-line tables + LSTM 192"),
-    ("cm3-v7", "CM3 v7: LSTM learning-rate decay"),
-    ("cm3-v8", "CM3 v8: best of 32 earlier matches"),
-    ("cm3-v9", "CM3 v9: 2nd mixing layer, 2nd match, stems"),
-]
+from build_scoreboard import CM_STEPS  # noqa: E402  (one list for the table and the chart)
 
 
 def cm_size(log):
@@ -377,7 +362,7 @@ def cm_history():
         return
     panel = {r["tool"]: r["archive_bytes"] for r in map(json.loads, (DATA / "baseline-panel.jsonl").open())
              if r["dataset"] == "e10m" and r["verified"]}
-    refs = [(n, panel.get(k)) for k, n in (("xz-9e", "xz -9e"), ("ppmd-o10", "PPMd o10"), ("brotli-11", "brotli -11"))]
+    refs = [(n, panel.get(k)) for k, n in (("xz-9e", "xz -9e"), ("ppmd-o10", "PPMd order 10"))]
     refs = [r for r in refs if r[1]]
 
     def draw(fig, ax, t):
@@ -392,7 +377,7 @@ def cm_history():
             ax.text(v / 1e6, -0.9, name, color=t["standard"], fontsize=8, ha="center")
         lo = min(b for _, b in rows) / 1e6 - 0.1
         ax.set_xlim(lo, max([b for _, b in rows] + [v for _, v in refs]) / 1e6 + 0.25)
-        ax.set_xlabel("Bytes for the first 10 MB of enwik8 (MB, axis does not start at 0). Shorter is better.")
+        ax.set_xlabel("Compressed size of the first 10 MB of enwik8, MB (axis does not start at 0)")
         style(ax, t)
 
     render("cm-history", draw, size=(9, 0.36 * len(rows) + 1.6))
@@ -437,10 +422,10 @@ def ladder():
                        edgecolors=t["surface"], linewidths=1.2, label=nm, marker="o" if j < 4 else "D")
         ax.axvline(0, color=t["muted"], linewidth=1)
         ax.set_yticks(y, [it[0] for it in items], fontsize=8.5)
-        ax.set_xlabel("Change in compressed size from the transform (%). Left = the transform made the data more compressible.")
+        ax.set_xlabel("Size change from the transform (%); left = smaller")
         style(ax, t)
-        ax.legend(loc="lower right", frameon=False, labelcolor=t["text"], fontsize=8.5, title="compressor (weak → strong)",
-                  title_fontsize=8.5)
+        ax.legend(loc="lower center", bbox_to_anchor=(0.4, 1.0), ncol=5, frameon=False, labelcolor=t["text"],
+                  fontsize=8.5, title="compressor, weak → strong", title_fontsize=8.5)
         ax.get_legend().get_title().set_color(t["text"])
 
     render("ladder", draw, size=(9.5, 0.42 * len(items) + 1.8))

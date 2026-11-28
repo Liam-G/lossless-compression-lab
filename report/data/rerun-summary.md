@@ -15,9 +15,9 @@ For this report every receipt in [`archives.jsonl`](../../research/large-scale/r
 
 | Input | Codec | Published bytes | New bytes | Outcome | Note |
 |---|---|---:|---:|---|---|
-| repdigit-witnesses | `witnessapp-generic` | 29,100 | — | failed | codec exited with an error |
-| manual-library | `integer-modular-adjusted` | 24,209,213 | — | failed | codec exited with an error |
-| uniform | `integer-modular-adjusted` | 25,165,838 | — | failed | codec exited with an error |
-| cofattore-Q.base256 | `integer-floor` | 96,994,288 | — | failed | codec exited with an error |
-| uniform | `integer-composite-adjusted` | 25,165,841 | — | failed | codec exited with an error |
-| cofattore-Q.base256 | `integer-nearest` | 96,994,277 | — | failed | codec exited with an error |
+| repdigit-witnesses | `witnessapp-generic` | 29,100 | — | failed | failed |
+| manual-library | `integer-modular-adjusted` | 24,209,213 | — | failed | failed |
+| uniform | `integer-modular-adjusted` | 25,165,838 | — | failed | failed |
+| cofattore-Q.base256 | `integer-floor` | 96,994,288 | — | failed | failed |
+| uniform | `integer-composite-adjusted` | 25,165,841 | — | failed | failed |
+| cofattore-Q.base256 | `integer-nearest` | 96,994,277 | — | failed | failed |

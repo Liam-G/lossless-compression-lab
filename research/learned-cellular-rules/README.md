@@ -40,7 +40,12 @@ A 32-entry rule table (32 bits) can describe a whole field if the field follows 
 
 ## Entropy before and after
 
-*Not applicable or not yet measured: this method writes its own archive rather than a reshaped stream for another compressor, or the entropy run has not reached it yet.*
+| Input | Stream | H₀ | H₁ | H₂ | adaptive order-2 | gzip | bzip2 | xz | PPMd | CM3 |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Video clip 1 (grayscale frames) | original | 6.091 | 2.217 | 1.722 | 1.864 | 8,735,183 | 3,468,129 | 956,552 | 2,577,757 | 1,399,483 |
+| Video clip 1 (grayscale frames) | `learned-coupled` | 1.122 | 0.422 | 0.350 | 0.414 | 1,611,211 | 1,545,055 | 1,261,848 | 1,384,004 | 1,189,036 |
+
+*Entropies in bits per **original** byte (H: plug-in, optimistic; adaptive: what a decoder that learns as it goes really pays). Sizes in bytes: gzip -9, bzip2 -9, xz -9e, PPMd order 10 (round-trip checked) and CM3 (our context mixer, cost only). A transform makes data more compressible for a tool when the second row is smaller than the first. Measured November 2026 with [`entropy_ladder.py`](../../research/large-scale/entropy_ladder.py).*
 
 ## Results on 20 MiB inputs
 

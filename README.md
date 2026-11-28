@@ -25,7 +25,7 @@ flowchart TB
     RA & RB & RF --> T["Theory: a search over G candidates<br/>finds log₂G bits and costs log₂G bits;<br/>K(x) ≤ K(T(x)) + K(T⁻¹)"]
     T --> PRE["Preprocessing: make data more<br/>compressible for a given compressor"]
     T --> MOD["Better prediction of the text itself"]
-    PRE --> RPRE["tables, grids, scans: −10% to −47%<br/>prose: no; gain shrinks gzip → CM3"]
+    PRE --> RPRE["tables, grids, scans: −10% to −47%<br/>page images keep −45% even vs CM3<br/>field splits fade to 0 vs CM3"]
     PRE --> SPEC["Specialised models:<br/>glyphs beat DjVu 3/4; photos/video lose"]
     MOD --> CM["Context mixer CM3 on enwik8:<br/>17,811,463 B (beats paq8l)"]
     classDef fail fill:#fde2e1,stroke:#dc3c3d,color:#191919
@@ -50,7 +50,7 @@ PNG for photos, H.264 lossless / FFV1 for video, DjVu / JBIG for scanned pages. 
 | [1 · The record archive](report/1-record-archive.md) | Can the Hutter-record archive (≈ 8 bits/byte) be re-encoded shorter, as a chain of small divisions (number → factors → list of calculations → encoding → compression) or as matrices plus a cellular automaton (bits → U·V ⊕ E → reverse automaton → compression)? | **No.** Both pipelines are exact and both end at the original size (219 million division steps: +107 B; full-rank bit grid, reverse automaton: 0 B saved). Only the executable and model weights inside it shrank: 73 kB (0.075%). |
 | [2 · Formulas](report/2-formulas.md) | Can a formula, digit sequence or seed regenerate a whole file or its best block? | **No.** Planted controls are found; on real data the best formula saved 0–0.004%. A search finds as many bits by luck as it costs to name what it found. |
 | [3 · Automata and factors](report/3-dynamics.md) | Does running a reversible automaton backwards expose low rank? | **Only in data built that way:** 2.6–15× smaller on planted fields, 25% to 65× *larger* on real inputs. |
-| [4 · Preprocessing](report/4-preprocessing.md) | Can a reversible transform make data more compressible? | **Yes for tables and rasters** (weather records, forest-cover table, numerical grids); not for prose. The gain shrinks from gzip to xz to PPMd to our context mixer. |
+| [4 · Preprocessing](report/4-preprocessing.md) | Can a reversible transform make data more compressible? | **Yes for tables and rasters** (weather records, forest-cover table, numerical grids); not for prose. Field splits fade to zero against our context mixer; XOR with the row above keeps −42% to −50% on page images even against it. |
 | [5 · Specialised models](report/5-specialised.md) | Do models for one kind of data beat the usual tools? | **Sometimes:** glyph coding beats DjVu on 3 of 4 manuals; photo, video and fax models lose to JPEG XL, H.264, JBIG and DjVu. |
 | [6 · Text](report/6-text.md) | How small can our own compressor make enwik8? | **17,811,463 bytes** with our context mixer CM3: better than xz, PPMd, GLZA and paq8l; 12% behind paq8px and 22% behind cmix. |
 

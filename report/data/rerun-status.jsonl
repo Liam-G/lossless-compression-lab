@@ -638,7 +638,7 @@
 {"index": 166, "dataset": "luma-jake", "codec": "xz9e", "verdict": "identical", "published_bytes": 956552, "new_bytes": 956552, "seconds": 31.2, "error": ""}
 {"index": 191, "dataset": "luma-rei", "codec": "learned-joint", "verdict": "identical", "published_bytes": 4139127, "new_bytes": 4139127, "seconds": 25.3, "error": ""}
 {"index": 742, "dataset": "wiki-transfer", "codec": "pilot12-copies", "verdict": "identical", "published_bytes": 15112062, "new_bytes": 15112062, "seconds": 53.4, "error": ""}
-{"index": 692, "dataset": "repdigit-witnesses", "codec": "witnessapp-generic", "verdict": "failed", "published_bytes": 29100, "new_bytes": null, "seconds": 1.4, "error": "codec exited with an error"}
+{"index": 692, "dataset": "repdigit-witnesses", "codec": "witnessapp-generic", "verdict": "failed", "published_bytes": 29100, "new_bytes": null, "seconds": 1.4, "error": "failed"}
 {"index": 511, "dataset": "numpy-update", "codec": "zstd19", "verdict": "identical", "published_bytes": 9104011, "new_bytes": 9104011, "seconds": 31.3, "error": ""}
 {"index": 112, "dataset": "formula-text", "codec": "xz9e", "verdict": "identical", "published_bytes": 1773272, "new_bytes": 1773272, "seconds": 53.2, "error": ""}
 {"index": 59, "dataset": "cofattore-Q.base256", "codec": "zstd19", "verdict": "identical", "published_bytes": 96994649, "new_bytes": 96994649, "seconds": 41.3, "error": ""}
@@ -652,13 +652,13 @@
 {"index": 614, "dataset": "uniform", "codec": "shared-inline", "verdict": "identical", "published_bytes": 25166508, "new_bytes": 25166508, "seconds": 24.1, "error": ""}
 {"index": 315, "dataset": "manual-valgrind", "codec": "glyph-position", "verdict": "identical", "published_bytes": 394104, "new_bytes": 394104, "seconds": 15.1, "error": ""}
 {"index": 470, "dataset": "numerical", "codec": "four-joint", "verdict": "identical", "published_bytes": 16013206, "new_bytes": 16013206, "seconds": 18.9, "error": ""}
-{"index": 263, "dataset": "manual-library", "codec": "integer-modular-adjusted", "verdict": "failed", "published_bytes": 24209213, "new_bytes": null, "seconds": 0.4, "error": "codec exited with an error"}
+{"index": 263, "dataset": "manual-library", "codec": "integer-modular-adjusted", "verdict": "failed", "published_bytes": 24209213, "new_bytes": null, "seconds": 0.4, "error": "failed"}
 {"index": 331, "dataset": "mesa-update", "codec": "xz9e", "verdict": "identical", "published_bytes": 16198184, "new_bytes": 16198184, "seconds": 66.5, "error": ""}
 {"index": 560, "dataset": "shared-orbit-1000", "codec": "checker-shared", "verdict": "identical", "published_bytes": 12415836, "new_bytes": 12415836, "seconds": 62.2, "error": ""}
 {"index": 646, "dataset": "wall2.ppm", "codec": "jxl", "verdict": "identical", "published_bytes": 21138142, "new_bytes": 21138142, "seconds": 46.3, "error": ""}
 {"index": 133, "dataset": "hidden-products", "codec": "shared-shared", "verdict": "identical", "published_bytes": 13097327, "new_bytes": 13097327, "seconds": 41.6, "error": ""}
 {"index": 144, "dataset": "learned-field", "codec": "learned-coupled", "verdict": "identical", "published_bytes": 11051733, "new_bytes": 11051733, "seconds": 17.9, "error": ""}
-{"index": 592, "dataset": "uniform", "codec": "integer-modular-adjusted", "verdict": "failed", "published_bytes": 25165838, "new_bytes": null, "seconds": 0.3, "error": "codec exited with an error"}
+{"index": 592, "dataset": "uniform", "codec": "integer-modular-adjusted", "verdict": "failed", "published_bytes": 25165838, "new_bytes": null, "seconds": 0.3, "error": "failed"}
 {"index": 135, "dataset": "hidden-products", "codec": "study17-combined", "verdict": "identical", "published_bytes": 20296188, "new_bytes": 20296188, "seconds": 14.6, "error": ""}
 {"index": 172, "dataset": "luma-kath", "codec": "learned-coupled", "verdict": "identical", "published_bytes": 1350637, "new_bytes": 1350637, "seconds": 19.6, "error": ""}
 {"index": 626, "dataset": "walk-distances", "codec": "lattice-joint19", "verdict": "identical", "published_bytes": 8773798, "new_bytes": 8773798, "seconds": 52.7, "error": ""}
@@ -666,7 +666,7 @@
 {"index": 493, "dataset": "numerical", "codec": "shared-shared", "verdict": "identical", "published_bytes": 15271526, "new_bytes": 15271526, "seconds": 51.9, "error": ""}
 {"index": 585, "dataset": "uniform", "codec": "checker-shared", "verdict": "identical", "published_bytes": 25166508, "new_bytes": 25166508, "seconds": 39.1, "error": ""}
 {"index": 236, "dataset": "manual-graphs", "codec": "shape", "verdict": "identical", "published_bytes": 901604, "new_bytes": 901604, "seconds": 57.0, "error": ""}
-{"index": 24, "dataset": "cofattore-Q.base256", "codec": "integer-floor", "verdict": "failed", "published_bytes": 96994288, "new_bytes": null, "seconds": 0.5, "error": "codec exited with an error"}
+{"index": 24, "dataset": "cofattore-Q.base256", "codec": "integer-floor", "verdict": "failed", "published_bytes": 96994288, "new_bytes": null, "seconds": 0.5, "error": "failed"}
 {"index": 760, "dataset": "wiki-transfer", "codec": "wiki-direct-xz", "verdict": "identical", "published_bytes": 6939917, "new_bytes": 6939917, "seconds": 25.1, "error": ""}
 {"index": 583, "dataset": "uniform", "codec": "checker-individual", "verdict": "identical", "published_bytes": 25166508, "new_bytes": 25166508, "seconds": 26.9, "error": ""}
 {"index": 709, "dataset": "wiki-dev", "codec": "views-text", "verdict": "identical", "published_bytes": 8795530, "new_bytes": 8795530, "seconds": 51.7, "error": ""}
@@ -678,7 +678,7 @@
 {"index": 738, "dataset": "wiki-transfer", "codec": "pilot03-power-add-8", "verdict": "identical", "published_bytes": 26751758, "new_bytes": 26751758, "seconds": 25.4, "error": ""}
 {"index": 711, "dataset": "wiki-dev", "codec": "wiki-direct-xz", "verdict": "identical", "published_bytes": 6914621, "new_bytes": 6914621, "seconds": 23.6, "error": ""}
 {"index": 567, "dataset": "shuffled-witnesses", "codec": "xz9e", "verdict": "identical", "published_bytes": 4237984, "new_bytes": 4237984, "seconds": 39.8, "error": ""}
-{"index": 591, "dataset": "uniform", "codec": "integer-composite-adjusted", "verdict": "failed", "published_bytes": 25165841, "new_bytes": null, "seconds": 0.4, "error": "codec exited with an error"}
+{"index": 591, "dataset": "uniform", "codec": "integer-composite-adjusted", "verdict": "failed", "published_bytes": 25165841, "new_bytes": null, "seconds": 0.4, "error": "failed"}
 {"index": 155, "dataset": "luma-jake", "codec": "learned-coupled", "verdict": "identical", "published_bytes": 1647841, "new_bytes": 1647841, "seconds": 20.0, "error": ""}
 {"index": 631, "dataset": "wall0.ppm", "codec": "png", "verdict": "identical", "published_bytes": 23521445, "new_bytes": 23521445, "seconds": 65.7, "error": ""}
 {"index": 568, "dataset": "shuffled-witnesses", "codec": "zstd19", "verdict": "identical", "published_bytes": 5252719, "new_bytes": 5252719, "seconds": 23.5, "error": ""}
@@ -690,7 +690,7 @@
 {"index": 510, "dataset": "numpy-update", "codec": "xz9e", "verdict": "identical", "published_bytes": 8272288, "new_bytes": 8272288, "seconds": 37.0, "error": ""}
 {"index": 222, "dataset": "manual-graphs", "codec": "gfh-3-1", "verdict": "identical", "published_bytes": 3098408, "new_bytes": 3098408, "seconds": 64.9, "error": ""}
 {"index": 544, "dataset": "samba", "codec": "lattice-joint-xz", "verdict": "identical", "published_bytes": 4239761, "new_bytes": 4239761, "seconds": 57.2, "error": ""}
-{"index": 27, "dataset": "cofattore-Q.base256", "codec": "integer-nearest", "verdict": "failed", "published_bytes": 96994277, "new_bytes": null, "seconds": 0.5, "error": "codec exited with an error"}
+{"index": 27, "dataset": "cofattore-Q.base256", "codec": "integer-nearest", "verdict": "failed", "published_bytes": 96994277, "new_bytes": null, "seconds": 0.5, "error": "failed"}
 {"index": 189, "dataset": "luma-rei", "codec": "learned-coupled", "verdict": "identical", "published_bytes": 4139127, "new_bytes": 4139127, "seconds": 26.0, "error": ""}
 {"index": 652, "dataset": "wall2.ppm", "codec": "webp", "verdict": "identical", "published_bytes": 23532898, "new_bytes": 23532898, "seconds": 45.5, "error": ""}
 {"index": 749, "dataset": "wiki-transfer", "codec": "statico", "verdict": "identical", "published_bytes": 7063035, "new_bytes": 7063035, "seconds": 98.3, "error": ""}

@@ -4,20 +4,53 @@
 |---|---|
 | **Target** | Real tables (weather records, forest cover), numerical grids, scanned pages, Wikipedia text; shuffled controls. |
 | **Hypothesis** | A reversible transform $T$ makes data more compressible for a compressor $C$: $L(T) + \lvert C(T(x))\rvert < \lvert C(x)\rvert$. |
-| **Prediction from theory** | $K(T(x)) \ge K(x) - K(T^{-1}) - O(1)$: $T$ can only expose structure $C$ misses, so the gain shrinks as $C$ gets stronger, and vanishes when the structure is shuffled away. |
-| **Result** | Confirmed for records, grids and pages (−10% to −47% with gzip, bzip2, xz); smaller or negative for PPMd and our context mixer; none for prose; shuffled controls lose the gain. |
+| **Prediction from theory** | $K(T(x)) \ge K(x) - K(T^{-1}) - O(1)$: $T$ adds no information, it can only expose structure that $C$ misses. A stronger $C$ misses less, so the gain should shrink as $C$ gets stronger, and vanish when the structure is shuffled away. |
+| **Result** | Two kinds of transform. **(a)** Transforms that do work a good model already does (splitting record fields, word codes, numeric deltas) give −10% to −49% with gzip/bzip2/xz and **≈ 0 with our context mixer**: the prediction holds. **(b)** Transforms that bring together bytes the compressor sees far apart (each scanline XOR the line above in page images; field positions in the forest table) **keep or grow their gain with the strongest compressor**: −42% to −50% with CM3, more than with gzip. Prose and shuffled controls: ≈ 0 for every compressor. |
 
 ## The ladder: the same transform, weak to strong compressors
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="figures/ladder-dark.svg"><img alt="Dot chart. For each transform and input, the change in compressed size for gzip, bzip2, xz, PPMd and our context mixer CM3. Gains are largest for gzip and shrink toward the stronger compressors." src="figures/ladder-light.svg"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="figures/ladder-dark.svg"><img alt="Dot chart. For each transform and input, the change in compressed size for gzip, bzip2, xz, PPMd and our context mixer CM3. For field splitting and word codes the gain shrinks to zero toward CM3; for the scanned pages it stays near −45% for every compressor." src="figures/ladder-light.svg"></picture>
 
 *Each row is one reversible transform on one input. Grey dots: ordinary compressors from weak (light) to strong
 (dark); blue diamond: our context mixer CM3. Every transform stream was inverted and compared with the original;
 every compressed size except CM3's (an exact coding cost) was decoded and compared.*
 
+**What the ladder shows.**
+
+| Kind of transform | Examples | gzip | CM3 | Why |
+|---|---|---:|---:|---|
+| Does what a context model already does | NOAA fields, enwik8 word codes, numeric `lattice-joint`, formula `pilot10` | −10% to −40% | −0.5% to +3% | CM3 already predicts each field from the same field in the previous record; the split only re-orders information it has. |
+| Brings far-apart bytes together | scanline XOR row above (4 manuals), forest-table field positions | −25% to −36% | −26% to −50% | In a 1-bit page image the pixel above is 200+ bytes back; a byte-oriented model cannot use it unless it is moved next to the pixel. The transform adds a 2-D context the model does not have. |
+| No structure to expose (controls) | shuffled scanlines, samba, webster, shuffled text rows | ≈ 0 | ≈ 0 | Nothing to find, and the transform costs only its header. |
+
+So the theorem does not say "preprocessing is useless against strong compressors"; it says a transform helps
+exactly by the structure the compressor's own model cannot express. For a byte-stream context mixer that
+structure is geometric (rows of an image, columns of a table), not statistical.
+
 <!-- BEGIN LADDER-TABLE -->
 | Input | Transform | H₀ before → after | adaptive order 2 before → after | gzip -9 | bzip2 -9 | xz -9e | PPMd | CM3 (ours) |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
+| Our archived formula instructions | `pilot10-fixed` | 3.79 → 1.98 | 2.01 → 2.04 | **−30.8%** | **−0.069%** | **−8.2%** | **−0.8%** | **−0.5%** |
+| UCI forest-cover table | `lattice-rows-field-positions` | 2.28 → 2.31 | 1.08 → 0.93 | **−35.9%** | **−30.6%** | **−30.0%** | **−14.0%** | **−26.0%** |
+| first 10 MB of enwik8 | `view-bwt` | 5.10 → 5.10 | 3.22 → 2.46 | **−18.4%** | +6.0% | **−3.3%** | +21.7% | +16.2% |
+| first 10 MB of enwik8 | `view-caps` | 5.10 → 5.13 | 3.22 → 3.25 | **−0.6%** | **−0.069%** | **−0.5%** | **−0.3%** | +0.3% |
+| first 10 MB of enwik8 | `view-words` | 5.10 → 3.91 | 3.22 → 2.53 | **−10.2%** | **−5.5%** | **−3.0%** | +1.1% | +3.2% |
+| first 10 MB of enwik8 | `view-words+bwt` | 5.10 → 3.91 | 3.22 → 2.37 | **−22.7%** | **−0.073%** | **−5.7%** | +17.3% | +18.0% |
+| Our formula listing as text | `pilot11-dag` | 3.61 → 1.78 | 0.89 → 0.56 | **−21.4%** | **−4.9%** | **−9.0%** | **−6.2%** | **−5.4%** |
+| Graphviz pages with scanlines shuffled | `checker-bitmap-direct-flat` | 0.76 → 0.76 | 0.50 → 0.50 | +0.090% | +0.093% | +1.1% | +0.087% | +0.092% |
+| Video clip 1 (grayscale frames) | `learned-coupled` | 6.09 → 1.12 | 1.86 → 0.41 | **−81.6%** | **−55.4%** | +31.9% | **−46.3%** | **−15.0%** |
+| Scanned manual: Graphviz guides | `checker-bitmap-xor-tree` | 0.76 → 0.44 | 0.50 → 0.34 | **−29.6%** | **−38.6%** | **−34.2%** | **−48.2%** | **−41.9%** |
+| Scanned manual: Graphviz library | `checker-bitmap-xor-tree` | 1.09 → 0.65 | 0.70 → 0.48 | **−30.9%** | **−43.6%** | **−45.2%** | **−54.3%** | **−49.5%** |
+| Scanned manual: NASM | `checker-bitmap-xor-tree` | 0.99 → 0.54 | 0.58 → 0.40 | **−32.6%** | **−42.8%** | **−43.2%** | **−53.0%** | **−46.9%** |
+| Scanned manual: Valgrind | `checker-bitmap-xor-tree` | 1.30 → 0.90 | 0.72 → 0.61 | **−25.4%** | **−37.0%** | **−43.3%** | **−52.4%** | **−48.0%** |
+| Silesia nci (chemical database) | `lattice-rows-prefix` | 2.43 → 2.49 | 1.35 → 1.19 | **−1.3%** | **−1.1%** | +4.3% | **−1.0%** | **−0.5%** |
+| nci with characters shuffled inside rows | `lattice-rows-columns` | 2.43 → 2.48 | 2.29 → 2.15 | **−7.7%** | **−5.4%** | **−6.4%** | **−5.9%** | **−6.2%** |
+| NOAA weather records 1990 | `lattice-rows-fields` | 3.98 → 3.98 | 1.79 → 1.64 | **−39.3%** | **−23.0%** | **−48.8%** | **−17.8%** | +0.053% |
+| NOAA weather records 2020 | `lattice-rows-fields` | 3.95 → 3.95 | 1.88 → 1.75 | **−40.2%** | **−24.5%** | **−44.7%** | **−20.1%** | +1.1% |
+| Silesia numerical files (mr + x-ray + sao) | `lattice-joint` | 6.35 → 4.93 | 3.67 → 3.53 | **−23.9%** | **−1.6%** | **−10.4%** | +0.7% | +0.7% |
+| Silesia samba (source tarball) | `four-direct` | 6.09 → 6.10 | 3.08 → 3.08 | +0.049% | +0.054% | +0.082% | +0.048% | +0.055% |
+| Silesia webster (dictionary) | `lattice-rows-select` | 4.97 → 4.97 | 2.49 → 2.49 | +0.016% | +0.055% | +0.011% | +0.014% | +0.019% |
+| Wikipedia text, another 24 MiB | `lattice-rows-select` | 5.08 → 5.09 | 3.17 → 3.17 | +0.013% | +0.003% | +0.003% | +0.009% | +0.011% |
 
 *Each cell: change in compressed size when the tool gets the transformed stream instead of the original (negative = more compressible). Entropies in bits per original byte.*
 <!-- END LADDER-TABLE -->

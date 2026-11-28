@@ -82,7 +82,12 @@ planted M = U·V     U found    V found             E
 
 ## Entropy before and after
 
-*Not applicable or not yet measured: this method writes its own archive rather than a reshaped stream for another compressor, or the entropy run has not reached it yet.*
+| Input | Stream | H₀ | H₁ | H₂ | adaptive order-2 | gzip | bzip2 | xz | PPMd | CM3 |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Silesia samba (source tarball) | original | 6.095 | 4.217 | 2.744 | 3.082 | 5,408,266 | 4,549,759 | 3,739,524 | 3,875,759 | 2,963,150 |
+| Silesia samba (source tarball) | `four-direct` | 6.095 | 4.217 | 2.744 | 3.083 | 5,410,905 | 4,552,202 | 3,742,592 | 3,877,618 | 2,964,784 |
+
+*Entropies in bits per **original** byte (H: plug-in, optimistic; adaptive: what a decoder that learns as it goes really pays). Sizes in bytes: gzip -9, bzip2 -9, xz -9e, PPMd order 10 (round-trip checked) and CM3 (our context mixer, cost only). A transform makes data more compressible for a tool when the second row is smaller than the first. Measured November 2026 with [`entropy_ladder.py`](../../research/large-scale/entropy_ladder.py).*
 
 ## Results on 20 MiB inputs
 
