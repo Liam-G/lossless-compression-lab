@@ -9,6 +9,33 @@ controls, decoded byte for byte, and compared with the standard tools on the sam
 
 **[Read the report →](report/README.md)**
 
+## Map of the research
+
+```mermaid
+flowchart TB
+    M(["Mission: re-encode the Hutter-record archive<br/>(97 MB, ≈ 8 bits/byte) into fewer bytes"])
+    M --> A["Pipeline A<br/>number → divisions N+δ = D·N′<br/>→ list of steps → encoding → xz/PPMd"]
+    M --> B["Pipeline B<br/>bits → U·V ⊕ E over GF(2)<br/>→ reverse automaton → xz/PPMd"]
+    M --> F["Formulas on the whole number<br/>or the best block: repdigit ratios,<br/>powers, sums, seeds, digits of √2…"]
+    M --> P["Recognise what is inside:<br/>executable + model weights"]
+    A --> RA["+107 B on 89 MB<br/>(chain = number in base 44,100)"]
+    B --> RB["full rank; 0 B saved"]
+    F --> RF["0 to −0.004%;<br/>planted controls found"]
+    P --> RP["−73,220 B (−0.075%)"]
+    RA & RB & RF --> T["Theory: a search over G candidates<br/>finds log₂G bits and costs log₂G bits;<br/>K(x) ≤ K(T(x)) + K(T⁻¹)"]
+    T --> PRE["Preprocessing: make data more<br/>compressible for a given compressor"]
+    T --> MOD["Better prediction of the text itself"]
+    PRE --> RPRE["tables, grids, scans: −10% to −47%<br/>prose: no; gain shrinks gzip → CM3"]
+    PRE --> SPEC["Specialised models:<br/>glyphs beat DjVu 3/4; photos/video lose"]
+    MOD --> CM["Context mixer CM3 on enwik8:<br/>17,811,463 B (beats paq8l)"]
+    classDef fail fill:#fde2e1,stroke:#dc3c3d,color:#191919
+    classDef win fill:#dbe9fb,stroke:#1b64be,color:#191919
+    classDef tiny fill:#fff3d6,stroke:#c98a00,color:#191919
+    class RA,RB,RF fail
+    class RP tiny
+    class RPRE,SPEC,CM win
+```
+
 ## The short answer
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="report/figures/scoreboard-real-dark.svg"><img alt="Diverging bar chart: for every real input, our best archive relative to the best standard tool. Wins: distances between real places, a scanned manual, weather and forest-cover tables, Wikipedia text, Silesia numerical data. Losses: photos and video, software updates, binaries, enwik8 with the grammar compressor, a formula listing." src="report/figures/scoreboard-real-light.svg"></picture>
