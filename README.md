@@ -1,0 +1,77 @@
+# Lossless Compression Lab
+
+A research notebook (November 2026). The mission: take the **Hutter Prize record archive** (an already compressed,
+almost random 97 MB file) and **re-encode it shorter**, starting from a formula that describes a number
+as a ratio of two repeated-digit numbers. When that hit the limits that Shannon and Kolmogorov predict, the work
+turned to **preprocessing** (reversible transforms that make data more compressible for an ordinary compressor)
+and finally to modelling the Wikipedia text itself with our own context-mixing compressor. Every idea was implemented, run on real data and on planted
+controls, decoded byte for byte, and compared with the standard tools on the same bytes.
+
+**[Read the report →](report/README.md)**
+
+## The short answer
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="report/figures/scoreboard-real-dark.svg"><img alt="Diverging bar chart: for every real input, our best archive relative to the best standard tool. Wins: distances between real places, a scanned manual, weather and forest-cover tables, Wikipedia text, Silesia numerical data. Losses: photos and video, software updates, binaries, enwik8 with the grammar compressor, a formula listing." src="report/figures/scoreboard-real-light.svg"></picture>
+
+*Our best archive for each **real** input, relative to the best standard tool on the same bytes (left of
+"same" = smaller = better). Standard tools: gzip, bzip2, xz, Zstandard, Brotli, PPMd, plus JPEG XL / WebP /
+PNG for photos, H.264 lossless / FFV1 for video, DjVu / JBIG for scanned pages. Every archive decoded byte-exact.*
+
+| Chapter | Question | Answer |
+|---|---|---|
+| [0 · Mission and theory](report/0-mission-and-theory.md) | What does Shannon/Kolmogorov theory say about re-encoding an almost random file, and about preprocessing? | A near-optimal compressor's output has no structure left for a short program; a reversible transform cannot lower Kolmogorov complexity, only expose structure to a weaker compressor. |
+| [1 · The record archive](report/1-record-archive.md) | Can the Hutter-record archive (≈ 8 bits/byte) be re-encoded shorter? | **By 0.075%** (73 kB), only by recognising the executable and model weights inside it. A new award needs at least 1% (about 1 MB). |
+| [2 · Formulas](report/2-formulas.md) | Can a formula, digit sequence or seed regenerate a whole file or its best block? | **No.** Planted controls are found; on real data the best formula saved 0–0.004%. A search finds as many bits by luck as it costs to name what it found. |
+| [3 · Automata and factors](report/3-dynamics.md) | Does running a reversible automaton backwards expose low rank? | **Only in data built that way:** 2.6–15× smaller on planted fields, 25% to 65× *larger* on real inputs. |
+| [4 · Preprocessing](report/4-preprocessing.md) | Can a reversible transform make data more compressible? | **Yes for tables and rasters** (weather records, forest-cover table, numerical grids); not for prose. The gain shrinks from gzip to xz to PPMd to our context mixer. |
+| [5 · Specialised models](report/5-specialised.md) | Do models for one kind of data beat the usual tools? | **Sometimes:** glyph coding beats DjVu on 3 of 4 manuals; photo, video and fax models lose to JPEG XL, H.264, JBIG and DjVu. |
+| [6 · Text](report/6-text.md) | How small can our own compressor make enwik8? | **17,811,463 bytes** with our context mixer CM3: better than xz, PPMd, GLZA and paq8l; 12% behind paq8px and 22% behind cmix. |
+
+What survives: **predictive modelling** (chapter 6) and **format-aware preprocessing** (chapters 4–5). What does not:
+**describing real or already-compressed data with formulas, coincidences or automata** (chapters 1–3). Planted controls show those
+detectors work; the data simply does not contain what they look for.
+
+## Repository map
+
+| Folder | Contents |
+|---|---|
+| [`report/`](report/README.md) | The written report: chapters, [methods](report/methods.md), [glossary](report/glossary.md), [every idea tried](report/ideas.md), figures and the scripts that draw them. |
+| [`research/`](research/README.md) | One folder per method: source code, a short page (question, method, result, how to run), and its measurements. |
+| [`research/large-scale/`](research/large-scale/README.md) | The benchmark runner (≥ 20 MiB inputs, separate decoder, byte comparison), all receipts and result tables. |
+| [`experiments/`](experiments) | The sixteen original thesis experiments as small, tested codecs ([suite runner](suite.py)). |
+| [`studies/`](studies) | Three experiments that combine several of the sixteen. |
+| [`fixtures/`](fixtures/README.md) | Small frozen inputs for the test suites. |
+
+## Run it
+
+Linux, Python 3.10+, NumPy, a C/C++20 compiler, GMP, and the zstd/xz/bzip2/brotli/7z command-line tools.
+
+```sh
+python3 suite.py test                         # 16 codecs: round trips, empty and tiny inputs (about 1 minute)
+make -C research -j4 && make -C research lab  # native code
+python3 research/test.py                      # research codecs
+```
+
+Reproduce the measurements (each writes into a fresh folder under `runs/`):
+
+```sh
+python3 research/large-scale/datasets.py ../corpus runs/large/raw          # prepare the 20+ MiB inputs
+python3 research/large-scale/rerun_all.py runs/rerun                        # replay every receipt, compare archives
+python3 research/large-scale/baseline_panel.py runs/large/raw runs/panel.jsonl  # standard tools on every input
+python3 research/large-scale/paired_panel.py runs/large/raw runs/paired.jsonl # our transforms → the same panel
+CORPUS=../corpus bash research/lab-reruns.sh runs/lab                       # coincidence hunt, CM history, ...
+CORPUS=../corpus bash research/lab-reruns-2.sh runs/lab                     # shape search, stride scans
+python3 report/build_scoreboard.py && python3 report/make_figures.py        # tables and charts
+python3 report/project_pages.py && python3 report/check_links.py            # project pages, link check
+```
+
+`CORPUS` must contain `enwik8/enwik8`, `silesia/*` and `canterbury/*` (public downloads; see
+[inputs](research/large-scale/README.md#inputs) for every file's source and SHA-256). The record-archive inputs
+of [chapter 1](report/1-record-archive.md) (Q, Neif) are derived from published Hutter Prize archives, which are
+not redistributed here; the page says how each is built.
+
+## Status of the numbers
+
+Every number in the report is labelled **re-verified** (rerun for this report on November 28–29, 2026, with a
+byte-for-byte round trip), **carried over** (verified earlier in the project; original log kept), or
+**published** (third-party, with a link). See [methods](report/methods.md#labels-on-every-number).

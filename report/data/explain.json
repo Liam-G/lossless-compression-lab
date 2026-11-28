@@ -1,0 +1,237 @@
+{
+  "01": {
+    "formula": "$$G(b,c,r)=c\\,\\frac{b^{r}-1}{b-1},\\qquad L(\\text{interval})=L(\\text{offset})+L(\\text{width})+L(b,c,r)\\;<\\;8\\cdot\\text{width}$$",
+    "toy": "The bytes `0xFF 0xFF 0xFF` are the number 2²⁴−1 = G(2,1,24): 24 ones in base 2. Stored literally they cost 24 bits; as a recipe they cost the offset and width plus (b=2, c=1, r=24), about 6 + 5 + 1 + 0 + 5 = 17 bits with small integer codes. The recipe wins by a few bits, and only because the stretch happens to be all ones.",
+    "why": "A recipe of k bits can describe at most 2ᵏ different stretches, so among all w-byte stretches only a fraction 2^(k−8w) has a recipe. Real data rarely contains such stretches, and when it does (runs of 0xFF or 0x00) a general compressor already codes them as runs."
+  },
+  "02": {
+    "formula": "$$N = a\\cdot b - \\delta,\\qquad L = L(a)+L(b)+L(\\delta)\\;\\stackrel{?}{<}\\;\\lceil\\log_2 N\\rceil$$",
+    "toy": "N = 10,403 = 101 × 103 needs 14 bits. The factors need 7 + 7 = 14 bits plus a marker, so even an exact factorisation does not save: the information in N is the information in its factors. With a correction, N = 10,401 = 101·103 − 2 costs 14 bits + δ.",
+    "why": "For a typical n-bit number the factors together carry about n bits (log a + log b ≈ log N). Factoring re-expresses the number, it does not shorten it, unless the factors themselves are special (repeated, small, or shared)."
+  },
+  "03": {
+    "formula": "$$x \\approx g_\\theta,\\quad x = g_\\theta + r \\;\\text{ or }\\; x = g_\\theta \\oplus r,\\qquad L = \\log_2|\\Theta| + L(r)$$",
+    "toy": "If a 4-byte block equals xorshift32(seed=7) exactly, the archive is the seed: 32 bits for a 32-bit block, no gain. It pays only when the generator produces many bytes from one seed, which happens only if the data really came from that generator.",
+    "why": "Trying |Θ| seeds buys about log₂|Θ| bits of lucky agreement and costs log₂|Θ| bits to name the seed (counting argument)."
+  },
+  "04": {
+    "formula": "$$S=\\sum_i c_i\\,\\alpha_i,\\quad c_i\\in\\{-1,0,1\\},\\qquad \\text{digits}_k = \\big\\lfloor b^{k}\\,(S-\\lfloor S\\rfloor)\\big\\rfloor$$",
+    "toy": "√2 + √3 = 3.14626…, close to π for two digits. A sum of up to 4 roots from a catalogue of 32 has about 3⁴·C(32,4) ≈ 2.9 million variants (21 bits): enough to match about 21 bits, i.e. 6 decimal digits, of an arbitrary target.",
+    "why": "Digits of irrational numbers are believed to be normal (random-looking), so matching them is a search among G candidates: about log₂ G bits found, log₂ G bits to say which."
+  },
+  "05": {
+    "formula": "$$x=\\sum_j d_j\\,B^{j},\\qquad L = L(B) + L(\\text{dominant digit}) + L(\\text{exceptions})$$",
+    "toy": "255 = 3333 in base 4 = FF in base 16: in base 4 it is one repeated digit. A random number has no base in which it looks repetitive; choosing the base among 256 costs 8 bits and gains nothing on average.",
+    "why": "A base change is a bijection: by K(T(x)) ≥ K(x) − K(T⁻¹) it cannot remove information; it can only make a pattern visible that was already there."
+  },
+  "06": {
+    "formula": "$$x = F^{\\,t}(s),\\qquad L = L(s) + L(t),\\quad \\text{worth it only if } L(s)+L(t) < L(x)$$",
+    "toy": "An 8×8 bit grid with 32 ones costs about log₂C(64,32) ≈ 61 bits. If running the reversible rule backwards 5 steps gives a seed with 4 ones (log₂C(64,4) ≈ 19 bits), the archive is 19 bits + 3 bits for t = 5. On random grids the backward search finds no sparser seed.",
+    "why": "F is a bijection, so as many grids reach a sparse seed as start from one. Only data actually evolved by F has sparse predecessors."
+  },
+  "07": {
+    "formula": "$$M = U\\,V \\oplus E \\;\\text{ over GF(2)},\\qquad L = L(U)+L(V)+L(E)$$",
+    "toy": "A 16×16 bit matrix whose rows are all XOR-combinations of 4 basis rows has rank 4: U (16×4) and V (4×16) take 128 bits instead of 256. A random 16×16 matrix has full rank 16 with high probability, so the factors are as large as the matrix.",
+    "why": "Low rank is a strong, special structure. Real files almost never have it; the automaton step was supposed to create it, but a bijection cannot create structure that is not already there."
+  },
+  "08": {
+    "formula": "$$U V = (U P)(P^{-1} V)\\quad\\text{for every invertible } P\\text{ over GF(2)}$$",
+    "toy": "With U = [[1,0],[1,1]] and P swapping the two columns, UP = [[0,1],[1,1]] and P⁻¹V swaps the rows of V: the product is the same, but one pair may have fewer ones and code cheaper.",
+    "why": "Choosing among equivalent bases is a small search; it can trim the factors of a low-rank matrix but cannot help when there is no low rank to begin with."
+  },
+  "09": {
+    "formula": "$$\\hat{x} = \\mathrm{sign}\\Big(\\sum_{k\\in S} X_k\\,W_k\\Big),\\qquad X = W x,\\; W \\text{ the Walsh–Hadamard matrix}$$",
+    "toy": "The bit pattern 0101 0101 … is one Walsh function: one coefficient reproduces it. Text bit planes spread their energy over thousands of coefficients, so keeping a few leaves most bits to correct.",
+    "why": "A sparse spectrum is a special structure; text and binaries do not have one, and listing the coefficients costs more than it saves."
+  },
+  "10": {
+    "formula": "$$x_{k+1} = a_k\\,x_k + c_k,\\qquad x_n = A\\,x_0 + C \\text{ by composing } (a,c)\\circ(a',c') = (aa',\\,ac'+c)$$",
+    "toy": "The chain (×240, +3), (×240, −7) is one byte each when 240 is the common multiplier and the offsets are small; the composition gives the same result in one step, which makes decoding faster but not the archive smaller.",
+    "why": "The stream is our own lab output; its regularity (a frequent multiplier) is real but modest, and a good general compressor (bzip2) finds about as much of it."
+  },
+  "11": {
+    "formula": "$$L(\\text{rule}) + \\sum_{\\text{uses}} L(\\text{reference}) \\;<\\; \\text{uses}\\times L(\\text{subexpression})$$",
+    "toy": "If `(x*240+3)` occurs 100 times, defining it once (≈ 12 bytes) and referring to it with a 1-byte index saves about 100 × 11 bytes. Used twice, the rule does not pay.",
+    "why": "This is grammar compression: it pays exactly when repetitions are long and frequent. On our formula listing it helps xz-6 a lot, but PPMd on the raw text still does better."
+  },
+  "12": {
+    "formula": "$$L(\\text{new} \\mid \\text{ref}) \\;\\text{ vs }\\; L(\\text{new}),\\qquad \\text{delivered} = L(\\text{new}\\mid\\text{ref}) + [\\text{receiver lacks ref}]\\cdot L(\\text{ref})$$",
+    "toy": "Version 2 of a program equals version 1 with 3 changed bytes: a patch is about 3 × (offset + byte) ≈ 10 bytes, instead of the whole file. But if the receiver does not have version 1, the reference must be sent too.",
+    "why": "Conditional complexity K(new | ref) can be tiny, but only for a receiver who already owns the reference."
+  },
+  "13": {
+    "formula": "$$\\mathrm{BWT}(x) = \\text{last column of the sorted rotations of } x,\\qquad |\\text{order-0 code of BWT}(x)| \\approx n\\,H_k(x)$$",
+    "toy": "BWT(`banana$`) = `annb$aa`: the a's that follow the same letters end up together. A generator or predictor that worked on the original order sees a different sequence after sorting.",
+    "why": "BWT helps compressors that model only local statistics (order 0 after sorting ≈ order k before). It does not help a generator, because sorting destroys any rule that produced the original order."
+  },
+  "14": {
+    "formula": "$$L_{\\text{enum}} = \\log_2(n+1) + \\log_2\\binom{n}{m},\\qquad L_{\\text{Rice}} = \\sum_i (\\lfloor g_i/2^k\\rfloor + 1 + k)$$",
+    "toy": "In n = 64 positions with m = 3 errors, the exact rank costs log₂65 + log₂C(64,3) ≈ 6 + 15.3 = 21.3 bits. If the 3 errors are adjacent, a context model can do better because clustered errors are not uniform.",
+    "why": "The enumerative code is optimal only if every error pattern is equally likely; real error masks cluster, which context models exploit."
+  },
+  "15": {
+    "formula": "$$L(\\text{interval}) = L(\\text{offset}) + L(\\text{length}) + L(\\text{generator}) + L(\\text{parameters}) < 8\\cdot\\text{length}$$",
+    "toy": "An ELF header contains fields that follow from the file size and section table; regenerating 64 header bytes from 6 parameters saves about 50 bytes. The rest of an executable is machine code, which a general compressor with an x86 filter already models better.",
+    "why": "Only the small, rule-based parts of a binary are regenerable; they are a tiny fraction of the file."
+  },
+  "16": {
+    "formula": "$$\\min_{\\text{cuts}} \\sum_{\\text{intervals } I}\\Big( L(\\text{method}_I) + L(I\\mid \\text{method}_I) \\Big)\\quad\\text{(dynamic programming)}$$",
+    "toy": "If bytes 0–99 compress best with method A and 100–199 with B, switching once costs a selector and a model reset; switching pays only if the two halves really differ.",
+    "why": "Selection can never beat its best ingredient by more than the differences between parts; with weak ingredients (formulas, low rank) the best single method is literal or a general compressor."
+  },
+  "formula-factor-grammar": {
+    "formula": "$$N = f\\cdot q,\\quad f = G(b,c,r)\\;\\text{(recipe)},\\quad \\text{shared recipes paid once}$$",
+    "toy": "Ten numbers all divisible by 111111 (= G(10,1,6)) can share one 3-field recipe and pay only a reference each.",
+    "why": "Sharing pays only when the same special factor recurs, which happens in the planted products and not in real data."
+  },
+  "automaton-factor-residual": {
+    "formula": "$$M = F^{\\,t}(U V \\oplus E),\\qquad L = L(t) + L(U)+L(V)+L(E)$$",
+    "toy": "If a matrix was made by evolving a rank-2 matrix 3 steps, undoing the 3 steps restores rank 2 and the residual E is empty.",
+    "why": "The combination works only when the data was produced by exactly that pipeline."
+  },
+  "reference-formula-intervals": {
+    "formula": "$$\\min \\sum_I \\min\\{L_{\\text{literal}}(I),\\,L_{\\text{copy}}(I\\mid\\text{ref}),\\,L_{\\text{formula}}(I)\\}$$",
+    "toy": "In a new software release most intervals are copies of the old one, a few are new code, and almost none is a formula.",
+    "why": "Copies carry the information; formulas rarely apply; the selector costs bytes."
+  },
+  "factor-trees": {
+    "formula": "$$N = \\Big(\\prod_i p_i^{e_i}\\Big)\\cdot Q,\\qquad Q = Q_1\\,\\|\\,Q_2\\,\\|\\cdots\\|\\,Q_k\\;\\text{(bit concatenation, widths kept)}$$",
+    "toy": "N = 3 × 2¹⁰ × Q: storing '3, 10' and Q saves the 11.6 bits of the factor. Splitting Q into children only helps if some child has its own small factors, which for a random child happens by chance and saves about as much as it costs to describe the cut.",
+    "why": "A random integer has a few small factors (on average about ln ln N), worth a handful of bits; the tree's bookkeeping eats them."
+  },
+  "repdigit-trees": {
+    "formula": "$$N = s\\cdot\\frac{G(b_1,c_1,r_1)}{G(b_2,c_2,r_2)}\\;\\text{or}\\;N = f\\cdot(Q_1\\|Q_2),\\;\\text{recursively}$$",
+    "toy": "A node equal to 7 × 111111/11 can be written as a scale and a repdigit ratio; a node that is not gets split again.",
+    "why": "At each node the chance that a random value has a short repdigit description is tiny (census: 974 of 268 million below 2²⁸)."
+  },
+  "shared-factor-forest": {
+    "formula": "$$w_j = f\\cdot(\\ldots\\|\\,R\\,\\|\\ldots),\\qquad R = G(b_1,c_1,r_1)/G(b_2,c_2,r_2)\\;\\text{stored once, referenced by many } w_j$$",
+    "toy": "If 1,000 words contain the same 30-bit repdigit ratio after division, one recipe plus 1,000 short references beats 1,000 copies.",
+    "why": "Sharing amortises the recipe, but only if the same recipe recurs; it recurs in the planted products and not in real data."
+  },
+  "carry-trees": {
+    "formula": "$$12\\,Q = \\text{bytes}(A),\\qquad \\text{split after or before scaling: } (sQ)_{\\text{split}} \\text{ vs } s\\,(Q_{\\text{split}})$$",
+    "toy": "Multiplying by 12 can turn the base-256 digits of Q back into the original archive layout, where whole regions are predictable (executable tables). Splitting first would cut across those regions.",
+    "why": "The useful structure is the archive's container format, not arithmetic; the scale factor just undoes how Q was defined."
+  },
+  "prime-index-trees": {
+    "formula": "$$w = p_k \\;\\Rightarrow\\; \\text{store } k,\\qquad \\log_2 k \\approx \\log_2 w - \\log_2\\ln w$$",
+    "toy": "The 32-bit prime 4,294,967,291 is the 203,280,221st prime: its index needs 28 bits instead of 32, a 4-bit gain, but only about 1 word in 22 is prime and the decoder must be told which words are.",
+    "why": "The prime-number theorem gives about log₂ ln w bits of gain for a prime word, while flagging which words are primes costs about the same: the selectors eat the savings."
+  },
+  "integer-formulas": {
+    "formula": "$$N = \\sum_j s_j^2 \\;\\text{(greedy)},\\quad N = s(s+1)+r,\\quad N \\equiv y^2 \\pmod{2^b}$$",
+    "toy": "N = 1,000,003 = 1000² + 3: the square root 1000 plus the remainder 3 is shorter than N only because N happens to sit next to a square. For a random N the remainder is about √N, i.e. half the bits, and the root is the other half.",
+    "why": "s and r together carry log₂ N bits for a typical N; formulas move bits around without removing them."
+  },
+  "generator-sums": {
+    "formula": "$$x \\approx g_1(s_1)+g_2(s_2)+g_3(s_3),\\quad s_i\\in\\{0..255\\},\\qquad L = 24 + L(x - \\textstyle\\sum g)$$",
+    "toy": "With 2²⁴ seed triples the best sum agrees with a random 4 KiB block in about 24 leading bits, exactly the 24 bits the seeds cost.",
+    "why": "Counting argument in its purest form."
+  },
+  "repdigit-census": {
+    "formula": "$$F_6(d) = \\min\\big\\{\\,\\textstyle\\sum L(\\text{params}) : d = G(b_1,c_1,r_1)/G(b_2,c_2,r_2)\\big\\},\\qquad \\#\\{d < 2^N : F_6(d) < N\\} \\ll 2^N$$",
+    "toy": "d = 7,174,453 (23 bits) = G(3,1,15)/G(2,1,1): the six parameters cost 16 bits with gamma codes, a 7-bit saving. It is one of only 171 such numbers below 2²⁴.",
+    "why": "Six parameters with a total budget of K bits describe at most 2ᴷ numbers; the census counts them exactly."
+  },
+  "portable-arithmetic": {
+    "formula": "$$L = |\\text{decoder}| + L(\\text{ELF model}) + L(\\text{weights} \\mid \\text{model}) + L(\\text{rest, literal}) \\;<\\; |Q|$$",
+    "toy": "An ELF unwind table repeats the same 8-byte pattern per function with small changes; predicting each record from the previous one stores only the changes.",
+    "why": "This is ordinary modelling of the archive's non-text parts, the only parts a near-optimal text compressor leaves with structure (chapter 0, section 2)."
+  },
+  "repdigit-intervals": {
+    "formula": "$$\\max_{\\text{disjoint } I}\\;\\sum_I \\big(8|I| - L(\\text{offset}) - L(\\text{width}) - L(\\text{recipe})\\big)$$",
+    "toy": "A 16-byte run of 0x00 is G(2,0,…) trivially; a 7-byte value equal to 3·(10¹⁶−1)/9 is a decimal repdigit. Each costs an offset of about 27 bits in a 97 MB file before any gain.",
+    "why": "Naming the position in an N-byte file costs log₂ N ≈ 27 bits, so a stretch must save more than that just to break even."
+  },
+  "quartic-trees": {
+    "formula": "$$F(k,a,d) = \\Big\\lfloor\\frac{a^4 + d^4}{2^k}\\Big\\rfloor,\\quad a, d \\text{ described recursively}$$",
+    "toy": "To write N with a⁴ + d⁴ ≈ N·2ᵏ, a and d each need about (log₂N + k)/4 bits; recursing into them multiplies the overhead at every level.",
+    "why": "The two operands together carry at least the information of N, plus the tree's bookkeeping: the archive grew 2.6×."
+  },
+  "hierarchical-gf2": {
+    "formula": "$$M_t = F^{\\,t}(M_0),\\qquad M_0 = U V \\oplus E \\text{ (recursively for } U, V)$$",
+    "toy": "A 16×16 matrix of rank 4 needs 128 bits as factors; evolved 2 steps by the automaton it looks full rank, and undoing the 2 steps (2 bits to say so) brings back rank 4.",
+    "why": "Works on matrices made this way (planted), not on scans or binaries, where neither low rank nor the automaton is present."
+  },
+  "tensor-orbits": {
+    "formula": "$$V = F^{\\,t}\\Big(\\sum_{r=1}^{R} a_r \\otimes b_r \\oplus E\\Big)\\quad\\text{(3-D volume, low-rank panels)}$$",
+    "toy": "A 64×64×64 volume made of 2 rank-1 panels needs a few hundred bits instead of 262,144; after the automaton mixes it, only running it back exposes the panels again.",
+    "why": "Detector for a very specific generator; real data was not generated this way."
+  },
+  "checkerboard-orbits": {
+    "formula": "$$c' = c \\oplus \\big((L \\wedge R) \\oplus (U \\vee D)\\big)\\;\\text{on one parity class per step;}\\quad L = L(t_{\\text{page}}) + \\sum L(\\text{seed}_j)$$",
+    "toy": "If 100 matrices were evolved by the same 1,000 steps, one shared clock (10 bits) replaces 100 clocks (1,000 bits). For scanned pages the separate XOR-with-row-above transform makes 95% of a page zero.",
+    "why": "A shared clock helps only if the matrices share a history (planted). The scanline XOR works on real pages because neighbouring rows of a page are similar, a real property of documents."
+  },
+  "modular-kronecker": {
+    "formula": "$$M = F^{\\,t}\\big(A \\otimes B + E\\big) \\bmod 256,\\qquad A, B \\in \\mathbb{Z}_{256}^{4\\times4}$$",
+    "toy": "A 16×16 byte panel equal to A ⊗ B is fixed by 32 bytes instead of 256; the automaton mixing is undone first.",
+    "why": "Kronecker structure is extremely special; numerical data has smooth correlations, which prediction captures better."
+  },
+  "four-dimensional-factors": {
+    "formula": "$$X = F^{\\,t}(U V \\oplus E)\\;\\text{in 4-D (space × time)},\\qquad UV = (UP)(P^{-1}V)$$",
+    "toy": "A noisy 4-D field built from a rank-2 core: after undoing the evolution, two binary factors plus a sparse error mask describe each block.",
+    "why": "On real data the factor stage is never selected (0 blocks): there is no low rank to find."
+  },
+  "learned-cellular-rules": {
+    "formula": "$$y_i = f_\\phi(\\text{neighbourhood}_i) \\oplus r_i,\\quad r = T\\,e \\;\\text{(learned GF(2) basis)},\\qquad \\phi, T \\text{ fitted jointly}$$",
+    "toy": "A 32-entry rule table (32 bits) can describe a whole field if the field follows the rule; the residual basis T groups the error bits that flip together.",
+    "why": "Video frames follow motion and smooth intensity, not a fixed local boolean rule, so the learned rule mostly predicts 'same as before', which H.264 does far better."
+  },
+  "lattice-prediction": {
+    "formula": "$$e_i = x_i - \\hat x_i,\\quad \\hat x_i = f(x_{i-1}, x_{i-w}, x_{i-w-1}),\\qquad \\text{fields: } x \\mapsto (\\text{col}_1 \\,\\|\\, \\text{col}_2 \\,\\|\\cdots)$$",
+    "toy": "The weather records `USC00011084,19900101,TMAX,183` and `USC00011084,19900102,TMAX,172` differ in two fields. Split into a station column, a date column and a value column, the station column is one value repeated and the dates count up by one: a general compressor now sees runs instead of interleaved fields.",
+    "why": "This exposes structure that is really there (records with fields) and that a short-memory compressor misses. The stronger the compressor, the smaller the gain (chapter 4)."
+  },
+  "distance-geometry": {
+    "formula": "$$\\hat d_{ij} = \\|p_i - p_j\\|,\\quad p_i \\text{ recovered from } (d_{i a}, d_{i b}, d_{i c}) \\text{ to landmarks},\\qquad e_{ij} = d_{ij} - \\hat d_{ij}$$",
+    "toy": "In the plane, a point is fixed by its distances to 3 landmarks; with 4,600 points, 3 columns (13,800 numbers) predict all 10.6 million distances, leaving only rounding errors.",
+    "why": "The table is a deterministic function of 4,600 positions: its Kolmogorov complexity is about the size of the positions, and the codec finds that description."
+  },
+  "shape-context": {
+    "formula": "$$P(x_{r,c}=1 \\mid x_{r,c-1}, x_{r,c-2}, x_{r-1,c-1..c+1}, x_{r-2,c}),\\qquad L = -\\sum \\log_2 P$$",
+    "toy": "In a fax, a black pixel whose left and upper neighbours are black is black again with high probability: it costs a fraction of a bit.",
+    "why": "This is the JBIG idea; DjVu and JBIG add symbol matching (whole letters), which our model lacks, so they win."
+  },
+  "glyph-residuals": {
+    "formula": "$$\\text{page} = \\bigoplus_k \\text{shape}_{s_k} @ (x_k, y_k) \\;\\oplus\\; R,\\qquad L = L(\\text{shapes}) + \\sum_k L(s_k, x_k, y_k) + L(R)$$",
+    "toy": "The letter 'e' appears 2,000 times on a page: one 12×14 bitmap (168 bits) plus 2,000 positions (≈ 20 bits each) instead of 2,000 bitmaps.",
+    "why": "A printed page is literally generated this way (a font and positions), so the model matches how the data was made: real structure, real gain."
+  },
+  "text-views": {
+    "formula": "$$T = \\mathrm{BWT}\\circ\\text{normalise},\\qquad \\text{gain} = |C(x)| - |C(T(x))|$$",
+    "toy": "After BWT, `the`, `then`, `there` contribute their following letters next to each other, so gzip sees runs; xz, which finds long repeats, loses its long matches.",
+    "why": "A transform helps only the compressors whose model it complements (chapter 0, section 4)."
+  },
+  "arithmetic-references": {
+    "formula": "$$L = L(x \\mid \\text{ref}) + [\\text{ref not owned}]\\cdot|\\text{ref}|$$",
+    "toy": "Given the exact record archive, Q is the archive divided by 3,072: a 46-byte descriptor. Without the archive, the 97 MB reference must be delivered.",
+    "why": "Conditional description is short only for a receiver who already has the information."
+  },
+  "reversible-wavelets": {
+    "formula": "$$Y = \\lfloor (R+2G+B)/4 \\rfloor,\\;C_b = B-G,\\;C_r = R-G;\\quad s = \\lfloor (a+b)/2 \\rfloor,\\; d = a-b$$",
+    "toy": "Two neighbouring pixels 200 and 202 become average 201 and difference 2: smooth images turn into many small differences.",
+    "why": "Real gain, but JPEG XL does the same with far better prediction and context modelling."
+  },
+  "motion-residuals": {
+    "formula": "$$e_{t}(p) = x_t(p) - x_{t-1}(p + v_B),\\qquad L = \\sum_B L(v_B) + L(e)$$",
+    "toy": "If a block moved 3 pixels right, predicting from 3 pixels left in the previous frame makes the residual near zero, for the cost of one vector.",
+    "why": "Real structure, but H.264 uses sub-pixel motion, more modes and stronger entropy coding."
+  },
+  "wiki-structures": {
+    "formula": "$$L = L(\\text{order}) + \\sum_{\\text{groups}} L_{\\text{CM3}}(\\text{pages} \\mid \\text{primed state})$$",
+    "toy": "Two pages about cities share a template (population, area, coordinates): compressed next to each other, the second costs less.",
+    "why": "A strong model already finds related text far away, so grouping helps little; priming the model helps more."
+  },
+  "context-mixer": {
+    "formula": "$$p = \\sigma\\Big(\\sum_i w_i\\,\\mathrm{st}(p_i)\\Big),\\;\\mathrm{st}(p)=\\ln\\tfrac{p}{1-p},\\qquad w_i \\leftarrow w_i + \\eta\\,(y-p)\\,\\mathrm{st}(p_i),\\qquad L = -\\sum_t \\log_2 p_t(y_t)$$",
+    "toy": "Predicting the bit after `th`: the order-2 model says 'e' is likely (p = 0.6 for the next bit pattern), the word model agrees (0.8), the mixer weights them by how often each was right recently and outputs 0.85; the arithmetic coder spends −log₂ 0.85 ≈ 0.23 bits if the guess is right.",
+    "why": "Compression is prediction: CM3 lowers the cross-entropy directly, and every extra model that predicts better lowers the size."
+  },
+  "statico": {
+    "formula": "$$x \\Rightarrow \\text{grammar } \\mathcal{G},\\qquad L = L(\\text{rules}) + L(\\text{symbol sequence}),\\;\\; \\text{rule pays if uses}\\times(|w|-1) > L(\\text{definition})$$",
+    "toy": "`the cat and the dog and the cow` → rule A = `the `, B = ` and `: `A cat B A dog B A cow`.",
+    "why": "A grammar captures repeats but codes which rule comes next with weak statistics; a predictor models the next byte far better."
+  }
+}
