@@ -2,7 +2,7 @@
 # Second batch of recovered lab experiments (shape search on planted programs, known width then known compressor,
 # exact stride scans). Usage (from the repository root): CORPUS=../corpus bash research/lab-reruns-2.sh runs/lab
 set -euo pipefail
-OUT=${1:-runs/lab}; CORPUS=${CORPUS:-../corpus}; R=$(cd "$(dirname "$0")" && pwd); B=$R/build
+OUT=${1:-runs/lab}; CORPUS=$(cd "${CORPUS:-../corpus}" && pwd); R=$(cd "$(dirname "$0")" && pwd); B=$R/build
 mkdir -p "$OUT"; OUT=$(cd "$OUT" && pwd)
 say() { printf '%s %s\n' "$(date +%H:%M:%S)" "$*" | tee -a "$OUT/progress.log"; }
 step() { [ -f "$OUT/$1/DONE" ] && { say "skip $1 (done)"; return 1; }; mkdir -p "$OUT/$1"; say "start $1"; return 0; }

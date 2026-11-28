@@ -3,7 +3,7 @@
 # Usage (from the repository root):  CORPUS=../corpus bash research/lab-reruns.sh runs/lab
 # Each step writes its log under OUT/<step>/ and a marker OUT/<step>/DONE, so the script can be resumed.
 set -euo pipefail
-OUT=${1:-runs/lab}; CORPUS=${CORPUS:-../corpus}; R=$(cd "$(dirname "$0")" && pwd); B=$R/build
+OUT=${1:-runs/lab}; CORPUS=$(cd "${CORPUS:-../corpus}" && pwd); R=$(cd "$(dirname "$0")" && pwd); B=$R/build
 E8=$CORPUS/enwik8/enwik8
 mkdir -p "$OUT"; OUT=$(cd "$OUT" && pwd)
 say() { printf '%s %s\n' "$(date +%H:%M:%S)" "$*" | tee -a "$OUT/progress.log"; }
