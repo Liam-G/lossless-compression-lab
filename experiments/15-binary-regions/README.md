@@ -40,6 +40,18 @@ $$L(\text{interval}) = L(\text{offset}) + L(\text{length}) + L(\text{generator})
 
 An ELF header contains fields that follow from the file size and section table; regenerating 64 header bytes from 6 parameters saves about 50 bytes. The rest of an executable is machine code, which a general compressor with an x86 filter already models better.
 
+## Example with real data
+
+**Real data: the 64-byte ELF header of a fixture executable; most fields follow from the file's layout.**
+
+```text
+00: 7f 45 4c 46 02 01 01 00 00 00 00 00 00 00 00 00
+10: 03 00 3e 00 01 00 00 00 a0 11 00 00 00 00 00 00
+20: 40 00 00 00 00 00 00 00 58 52 00 00 00 00 00 00
+30: 00 00 00 00 40 00 38 00 0f 00 40 00 20 00 1f 00
+7f 45 4c 46 = '\x7fELF' magic; class, endianness, version, entry point, header offsets, sizes
+```
+
 ## Entropy before and after
 
 *Not applicable or not yet measured: this method writes its own archive rather than a reshaped stream for another compressor, or the entropy run has not reached it yet.*
@@ -52,7 +64,13 @@ Every archive below decoded byte-exact. *Our archive* is this project's own form
 |---|---|---:|---:|---:|---:|---:|
 | Silesia mozilla (Firefox binaries) | real | 51,220,480 | 35,313,184 (`pilot15-combined`) | — | 13,376,240 (xz -9e) | 2.6× larger |
 
-<details><summary>All profiles, timings and entropy measurements</summary>
+### Charts
+
+*Left chart: every measured profile on every input, as a percentage of the raw size (lower is better; standard tools below the line). Other charts: entropy before and after the transform and the change in size with gzip, Zstandard and xz.*
+
+![Delivered size by profile and input, expressed as a percentage of the original. Exact bytes follow in the tables.](figures/archives.svg)
+
+<details><summary>All profiles, timings and entropy tables</summary>
 
 <!-- BEGIN generated project measurements -->
 

@@ -51,6 +51,18 @@ pipeline is still 7.6% worse than a modest context mixer on the raw text, becaus
 left-to-right order that word models and long-match models need. The published best BWT compressor
 (bsc-m03, 20.29 MB on enwik8) is likewise behind context mixers such as paq8l (17.92 MB).
 
+## Example with real data
+
+<!-- BEGIN EX:bwt-lab -->
+**Real data: 60 characters of Wikipedia and their Burrows–Wheeler transform (last column of the sorted rotations).**
+
+```text
+input: "'''Anarchism''' originated as a term of abuse first used aga"
+BWT:   "asfddem'at''m$'''g   n nareesstto aicrgfhrsAi  aoeiauuirsa b "
+runs of equal characters: input 57, BWT 50
+```
+<!-- END EX:bwt-lab -->
+
 ## The formula
 
 $$\mathrm{BWT}(x)=\text{last column of sorted rotations},\qquad L_{\text{order-0}}\big(\mathrm{BWT}(x)\big) \lesssim n\,H_k(x) + o(n)\ \ \text{(Manzini)}$$

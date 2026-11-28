@@ -50,7 +50,13 @@ Every archive below decoded byte-exact. *Our archive* is this project's own form
 | NumPy release given the previous one | real | 53,800,960 | 10,201,056 (`relative-direct`) | — | 8,272,288 (xz -9e) | +23.3% |
 | Q: the record archive as an integer | derived from real | 96,994,187 | 96,994,234 (`relative-exact`) | — | 96,994,649 (zstd -19) | −0.0004% |
 
-<details><summary>All profiles, timings and entropy measurements</summary>
+### Charts
+
+*Left chart: every measured profile on every input, as a percentage of the raw size (lower is better; standard tools below the line). Other charts: entropy before and after the transform and the change in size with gzip, Zstandard and xz.*
+
+![Delivered size by profile and input, expressed as a percentage of the original. Exact bytes follow in the tables.](figures/archives.svg)
+
+<details><summary>All profiles, timings and entropy tables</summary>
 
 <!-- BEGIN generated project measurements -->
 

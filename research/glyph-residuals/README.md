@@ -38,6 +38,29 @@ $$\text{page} = \bigoplus_k \text{shape}_{s_k} @ (x_k, y_k) \;\oplus\; R,\qquad 
 
 The letter 'e' appears 2,000 times on a page: one 12×14 bitmap (168 bits) plus 2,000 positions (≈ 20 bits each) instead of 2,000 bitmaps.
 
+## Example with real data
+
+**Real data: one connected component (a printed letter) cut from a scanned manual page.** The page holds 131 components; this exact bitmap occurs 3 times in this strip, so it is stored once and then only its positions are sent.
+
+```text
+···■■··
+■■■■■··
+·■■■■■·
+··■■■··
+··■■■··
+··■■■··
+··■■■··
+··■■■··
+··■■■··
+··■■■··
+··■■■··
+··■■■··
+··■■■··
+··■■■··
+··■■■··
+■■■■■■■
+```
+
 ## Entropy before and after
 
 *Not applicable or not yet measured: this method writes its own archive rather than a reshaped stream for another compressor, or the entropy run has not reached it yet.*
@@ -53,7 +76,13 @@ Every archive below decoded byte-exact. *Our archive* is this project's own form
 | Scanned manual: NASM | real | 31,809,024 | 195,223 (`glyph-position`) | — | 189,610 (DjVu) | +3.0% |
 | Scanned manual: Valgrind | real | 30,924,288 | 394,104 (`glyph-position`) | — | 828,622 (DjVu) | **−52.4%** |
 
-<details><summary>All profiles, timings and entropy measurements</summary>
+### Charts
+
+*Left chart: every measured profile on every input, as a percentage of the raw size (lower is better; standard tools below the line). Other charts: entropy before and after the transform and the change in size with gzip, Zstandard and xz.*
+
+![Delivered size by profile and input, expressed as a percentage of the original. Exact bytes follow in the tables.](figures/archives.svg)
+
+<details><summary>All profiles, timings and entropy tables</summary>
 
 <!-- BEGIN generated project measurements -->
 

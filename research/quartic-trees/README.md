@@ -36,6 +36,19 @@ $$F(k,a,d) = \Big\lfloor\frac{a^4 + d^4}{2^k}\Big\rfloor,\quad a, d \text{ descr
 
 To write N with a⁴ + d⁴ ≈ N·2ᵏ, a and d each need about (log₂N + k)/4 bits; recursing into them multiplies the overhead at every level.
 
+## Example with real data
+
+**Real data: the first 16 bytes of Q as an integer.**
+
+```text
+bytes: 0a 9b 1b b0 80 2a c0 15 55 55 55 55 55 55 55 55
+N     = 14097647579803721346536395006480307541   (124 bits)
+factors below 1000: 3^2 · 7; cofactor 118 bits
+square:    N = 3754683419384878225² + 5904961208401156916
+           root 62 bits + remainder 63 bits = more than N
+factoring and formulas re-express N; the parts together never need fewer bits than N
+```
+
 ## Entropy before and after
 
 *Not applicable or not yet measured: this method writes its own archive rather than a reshaped stream for another compressor, or the entropy run has not reached it yet.*
@@ -49,7 +62,13 @@ Every archive below decoded byte-exact. *Our archive* is this project's own form
 | Wikipedia text, another 24 MiB | real | 25,165,824 | 69,926,330 (`quartic`) | — | 5,635,275 (PPMd) | 12.4× larger |
 | Q: the record archive as an integer | derived from real | 96,994,187 | 247,891,575 (`quartic`) | — | 96,994,649 (zstd -19) | 2.6× larger |
 
-<details><summary>All profiles, timings and entropy measurements</summary>
+### Charts
+
+*Left chart: every measured profile on every input, as a percentage of the raw size (lower is better; standard tools below the line). Other charts: entropy before and after the transform and the change in size with gzip, Zstandard and xz.*
+
+![Delivered size by profile and input, expressed as a percentage of the original. Exact bytes follow in the tables.](figures/archives.svg)
+
+<details><summary>All profiles, timings and entropy tables</summary>
 
 <!-- BEGIN generated project measurements -->
 

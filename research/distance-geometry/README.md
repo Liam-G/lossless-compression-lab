@@ -36,6 +36,14 @@ $$\hat d_{ij} = \|p_i - p_j\|,\quad p_i \text{ recovered from } (d_{i a}, d_{i b
 
 In the plane, a point is fixed by its distances to 3 landmarks; with 4,600 points, 3 columns (13,800 numbers) predict all 10.6 million distances, leaving only rounding errors.
 
+## Example with real data
+
+**Real data: the first 10 entries of the table of distances between 4,600 places (16-bit bins).** Every entry is a function of two positions, so a few landmark columns predict the rest.
+
+```text
+d(0,1) … d(0,10): 26006 57636 57737 59311 58884 3778 52453 32835 45355 44990
+```
+
 ## Entropy before and after
 
 *Not applicable or not yet measured: this method writes its own archive rather than a reshaped stream for another compressor, or the entropy run has not reached it yet.*
@@ -51,7 +59,13 @@ Every archive below decoded byte-exact. *Our archive* is this project's own form
 | Distances along a random planar walk | planted | 21,155,400 | 2,860,313 (`distance-joint`) | — | 16,175,579 (brotli -11) | **−82.3%** |
 | Random triangle of distances | control | 21,155,400 | 21,155,413 (`distance-all`) | — | 21,155,437 (brotli -11) | −0.0001% |
 
-<details><summary>All profiles, timings and entropy measurements</summary>
+### Charts
+
+*Left chart: every measured profile on every input, as a percentage of the raw size (lower is better; standard tools below the line). Other charts: entropy before and after the transform and the change in size with gzip, Zstandard and xz.*
+
+![Delivered size by profile and input, expressed as a percentage of the original. Exact bytes follow in the tables.](figures/archives.svg)
+
+<details><summary>All profiles, timings and entropy tables</summary>
 
 <!-- BEGIN generated project measurements -->
 

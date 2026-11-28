@@ -50,7 +50,13 @@ Every archive below decoded byte-exact. *Our archive* is this project's own form
 | Video clip 2 (grayscale frames) | real | 29,491,200 | 1,102,656 (`motion-joint`) | — | 535,126 (H.264 lossless) | 2.1× larger |
 | Video clip 3 (grayscale frames) | real | 29,491,200 | 3,882,245 (`motion-joint`) | — | 2,666,233 (H.264 lossless) | +45.6% |
 
-<details><summary>All profiles, timings and entropy measurements</summary>
+### Charts
+
+*Left chart: every measured profile on every input, as a percentage of the raw size (lower is better; standard tools below the line). Other charts: entropy before and after the transform and the change in size with gzip, Zstandard and xz.*
+
+![Delivered size by profile and input, expressed as a percentage of the original. Exact bytes follow in the tables.](figures/archives.svg)
+
+<details><summary>All profiles, timings and entropy tables</summary>
 
 <!-- BEGIN generated project measurements -->
 

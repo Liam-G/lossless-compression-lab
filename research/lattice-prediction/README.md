@@ -38,6 +38,29 @@ $$e_i = x_i - \hat x_i,\quad \hat x_i = f(x_{i-1}, x_{i-w}, x_{i-w-1}),\qquad \t
 
 The weather records `USC00011084,19900101,TMAX,183` and `USC00011084,19900102,TMAX,172` differ in two fields. Split into a station column, a date column and a value column, the station column is one value repeated and the dates count up by one: a general compressor now sees runs instead of interleaved fields.
 
+## Example with real data
+
+**Real data: six NOAA weather records, as stored and after routing each field to its own stream.**
+
+```text
+records (one per line):
+  CAN05031301,19900101,TMAX,-20,,,C,
+  CAN05031301,19900101,TMIN,-260,,,C,
+  CAN05031301,19900101,PRCP,0,,,C,
+  CAN05031301,19900101,SNOW,0,,,C,
+  CAN05031301,19900101,SNWD,280,,,C,
+  CAN05031301,19900101,TAVG,-140,,,C,
+
+after splitting into field streams:
+  field 1: CAN05031301 | CAN05031301 | CAN05031301 | CAN05031301 | CAN05031301 | CAN05031301
+  field 2: 19900101 | 19900101 | 19900101 | 19900101 | 19900101 | 19900101
+  field 3: TMAX | TMIN | PRCP | SNOW | SNWD | TAVG
+  field 4: -20 | -260 | 0 | 0 | 280 | -140
+  field 5:  |  |  |  |  | 
+
+field 1 and 2 are now runs of one value; field 3 cycles through 6 codes; only field 4 varies
+```
+
 ## Entropy before and after
 
 *Not applicable or not yet measured: this method writes its own archive rather than a reshaped stream for another compressor, or the entropy run has not reached it yet.*
@@ -64,7 +87,31 @@ Every archive below decoded byte-exact. *Our archive* is this project's own form
 | nci with characters shuffled inside rows | control | 33,553,445 | 11,837,029 (`lattice-rows-columns`) | 8,868,620 (`lattice-rows-columns → brotli -11`) | 9,512,633 (brotli -11) | **−6.8%** |
 | Uniform random bytes | control | 25,165,824 | 25,166,052 (`lattice-direct`) | — | 25,165,869 (brotli -11) | +0.0007% |
 
-<details><summary>All profiles, timings and entropy measurements</summary>
+### Charts
+
+*Left chart: every measured profile on every input, as a percentage of the raw size (lower is better; standard tools below the line). Other charts: entropy before and after the transform and the change in size with gzip, Zstandard and xz.*
+
+![Delivered size by profile and input, expressed as a percentage of the original. Exact bytes follow in the tables.](figures/archives.svg)
+
+![Normalized H0 and H1 before and after and compressed savings for each measured profile on numerical.](figures/paired-numerical.svg)
+
+![Normalized H0 and H1 before and after and compressed savings for each measured profile on covertype-prefix.](figures/paired-covertype-prefix.svg)
+
+![Normalized H0 and H1 before and after and compressed savings for each measured profile on nci.](figures/paired-nci.svg)
+
+![Normalized H0 and H1 before and after and compressed savings for each measured profile on nci-row-shuffled.](figures/paired-nci-row-shuffled.svg)
+
+![Normalized H0 and H1 before and after and compressed savings for each measured profile on noaa-1990-prefix.](figures/paired-noaa-1990-prefix.svg)
+
+![Normalized H0 and H1 before and after and compressed savings for each measured profile on noaa-2020-prefix.](figures/paired-noaa-2020-prefix.svg)
+
+![Normalized H0 and H1 before and after and compressed savings for each measured profile on uniform.](figures/paired-uniform.svg)
+
+![Normalized H0 and H1 before and after and compressed savings for each measured profile on webster.](figures/paired-webster.svg)
+
+![Normalized H0 and H1 before and after and compressed savings for each measured profile on wiki-transfer.](figures/paired-wiki-transfer.svg)
+
+<details><summary>All profiles, timings and entropy tables</summary>
 
 <!-- BEGIN generated project measurements -->
 

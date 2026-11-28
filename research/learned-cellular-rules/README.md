@@ -56,7 +56,17 @@ Every archive below decoded byte-exact. *Our archive* is this project's own form
 | field-transfer | other | 29,491,200 | 11,045,164 (`learned-coupled`) | — | 29,232,144 (zstd -19) | **−62.2%** |
 | field-uniform | other | 29,491,200 | 29,491,268 (`learned-coupled`) | — | 29,491,253 (brotli -11) | +0.0001% |
 
-<details><summary>All profiles, timings and entropy measurements</summary>
+### Charts
+
+*Left chart: every measured profile on every input, as a percentage of the raw size (lower is better; standard tools below the line). Other charts: entropy before and after the transform and the change in size with gzip, Zstandard and xz.*
+
+![Delivered size by profile and input, expressed as a percentage of the original. Exact bytes follow in the tables.](figures/archives.svg)
+
+![Normalized H0 and H1 before and after and compressed savings for each measured profile on learned-field.](figures/paired-learned-field.svg)
+
+![Normalized H0 and H1 before and after and compressed savings for each measured profile on luma-jake.](figures/paired-luma-jake.svg)
+
+<details><summary>All profiles, timings and entropy tables</summary>
 
 <!-- BEGIN generated project measurements -->
 

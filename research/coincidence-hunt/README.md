@@ -63,6 +63,19 @@ The best "wins" over raw bits come from rules like *f(i) = 100 XOR gcd(i, 5)*, w
 "d": they match the fact that ASCII text has a 0 in the top bit of every byte. That is ordinary letter
 statistics, done badly.
 
+## Example with real data
+
+<!-- BEGIN EX:coincidence-hunt -->
+**Real data: the first 48 characters of the target and the best formula f(i) = 100 XOR gcd(i, 5).**
+
+```text
+target  '''Anarchism''' originated as a term of abuse fi
+formula aeeeeaeeeeaeeeeaeeeeaeeeeaeeeeaeeeeaeeeeaeeeeaee
+        ^^^^^ ^^^^^^^^^^^^^^^^^^ ^^^^^ ^^ ^^^^^^ ^^^ ^^^
+wrong bits: 96 of 384 (25%); the formula is mostly the letter 'd' (0x64), right only where ASCII bits are fixed
+```
+<!-- END EX:coincidence-hunt -->
+
 ## The formula
 
 $$L(\text{candidate}) = \underbrace{\log_2 G_f + 3}_{\text{name it}} + \underbrace{\log_2(n+1) + \log_2\binom{n}{m}}_{\text{which } m \text{ of } n \text{ bits are wrong}}$$

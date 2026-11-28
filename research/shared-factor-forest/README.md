@@ -41,6 +41,22 @@ $$w_j = f\cdot(\ldots\|\,R\,\|\ldots),\qquad R = G(b_1,c_1,r_1)/G(b_2,c_2,r_2)\;
 
 If 1,000 words contain the same 30-bit repdigit ratio after division, one recipe plus 1,000 short references beats 1,000 copies.
 
+## Example with real data
+
+**The formula on numbers.** $G(b,c,r)=c\,(b^r-1)/(b-1)$ is the digit $c$ repeated $r$ times in base $b$; $d = G(b_1,c_1,r_1)/G(b_2,c_2,r_2)$.
+
+```text
+G(10,7,4) = 7777            (7777 in base 10)
+G(2,1,24) = 16777215        (111111111111111111111111 in base 2)
+G(3,1,15) / G(2,1,1) = 7174453  = 111111111111111 in base 3
+  this 23-bit number costs 16 bits as six parameters: one of only 171 numbers below 2^24 that get shorter
+first 8 bytes of Q:  0a 9b 1b b0 80 2a c0 15  = 764235006647910421
+  in base 2:  101010011011000110111011000010000000001010101100000000010101
+  in base 3:  12002110211200121010002211002000000111
+  in base 10: 764235006647910421
+  -> no base shows a repeated digit
+```
+
 ## Entropy before and after
 
 *Not applicable or not yet measured: this method writes its own archive rather than a reshaped stream for another compressor, or the entropy run has not reached it yet.*
@@ -57,7 +73,15 @@ Every archive below decoded byte-exact. *Our archive* is this project's own form
 | Products hiding a repdigit factor | planted | 25,165,824 | 13,097,327 (`shared-shared`) | 13,011,616 (`shared-shared → xz-6`) | 13,226,527 (brotli -11) | **−1.6%** |
 | Uniform random bytes | control | 25,165,824 | 25,166,508 (`shared-direct`) | — | 25,165,869 (brotli -11) | +0.0025% |
 
-<details><summary>All profiles, timings and entropy measurements</summary>
+### Charts
+
+*Left chart: every measured profile on every input, as a percentage of the raw size (lower is better; standard tools below the line). Other charts: entropy before and after the transform and the change in size with gzip, Zstandard and xz.*
+
+![Delivered size by profile and input, expressed as a percentage of the original. Exact bytes follow in the tables.](figures/archives.svg)
+
+![Normalized H0 and H1 before and after and compressed savings for each measured profile on hidden-products.](figures/paired-hidden-products.svg)
+
+<details><summary>All profiles, timings and entropy tables</summary>
 
 <!-- BEGIN generated project measurements -->
 

@@ -1,0 +1,110 @@
+{
+ "input_bytes": 65536,
+ "grid": [
+  1024,
+  512
+ ],
+ "ones_share": 0.48402,
+ "gf2_rank": 512,
+ "original": {
+  "raw": 65536,
+  "xz -9e": 65340,
+  "zstd -19": 64740,
+  "PPMd": 65948
+ },
+ "factors": [
+  {
+   "k": 1,
+   "e_ones_share": 0.46993,
+   "bits_exact": 524464.7,
+   "bits_literal": 524288,
+   "serialised": {
+    "raw": 65728,
+    "xz -9e": 65792,
+    "zstd -19": 65399,
+    "PPMd": 66623
+   }
+  },
+  {
+   "k": 2,
+   "e_ones_share": 0.4599,
+   "bits_exact": 524933.8,
+   "bits_literal": 524288,
+   "serialised": {
+    "raw": 65920,
+    "xz -9e": 65984,
+    "zstd -19": 65936,
+    "PPMd": 66995
+   }
+  },
+  {
+   "k": 4,
+   "e_ones_share": 0.44614,
+   "bits_exact": 526044.9,
+   "bits_literal": 524288,
+   "serialised": {
+    "raw": 66304,
+    "xz -9e": 66368,
+    "zstd -19": 65816,
+    "PPMd": 67156
+   }
+  },
+  {
+   "k": 8,
+   "e_ones_share": 0.42541,
+   "bits_exact": 528137.8,
+   "bits_literal": 524288,
+   "serialised": {
+    "raw": 67072,
+    "xz -9e": 66884,
+    "zstd -19": 66224,
+    "PPMd": 67627
+   }
+  }
+ ],
+ "cellular": [
+  {
+   "applied_to": "original grid",
+   "blocks": 8192,
+   "share_moved": 0.9825,
+   "mean_block_entropy_before": 0.9863,
+   "mean_block_entropy_after": 0.9081,
+   "ones_before": 253768,
+   "ones_after": 170525,
+   "original_blocks": {
+    "raw": 65536,
+    "xz -9e": 65600,
+    "zstd -19": 65142,
+    "PPMd": 66490
+   },
+   "seeds_plus_steps": {
+    "raw": 73728,
+    "xz -9e": 69184,
+    "zstd -19": 68877,
+    "PPMd": 70332
+   }
+  },
+  {
+   "applied_to": "residual E of rank 1",
+   "blocks": 8192,
+   "share_moved": 0.9747,
+   "mean_block_entropy_before": 0.9849,
+   "mean_block_entropy_after": 0.9077,
+   "ones_before": 246380,
+   "ones_after": 170315,
+   "original_blocks": {
+    "raw": 65536,
+    "xz -9e": 65600,
+    "zstd -19": 65550,
+    "PPMd": 66812
+   },
+   "seeds_plus_steps": {
+    "raw": 73728,
+    "xz -9e": 69160,
+    "zstd -19": 68842,
+    "PPMd": 70310
+   }
+  }
+ ],
+ "verified": true
+}

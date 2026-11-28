@@ -49,7 +49,13 @@ Every archive below decoded byte-exact. *Our archive* is this project's own form
 | Scanned manual: Graphviz guides | real | 24,642,792 | 14,653,191 (`study18-direct-enumerative`) | — | 191,132 (DjVu) | 76.7× larger |
 | 4-D noisy field from a hidden automaton | planted | 25,165,824 | 31,450,511 (`study18-direct-enumerative`) | — | 24,900,193 (brotli -11) | +26.3% |
 
-<details><summary>All profiles, timings and entropy measurements</summary>
+### Charts
+
+*Left chart: every measured profile on every input, as a percentage of the raw size (lower is better; standard tools below the line). Other charts: entropy before and after the transform and the change in size with gzip, Zstandard and xz.*
+
+![Delivered size by profile and input, expressed as a percentage of the original. Exact bytes follow in the tables.](figures/archives.svg)
+
+<details><summary>All profiles, timings and entropy tables</summary>
 
 <!-- BEGIN generated project measurements -->
 

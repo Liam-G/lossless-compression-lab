@@ -1,0 +1,110 @@
+{
+ "input_bytes": 65536,
+ "grid": [
+  1024,
+  512
+ ],
+ "ones_share": 0.47206,
+ "gf2_rank": 476,
+ "original": {
+  "raw": 65536,
+  "xz -9e": 22604,
+  "zstd -19": 23186,
+  "PPMd": 20642
+ },
+ "factors": [
+  {
+   "k": 1,
+   "e_ones_share": 0.29238,
+   "bits_exact": 458605.2,
+   "bits_literal": 524288,
+   "serialised": {
+    "raw": 65728,
+    "xz -9e": 35720,
+    "zstd -19": 37958,
+    "PPMd": 34050
+   }
+  },
+  {
+   "k": 2,
+   "e_ones_share": 0.28576,
+   "bits_exact": 455636.0,
+   "bits_literal": 524288,
+   "serialised": {
+    "raw": 65920,
+    "xz -9e": 40192,
+    "zstd -19": 42351,
+    "PPMd": 38821
+   }
+  },
+  {
+   "k": 4,
+   "e_ones_share": 0.27929,
+   "bits_exact": 454147.2,
+   "bits_literal": 524288,
+   "serialised": {
+    "raw": 66304,
+    "xz -9e": 44044,
+    "zstd -19": 46302,
+    "PPMd": 43360
+   }
+  },
+  {
+   "k": 8,
+   "e_ones_share": 0.27015,
+   "bits_exact": 453582.3,
+   "bits_literal": 524288,
+   "serialised": {
+    "raw": 67072,
+    "xz -9e": 46312,
+    "zstd -19": 48387,
+    "PPMd": 46185
+   }
+  }
+ ],
+ "cellular": [
+  {
+   "applied_to": "original grid",
+   "blocks": 8192,
+   "share_moved": 0.9789,
+   "mean_block_entropy_before": 0.9866,
+   "mean_block_entropy_after": 0.9074,
+   "ones_before": 247498,
+   "ones_after": 170277,
+   "original_blocks": {
+    "raw": 65536,
+    "xz -9e": 41048,
+    "zstd -19": 41032,
+    "PPMd": 42762
+   },
+   "seeds_plus_steps": {
+    "raw": 73728,
+    "xz -9e": 69048,
+    "zstd -19": 68812,
+    "PPMd": 70204
+   }
+  },
+  {
+   "applied_to": "residual E of rank 8",
+   "blocks": 8192,
+   "share_moved": 0.3059,
+   "mean_block_entropy_before": 0.8308,
+   "mean_block_entropy_after": 0.8036,
+   "ones_before": 141638,
+   "ones_after": 132004,
+   "original_blocks": {
+    "raw": 65536,
+    "xz -9e": 47048,
+    "zstd -19": 47400,
+    "PPMd": 48554
+   },
+   "seeds_plus_steps": {
+    "raw": 73728,
+    "xz -9e": 52576,
+    "zstd -19": 53950,
+    "PPMd": 54812
+   }
+  }
+ ],
+ "verified": true
+}

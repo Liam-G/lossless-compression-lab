@@ -40,6 +40,16 @@ $$\hat{x} = \mathrm{sign}\Big(\sum_{k\in S} X_k\,W_k\Big),\qquad X = W x,\; W \t
 
 The bit pattern 0101 0101 … is one Walsh function: one coefficient reproduces it. Text bit planes spread their energy over thousands of coefficients, so keeping a few leaves most bits to correct.
 
+## Example with real data
+
+**Real data: 32 bits of text and their Walsh–Hadamard coefficients.**
+
+```text
+bits:  00100111001001110010011101000001
+coefficients (−32…32): 4 4 12 12 12 -12 -4 4 -4 -4 4 4 4 -4 4 -4 -4 -4 4 4 4 -4 4 -4 4 4 -4 -4 -4 4 -4 4
+largest |c|: #3: 12, #2: 12, #5: -12  (one dominant coefficient = the ASCII top bit)
+```
+
 ## Entropy before and after
 
 *Not applicable or not yet measured: this method writes its own archive rather than a reshaped stream for another compressor, or the entropy run has not reached it yet.*
@@ -53,7 +63,13 @@ Every archive below decoded byte-exact. *Our archive* is this project's own form
 | Scanned manual: Graphviz guides | real | 24,642,792 | 12,437,412 (`pilot09-direct`) | — | 191,132 (DjVu) | 65.1× larger |
 | Scanned manual: Graphviz library | real | 24,283,584 | 13,922,627 (`pilot09-combined`) | — | 175,164 (DjVu) | 79.5× larger |
 
-<details><summary>All profiles, timings and entropy measurements</summary>
+### Charts
+
+*Left chart: every measured profile on every input, as a percentage of the raw size (lower is better; standard tools below the line). Other charts: entropy before and after the transform and the change in size with gzip, Zstandard and xz.*
+
+![Delivered size by profile and input, expressed as a percentage of the original. Exact bytes follow in the tables.](figures/archives.svg)
+
+<details><summary>All profiles, timings and entropy tables</summary>
 
 <!-- BEGIN generated project measurements -->
 

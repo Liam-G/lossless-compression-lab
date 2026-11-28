@@ -52,7 +52,13 @@ Every archive below decoded byte-exact. *Our archive* is this project's own form
 | Uniform random bytes | control | 25,165,824 | 25,166,441 (`portable-informed`) | — | 25,165,869 (brotli -11) | +0.0023% |
 | mapped-text | other | 25,165,824 | 11,823,400 (`portable-joint`) | — | 10,023,454 (PPMd) | +18.0% |
 
-<details><summary>All profiles, timings and entropy measurements</summary>
+### Charts
+
+*Left chart: every measured profile on every input, as a percentage of the raw size (lower is better; standard tools below the line). Other charts: entropy before and after the transform and the change in size with gzip, Zstandard and xz.*
+
+![Delivered size by profile and input, expressed as a percentage of the original. Exact bytes follow in the tables.](figures/archives.svg)
+
+<details><summary>All profiles, timings and entropy tables</summary>
 
 <!-- BEGIN generated project measurements -->
 

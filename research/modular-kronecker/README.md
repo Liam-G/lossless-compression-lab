@@ -59,7 +59,19 @@ Every archive below decoded byte-exact. *Our archive* is this project's own form
 | modular-free | other | 25,165,824 | 5,813,021 (`modular-adaptive-joint`) | — | 25,163,036 (gzip -9) | **−76.9%** |
 | modular-transfer | other | 25,165,824 | 4,480,896 (`modular-joint`) | — | 25,165,869 (brotli -11) | **−82.2%** |
 
-<details><summary>All profiles, timings and entropy measurements</summary>
+### Charts
+
+*Left chart: every measured profile on every input, as a percentage of the raw size (lower is better; standard tools below the line). Other charts: entropy before and after the transform and the change in size with gzip, Zstandard and xz.*
+
+![Delivered size by profile and input, expressed as a percentage of the original. Exact bytes follow in the tables.](figures/archives.svg)
+
+![Normalized H0 and H1 before and after and compressed savings for each measured profile on modular-panels.](figures/paired-modular-panels.svg)
+
+![Normalized H0 and H1 before and after and compressed savings for each measured profile on numerical.](figures/paired-numerical.svg)
+
+![Normalized H0 and H1 before and after and compressed savings for each measured profile on uniform.](figures/paired-uniform.svg)
+
+<details><summary>All profiles, timings and entropy tables</summary>
 
 <!-- BEGIN generated project measurements -->
 

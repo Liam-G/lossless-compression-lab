@@ -446,6 +446,42 @@ def ladder():
     render("ladder", draw, size=(9.5, 0.42 * len(items) + 1.8))
 
 
+SAMPLE_LABELS = {"text": "Wikipedia text", "xz-output": "xz output (compressed)", "random": "random bytes",
+                 "record-archive-q": "record archive Q", "planted": "planted: smooth number",
+                 "planted-low-rank": "planted: rank-4 grid", "planted-automaton": "planted: automaton blocks"}
+
+
+def best_tool(d):
+    return min((v, k) for k, v in d.items() if k != "raw")
+
+
+@figure
+def pipeline_a():
+    """Chapter 1: division chain output vs the best tool on the original, per 64 KiB sample."""
+    rows = []
+    for f in sorted((DATA / "division-chain").glob("*.json")):
+        d = json.loads(f.read_text())
+        o = best_tool(d["original"])
+        c = min((v, k) for e in d["encodings"].values() for k, v in e.items() if k != "raw")
+        rows.append((SAMPLE_LABELS.get(f.stem, f.stem), c[0], o[0], o[1]))
+    if rows:
+        ratio_chart("pipeline-a", rows, height=3.2)
+
+
+@figure
+def pipeline_b():
+    """Chapter 1: matrices + automaton output vs the best tool on the original, per 64 KiB sample."""
+    rows = []
+    for f in sorted((DATA / "matrix-cellular").glob("*.json")):
+        d = json.loads(f.read_text())
+        o = best_tool(d["original"])
+        fac = min(best_tool(x["serialised"])[0] for x in d["factors"])
+        ca = best_tool(d["cellular"][0]["seeds_plus_steps"])[0]
+        rows.append((SAMPLE_LABELS.get(f.stem, f.stem), min(fac, ca), o[0], o[1]))
+    if rows:
+        ratio_chart("pipeline-b", rows, height=3.6)
+
+
 @figure
 def scoreboard_real():
     """README: every real or real-derived input, our best archive vs the best standard tool."""

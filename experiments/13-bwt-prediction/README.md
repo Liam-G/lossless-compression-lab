@@ -40,6 +40,16 @@ $$\mathrm{BWT}(x) = \text{last column of the sorted rotations of } x,\qquad |\te
 
 BWT(`banana$`) = `annb$aa`: the a's that follow the same letters end up together. A generator or predictor that worked on the original order sees a different sequence after sorting.
 
+## Example with real data
+
+**Real data: 60 characters of Wikipedia and their Burrows–Wheeler transform (last column of the sorted rotations).**
+
+```text
+input: "'''Anarchism''' originated as a term of abuse first used aga"
+BWT:   "asfddem'at''m$'''g   n nareesstto aicrgfhrsAi  aoeiauuirsa b "
+runs of equal characters: input 57, BWT 50
+```
+
 ## Entropy before and after
 
 *Not applicable or not yet measured: this method writes its own archive rather than a reshaped stream for another compressor, or the entropy run has not reached it yet.*
@@ -53,7 +63,13 @@ Every archive below decoded byte-exact. *Our archive* is this project's own form
 | Wikipedia text, 24 MiB | real | 25,165,824 | 26,350,492 (`pilot13-direct-64`) | — | 5,604,383 (PPMd) | 4.7× larger |
 | Wikipedia text, another 24 MiB | real | 25,165,824 | 27,922,396 (`pilot13-combined-64`) | — | 5,635,275 (PPMd) | 5.0× larger |
 
-<details><summary>All profiles, timings and entropy measurements</summary>
+### Charts
+
+*Left chart: every measured profile on every input, as a percentage of the raw size (lower is better; standard tools below the line). Other charts: entropy before and after the transform and the change in size with gzip, Zstandard and xz.*
+
+![Delivered size by profile and input, expressed as a percentage of the original. Exact bytes follow in the tables.](figures/archives.svg)
+
+<details><summary>All profiles, timings and entropy tables</summary>
 
 <!-- BEGIN generated project measurements -->
 

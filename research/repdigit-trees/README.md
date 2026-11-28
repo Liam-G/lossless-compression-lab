@@ -57,6 +57,22 @@ $$N = s\cdot\frac{G(b_1,c_1,r_1)}{G(b_2,c_2,r_2)}\;\text{or}\;N = f\cdot(Q_1\|Q_
 
 A node equal to 7 × 111111/11 can be written as a scale and a repdigit ratio; a node that is not gets split again.
 
+## Example with real data
+
+**The formula on numbers.** $G(b,c,r)=c\,(b^r-1)/(b-1)$ is the digit $c$ repeated $r$ times in base $b$; $d = G(b_1,c_1,r_1)/G(b_2,c_2,r_2)$.
+
+```text
+G(10,7,4) = 7777            (7777 in base 10)
+G(2,1,24) = 16777215        (111111111111111111111111 in base 2)
+G(3,1,15) / G(2,1,1) = 7174453  = 111111111111111 in base 3
+  this 23-bit number costs 16 bits as six parameters: one of only 171 numbers below 2^24 that get shorter
+first 8 bytes of Q:  0a 9b 1b b0 80 2a c0 15  = 764235006647910421
+  in base 2:  101010011011000110111011000010000000001010101100000000010101
+  in base 3:  12002110211200121010002211002000000111
+  in base 10: 764235006647910421
+  -> no base shows a repeated digit
+```
+
 ## Entropy before and after
 
 *Not applicable or not yet measured: this method writes its own archive rather than a reshaped stream for another compressor, or the entropy run has not reached it yet.*
@@ -71,7 +87,13 @@ Every archive below decoded byte-exact. *Our archive* is this project's own form
 | Q: the record archive as an integer | derived from real | 96,994,187 | 96,994,200 (`repdigit-tree`) | — | 96,994,649 (zstd -19) | −0.0005% |
 | Products hiding a repdigit factor | planted | 25,165,824 | 16,568,758 (`forest-nested`) | — | 13,226,527 (brotli -11) | +25.3% |
 
-<details><summary>All profiles, timings and entropy measurements</summary>
+### Charts
+
+*Left chart: every measured profile on every input, as a percentage of the raw size (lower is better; standard tools below the line). Other charts: entropy before and after the transform and the change in size with gzip, Zstandard and xz.*
+
+![Delivered size by profile and input, expressed as a percentage of the original. Exact bytes follow in the tables.](figures/archives.svg)
+
+<details><summary>All profiles, timings and entropy tables</summary>
 
 <!-- BEGIN generated project measurements -->
 

@@ -36,6 +36,19 @@ $$N = \Big(\prod_i p_i^{e_i}\Big)\cdot Q,\qquad Q = Q_1\,\|\,Q_2\,\|\cdots\|\,Q_
 
 N = 3 × 2¹⁰ × Q: storing '3, 10' and Q saves the 11.6 bits of the factor. Splitting Q into children only helps if some child has its own small factors, which for a random child happens by chance and saves about as much as it costs to describe the cut.
 
+## Example with real data
+
+**Real data: the first 16 bytes of Q as an integer.**
+
+```text
+bytes: 0a 9b 1b b0 80 2a c0 15 55 55 55 55 55 55 55 55
+N     = 14097647579803721346536395006480307541   (124 bits)
+factors below 1000: 3^2 · 7; cofactor 118 bits
+square:    N = 3754683419384878225² + 5904961208401156916
+           root 62 bits + remainder 63 bits = more than N
+factoring and formulas re-express N; the parts together never need fewer bits than N
+```
+
 ## Entropy before and after
 
 *Not applicable or not yet measured: this method writes its own archive rather than a reshaped stream for another compressor, or the entropy run has not reached it yet.*
@@ -50,7 +63,13 @@ Every archive below decoded byte-exact. *Our archive* is this project's own form
 | Q: the record archive as an integer | derived from real | 96,994,187 | 96,994,214 (`qrt-seeded`) | — | 96,994,649 (zstd -19) | −0.0004% |
 | cofattore-Q.txt | other | 233,585,278 | 96,994,346 (`decimal-64000000`) | — | 114,336,073 (zstd -3) | **−15.2%** |
 
-<details><summary>All profiles, timings and entropy measurements</summary>
+### Charts
+
+*Left chart: every measured profile on every input, as a percentage of the raw size (lower is better; standard tools below the line). Other charts: entropy before and after the transform and the change in size with gzip, Zstandard and xz.*
+
+![Delivered size by profile and input, expressed as a percentage of the original. Exact bytes follow in the tables.](figures/archives.svg)
+
+<details><summary>All profiles, timings and entropy tables</summary>
 
 <!-- BEGIN generated project measurements -->
 

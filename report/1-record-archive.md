@@ -29,6 +29,28 @@ $$
 n_{i+1} = \frac{n_i + \delta_i}{D_i},\qquad D_i = \prod_{p \le 251} p^{e_{i,p}},\qquad n_i = D_i\,n_{i+1} - \delta_i .
 $$
 
+<!-- BEGIN EX:pipeline-a -->
+**Real data: 32 bytes of Wikipedia through the division chain (the project's own code).**
+
+```text
+input (32 bytes):  "'''Anarchism''' originated as a "
+as one integer N = 17709379062402243716179307338370106920042747562282895486679740946935470645536
+(254 bits)
+
+step  δ        D (factorised)                          n after the step
+   1   -1382   2·3^2·13·19·31·43·149·173               115923465194866451625838848585334101162214233875713000609953077239
+   2   +7577   2^4·3·7·17^2·31·59·97·163               41282043803976372407279899240997768916028919421760891
+   3   +5949   2^3·5·23·31·41·43·71·137                84407384076745914012558035493616178409967
+   4   -9733   2·3·19·47·131·139·197·229               19177408853098226959550085419
+   5   +3511   2·3·5·47·67·113·149·157                 76794770638830091
+
+decoder: start from 76794770638830091, apply x = D·x − δ backwards -> "'''Anarchism''' originated as a "
+identical: True
+
+bits removed by the 5 divisions: 197; bits to store the δ alone: 71; exponents: extra.
+```
+<!-- END EX:pipeline-a -->
+
 **Information per step.** A step removes $\log_2 D_i$ bits from the number. To undo it the decoder needs
 $\delta_i$ (one of $2R+1 = 20{,}001$ values: 14.3 bits) and the exponents $e_{i,p}$. The chain is shorter than the
 number only if
@@ -56,11 +78,18 @@ rewritten in another base: same information, no gain.
 
 **Result on 64 KiB samples (re-run for this report, [code](../research/division-chain/README.md)).**
 
+<picture><source media="(prefers-color-scheme: dark)" srcset="figures/pipeline-a-dark.svg"><img alt="Bar chart: division-chain output relative to the best standard tool on the original 64 KiB samples. Planted smooth number: 70 percent smaller. Random bytes, xz output and Q: about 28 to 30 percent larger. Wikipedia text: about 4 times larger." src="figures/pipeline-a-light.svg"></picture>
+
 <!-- BEGIN PIPE1-TABLE -->
 | 64 KiB sample | Steps | Bits removed / step | Bits needed / step | Best tool on the original | Best tool on the chain (encoding) | Chain vs original |
 |---|---:|---:|---:|---:|---:|---:|
+| Wikipedia text (enwik8) | 13,379 | 39.2 | 45.4 | 20,642 (PPMd) | 83,866 (PPMd, columns) | +306.3% |
+| xz output of enwik8 (already compressed) | 13,382 | 39.2 | 45.4 | 65,550 (zstd -19) | 83,926 (PPMd, columns) | +28.0% |
 | random bytes (seeded) | 13,385 | 39.2 | 45.4 | 65,550 (zstd -19) | 83,870 (PPMd, columns) | +27.9% |
+| record archive Q | 13,387 | 39.2 | 45.4 | 64,740 (zstd -19) | 83,914 (PPMd, columns) | +29.6% |
 | planted: number built from 4 recurring factors | 3,176 | 165.0 | 51.3 | 58,291 (zstd -19) | 17,251 (PPMd, columns) | **−70.4%** |
+
+The number of steps depends only on the size of the number, not on what the bytes mean: every 64 KiB input needs about 13,380 steps, and each step costs about 6 bits more than it removes. Only the planted number, built from recurring factors, has steps that remove more than they cost.
 
 *Every chain was decoded back to the sample and compared byte for byte. Bits needed per step = log₂ 20,001 for δ + the empirical entropy of each prime's exponent (an optimistic bound).*
 <!-- END PIPE1-TABLE -->
@@ -81,8 +110,48 @@ $c \leftarrow c \oplus \big((L \wedge R) \oplus (U \vee D)\big)$ (one parity cla
 step count are stored. Cost:
 
 $$
-L = kW + Hk + L(E'),\qquad L(E') \approx \log_2\binom{HW}{m} + 8\cdot\#\text{blocks}\qquad (m = \text{ones left}).
+L = kW + Hk + L(E'),\qquad L(E') \approx \log_2\binom{HW}{m} + 8B\qquad (m = \text{ones left},\; B = \text{number of blocks})
 $$
+
+<!-- BEGIN EX:pipeline-b-factors -->
+**Real data: 32 bytes of Wikipedia as a 16×16 bit matrix, factorised over GF(2) (1+1 = 0) as M = U·V ⊕ E with rank 2.** Rank of this M: 13 (full = 16).
+
+```text
+M (32 bytes of text,    U (16×2)    V (2×16)            E = M ⊕ U·V     
+16×16 bits)                                             51 of 256 ones  
+0010011100100111        10          0110011101100000    0100000001000111
+0010011101000001        10          0110100101101101    0100000000100001
+0110111001100001        10                              0000100100000001
+0111001001100011        10                              0001010100000011
+0110100001101001        01                              0000000100000100
+0111001101101101        01                              0001101000000000
+0010011100100111        10                              0100000001000111
+0010011100100000        10                              0100000001000000
+0110111101110010        10                              0000100000010010
+0110100101100111        01                              0000000000001010
+0110100101101110        01                              0000000000000011
+0110000101110100        10                              0000011000010100
+0110010101100100        10                              0000001000000100
+0010000001100001        00                              0010000001100001
+0111001100100000        10                              0001010001000000
+0110000100100000        10                              0000011001000000
+```
+
+**Planted control: a true rank-2 matrix is rebuilt with E = 0.**
+
+```text
+planted M = U·V     U found    V found             E               
+(rank 2, 8×16)                                     46 ones         
+0011100011110011    00         0000000000000000    0011100011110011
+0010111011100100    00         0000000000000000    0010111011100100
+0010111011100100    00                             0010111011100100
+0001011000010111    00                             0001011000010111
+0001011000010111    00                             0001011000010111
+0000000000000000    00                             0000000000000000
+0001011000010111    00                             0001011000010111
+0000000000000000    00                             0000000000000000
+```
+<!-- END EX:pipeline-b-factors -->
 
 **Result on the Neif archive (carried over).** Grid 26,734 × 26,736 bits.
 
@@ -97,9 +166,57 @@ $$
 | Planted controls: rule 30, rule 110, Game of Life | 1 MiB / 1 MiB / 16 KiB | 119 B, 352 B, 195 B: **found** |
 | Random control | 64 KiB | 65,585 B: no gain |
 
+<!-- BEGIN EX:pipeline-b -->
+**Real data: one 8×8 block of Wikipedia bits through the reversible checkerboard automaton c ← c ⊕ ((L∧R) ⊕ (U∨D)).** The search keeps the sparsest state within 255 steps back; the block needs its 8 bytes of state *plus* one byte for t.
+
+```text
+8 bytes of text    sparsest state,      t steps forward
+"'''Anarc"         t = 12 steps back    (decoder)      
+··■··■■■           ·····■··             ··■··■■■       
+··■··■■■           ■·■■···■             ··■··■■■       
+··■··■■■           ··■■····             ··■··■■■       
+·■·····■           ■··■■···             ·■·····■       
+·■■·■■■·           ··■·■·■·             ·■■·■■■·       
+·■■····■           ·······■             ·■■····■       
+·■■■··■·           ··■·■■·■             ·■■■··■·       
+·■■···■■           ■■····■■             ·■■···■■       
+30 ones            22 ones              identical: True
+```
+
+**Planted control: a sparse seed evolved 9 steps is recovered exactly.**
+
+```text
+planted seed    after 9 steps    found by the 
+(4 ones)        forward          search: t = 9
+·····■··        ■·■■···■         ·····■··     
+···■···■        ····■■■·         ···■···■     
+········        ····■■■·         ········     
+········        ·■·■·■·■         ········     
+········        ····■·■·         ········     
+········        ········         ········     
+·■······        ■·■·■■■·         ·■······     
+········        ■·■■···■         ········     
+```
+<!-- END EX:pipeline-b -->
+
 **Result on 64 KiB samples (re-run for this report, [code](../research/matrix-cellular/README.md)).**
 
-<!-- PIPE2-TABLE -->
+<picture><source media="(prefers-color-scheme: dark)" srcset="figures/pipeline-b-dark.svg"><img alt="Bar chart: matrices plus automaton output relative to the best standard tool on the original 64 KiB samples. Planted rank-4 grid and planted automaton blocks: smaller. Real and compressed samples: larger." src="figures/pipeline-b-light.svg"></picture>
+
+<!-- BEGIN PIPE2-TABLE -->
+| 64 KiB sample | GF(2) rank (max 512) | Ones in E (best k) | Best tool on the original | Best tool on U, V, E | Block entropy before → after automaton | Best tool on blocks → on seeds + steps |
+|---|---:|---:|---:|---:|---:|---:|
+| Wikipedia text (enwik8) | 476 / 1024 | 29.2% (k = 1) | 20,642 (PPMd) | 34,050 (PPMd) | 0.987 → 0.907 | 41,032 → 68,812 (+67.7%) |
+| xz output of enwik8 (already compressed) | 512 / 1024 | 47.8% (k = 1) | 65,550 (zstd -19) | 65,742 (zstd -19) | 0.989 → 0.908 | 65,550 → 68,982 (+5.2%) |
+| random bytes (seeded) | 512 / 1024 | 47.8% (k = 1) | 65,550 (zstd -19) | 65,742 (zstd -19) | 0.989 → 0.908 | 65,550 → 68,946 (+5.2%) |
+| record archive Q | 512 / 1024 | 47.0% (k = 1) | 64,740 (zstd -19) | 65,399 (zstd -19) | 0.986 → 0.908 | 65,142 → 68,877 (+5.7%) |
+| planted: rank-4 bit grid, 0.5% noise | 511 / 1024 | 0.5% (k = 4) | 8,272 (xz -9e) | 4,553 (PPMd) | 0.982 → 0.905 | 58,419 → 68,744 (+17.7%) |
+| planted: sparse blocks run forward by the automaton | 512 / 1024 | 22.4% (k = 1) | 49,588 (zstd -19) | 49,611 (zstd -19) | 0.730 → 0.336 | 46,608 → 32,399 (**−30.5%**) |
+
+The automaton always lowers the bit entropy of the blocks (0.99 → 0.91 on every real input), yet the files grow: the step count costs a byte per block and the sparser states are no easier for xz, zstd or PPMd. Only the planted inputs, made by a low-rank product or by the automaton itself, shrink.
+
+*Every factorisation and every automaton run was inverted and compared bit for bit. Block entropy = mean binary entropy of the 64 bits of each 8×8 block.*
+<!-- END PIPE2-TABLE -->
 
 ## 1.4 Whole-number formulas and best blocks on Q
 

@@ -38,6 +38,19 @@ $$x \Rightarrow \text{grammar } \mathcal{G},\qquad L = L(\text{rules}) + L(\text
 
 `the cat and the dog and the cow` → rule A = `the `, B = ` and `: `A cat B A dog B A cow`.
 
+## Example with real data
+
+**Real data: what follows the two letters 'th' in the first 10 MB of enwik8 (an order-2 model).** A context mixer combines many such tables (orders 1–8, words, matches) into one probability per bit.
+
+```text
+after 'th' (134,544 times):
+  next = 'e'   p = 0.668  cost  0.58 bits
+  next = ' '   p = 0.098  cost  3.35 bits
+  next = 'a'   p = 0.076  cost  3.72 bits
+  next = 'o'   p = 0.038  cost  4.70 bits
+  next = 'i'   p = 0.038  cost  4.73 bits
+```
+
 ## Entropy before and after
 
 *Not applicable or not yet measured: this method writes its own archive rather than a reshaped stream for another compressor, or the entropy run has not reached it yet.*
@@ -54,7 +67,13 @@ Every archive below decoded byte-exact. *Our archive* is this project's own form
 | Silesia samba (source tarball) | real | 21,606,400 | 4,760,025 (`statico`) | — | 3,739,524 (xz -9e) | +27.3% |
 | Wikipedia text, another 24 MiB | real | 25,165,824 | 7,063,035 (`statico`) | — | 5,635,275 (PPMd) | +25.3% |
 
-<details><summary>All profiles, timings and entropy measurements</summary>
+### Charts
+
+*Left chart: every measured profile on every input, as a percentage of the raw size (lower is better; standard tools below the line). Other charts: entropy before and after the transform and the change in size with gzip, Zstandard and xz.*
+
+![Delivered size by profile and input, expressed as a percentage of the original. Exact bytes follow in the tables.](figures/archives.svg)
+
+<details><summary>All profiles, timings and entropy tables</summary>
 
 <!-- BEGIN generated project measurements -->
 

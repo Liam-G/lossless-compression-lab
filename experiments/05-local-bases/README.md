@@ -40,6 +40,20 @@ $$x=\sum_j d_j\,B^{j},\qquad L = L(B) + L(\text{dominant digit}) + L(\text{excep
 
 255 = 3333 in base 4 = FF in base 16: in base 4 it is one repeated digit. A random number has no base in which it looks repetitive; choosing the base among 256 costs 8 bits and gains nothing on average.
 
+## Example with real data
+
+**Real data: 4 bytes b"'''A" = 656877377 in several bases.**
+
+```text
+base   2: 30 digits, entropy 1.00 bits/digit, total ≈ 29.9 bits + table
+base   3: 19 digits, entropy 1.52 bits/digit, total ≈ 29.0 bits + table
+base   7: 11 digits, entropy 2.22 bits/digit, total ≈ 24.4 bits + table
+base  10:  9 digits, entropy 2.06 bits/digit, total ≈ 18.5 bits + table
+base  16:  8 digits, entropy 1.81 bits/digit, total ≈ 14.5 bits + table
+base  36:  6 digits, entropy 2.25 bits/digit, total ≈ 13.5 bits + table
+base 255:  4 digits, entropy 2.00 bits/digit, total ≈ 8.0 bits + table
+```
+
 ## Entropy before and after
 
 *Not applicable or not yet measured: this method writes its own archive rather than a reshaped stream for another compressor, or the entropy run has not reached it yet.*
@@ -55,7 +69,13 @@ Every archive below decoded byte-exact. *Our archive* is this project's own form
 | Wikipedia text, another 24 MiB | real | 25,165,824 | 26,747,076 (`pilot05-local-bytes`) | — | 5,635,275 (PPMd) | 4.7× larger |
 | Census tables printed by our enumerator | self-generated | 33,554,432 | 17,808,940 (`pilot05-local-bytes`) | — | 2,076,250 (PPMd) | 8.6× larger |
 
-<details><summary>All profiles, timings and entropy measurements</summary>
+### Charts
+
+*Left chart: every measured profile on every input, as a percentage of the raw size (lower is better; standard tools below the line). Other charts: entropy before and after the transform and the change in size with gzip, Zstandard and xz.*
+
+![Delivered size by profile and input, expressed as a percentage of the original. Exact bytes follow in the tables.](figures/archives.svg)
+
+<details><summary>All profiles, timings and entropy tables</summary>
 
 <!-- BEGIN generated project measurements -->
 

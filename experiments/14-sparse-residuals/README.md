@@ -40,6 +40,17 @@ $$L_{\text{enum}} = \log_2(n+1) + \log_2\binom{n}{m},\qquad L_{\text{Rice}} = \s
 
 In n = 64 positions with m = 3 errors, the exact rank costs log₂65 + log₂C(64,3) ≈ 6 + 15.3 = 21.3 bits. If the 3 errors are adjacent, a context model can do better because clustered errors are not uniform.
 
+## Example with real data
+
+**A sparse correction mask (64 positions, 4 errors) and three ways to store it.**
+
+```text
+mask: 0000011100000000000000000000000000000000100000000000000000000000
+enumerative rank: log2(65) + log2 C(64,4) = 25.3 bits
+gaps between errors: [5, 0, 0, 32] -> Rice code, k=2: about 4+3+3+11 = 21 bits
+context model: errors 6 and 7 follow an error -> cheaper than independent bits
+```
+
 ## Entropy before and after
 
 *Not applicable or not yet measured: this method writes its own archive rather than a reshaped stream for another compressor, or the entropy run has not reached it yet.*
@@ -52,7 +63,13 @@ Every archive below decoded byte-exact. *Our archive* is this project's own form
 |---|---|---:|---:|---:|---:|---:|
 | Silesia numerical files (mr + x-ray + sao) | real | 25,696,748 | 20,503,460 (`pilot14-adaptive`) | — | 11,045,191 (PPMd) | +85.6% |
 
-<details><summary>All profiles, timings and entropy measurements</summary>
+### Charts
+
+*Left chart: every measured profile on every input, as a percentage of the raw size (lower is better; standard tools below the line). Other charts: entropy before and after the transform and the change in size with gzip, Zstandard and xz.*
+
+![Delivered size by profile and input, expressed as a percentage of the original. Exact bytes follow in the tables.](figures/archives.svg)
+
+<details><summary>All profiles, timings and entropy tables</summary>
 
 <!-- BEGIN generated project measurements -->
 

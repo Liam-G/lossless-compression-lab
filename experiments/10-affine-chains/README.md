@@ -40,6 +40,19 @@ $$x_{k+1} = a_k\,x_k + c_k,\qquad x_n = A\,x_0 + C \text{ by composing } (a,c)\c
 
 The chain (×240, +3), (×240, −7) is one byte each when 240 is the common multiplier and the offsets are small; the composition gives the same result in one step, which makes decoding faster but not the archive smaller.
 
+## Example with real data
+
+**Real data: the start of the project's instruction listing (each line maps x to a new x; the chain starts at 0 and ends at the target number).**
+
+```text
+x=0
+x=(3*(80*x+1))
+x=(3*(20*(4*x+1)+1))
+x=(3*(10*(4*(2*x+1)+1)-1))
+x=(2*(60*(2*x+1)+1))
+x=(20*(12*x-1)-1)
+```
+
 ## Entropy before and after
 
 *Not applicable or not yet measured: this method writes its own archive rather than a reshaped stream for another compressor, or the entropy run has not reached it yet.*
@@ -52,7 +65,15 @@ Every archive below decoded byte-exact. *Our archive* is this project's own form
 |---|---|---:|---:|---:|---:|---:|
 | Our archived formula instructions | derived from real | 25,165,824 | 6,304,526 (`pilot10-fixed`) | 6,241,135 (`pilot10-fixed → brotli -11`) | 6,265,260 (bzip2 -9) | **−0.4%** |
 
-<details><summary>All profiles, timings and entropy measurements</summary>
+### Charts
+
+*Left chart: every measured profile on every input, as a percentage of the raw size (lower is better; standard tools below the line). Other charts: entropy before and after the transform and the change in size with gzip, Zstandard and xz.*
+
+![Delivered size by profile and input, expressed as a percentage of the original. Exact bytes follow in the tables.](figures/archives.svg)
+
+![Normalized H0 and H1 before and after and compressed savings for each measured profile on affine-pairs.](figures/paired-affine-pairs.svg)
+
+<details><summary>All profiles, timings and entropy tables</summary>
 
 <!-- BEGIN generated project measurements -->
 
