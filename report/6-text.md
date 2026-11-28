@@ -1,14 +1,11 @@
 # 6 · Back to the source: compressing Wikipedia text
 
-**Question.** How small can a compressor written from scratch in this project make enwik8 (the first 100 MB of
-English Wikipedia), compared with the published state of the art?
-
-**Short answer.** Our context-mixing compressor **CM3** makes a real, byte-exact archive of **17,811,463 bytes**
-(1.425 bits per byte). That beats xz (24.70 MB), PPMd (21.20 MB), every BWT compressor, GLZA (20.07 MB),
-lpaq1 (19.76 MB), zpaq (17.86 MB) and paq8l at its strongest setting (17.92 MB). It is behind the specialised
-PPM durilca'kingsize (16.21 MB with 13 GB of memory), the enwik-tuned paq8hp12 (16.23 MB), **paq8px (15.85 MB,
-12% smaller)** and **cmix (14.62 MB, 22% smaller)**. Our grammar compressor Statico, the project's first design, did
-not beat xz.
+| | |
+|---|---|
+| **Target** | enwik8 (first 100 MB of English Wikipedia). |
+| **Hypothesis** | Our own compressor, built from scratch, reaches the level of the published state of the art. |
+| **Prediction from theory** | Size = cross-entropy of the model, $-\sum_t \log_2 p(x_t \mid x_{<t})$: every model that predicts better lowers the size; a grammar (Statico) predicts weakly, context mixing strongly. |
+| **Result** | Context mixer CM3: **17,811,463 B** (1.425 bits/byte), better than xz, PPMd, GLZA and paq8l; 12% behind paq8px and 22% behind cmix. Statico: 26.3 MB, worse than xz. |
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="figures/enwik8-dark.svg"><img alt="Bar chart of compressed enwik8 sizes. From smallest: cmix 14.62 MB, nncp 14.92, paq8px 15.85, durilca'kingsize 16.21, paq8hp12 16.23, our CM3 v9 17.81, paq8l -8 17.92, our CM2 v10 18.45, lpaq1 19.76, GLZA 20.07, our first CM 20.78, PPMd 21.20, our Statico with better rule choice 23.77, xz 24.70, zstd 25.41, our Statico M1 26.35, bzip2 29.01, gzip 36.45." src="figures/enwik8-light.svg"></picture>
 

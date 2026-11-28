@@ -1,15 +1,11 @@
 # 2 · Can a file be regenerated from a short formula?
 
-**Question.** The project started from one formula: read a file as one huge number *d*, then look for a short
-formula that produces it, such as one repeated-digit number divided by another. More generally: is there a
-rule (digits of π, a formula, a random-number seed, a cellular automaton, a shape) that regenerates real
-data, with a short list of corrected bits?
-
-**Short answer.** **No, not on real data.** Every search found its planted control, often thousands of times
-smaller than the raw bytes. On real text, binaries, numbers and the Hutter-record archive, the best formula
-found by any search **saved between 0 and 0.004%**, and usually cost more than storing the bytes. The reason
-is the counting argument: a search over *G* candidates recreates about log₂ *G* bits by luck, and naming the
-winner costs the same log₂ *G* bits.
+| | |
+|---|---|
+| **Target** | Real data (text, binaries, the record archive Q) and planted controls. |
+| **Hypothesis** | A short formula regenerates a whole file, or its best block, with few corrections: a repdigit ratio $d = \frac{c_1(b_1^{r_1}-1)(b_2-1)}{c_2(b_2^{r_2}-1)(b_1-1)}$, powers, sums of irrational numbers, digit sequences, random-number seeds, recurrences, automata. |
+| **Prediction from theory** | A search over $G$ candidates matches about $\log_2 G$ bits by luck and needs $\log_2 G$ bits to name the winner, so there is no gain on data the formulas did not produce ([chapter 0](0-mission-and-theory.md#2-kolmogorov-complexity-the-shortest-program)). |
+| **Result** | Confirmed on about $10^{10}$ candidates. Best formula on 300 characters of Wikipedia: 2,134 bits (gzip: 1,760). Best on the 97 MB record archive: −0.004%. Every planted control is found. |
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="figures/counting-dark.svg"><img alt="Scatter plot. For real targets (text, compressed output, random bytes) every point lies on or near the diagonal where bits reproduced equal bits needed to name the rule: between 18 and 33 bits. Planted controls lie far above: 2,400 bits for a generator seed, a formula and the primes; at least 128 bits for a piece of the square root of 2; at least 64 for rule 30 and for two rules combined." src="figures/counting-light.svg"></picture>
 

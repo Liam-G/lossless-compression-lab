@@ -1,14 +1,11 @@
 # 5 · Do models written for one kind of data beat the usual tools?
 
-**Question.** General compressors know nothing about pictures, scanned pages, video or distance tables. If we
-write a model for exactly one kind of data, can it beat both the general tools and the specialised standards
-(JPEG XL, H.264, DjVu, JBIG)?
-
-**Short answer.** **Yes for scanned manuals and distance tables; no for photos, video, fax and software updates.** Coding scanned manuals as a dictionary of glyph shapes
-plus an exact correction beats lossless DjVu on three of four manuals (by 0.8%, 8.5% and 52%) and loses on the
-fourth (+3%). Rebuilding a table of distances between 4,600 real places from four landmark columns is **4.3×
-smaller than xz**, because the table is a deterministic function of the coordinates. Our photo, video and
-software-update models lose to JPEG XL, lossless H.264 and xz by 16% to 2×, and our fax model loses to JBIG and DjVu.
+| | |
+|---|---|
+| **Target** | Scanned manuals, a fax page, distance tables, photos, video, software updates. |
+| **Hypothesis** | A model written for one kind of data beats both general compressors and the domain standards (DjVu, JBIG, JPEG XL, H.264). |
+| **Prediction from theory** | It wins when the model matches how the data was made (a page is fonts placed at positions; a distance table is computed from coordinates), not otherwise. |
+| **Result** | Glyph coding beats DjVu on 3 of 4 manuals (−0.8% to −52%); distance tables −77% vs xz. Photos, video, fax and updates lose by 3% to 2×. |
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="figures/specialised-dark.svg"><img alt="Diverging bar chart. Wins: distances between real places, 77 and 74 percent smaller than xz; Valgrind manual 52 percent smaller than DjVu; Graphviz library 8.5 percent; Graphviz guides 0.8 percent. Losses: NASM manual plus 3 percent vs DjVu; Mesa and NumPy updates plus 16 and 23 percent vs xz; fax page plus 25 percent vs DjVu; video clips plus 46 percent to 2.1 times H.264 lossless; photos plus 53 to 62 percent vs JPEG XL." src="figures/specialised-light.svg"></picture>
 

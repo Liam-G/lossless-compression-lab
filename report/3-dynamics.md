@@ -1,14 +1,11 @@
 # 3 · Do reversible automata and matrix factors expose hidden structure?
 
-**Question.** Cut a file into small bit or byte matrices. Run a reversible cellular automaton *backwards* to an
-earlier, simpler state, then write that state as a product of two small matrices plus an error matrix. If real
-data had been "evolved" from something simple, this would undo it.
-
-**Short answer.** **The machinery works and the premise is false.** On planted fields built exactly this way,
-the combined methods are **2.6 to 15 times smaller** than the best standard tool. On every real input
-(Silesia numerical data, source code, video frames, scanned pages, the Neif archive) the same methods are
-**25% to 65× larger** than the best standard tool. Running the automaton backwards often *does* lower the
-bit entropy of each matrix, but storing which step was chosen costs more than it saves.
+| | |
+|---|---|
+| **Target** | Silesia numerical data and source code, video frames, scanned pages, the Neif archive; planted fields. |
+| **Hypothesis** | Data are a simple state evolved by a reversible cellular automaton and/or a low-rank matrix; reversing the automaton and factoring ($M = U V \oplus E$ over GF(2)) exposes it. |
+| **Prediction from theory** | An automaton is a bijection: it cannot lower $K(x)$, and as many states evolve *into* simple ones as out of them. Only data generated this way can benefit. |
+| **Result** | Confirmed. Planted fields: 2.6–15× smaller than the best standard tool. Every real input: 25% to 65× *larger*. |
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="figures/dynamics-dark.svg"><img alt="Diverging bar chart. On planted inputs the automaton methods are 61% to 93% smaller than the best standard tool. On real inputs (Silesia numerical and samba, video clips, scanned manuals) the same methods are 24% to 65 times larger." src="figures/dynamics-light.svg"></picture>
 

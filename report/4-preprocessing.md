@@ -1,22 +1,11 @@
 # 4 · Preprocessing: making data more compressible
 
-**Question.** Instead of compressing data directly, apply a reversible transform $T$ that makes it *more
-compressible*, then hand $T(x)$ to an ordinary compressor $C$. When does
-
-$$
-L(T) + |C(T(x))| \;<\; |C(x)|
-$$
-
-hold, and for which compressors? [Chapter 0](0-mission-and-theory.md#4-preprocessing-making-data-more-compressible)
-predicts two things: a transform can only *expose* structure that is already there (Kolmogorov complexity does
-not drop), and the exposure matters less the stronger the compressor.
-
-**Short answer.** **Both predictions hold.** Transforms that match how the data was made (one stream per field in
-weather records and tables, prediction from neighbours in numerical grids, XOR with the row above in scanned pages)
-cut the size by 10–47% for gzip, bzip2 and xz. The same transforms gain much less, or lose, for PPMd and for our
-context mixer CM3, which already model that structure. On prose every transform helps gzip a little and makes
-stronger compressors worse. Entropy estimates often move in the opposite direction from the final size.
-Shuffling the structure away (the controls) removes the gain.
+| | |
+|---|---|
+| **Target** | Real tables (weather records, forest cover), numerical grids, scanned pages, Wikipedia text; shuffled controls. |
+| **Hypothesis** | A reversible transform $T$ makes data more compressible for a compressor $C$: $L(T) + \lvert C(T(x))\rvert < \lvert C(x)\rvert$. |
+| **Prediction from theory** | $K(T(x)) \ge K(x) - K(T^{-1}) - O(1)$: $T$ can only expose structure $C$ misses, so the gain shrinks as $C$ gets stronger, and vanishes when the structure is shuffled away. |
+| **Result** | Confirmed for records, grids and pages (−10% to −47% with gzip, bzip2, xz); smaller or negative for PPMd and our context mixer; none for prose; shuffled controls lose the gain. |
 
 ## The ladder: the same transform, weak to strong compressors
 
