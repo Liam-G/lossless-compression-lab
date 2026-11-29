@@ -1,21 +1,30 @@
 {
  "input": "mozilla",
  "input_bytes": 51220480,
- "streams_rebuilt": 1378,
- "compressed_bytes_replaced": 763720,
- "expanded_bytes": 1572541,
- "transformed_bytes": 52029301,
- "recipe_bytes_xz": 6848,
+ "zlib": "1.3.1.zlib-ng",
+ "deflate_streams": 2310,
+ "streams_rebuilt": 1384,
+ "settings_used": {
+  "level 9, memLevel 8, window 2^15": 1161,
+  "level 6, memLevel 8, window 2^15": 216,
+  "level 9, memLevel 9, window 2^12": 2,
+  "level 9, memLevel 8, window 2^12": 4,
+  "level 3, memLevel 8, window 2^15": 1
+ },
+ "compressed_bytes_replaced": 862594,
+ "expanded_bytes": 1672777,
+ "transformed_bytes": 52030663,
+ "recipe_bytes_xz": 6896,
  "original": {
   "xz -9e": 13376240,
   "PPMd o8": 15976585
  },
  "transformed_plus_recipe": {
-  "xz -9e": 12992512,
-  "PPMd o8": 15560954
+  "xz -9e": 12989572,
+  "PPMd o8": 15560823
  },
  "gain_percent": {
-  "xz -9e": 2.87,
+  "xz -9e": 2.89,
   "PPMd o8": 2.6
  },
  "verified": true

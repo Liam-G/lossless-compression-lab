@@ -48,7 +48,8 @@ further by any transform.
 |---|---|---:|---|
 | **gzip file of Wikipedia text** (≈ 8 bits/byte) | expand it back to the text + a 1-byte recipe that rebuilds the gzip file exactly | **+171%** | **PPMd −38%** ([recompression](research/recompression/README.md)) |
 | xz / bzip2 / zstd file of the same text | the same | +240% to +270% | PPMd −17% to −22%; xz on an xz file: ±0 |
-| A 51 MB tar of Mozilla binaries (contains ZIP/JAR files) | expand the deflate streams zlib can rebuild exactly + recipes | +1.6% | xz −2.9%, PPMd −2.6% |
+| **The official `enwik8.zip`** (36.4 MB) | expand it to *enwik8* + a 148-byte recipe that rebuilds the zip exactly | **+174%** | **xz −32%, PPMd −43%** ([recompression](research/recompression/README.md#inside-real-files)) |
+| A 51 MB tar of Mozilla binaries (contains JAR files) | expand all 2,310 deflate streams + recipes | +13% | xz −11%, PPMd −11% |
 | Forest-cover table | fields re-laid by position | +0.2% | xz −30%, **our strongest compressor CM3 −26%** |
 | Weather records (1990, 2020) | each field to its own stream | +0.01% | xz −45% to −49%, PPMd −18% to −20%, CM3 0 to +1% |
 | Wikipedia text | capital-letter flags, then BWT | +3.4% | xz −3.2% |
@@ -82,9 +83,8 @@ further by any transform.
    better than xz and PPMd, 22% behind cmix.
 
 **How it could be made better.**
-- *Find the weaker compressed streams inside a file and recompress them* (PNG, ZIP, PDF and DOCX all contain
-  deflate streams; this is what precomp-style tools do). It is the one form of the idea that works on
-  already-compressed bytes.
+- *Extend recompression beyond ZIP.* [Done for ZIP and JAR](research/recompression/README.md#inside-real-files),
+  nested ones included. PNG and PDF use deflate too, and encoders unlike classic zlib need their own predictor.
 - *Move the winning layouts into the model.* A context mixer with "same column in the previous record" and
   "pixel above" contexts would capture the table and page gains without a transform. This is how paq8px-class
   compressors beat transforms.

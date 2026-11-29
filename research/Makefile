@@ -8,7 +8,8 @@ all: $(BUILD)/orbit.so $(BUILD)/factor-tree $(BUILD)/quartic $(BUILD)/evolve.so 
 	$(BUILD)/text-views.so \
 	$(BUILD)/decimal-blocks \
 	$(BUILD)/panel-factors.so \
-	$(BUILD)/motion.so $(BUILD)/cellular-rules.so $(BUILD)/repdigit-census $(BUILD)/repdigit-census-host $(BUILD)/field-lanes.so
+	$(BUILD)/motion.so $(BUILD)/cellular-rules.so $(BUILD)/repdigit-census $(BUILD)/repdigit-census-host $(BUILD)/field-lanes.so \
+	$(BUILD)/reflate
 
 $(BUILD):
 	mkdir -p $@
@@ -107,3 +108,6 @@ $(BUILD)/m3probe: grammar-probes/probe.cpp | $(BUILD)
 	$(CXX) -O3 -std=c++20 $< -o $@
 $(BUILD)/stride-scan: stride-scan/scan.c | $(BUILD)
 	$(CC) -O3 $< -lm -o $@
+
+$(BUILD)/reflate: recompression/reflate.cpp | $(BUILD)
+	$(CXX) -O2 -std=c++17 $< -o $@
