@@ -260,6 +260,13 @@ is what happens to field splits and word codes. If the structure is out of the m
 layout (a pixel 216 bytes back, a table column), the gain stays even against our context mixer CM3.
 [Chapter 4](4-preprocessing.md) measures every transform from gzip up to CM3.
 
+**The idea on already-compressed data: recompression.** A gzip file of Wikipedia text is about 8 bits per byte
+and nothing shrinks it. Expanded back to the text (2.7× longer), plus a 1-byte recipe that rebuilds the gzip file
+exactly, PPMd stores it 38% smaller. "Compressed" means random *for the model that made it*; a stronger model
+still finds structure, and $K(y) \le K(x) + K(r) + O(1)$ for $y = A_r(x)$. The route works only when the new model
+is stronger than the old one, which is why it cannot shrink the record archive
+([recompression](../research/recompression/README.md)).
+
 **Lower entropy does not guarantee a smaller file.** On 24 MiB of Wikipedia, BWT lowers the order-1 entropy from
 3.88 to 2.80 bits/byte, yet `xz -6` output grows by 9%: xz exploits long repeats, which BWT scatters.
 
