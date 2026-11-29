@@ -233,8 +233,11 @@ A rule that is right 70% of the time is still a poor model when the corrections 
 
 ## 4. Preprocessing: making data more compressible
 
-Much of this project does not compress anything directly. It applies a reversible transform $T$ and hands $T(x)$
-to an ordinary compressor $C$. The transform wins when
+This is the heart of the project: **temporarily make the data bigger, in a more structured form, so that a
+compressor can make it smaller than before** (for example 100 bits → a reversible transformation → 150 more
+structured bits → entropy coding → 80 bits; a hypothetical illustration). The project does not compress anything
+directly. It applies a reversible transform $T$, maximising not the shortness but the *compressibility* of the
+representation, and hands $T(x)$ to an ordinary compressor $C$. The transform wins when
 
 $$
 L(T) + |C(T(x))| \;<\; |C(x)|.
@@ -251,12 +254,14 @@ within its reach:
 | BWT | sort rotations, keep the last column | Bytes with the same following context become neighbours; an order-0 coder on the BWT reaches about the order $k$ entropy $H_k$ of the input (Manzini, 2001). |
 | Word codes, capital flags | replace words by short codes, mark capitals | A short-memory compressor sees longer units. |
 
-The same argument predicts the main experimental pattern: **the stronger the compressor, the smaller the gain**.
-A strong model (PPMd, context mixing) already captures what the transform exposes, so the transform only adds its
-own overhead. [Chapter 4](4-preprocessing.md) measures every transform from gzip up to our context mixer CM3.
+The same argument predicts which transforms survive a strong compressor. If a strong model (PPMd, context
+mixing) can already reach the structure the transform exposes, the gain fades and only the overhead is left: this
+is what happens to field splits and word codes. If the structure is out of the model's reach in the original
+layout (a pixel 216 bytes back, a table column), the gain stays even against our context mixer CM3.
+[Chapter 4](4-preprocessing.md) measures every transform from gzip up to CM3.
 
-**Lower entropy does not guarantee a smaller file.** BWT lowers the order-1 entropy of Wikipedia from 3.88 to 2.80
-bits/byte, yet xz output grows by 9%: xz exploits long repeats, which BWT scatters.
+**Lower entropy does not guarantee a smaller file.** On 24 MiB of Wikipedia, BWT lowers the order-1 entropy from
+3.88 to 2.80 bits/byte, yet `xz -6` output grows by 9%: xz exploits long repeats, which BWT scatters.
 
 ---
 
