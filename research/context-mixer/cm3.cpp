@@ -5,6 +5,7 @@
 // CM3_PATTERN enables periods (1), ramps (2), xorshift32 (4), and numeric formulas (8).
 // CM3_SKELETON folds decimal values (1), ASCII case (2), and allows different digit run lengths (4 with 1).
 // CM3_LSTM_UPDATE_EVERY sets the training stride in windows. CM3_LSTM_SKIP_MATCH skips windows with that many match hits.
+// CM3_ADD names extra contexts. Table layouts (column_state.hpp): cf, cfp, cfa, cfl, cra, cfn. CM3_COLMIX=1 adds a mixer chosen by field.
 // CM3_PRIME_PATH supplies a shared byte prefix for model training. Archive lengths describe the payload alone.
 #include <algorithm>
 #include <chrono>
@@ -20,6 +21,7 @@
 #include "lstm.hpp"
 #include "pattern_predictor.hpp"
 #include "skeleton_predictor.hpp"
+#include "column_state.hpp"
 static double now() { return std::chrono::duration<double>(std::chrono::steady_clock::now().time_since_epoch()).count(); }
 static std::string env(const char* k, const char* d) { const char* v = std::getenv(k); return v ? v : d; }
 static float RT[1024], STT[4096];
@@ -83,7 +85,13 @@ int main(int argc, char** argv) {
     const size_t n = x.size();
     std::vector<std::string> ctx = {"o1", "o2", "o3", "o4", "o5", "o6", "o7", "o8", "h12", "w", "w2", "w3", "ws", "wc", "brk", "fmt", "num", "ind", "ind1", "indw"};
     { std::string extra = env("CM3_ADD", ""); size_t a = 0; while (a < extra.size()) { size_t b = extra.find(',', a); if (b == std::string::npos) b = extra.size(); ctx.push_back(extra.substr(a, b - a)); a = b + 1; } }
-    const int NC = (int)ctx.size(); int BITS = std::atoi(env("CM3_BITS", n > 20000000 ? "22" : "20").c_str());
+    for (size_t j = 20; j < ctx.size(); j++) {
+        static const char* known_extra[] = {"st1", "st2", "w1o2", "o3w", "s24", "o10", "h20", "cf", "cfp", "cfa", "cfl", "cra", "cfn"};
+        bool ok = false; for (auto k : known_extra) ok |= ctx[j] == k;
+        if (!ok) { std::fprintf(stderr, "unknown context in CM3_ADD: %s\n", ctx[j].c_str()); return 1; }
+    }
+    ColumnState col;
+    const int NC = (int)ctx.size(); if (NC > 48) { std::fprintf(stderr, "too many contexts\n"); return 1; } int BITS = std::atoi(env("CM3_BITS", n > 20000000 ? "22" : "20").c_str());
     const int SLOT = std::atoi(env("CM3_SLOT", "4").c_str());
     for (int q = 0; q < 256; q++) Q2P[q] = sq(q / 16.0f - 8.0f);
     std::vector<Table> T; std::vector<CTable<B2>> T2; std::vector<CTable<B1>> T1;
@@ -109,7 +117,9 @@ int main(int argc, char** argv) {
     const float LR0 = 0.02f, LRD = 150000, LRMIN = 0.0015f, APMR = 0.02f, FBW = 0.5f, SSW = 0.3f; const int LIM = 511, MINLEN = 6;
     Mixer M1(NI, 16 * 8 * 8, LR0), M2(NI, 256 * 8, LR0), M3(NI, 4096, LR0), FA(5, 8 * 16, 0.003f); for (auto& w : FA.w) w = 0.2f;
     const int L2 = std::atoi(env("CM3_L2", "0").c_str()); const float L2LR = (float)std::atof(env("CM3_L2LR", "0.001").c_str());   // 0 = average of 3; 3 = learned over 3; 6 = learned over 6
-    Mixer M4(NI, 1024 * 8, LR0), M5(NI, 64 * 8, LR0), M6(NI, 65536 / 8 * 8, LR0), FL(L2 + 1, 8 * 16, L2LR); for (auto& w : FL.w) w = L2 ? 1.0f / L2 : 0;
+    const int COLMIX = L2 && env("CM3_COLMIX", "0") == "1";
+    Mixer M4(NI, 1024 * 8, LR0), M5(NI, 64 * 8, LR0), M6(NI, 65536 / 8 * 8, LR0), FL(L2 + 1 + COLMIX, 8 * 16, L2LR); for (auto& w : FL.w) w = L2 ? 1.0f / (L2 + COLMIX) : 0;
+    Mixer M7(NI, COLMIX ? 256 * 8 : 1, LR0);
     APM A1(256 * 256), A2(65536), A3(1024 * 64), A4(16 * 2 * 256);
     const bool H4 = env("CM3_H4", "0") == "1";
     struct SMap { std::vector<float> p; std::vector<uint16_t> c; SMap() : p(256, 0.5f), c(256, 0) {} }; std::vector<SMap> SM(NC);
@@ -144,6 +154,7 @@ int main(int argc, char** argv) {
             else if (c == "s24") v = (hist >> 8 & 0xFF) | (hist >> 16 & 0xFF00);
             else if (c == "o10") { uint64_t hh = 0; for (int q = 1; q <= 10; q++) hh = (hh + (i >= (size_t)q ? x[i - q] : 0) + 1) * 0x100000001B3ull; v = hh; }
             else if (c == "h20") { uint64_t hh = 0; for (int q = 1; q <= 20; q++) hh = (hh + (i >= (size_t)q ? x[i - q] : 0) + 1) * 0x100000001B3ull; v = hh; }
+            else if (c[0] == 'c') v = col.context(c, x.data());
             hc[j] = H((uint64_t)(j + 1) << 58 ^ v); }
         if (i >= (size_t)MINLEN) { uint64_t key = H(hist & ((1ull << (8 * MINLEN)) - 1)) & (MH - 1);
             if ((mlen == 0 || (M2MODE && mlen2 == 0)) && mtab[key]) {   // follow the candidate whose preceding text agrees longest with ours
@@ -164,7 +175,7 @@ int main(int argc, char** argv) {
             if (b == 7 || b == 3) for (int j = 0; j < NC; j++) { uint64_t hh = H(hc[j] + (b == 3 ? (uint64_t)(node & 15) * 0x9E3779B1ull + 1 : 0));
                 if (SLOT == 4) bk[j] = T[j].find(hh); else if (SLOT == 2) bk2[j] = T2[j].find(hh); else bk1[j] = T1[j].find(hh); }
             int sidx = (b >= 4 ? node : (node & 15) | 0x10) ; int si = (b >= 4) ? (node - 1) : ((1 << (3 - b)) | (node & ((1 << (3 - b)) - 1))) - 1;
-            (void)sidx; int k = 0, known = 0; Slot* s[24]; uint8_t* ss[24]; uint8_t* qq[24];
+            (void)sidx; int k = 0, known = 0; Slot* s[48]; uint8_t* ss[48]; uint8_t* qq[48];
             for (int j = 0; j < NC; j++) {
                 if (SLOT == 4) { s[j] = &bk[j]->sl[si]; ss[j] = &s[j]->s; known += s[j]->n > 0; M1.in[k] = M2.in[k] = M3.in[k] = stq(s[j]->p / 65536.0f); k++; }
                 else if (SLOT == 2) { ss[j] = &bk2[j]->sl[si].s; qq[j] = &bk2[j]->sl[si].q; known += *ss[j] != 0; M1.in[k] = M2.in[k] = M3.in[k] = *qq[j] / 16.0f - 8.0f; k++; }
@@ -186,7 +197,8 @@ int main(int argc, char** argv) {
             else { FL.in[0] = stq(p1); FL.in[1] = stq(p2); FL.in[2] = stq(p3);
                 if (L2 == 6) { for (int q = 0; q < NI; q++) M4.in[q] = M5.in[q] = M6.in[q] = M1.in[q];
                     FL.in[3] = stq(M4.mix((int)(word & 1023) * 8 + (7 - b))); FL.in[4] = stq(M5.mix((brk * 8 + std::min(7, fmt)) * 8 + (7 - b))); FL.in[5] = stq(M6.mix((int)((c1 << 8 | c2) * 0x9E37u >> 19 & 1023) * 8 + (7 - b))); }
-                FL.in[L2] = 0.25f; pm = FL.mix((7 - b) * 16 + std::min(15, lb)); }
+                if (COLMIX) { M7.in = M1.in; M7.lr = M1.lr; FL.in[L2] = stq(M7.mix((int)std::min<size_t>(255, col.field) * 8 + (7 - b))); }
+                FL.in[L2 + COLMIX] = 0.25f; pm = FL.mix((7 - b) * 16 + std::min(15, lb)); }
             float pa = A1.pp(pm, c1 * 256 + node), pb = A2.pp(pm, (c1 << 8 | c2) & 0xFFFF), pc = A3.pp(pm, (int)((H(hist & 0xFFFFFF) >> 20) & 1023) * 64 + (node & 63));
             FA.in[0] = stq(pm); FA.in[1] = stq(pa); FA.in[2] = stq(pb); FA.in[3] = stq(pc); FA.in[4] = 0.25f;
             float pf = FA.mix((7 - b) * 16 + std::min(15, lb)); pf = pf * FBW + (1 - FBW) * (2 * pm + pa + pb + 2 * pc) / 6;
@@ -211,7 +223,7 @@ int main(int argc, char** argv) {
             }
             if (pattern_models) patterns.observe_bit(bit, b);
             if (skeleton_models) skeleton.observe_bit(bit, b);
-            if (L2) FL.update(bit); if (L2 == 6) { M4.update(bit); M5.update(bit); M6.update(bit); }
+            if (COLMIX) M7.update(bit); if (L2) FL.update(bit); if (L2 == 6) { M4.update(bit); M5.update(bit); M6.update(bit); }
             A4.update(bit, APMR); M1.update(bit); M2.update(bit); M3.update(bit); FA.update(bit); A1.update(bit, APMR); A2.update(bit, APMR); A3.update(bit, APMR);
             for (int j = 0; j < NC; j++) { uint8_t& zs = *ss[j];
                 if (SLOT == 4) { Slot& z = *s[j]; int lim = j < 2 ? 1023 : LIM; float r = RT[std::min<int>(z.n, 1023)];
@@ -228,6 +240,7 @@ int main(int argc, char** argv) {
             node = node * 2 + bit;
         }
         if (mode == 2) x[i] = (uint8_t)(node & 255);
+        col.observe(x[i], i);
         if (pattern_models) patterns.observe_byte(x.data(), i);
         if (skeleton_models) skeleton.observe_byte(x.data(), i);
         if (lstm) lstm->update(x[i], lstm->skip_matches && mlen >= 16 && expected == x[i]);
