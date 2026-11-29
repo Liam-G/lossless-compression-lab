@@ -1,5 +1,5 @@
 {
-  "note": "Our own systems on the full enwik8 (100,000,000 bytes, SHA-256 2b49720e...). kind = archive (a real file that decoded byte-exact) or cost (exact adaptive-coding cost, sum of -log2 p; real archives land within about 0.02% of it). status = carried over (verified on the date shown, log kept in research/context-mixer/history/logs) or re-verified (rerun for this report).",
+  "note": "Our own systems on the full enwik8 (100,000,000 bytes, SHA-256 2b49720e...). kind = archive (a real file that decoded byte-exact) or cost (adaptive-coding cost, sum of -log2 p; on enwik8 real archives land within about 0.02% of it). status = carried over (verified on the date shown, log kept in research/context-mixer/history/logs) or re-verified (rerun for this report).",
   "rows": [
     {"system": "Statico M1 (grammar, our product)", "family": "grammar", "bytes": 26346968, "kind": "archive", "status": "re-verified in the benchmark rerun", "date": "2026-11-21"},
     {"system": "Statico + GLZA-style rule choice", "family": "grammar", "bytes": 23774125, "kind": "archive", "status": "carried over", "date": "2026-11-23"},

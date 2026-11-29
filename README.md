@@ -51,7 +51,8 @@ further by any transform.
 | **The official `enwik8.zip`** (36.4 MB) | expand it to *enwik8* + a 148-byte recipe that rebuilds the zip exactly | **+174%** | **xz −32%, PPMd −43%** ([recompression](research/recompression/README.md#inside-real-files)) |
 | A 51 MB tar of Mozilla binaries (contains JAR files) | expand all 2,310 deflate streams + recipes | +13% | xz −11%, PPMd −11% |
 | Forest-cover table | fields re-laid by position | +0.2% | xz −30%, **our strongest compressor CM3 −26%** |
-| Weather records (1990, 2020) | each field to its own stream | +0.01% | xz −45% to −49%, PPMd −18% to −20%, CM3 0 to +1% |
+| Weather records (1990, 2020) | each field to its own stream | +0.01% | xz −45% to −49%, PPMd −18% to −20%, CM3 0 to +1% (−5% to −7% with stronger CM3 settings) |
+| The same three tables | *no transform:* CM3 is told the field and the row above | 0 | CM3 **−16% to −19%** (weather), **−43%** (forest-cover; best layout −37%) ([column contexts](research/context-mixer/README.md#columns-in-the-model-instead-of-a-table-transform)) |
 | Wikipedia text | capital-letter flags, then BWT | +3.4% | xz −3.2% |
 | Wikipedia text | bytes written in base 2, 3 or 4 | +300% to +700% | xz +3% to +12%, zstd +14% to +27% |
 | Random bytes and xz output | 2,064 reversible transforms, the 89 most promising measured | — | the best is the one that changes nothing: +2 bytes |
@@ -136,7 +137,7 @@ PNG for photos, H.264 lossless / FFV1 for video, DjVu / JBIG for scanned pages. 
 | [1 · The record archive](report/1-record-archive.md) | Can the Hutter-record archive (≈ 8 bits/byte) be re-encoded shorter, as a chain of small divisions (number → factors → list of calculations → encoding → compression) or as matrices plus a cellular automaton (bits → U·V ⊕ E → reverse automaton → compression)? | **No.** Both pipelines are exact and both end at the original size (219 million division steps: +107 B; full-rank bit grid, reverse automaton: 0 B saved). 72 chain settings and all 65,536 automaton rules lose too. Only the executable and model weights inside it shrank: 73 kB (0.075%). |
 | [2 · Formulas](report/2-formulas.md) | Can a formula, digit sequence or seed regenerate a whole file or its best block? | **No.** Planted controls are found; on real data the best formula saved 0–0.004%. A search finds as many bits by luck as it costs to name what it found. |
 | [3 · Automata and factors](report/3-dynamics.md) | Does running a reversible automaton backwards expose low rank? | **Only in data built that way:** 2.6–15× smaller on planted fields, 25% to 65× *larger* on real inputs. |
-| [4 · Preprocessing](report/4-preprocessing.md) | Can a reversible transform make data more compressible? | **Yes for tables and rasters** (weather records, forest-cover table, numerical grids); not for prose. Field splits fade to zero against our context mixer; page images re-laid as 8×8 tiles keep −42% to −50% even against it. |
+| [4 · Preprocessing](report/4-preprocessing.md) | Can a reversible transform make data more compressible? | **Yes for tables and rasters** (weather records, forest-cover table, numerical grids); not for prose. Field splits mostly fade against our context mixer, which does better still when told the columns; page images re-laid as 8×8 tiles keep −42% to −50% even against it. |
 | [5 · Specialised models](report/5-specialised.md) | Do models for one kind of data beat the usual tools? | **Sometimes:** glyph coding beats DjVu on 3 of 4 manuals; photo, video and fax models lose to JPEG XL, H.264, JBIG and DjVu. |
 | [6 · Text](report/6-text.md) | How small can our own compressor make enwik8? | **17,811,463 bytes** with our context mixer CM3: better than xz, PPMd, GLZA and paq8l; 12% behind paq8px and 22% behind cmix. |
 

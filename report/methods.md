@@ -77,7 +77,7 @@ compressor. Most of the formula and automaton ideas end there, and the report sa
 |---|---|
 | **re-verified** | Run again for this report on November 28–29, 2026, round trip passed. |
 | **carried over** | Measured earlier in the project with a round trip (or an exact coding cost, marked *cost*); the original log is kept next to the code. |
-| **cost** | Exact adaptive-coding cost (sum of −log₂ *p* over every coded bit). Real archives from the same models land within about 0.02% of it. |
+| **cost** | Exact adaptive-coding cost (sum of −log₂ *p* over every coded bit). It charges at least 1/4096 of probability per bit (0.00035 bits), so it reads high on very compressible files: 0.00–0.02% above the real archive on text and binaries, 0.1–0.5% on 2 MiB samples of tables ([measured](../research/context-mixer/README.md)). |
 | **published** | Copied from a public table (LTCB, Silesia), with a link. Not measured here. |
 
 ## Facts and interpretation
