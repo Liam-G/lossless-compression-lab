@@ -5,7 +5,7 @@
 | **Target** | Real tables (weather records, forest cover), numerical grids, scanned pages, Wikipedia text; shuffled controls. |
 | **Hypothesis** | A reversible transform $T$ makes data more compressible for a compressor $C$: $L(T) + \lvert C(T(x))\rvert < \lvert C(x)\rvert$. |
 | **Prediction from theory** | $K(T(x)) \ge K(x) - K(T^{-1}) - O(1)$: $T$ adds no information, it can only expose structure that $C$ misses. A stronger $C$ misses less, so the gain should shrink as $C$ gets stronger, and vanish when the structure is shuffled away. |
-| **Result** | Two kinds of transform. **(a)** Transforms that do work a good model already does (splitting record fields, word codes, numeric deltas) give −10% to −49% with gzip/bzip2/xz and **≈ 0 with our context mixer**: the prediction holds. **(b)** Transforms that change the layout so that 2-D neighbours become byte neighbours (page images stored as 8×8 tiles with empty space skipped; field positions in the forest table) **keep their gain with the strongest compressor**: −26% to −50% with CM3. Prose and the shuffled-scanline control: ≈ 0 for every compressor. |
+| **Result** | Two kinds of transform. **(a)** Transforms that do work a good model already does (splitting record fields, word codes, numeric deltas) give −10% to −49% with gzip/bzip2/xz and **≈ 0 with our context mixer**: the prediction holds. **(b)** Transforms that change the layout so that 2-D neighbours become byte neighbours (page images stored as 8×8 tiles with empty space skipped; field positions in the forest table) **keep their gain with the strongest compressor**: −26% to −50% with CM3. **But for tables, telling the model the column is better than moving the bytes:** CM3 with [column contexts](../research/context-mixer/README.md#columns-in-the-model-instead-of-a-table-transform) reaches −43% on forest-cover (best layout: −37%) and −16% to −19% on weather records. Prose and the shuffled-scanline control: ≈ 0 for every compressor. |
 
 ## The ladder: the same transform, weak to strong compressors
 
@@ -42,7 +42,7 @@ every compressed size except CM3's (an exact coding cost) was decoded and compar
 |  | Silesia webster (dictionary) · `lattice-rows-select` | +0.0% | +0.0% | +0.0% |
 |  | Wikipedia text, another 24 MiB · `lattice-rows-select` | +0.0% | +0.0% | +0.0% |
 
-- **Does work a context model already does: the gain fades toward CM3.** Splitting record fields, word codes, numeric deltas. The measurement says CM3 already gets this information from the original order; the transform only moves it.
+- **Does work a context model already does: the gain fades toward CM3.** Splitting record fields, word codes, numeric deltas. With this CM3 profile the gain is about zero: it gets the information from the original order. With stronger settings the weather transform still gives −5% to −7% (see below).
 - **Changes the layout so that 2-D neighbours become neighbours in the byte stream: the gain stays.** Page images: each occupied 8×8 tile is written as 8 consecutive bytes and empty 32×32 squares are skipped, so the pixel above is 1 byte back instead of 216. Ablation on the Graphviz guides (zstd, gzip, xz): the tile tree alone makes the files 30–37% smaller; XOR with the row above alone makes them 3% larger, 0.5% smaller and 11% larger; both together 32–39% smaller. The layout does the work ([ablation](../research/large-scale/results/preprocessing.md)).
 - **Helps weak compressors, hurts strong ones.** The Burrows–Wheeler transform sorts characters by what follows them: it does the context modelling gzip lacks, but scrambles the left-to-right order that the word and match models of PPMd and CM3 rely on.
 - **Mixed.** The formula listing keeps a smaller gain with CM3 (−5.4%); the video transform helps gzip, PPMd and CM3 but hurts xz; nci with characters shuffled inside rows keeps 5–8% for every tool. Not explained by one rule.
@@ -52,6 +52,12 @@ every compressed size except CM3's (an exact coding cost) was decoded and compar
 So the theorem does not say "preprocessing is useless against strong compressors". It says a transform helps
 only by structure the compressor's own model cannot express. For a byte-stream context mixer that structure is
 geometric (which byte sits next to which), not statistical.
+
+**Two corrections from a later experiment** ([column contexts](../research/context-mixer/README.md#columns-in-the-model-instead-of-a-table-transform)).
+The "≈ 0 with CM3" for weather records holds for the ladder's CM3 settings; with a stronger profile (second match model,
+two mixing layers) the same transform gives −5% to −7%. And for tables the geometric structure does not need a transform:
+a model that is told the field and the row above gets more from the original order (−16% to −43%) than from any layout we
+tried. The ladder's CM3 sizes are code-length estimates, which read slightly high on compressible files.
 
 <!-- BEGIN LADDER-TABLE -->
 | Input | Transform | H₀ before → after | adaptive order 2 before → after | gzip -9 | bzip2 -9 | xz -9e | PPMd | CM3 (ours) |

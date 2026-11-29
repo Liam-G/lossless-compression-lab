@@ -279,7 +279,7 @@ is stronger than the old one, which is why it cannot shrink the record archive
 | A blue bar left of "same" | Our method beat the best standard tool on that input. |
 | *planted* | The input was generated with the structure the method looks for: a **detector test**, not evidence about real files. |
 | *re-verified* / *carried over* / *published* | Rerun for this report / verified earlier, log kept / third-party number. |
-| *cost* | An exact adaptive coding cost; real archives of the same model are within about 0.02%. |
+| *cost* | An adaptive coding cost; real archives of the same model are within about 0.02% on text, and up to 0.5% smaller on very compressible tables ([methods](methods.md)). |
 | $H_k$ and $L_{KT}$ | Plug-in and adaptive entropy, in bits per **original** byte. |
 
 Measurement rules: [methods](methods.md) · terms: [glossary](glossary.md).

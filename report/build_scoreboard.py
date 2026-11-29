@@ -575,8 +575,8 @@ LADDER_GROUPS = [
      [("noaa-1990-prefix", "lattice-rows-fields"), ("noaa-2020-prefix", "lattice-rows-fields"),
       ("e10m", "view-words"), ("e10m", "view-caps"), ("numerical", "lattice-joint"),
       ("affine-pairs", "pilot10-fixed"), ("nci", "lattice-rows-prefix")],
-     "Splitting record fields, word codes, numeric deltas. The measurement says CM3 already gets this "
-     "information from the original order; the transform only moves it."),
+     "Splitting record fields, word codes, numeric deltas. With this CM3 profile the gain is about zero: it gets the "
+     "information from the original order. With stronger settings the weather transform still gives −5% to −7% (see below)."),
     ("Changes the layout so that 2-D neighbours become neighbours in the byte stream: the gain stays",
      [("manual-graphs", "checker-bitmap-xor-tree"), ("manual-library", "checker-bitmap-xor-tree"),
       ("manual-transfer", "checker-bitmap-xor-tree"), ("manual-valgrind", "checker-bitmap-xor-tree"),

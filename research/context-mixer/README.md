@@ -123,35 +123,62 @@ The primary trial measures `cm3-mix` on the complete `wiki-dev` input (25,165,82
 
 On the first 131,072 bytes of enwik8, small context tables produced a 34,010-byte archive. The match and second-layer profile produced 33,759. Adding a 32-cell LSTM reduced that to 33,727. The original full 100,000,000-byte run used larger context tables and a 192-cell LSTM. Its verified archive measured 17,811,463 bytes. The prefix run was repeated here. The full result comes from the retained encode/decode log. [Fresh benchmark](results/enwik8-prefix.csv) · [Historical full-file log](results/original-enwik8.log)
 
-## Columns in the model instead of a table transform (2 MiB screens)
+## Columns in the model instead of a table transform
 
-[`column_state.hpp`](column_state.hpp) tells CM3 which field the next byte is in, its offset there, and the same field
-of the row above, from past bytes only (no field cap, nothing stored). Contexts and settings were chosen on the first
-2 MiB of forest-cover (−22.4%) and NOAA 1990 (−8.2%), frozen, then run once on the samples below.
+> **Result.** Telling CM3 which field it is in shrinks three 24 MiB tables by 16% to 43%, more than re-laying their bytes
+> first. It stores nothing extra. On the first 10 MB of enwik8 (full v9 model, LSTM included) it saves 0.29%.
 
-Small tables (`CM3_BITS=18`), no LSTM. The baseline and the control are exact code lengths; the column results are real
-archives, decoded and compared ([data](results/columns-holdout.json), [script](columns_eval.py)). *Control* adds four
-ordinary contexts (`o10,h20,o3w,st2`) instead.
+[`column_state.hpp`](column_state.hpp) derives, from past bytes only, the field of the next byte, its offset, and the same
+field of the row above (rows end at a newline; fields are split by comma, tab and semicolon; no field cap). Six contexts
+use it (`cf,cfp,cfa,cfl,cfn,cra` in `CM3_ADD`) and `CM3_COLMIX=1` adds a mixer selected by the field. Contexts and settings
+were chosen on the first 2 MiB of forest-cover and NOAA 1990, then frozen. The default model is unchanged.
 
-| 2 MiB sample | CM3 | Control | Column contexts |
+Every size below is a real archive, decoded and compared ([script](columns_eval.py)). *Control* adds four ordinary
+contexts (`o10,h20,o3w,st2`) instead, to separate column knowledge from simply having more contexts.
+
+**24 MiB tables** (2²⁰ buckets per context, two mixing layers, second match model, no LSTM; [data](results/columns-24mib.jsonl)).
+*Transform* is the one the [ladder](../../report/4-preprocessing.md) uses for that table. Before measuring, the script
+reproduces the ladder's stream hashes and CM3 sizes exactly.
+
+| Table | CM3 | Control | Transform, then CM3 | Column contexts |
+|---|---:|---:|---:|---:|
+| NOAA 2020 (fully held out) | 792,642 | −0.62% | 752,557 (−5.06%) | **662,391 (−16.43%)** |
+| NOAA 1990 | 753,970 | −0.61% | 698,462 (−7.36%) | **609,614 (−19.15%)** |
+| Forest-cover | 1,977,017 | −0.21% | 1,458,635 (−26.22%) | **1,126,892 (−43.00%)** |
+
+- NOAA 1990 and forest-cover contain the 2 MiB used for tuning (8% of each); only NOAA 2020 was never seen.
+- The ladder's forest-cover transform stops at 8 fields. Without that cap (64 fields × 16 positions, inverse run and
+  compared) it gives 1,247,126 bytes (−36.92%); the column contexts are
+  9.6% smaller than that. On one 2 MiB slice the two had tied (106,116 and 106,340 bytes, the first an estimate).
+- The NOAA transforms give CM3 +0.1% and +1.1% in the ladder's profile, but −7.4% and −5.1% in this stronger one.
+  "A strong model already has this information" was true of one set of settings, not of the model in general. We have
+  not found out which setting makes the difference.
+
+**Held-out 2 MiB samples** (2¹⁸ buckets, no LSTM; [data](results/columns-holdout.jsonl)):
+
+| Sample | CM3 | Control | Column contexts |
 |---|---:|---:|---:|
-| covertype, 16 MiB in | 180,234 | -0.10% | -41.00% |
-| noaa-2020 | 79,443 | -0.51% | -8.82% |
-| noaa-2020, 16 MiB in | 86,261 | -0.32% | -7.53% |
-| kennedy.xls | 14,371 | +0.95% | -7.31% |
-| nci | 77,935 | -0.47% | -11.03% |
-| osdb | 485,213 | +0.02% | +0.04% |
-| sao | 1,270,596 | -0.03% | -0.00% |
-| xml | 148,384 | -0.07% | -0.26% |
-| samba | 1,045,049 | -0.04% | -0.03% |
-| webster | 338,824 | -0.04% | -0.50% |
-| enwik8 | 448,773 | +0.03% | -0.29% |
-| mozilla | 407,724 | -0.02% | -0.10% |
+| covertype, 16 MiB in | 180,025 | −0.10% | −40.93% |
+| noaa-2020 | 79,271 | −0.51% | −8.62% |
+| noaa-2020, 16 MiB in | 86,108 | −0.32% | −7.36% |
+| kennedy.xls | 14,294 | +0.97% | −6.81% |
+| nci | 77,751 | −0.46% | −10.82% |
+| osdb | 485,108 | +0.03% | +0.06% |
+| sao | 1,270,578 | −0.03% | −0.00% |
+| xml | 148,202 | −0.06% | −0.13% |
+| samba | 1,045,023 | −0.04% | −0.03% |
+| webster | 338,760 | −0.04% | −0.48% |
+| enwik8 | 448,762 | +0.03% | −0.29% |
+| mozilla | 407,701 | −0.02% | −0.09% |
 
-On the later forest-cover slice, re-laying the bytes by 64 fields × 16 positions first and then using plain CM3 gives
-106,116 bytes (−41.1%): the transform and the contexts **tie** there. On the first 2 MiB the contexts win. The same re-layout makes NOAA
-41% worse; it is not the transform the benchmark uses there (fields only), so it is no comparison. These are small
-screens, not benchmark results.
+Text and binaries are not hurt by more than 0.06%. Why kennedy.xls, a binary spreadsheet, gains is not known.
+
+**First 10 MB of enwik8**, full `cm3_v9.config` with the LSTM ([data](results/columns-enwik8-10mb.json)): CM3 v9 1,939,288,
+control 1,939,166 (−0.01%), column contexts **1,933,692 (−0.29%)**.
+
+A first version of the 2 MiB table compared estimated sizes (baseline) with real archives (columns). The estimate charges
+at least 0.00035 bits per bit, so it was 0.1–0.5% high on the compressible samples and overstated those gains by up to
+half a point. All arms are archives now.
 
 ## Run it
 

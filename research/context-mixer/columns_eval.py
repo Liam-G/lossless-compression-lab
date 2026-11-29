@@ -3,12 +3,15 @@
 Every size is a real archive that was decoded and compared with its input. Inherited CM3_* settings are cleared.
 
   small  held-out 2 MiB samples, 2^18 buckets per context
+  uncapped  forest-cover routed by all its fields x 16 positions (the ladder's transform stops at 8 fields), with an
+         inverse that is run and compared
   large  the three 24 MiB record tables of the ladder, 2^20 buckets, with the ladder's own transforms. The stream
          hashes, and the ladder's CM3 costs (anchor), must match report/data/ladder.jsonl before anything is measured
 
 Usage, from the repository root (rows already in OUT.jsonl are skipped):
   python3 research/context-mixer/columns_eval.py small RAWDIR CORPUS WORKDIR OUT.jsonl
   python3 research/context-mixer/columns_eval.py large RAWDIR CORPUS WORKDIR OUT.jsonl
+  python3 research/context-mixer/columns_eval.py uncapped RAWDIR CORPUS WORKDIR OUT.jsonl
 """
 import hashlib
 import json
@@ -59,6 +62,42 @@ def cost(path, env):
     return int(re.search(r"(\d+) bytes\s+[0-9.]+ bits/byte", out).group(1))
 
 
+FIELDS, POSITIONS = 64, 16
+
+
+def step(f, c, b):
+    if b == 10:
+        return 0, 0
+    if b == 44:
+        return min(FIELDS - 1, f + 1), 0
+    return f, min(POSITIONS - 1, c + 1)
+
+
+def route(data):
+    """Every byte goes to the lane (field, position) fixed by the bytes before it; header: one length per lane."""
+    lanes = [bytearray() for _ in range(FIELDS * POSITIONS)]
+    f = c = 0
+    for b in data:
+        lanes[f * POSITIONS + c].append(b)
+        f, c = step(f, c, b)
+    return b"".join(len(x).to_bytes(4, "little") for x in lanes) + b"".join(lanes)
+
+
+def unroute(stream):
+    k, pos, head = FIELDS * POSITIONS, [], 4 * FIELDS * POSITIONS
+    for i in range(k):
+        pos.append(head)
+        head += int.from_bytes(stream[4 * i:4 * i + 4], "little")
+    out, f, c = bytearray(), 0, 0
+    for _ in range(len(stream) - 4 * k):
+        q = f * POSITIONS + c
+        b = stream[pos[q]]
+        pos[q] += 1
+        out.append(b)
+        f, c = step(f, c, b)
+    return bytes(out)
+
+
 def main():
     mode, raw, corpus, work, out = sys.argv[1], *map(Path, sys.argv[2:6])
     work.mkdir(parents=True, exist_ok=True)
@@ -88,6 +127,15 @@ def main():
                 src.write_bytes(data)
                 emit({"file": name, "bytes": len(data), "sha256": sha(src)[:16], "buckets": "2^18",
                       **{k: archive(src, {**STRONG, "CM3_BITS": "18", **e}, tmp) for k, e in ARMS.items()}})
+            return
+        if mode == "uncapped":
+            src, view = raw / "covertype-prefix", tmp / "routed"
+            view.write_bytes(route(src.read_bytes()))
+            if unroute(view.read_bytes()) != src.read_bytes():
+                raise ValueError("route did not invert")
+            env = {**STRONG, "CM3_BITS": "20", **ARMS["base"]}
+            emit({"file": "covertype-prefix routed 64x16", "bytes": src.stat().st_size, "stream_bytes": view.stat().st_size,
+                  "buckets": "2^20", "base": archive(src, env, tmp), "transformed": archive(view, env, tmp)})
             return
         sys.path.insert(0, str(HERE.parent / "large-scale"))
         from preprocess import prepare

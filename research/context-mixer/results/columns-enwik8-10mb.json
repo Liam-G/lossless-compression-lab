@@ -1,0 +1,1 @@
+{"input": "first 10,000,000 bytes of enwik8", "config": "cm3_v9.config (LSTM 192)", "archives": {"base": 1939288, "control": 1939166, "columns": 1933692}, "decoded_identical": true, "date": "2026-11-29"}
