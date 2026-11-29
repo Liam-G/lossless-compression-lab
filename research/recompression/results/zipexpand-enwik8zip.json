@@ -1,0 +1,38 @@
+{
+ "input": "enwik8.zip",
+ "input_bytes": 36445475,
+ "input_sha256": "547994d9980ebed1",
+ "expanded_bytes": 100000252,
+ "passes": [
+  {
+   "streams_found": 1,
+   "streams_rebuilt": 1,
+   "stream_bytes": 36445223,
+   "content_bytes": 100000000,
+   "corrections": 0,
+   "dynamic_blocks": 662,
+   "headers_predicted": 662,
+   "levels": {
+    "9": 1
+   },
+   "recipe_bytes": 2643,
+   "not_rebuilt": []
+  }
+ ],
+ "recipe_bytes": 2645,
+ "recipe_bytes_xz": 148,
+ "original": {
+  "xz -9e": 36447340,
+  "PPMd o8": 37282071,
+  "seconds": 49
+ },
+ "expanded_plus_recipe": {
+  "xz -9e": 24832328,
+  "PPMd o8": 21413529
+ },
+ "gain_percent": {
+  "xz -9e": 31.87,
+  "PPMd o8": 42.56
+ },
+ "verified": "decoded from the expanded file and recipes only, compared byte for byte"
+}

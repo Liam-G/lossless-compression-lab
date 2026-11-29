@@ -1,0 +1,40 @@
+{
+ "input": "mozilla",
+ "input_bytes": 51220480,
+ "input_sha256": "657fc3764b0c75ac",
+ "expanded_bytes": 57933889,
+ "passes": [
+  {
+   "streams_found": 2310,
+   "streams_rebuilt": 2310,
+   "stream_bytes": 3132001,
+   "content_bytes": 9845410,
+   "corrections": 0,
+   "dynamic_blocks": 1699,
+   "headers_predicted": 1699,
+   "levels": {
+    "4": 718,
+    "5": 766,
+    "6": 826
+   },
+   "recipe_bytes": 29777,
+   "not_rebuilt": []
+  }
+ ],
+ "recipe_bytes": 29780,
+ "recipe_bytes_xz": 13080,
+ "original": {
+  "xz -9e": 13376240,
+  "PPMd o8": 15976585,
+  "seconds": 46
+ },
+ "expanded_plus_recipe": {
+  "xz -9e": 11897888,
+  "PPMd o8": 14291902
+ },
+ "gain_percent": {
+  "xz -9e": 11.05,
+  "PPMd o8": 10.54
+ },
+ "verified": "decoded from the expanded file and recipes only, compared byte for byte"
+}
