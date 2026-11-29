@@ -9,6 +9,56 @@ controls, decoded byte for byte, and compared with the standard tools on the sam
 
 **[Read the report →](report/README.md)**
 
+## The central idea: make data bigger to make it more compressible
+
+The heart of this research is **not** to find the shortest mathematical description of a file directly. It is to
+**temporarily increase the size of the data in order to make it more compressible**: a reversible transform
+rewrites the bytes in a longer but more structured form, and an ordinary entropy coder then compresses that
+form better than the original.
+
+```mermaid
+flowchart LR
+    A["<b>100 bits</b><br/>original data,<br/>apparently incompressible"] -->|"reversible<br/>mathematical<br/>transformation"| B["<b>150 bits</b><br/>longer, but more<br/>structured"]
+    B -->|"entropy<br/>coding"| C["<b>80 bits</b><br/>final compressed<br/>representation"]
+```
+
+*The 100 → 150 → 80 example is hypothetical (a 20% reduction), to show the shape of the idea.*
+
+The goal is to maximise the **compressibility** of the representation, not to minimise its length: to expose
+hidden patterns, correlations and statistical regularities that a compressor's model cannot see in the original
+order. This is known as **reversible preprocessing** or **transform-based compression**, an established
+research area (the Burrows–Wheeler transform, PNG's row filters and column stores are classic examples). The open
+question this project explores is whether **alternative mathematical representations** (numbers, factors,
+matrices, automata, formulas) can reveal structure that conventional compressors fail to detect, **particularly
+in already compressed data**.
+
+It does not violate Shannon's theory: the transform $T$ keeps all the information, it only makes it easier for one
+particular model to exploit. Everything needed to undo it counts in the final size:
+
+$$
+\underbrace{L(T^{-1})}_{\text{how to undo it}} \;+\; \underbrace{|C(T(x))|}_{\text{the longer form, compressed}} \;<\; \underbrace{|C(x)|}_{\text{the original, compressed}}
+$$
+
+and data that is truly incompressible (random, or the output of a near-optimal compressor) cannot be compressed
+further by any transform.
+
+**What the measurements say** (every stream decoded back byte for byte):
+
+| Data | Transform | Size of the longer form | Compressed: change against the same compressor on the original |
+|---|---|---:|---|
+| Forest-cover table | fields re-laid by position | +0.2% | xz −30%, **our strongest compressor CM3 −26%** |
+| Weather records (1990, 2020) | each field to its own stream | +0.01% | xz −45% to −49%, PPMd −18% to −20%, CM3 0 to +1% |
+| Wikipedia text | capital-letter flags, then BWT | +3.4% | xz −3.2% |
+| Wikipedia text | bytes written in base 2, 3 or 4 (4–8× longer) | +300% to +700% | xz +3% to +12%, zstd +14% to +27% |
+| Random bytes and xz output | 2,064 reversible transforms, the 89 most promising measured | — | the best is the one that changes nothing: +2 bytes |
+| The record archive (89 MB) | division chain (pipeline A); reverse automaton (pipeline B) | longer | +107 bytes; 0 bytes saved |
+
+So the idea works where there is structure the compressor's model cannot reach in the original layout (tables,
+images, and to a small degree text), and it cannot work on data that a near-optimal compressor has already
+emptied of structure. Chapters [0](report/0-mission-and-theory.md#4-preprocessing-making-data-more-compressible)
+(theory), [1](report/1-record-archive.md) (the record archive) and [4](report/4-preprocessing.md) (preprocessing)
+give the details.
+
 ## Map of the research
 
 ```mermaid
