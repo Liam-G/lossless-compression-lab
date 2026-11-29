@@ -1,0 +1,104 @@
+[
+ {
+  "file": "covertype, 16 MiB in",
+  "bytes": 2097152,
+  "base": 180234,
+  "control_4_contexts": 180056,
+  "routed_8x16": 119137,
+  "routed_64x16": 106116,
+  "columns_archive": 106340,
+  "decoded_identical": true
+ },
+ {
+  "file": "noaa-2020",
+  "bytes": 2097152,
+  "base": 79443,
+  "control_4_contexts": 79036,
+  "routed_8x16": 111770,
+  "routed_64x16": 111770,
+  "columns_archive": 72437,
+  "decoded_identical": true
+ },
+ {
+  "file": "noaa-2020, 16 MiB in",
+  "bytes": 2097152,
+  "base": 86261,
+  "control_4_contexts": 85981,
+  "routed_8x16": 121737,
+  "routed_64x16": 121737,
+  "columns_archive": 79767,
+  "decoded_identical": true
+ },
+ {
+  "file": "kennedy.xls",
+  "bytes": 1029744,
+  "base": 14371,
+  "control_4_contexts": 14508,
+  "columns_archive": 13320,
+  "decoded_identical": true
+ },
+ {
+  "file": "nci",
+  "bytes": 2097152,
+  "base": 77935,
+  "control_4_contexts": 77572,
+  "columns_archive": 69338,
+  "decoded_identical": true
+ },
+ {
+  "file": "osdb",
+  "bytes": 2097152,
+  "base": 485213,
+  "control_4_contexts": 485330,
+  "columns_archive": 485403,
+  "decoded_identical": true
+ },
+ {
+  "file": "sao",
+  "bytes": 2097152,
+  "base": 1270596,
+  "control_4_contexts": 1270260,
+  "columns_archive": 1270575,
+  "decoded_identical": true
+ },
+ {
+  "file": "xml",
+  "bytes": 2097152,
+  "base": 148384,
+  "control_4_contexts": 148287,
+  "columns_archive": 148004,
+  "decoded_identical": true
+ },
+ {
+  "file": "samba",
+  "bytes": 2097152,
+  "base": 1045049,
+  "control_4_contexts": 1044600,
+  "columns_archive": 1044689,
+  "decoded_identical": true
+ },
+ {
+  "file": "webster",
+  "bytes": 2097152,
+  "base": 338824,
+  "control_4_contexts": 338681,
+  "columns_archive": 337124,
+  "decoded_identical": true
+ },
+ {
+  "file": "enwik8",
+  "bytes": 2097152,
+  "base": 448773,
+  "control_4_contexts": 448921,
+  "columns_archive": 447471,
+  "decoded_identical": true
+ },
+ {
+  "file": "mozilla",
+  "bytes": 2097152,
+  "base": 407724,
+  "control_4_contexts": 407634,
+  "columns_archive": 407334,
+  "decoded_identical": true
+ }
+]

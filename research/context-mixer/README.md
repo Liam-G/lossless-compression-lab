@@ -123,6 +123,36 @@ The primary trial measures `cm3-mix` on the complete `wiki-dev` input (25,165,82
 
 On the first 131,072 bytes of enwik8, small context tables produced a 34,010-byte archive. The match and second-layer profile produced 33,759. Adding a 32-cell LSTM reduced that to 33,727. The original full 100,000,000-byte run used larger context tables and a 192-cell LSTM. Its verified archive measured 17,811,463 bytes. The prefix run was repeated here. The full result comes from the retained encode/decode log. [Fresh benchmark](results/enwik8-prefix.csv) · [Historical full-file log](results/original-enwik8.log)
 
+## Columns in the model instead of a table transform (2 MiB screens)
+
+[`column_state.hpp`](column_state.hpp) tells CM3 which field the next byte is in, its offset there, and the same field
+of the row above, from past bytes only (no field cap, nothing stored). Contexts and settings were chosen on the first
+2 MiB of forest-cover (−22.4%) and NOAA 1990 (−8.2%), frozen, then run once on the samples below.
+
+Small tables (`CM3_BITS=18`), no LSTM. The baseline and the control are exact code lengths; the column results are real
+archives, decoded and compared ([data](results/columns-holdout.json), [script](columns_eval.py)). *Control* adds four
+ordinary contexts (`o10,h20,o3w,st2`) instead.
+
+| 2 MiB sample | CM3 | Control | Column contexts |
+|---|---:|---:|---:|
+| covertype, 16 MiB in | 180,234 | -0.10% | -41.00% |
+| noaa-2020 | 79,443 | -0.51% | -8.82% |
+| noaa-2020, 16 MiB in | 86,261 | -0.32% | -7.53% |
+| kennedy.xls | 14,371 | +0.95% | -7.31% |
+| nci | 77,935 | -0.47% | -11.03% |
+| osdb | 485,213 | +0.02% | +0.04% |
+| sao | 1,270,596 | -0.03% | -0.00% |
+| xml | 148,384 | -0.07% | -0.26% |
+| samba | 1,045,049 | -0.04% | -0.03% |
+| webster | 338,824 | -0.04% | -0.50% |
+| enwik8 | 448,773 | +0.03% | -0.29% |
+| mozilla | 407,724 | -0.02% | -0.10% |
+
+On the later forest-cover slice, re-laying the bytes by 64 fields × 16 positions first and then using plain CM3 gives
+106,116 bytes (−41.1%): the transform and the contexts **tie** there. On the first 2 MiB the contexts win. The same re-layout makes NOAA
+41% worse; it is not the transform the benchmark uses there (fields only), so it is no comparison. These are small
+screens, not benchmark results.
+
 ## Run it
 
 ```sh
