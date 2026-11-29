@@ -1,0 +1,22 @@
+{
+ "input": "mozilla",
+ "input_bytes": 51220480,
+ "streams_rebuilt": 1378,
+ "compressed_bytes_replaced": 763720,
+ "expanded_bytes": 1572541,
+ "transformed_bytes": 52029301,
+ "recipe_bytes_xz": 6848,
+ "original": {
+  "xz -9e": 13376240,
+  "PPMd o8": 15976585
+ },
+ "transformed_plus_recipe": {
+  "xz -9e": 12992512,
+  "PPMd o8": 15560954
+ },
+ "gain_percent": {
+  "xz -9e": 2.87,
+  "PPMd o8": 2.6
+ },
+ "verified": true
+}

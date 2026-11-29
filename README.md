@@ -46,18 +46,54 @@ further by any transform.
 
 | Data | Transform | Size of the longer form | Compressed: change against the same compressor on the original |
 |---|---|---:|---|
+| **gzip file of Wikipedia text** (≈ 8 bits/byte) | expand it back to the text + a 1-byte recipe that rebuilds the gzip file exactly | **+171%** | **PPMd −38%** ([recompression](research/recompression/README.md)) |
+| xz / bzip2 / zstd file of the same text | the same | +240% to +270% | PPMd −17% to −22%; xz on an xz file: ±0 |
+| A 51 MB tar of Mozilla binaries (contains ZIP/JAR files) | expand the deflate streams zlib can rebuild exactly + recipes | +1.6% | xz −2.9%, PPMd −2.6% |
 | Forest-cover table | fields re-laid by position | +0.2% | xz −30%, **our strongest compressor CM3 −26%** |
 | Weather records (1990, 2020) | each field to its own stream | +0.01% | xz −45% to −49%, PPMd −18% to −20%, CM3 0 to +1% |
 | Wikipedia text | capital-letter flags, then BWT | +3.4% | xz −3.2% |
-| Wikipedia text | bytes written in base 2, 3 or 4 (4–8× longer) | +300% to +700% | xz +3% to +12%, zstd +14% to +27% |
+| Wikipedia text | bytes written in base 2, 3 or 4 | +300% to +700% | xz +3% to +12%, zstd +14% to +27% |
 | Random bytes and xz output | 2,064 reversible transforms, the 89 most promising measured | — | the best is the one that changes nothing: +2 bytes |
 | The record archive (89 MB) | division chain (pipeline A); reverse automaton (pipeline B) | longer | +107 bytes; 0 bytes saved |
 
-So the idea works where there is structure the compressor's model cannot reach in the original layout (tables,
-images, and to a small degree text), and it cannot work on data that a near-optimal compressor has already
-emptied of structure. Chapters [0](report/0-mission-and-theory.md#4-preprocessing-making-data-more-compressible)
-(theory), [1](report/1-record-archive.md) (the record archive) and [4](report/4-preprocessing.md) (preprocessing)
-give the details.
+### Does the idea hold up? A critical reading of the results
+
+1. **The enlargement is allowed, not the cause.** In every win above, the gain comes from what the longer form
+   *exposes*: the original text inside a gzip file, a table's columns, the row above a pixel. Size added without
+   exposing anything (base 2/3/4: 4–8× longer) always lost. The right target is the one in the formula,
+   $L(T^{-1}) + |C(T(x))|$; the length of $T(x)$ itself does not matter.
+2. **On already-compressed data it works under one condition.** Expanding a gzip, bzip2, xz or zstd file and
+   recompressing it with PPMd saves 17–42%, because "compressed" only means "random for the model that made
+   it". The new compressor must model the content better than the original one did: xz on an xz file gains
+   nothing, and xz on a bzip2 file of Dickens loses 1%.
+3. **That condition is why the mission is so hard.** The record archive was made by the strongest Wikipedia model
+   there is. Expanding it gives back enwik9, and our best model (CM3) is 22% larger than cmix on enwik8: this
+   route makes the archive about 22% *larger*. Re-encoding its bytes directly (pipelines A and B, formulas,
+   automata) found nothing, as the counting argument predicts for the output of a near-optimal model. The only
+   real saving, 73 kB, came from the parts the record compressor did *not* model: its own executable and stored
+   weights.
+4. **Not every chapter tests this idea.** The two pipelines (chapter 1), the automata (chapter 3), the
+   preprocessing (chapter 4) and recompression test it directly. The formula and coincidence searches
+   (chapter 2) test the opposite idea: find the *shortest* description. They fail for a related reason, the price
+   of naming the choice.
+5. **How good are the results?** On the mission: no gain beyond 0.075%. On ordinary data: real and large wins
+   against the strongest compressor we have (tables −26%, scanned books −42% to −50%), and the standard
+   recompression win on files made by weaker compressors. On text: our compressor reaches 17.8 MB on enwik8,
+   better than xz and PPMd, 22% behind cmix.
+
+**How it could be made better.**
+- *Find the weaker compressed streams inside a file and recompress them* (PNG, ZIP, PDF and DOCX all contain
+  deflate streams; this is what precomp-style tools do). It is the one form of the idea that works on
+  already-compressed bytes.
+- *Move the winning layouts into the model.* A context mixer with "same column in the previous record" and
+  "pixel above" contexts would capture the table and page gains without a transform. This is how paq8px-class
+  compressors beat transforms.
+- *Choose the transform per block by real code length*, paying $\log_2$ (number of choices) per block, so a file
+  can mix layouts.
+
+Chapters [0](report/0-mission-and-theory.md#4-preprocessing-making-data-more-compressible) (theory),
+[1](report/1-record-archive.md) (the record archive) and [4](report/4-preprocessing.md) (preprocessing) give the
+details.
 
 ## Map of the research
 

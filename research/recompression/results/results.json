@@ -1,0 +1,212 @@
+[
+ {
+  "input": "dickens",
+  "rows": [
+   {
+    "producer": "gzip -9",
+    "input_bytes": 10192446,
+    "found_bytes": 3851815,
+    "expanded_bytes": 10192446,
+    "expansion": 2.646,
+    "found_sha256": "ec50c5dfe43b7d0c",
+    "recipe": {
+     "command": "gzip -9 -n -c",
+     "index": 8,
+     "bytes": 1
+    },
+    "strong_on_found": {
+     "xz -9e": 3852076,
+     "PPMd o8": 3918466
+    },
+    "strong_on_expanded_plus_recipe": {
+     "xz -9e": 2831221,
+     "PPMd o8": 2272509
+    },
+    "gain_percent": {
+     "xz -9e": 26.5,
+     "PPMd o8": 42.01
+    }
+   },
+   {
+    "producer": "bzip2 -9",
+    "input_bytes": 10192446,
+    "found_bytes": 2799520,
+    "expanded_bytes": 10192446,
+    "expansion": 3.641,
+    "found_sha256": "192e654a7c26c02a",
+    "recipe": {
+     "command": "bzip2 -9 -c",
+     "index": 8,
+     "bytes": 1
+    },
+    "strong_on_found": {
+     "xz -9e": 2799728,
+     "PPMd o8": 2831687
+    },
+    "strong_on_expanded_plus_recipe": {
+     "xz -9e": 2831221,
+     "PPMd o8": 2272509
+    },
+    "gain_percent": {
+     "xz -9e": -1.12,
+     "PPMd o8": 19.75
+    }
+   },
+   {
+    "producer": "xz -6",
+    "input_bytes": 10192446,
+    "found_bytes": 2831684,
+    "expanded_bytes": 10192446,
+    "expansion": 3.599,
+    "found_sha256": "15683681465ab1f2",
+    "recipe": {
+     "command": "xz -6 -c",
+     "index": 6,
+     "bytes": 1
+    },
+    "strong_on_found": {
+     "xz -9e": 2831896,
+     "PPMd o8": 2887428
+    },
+    "strong_on_expanded_plus_recipe": {
+     "xz -9e": 2831221,
+     "PPMd o8": 2272509
+    },
+    "gain_percent": {
+     "xz -9e": 0.02,
+     "PPMd o8": 21.3
+    }
+   },
+   {
+    "producer": "zstd -19",
+    "input_bytes": 10192446,
+    "found_bytes": 2849941,
+    "expanded_bytes": 10192446,
+    "expansion": 3.576,
+    "found_sha256": "2d604c05a6913e92",
+    "recipe": {
+     "command": "zstd -19 -q -c",
+     "index": 18,
+     "bytes": 1
+    },
+    "strong_on_found": {
+     "xz -9e": 2850156,
+     "PPMd o8": 2904950
+    },
+    "strong_on_expanded_plus_recipe": {
+     "xz -9e": 2831221,
+     "PPMd o8": 2272509
+    },
+    "gain_percent": {
+     "xz -9e": 0.66,
+     "PPMd o8": 21.77
+    }
+   }
+  ]
+ },
+ {
+  "input": "e10m",
+  "rows": [
+   {
+    "producer": "gzip -9",
+    "input_bytes": 10000000,
+    "found_bytes": 3685289,
+    "expanded_bytes": 10000000,
+    "expansion": 2.713,
+    "found_sha256": "37bafd05c6528381",
+    "recipe": {
+     "command": "gzip -9 -n -c",
+     "index": 8,
+     "bytes": 1
+    },
+    "strong_on_found": {
+     "xz -9e": 3685544,
+     "PPMd o8": 3744369
+    },
+    "strong_on_expanded_plus_recipe": {
+     "xz -9e": 2720265,
+     "PPMd o8": 2317622
+    },
+    "gain_percent": {
+     "xz -9e": 26.19,
+     "PPMd o8": 38.1
+    }
+   },
+   {
+    "producer": "bzip2 -9",
+    "input_bytes": 10000000,
+    "found_bytes": 2916026,
+    "expanded_bytes": 10000000,
+    "expansion": 3.429,
+    "found_sha256": "a9728ad25fd07796",
+    "recipe": {
+     "command": "bzip2 -9 -c",
+     "index": 8,
+     "bytes": 1
+    },
+    "strong_on_found": {
+     "xz -9e": 2916240,
+     "PPMd o8": 2957800
+    },
+    "strong_on_expanded_plus_recipe": {
+     "xz -9e": 2720265,
+     "PPMd o8": 2317622
+    },
+    "gain_percent": {
+     "xz -9e": 6.72,
+     "PPMd o8": 21.64
+    }
+   },
+   {
+    "producer": "xz -6",
+    "input_bytes": 10000000,
+    "found_bytes": 2723044,
+    "expanded_bytes": 10000000,
+    "expansion": 3.672,
+    "found_sha256": "e374680720f3519b",
+    "recipe": {
+     "command": "xz -6 -c",
+     "index": 6,
+     "bytes": 1
+    },
+    "strong_on_found": {
+     "xz -9e": 2723248,
+     "PPMd o8": 2777298
+    },
+    "strong_on_expanded_plus_recipe": {
+     "xz -9e": 2720265,
+     "PPMd o8": 2317622
+    },
+    "gain_percent": {
+     "xz -9e": 0.11,
+     "PPMd o8": 16.55
+    }
+   },
+   {
+    "producer": "zstd -19",
+    "input_bytes": 10000000,
+    "found_bytes": 2795181,
+    "expanded_bytes": 10000000,
+    "expansion": 3.578,
+    "found_sha256": "5ea85e039051a782",
+    "recipe": {
+     "command": "zstd -19 -q -c",
+     "index": 18,
+     "bytes": 1
+    },
+    "strong_on_found": {
+     "xz -9e": 2795392,
+     "PPMd o8": 2849042
+    },
+    "strong_on_expanded_plus_recipe": {
+     "xz -9e": 2720265,
+     "PPMd o8": 2317622
+    },
+    "gain_percent": {
+     "xz -9e": 2.69,
+     "PPMd o8": 18.65
+    }
+   }
+  ]
+ }
+]
