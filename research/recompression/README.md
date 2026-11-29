@@ -107,9 +107,10 @@ every token, and the tree builder predicts every block header, so the recipe hol
 lengths. It was checked a second time from scratch: *enwik8* from the corpus, the 148 bytes and the 252 bytes of ZIP
 container give back the download exactly, and flipping one bit of *enwik8* does not.
 
-**Wrong predictions are possible.** On 3 MB of *dickens* deflated by zlib-ng, the replay misses 16,899 of 583,608
-tokens at level 9 (recipe 73 kB, 6% of the stream) and 481,546 of 865,060 at level 1 (recipe 1.67 MB, 94% of the
-stream: useless). `reflate` predicts encoders that work like classic zlib; others need their own predictor.
+**Wrong predictions are possible.** On 3 MB of *dickens* deflated by zlib-ng
+([data](results/zlib-ng-streams.json)), the replay misses 16,899 of 583,608 tokens at level 9 (recipe 55,404 bytes
+after xz, 5% of the stream) and 481,546 of 865,060 at level 1 (1,004,308 bytes, 57% of the stream: nearly useless).
+`reflate` predicts encoders that work like classic zlib; others need their own predictor.
 
 **What this does not show.** Dropping deflate for a stronger compressor gains what compressing the content directly
 would have gained. The recipe adds only that the *original compressed file* comes back too. The technique is known
@@ -127,8 +128,10 @@ was wrong. On the test machine Python's `zlib` is **zlib-ng**, which writes diff
 | `embedded.py --zlib`, classic zlib 1.3.2 ([data](results/embedded-mozilla-classic.json)) | 2,289 of 2,310 | −10.3% | −9.7% |
 | `zipexpand.py` with `reflate`, no zlib needed to rebuild | **2,310 of 2,310** | **−11.1%** | **−10.5%** |
 
-The last 21 streams match no zlib setting tried, yet need no corrected token: the encoder chose the same matches and
-only ended its blocks elsewhere.
+The last 21 streams match none of the 72 zlib settings tried, yet all 21 contain exactly the tokens zlib level 6
+chooses. Only the block ends differ: 20 of them end their first block at exactly 4,096 tokens and one holds 18,275
+tokens in a single block, more than zlib's default 16,383. Both point to an encoder with zlib's matcher and different
+block-ending rules.
 
 ## The record archive
 

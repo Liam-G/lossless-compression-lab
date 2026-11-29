@@ -401,7 +401,7 @@ static void vput(Bytes &b, uint64_t v) { while (v >= 128) { b.push_back(u8(v | 1
 struct VReader {
     const Bytes &b; size_t p = 0;
     explicit VReader(const Bytes &x) : b(x) {}
-    uint64_t get() { uint64_t v = 0; int s = 0; for (;;) { if (p >= b.size()) fail("recipe ends early"); u8 c = b[p++]; v |= uint64_t(c & 127) << s; if (!(c & 128)) return v; s += 7; } }
+    uint64_t get() { uint64_t v = 0; int s = 0; for (;;) { if (p >= b.size()) fail("recipe ends early"); u8 c = b[p++]; v |= uint64_t(c & 127) << s; if (!(c & 128)) return v; s += 7; if (s > 56) fail("recipe number too long"); } }
     u8 byte() { if (p >= b.size()) fail("recipe ends early"); return b[p++]; }
 };
 
@@ -428,14 +428,15 @@ static Bytes write_stream(const Bytes &content, const Bytes &recipe) {
     if (level < 4 || level > 9) fail("bad level");
     if (r.get() != content.size()) fail("content size differs from recipe");
     size_t nblocks = r.get();
+    if (nblocks > recipe.size()) fail("too many blocks");      // every block takes at least one byte
     std::vector<Block> blocks(nblocks);
     for (auto &b : blocks) {
         u8 t = r.byte(); b.final = t & 1; b.type = (t >> 1) & 3; b.predicted = t >> 3;
-        if (b.type == 0) { b.stored_len = uint32_t(r.get()); b.stored_pad = r.byte(); }
+        if (b.type == 0) { uint64_t l = r.get(); if (l > 65535) fail("stored block too long"); b.stored_len = uint32_t(l); b.stored_pad = r.byte(); }
         else {
             b.ntokens = r.get();
             if (b.type == 2 && !b.predicted) {
-                b.header_bits = r.get(); b.header.resize((b.header_bits + 7) / 8);
+                b.header_bits = r.get(); if (b.header_bits > 4096) fail("header too long"); b.header.resize((b.header_bits + 7) / 8);
                 for (auto &x : b.header) x = r.byte();
             }
         }
@@ -445,11 +446,16 @@ static Bytes write_stream(const Bytes &content, const Bytes &recipe) {
     size_t until = r.p < recipe.size() ? r.get() : SIZE_MAX;
     Predictor P(content, level);
     std::vector<Token> tokens;
-    replay(P, [&](size_t, Token pred) {
+    replay(P, [&](size_t q, Token pred) {
         if (until > 0) { if (until != SIZE_MAX) until--; tokens.push_back(pred); return pred; }
         uint64_t l = r.get();
         Token act{0, 0};
-        if (l) { act.len = uint16_t(l + 2); act.dist = uint16_t(r.get()); }
+        if (l) {
+            uint64_t dist = r.get();
+            if (l > 256 || l + 2 > content.size() - q) fail("bad match length in recipe");
+            if (dist < 1 || dist > 32768 || dist > q) fail("bad distance in recipe");
+            act.len = uint16_t(l + 2); act.dist = uint16_t(dist);
+        }
         tokens.push_back(act);
         until = r.p < recipe.size() ? r.get() : SIZE_MAX;
         return act;
@@ -462,6 +468,7 @@ static Bytes write_stream(const Bytes &content, const Bytes &recipe) {
         if (b.type == 0) {
             bw.put(b.stored_pad, (8 - bw.n % 8) % 8);
             bw.put(b.stored_len, 16); bw.put(b.stored_len ^ 0xffff, 16);
+            if (b.stored_len > content.size() - pos) fail("stored block beyond content");
             for (uint32_t i = 0; i < b.stored_len; i++) bw.put(content[pos++], 8);
             // a stored block holds bytes, not tokens: skip the replayed tokens covering them
             size_t covered = 0;
@@ -469,15 +476,17 @@ static Bytes write_stream(const Bytes &content, const Bytes &recipe) {
             if (covered != b.stored_len) fail("stored block splits a token");
             continue;
         }
+        if (b.type == 3) fail("invalid block type");
+        if (b.ntokens > tokens.size() - ti) fail("recipe has more tokens than the content");
         std::vector<int> ll = FL, dl = FD;
         if (b.type == 2) {
             if (b.predicted) {
-                if (ti + b.ntokens > tokens.size()) fail("recipe has more tokens than the content");
-                predict_header(&tokens[ti], b.ntokens, &content[pos], b.header, b.header_bits);
+                predict_header(tokens.data() + ti, b.ntokens, content.data() + pos, b.header, b.header_bits);
             }
             bw.bits_from(b.header, b.header_bits);
             BitReader hr(b.header.data(), b.header.size());
             read_dynamic_header(hr, ll, dl);
+            ll.resize(288); dl.resize(32);          // symbols the header does not list have no code
         }
         Codes lc(ll), dc(dl);
         for (size_t k = 0; k < b.ntokens; k++, ti++) {
@@ -544,7 +553,7 @@ int main(int argc, char **argv) {
         for (auto &b : P.blocks) {
             if (b.type == 2) {
                 Bytes hb; size_t hn;
-                predict_header(&P.tokens[ti], b.ntokens, &P.content[pos], hb, hn);
+                predict_header(P.tokens.data() + ti, b.ntokens, P.content.data() + pos, hb, hn);
                 b.predicted = hn == b.header_bits && hb == b.header;
                 predicted += b.predicted; dynamic++;
             }

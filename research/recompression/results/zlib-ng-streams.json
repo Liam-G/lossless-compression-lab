@@ -1,0 +1,54 @@
+{
+ "input": "dickens, first 3,000,000 bytes",
+ "encoder": "zlib-ng 1.3.1.zlib-ng",
+ "rows": [
+  {
+   "stream_bytes": 1764343,
+   "content_bytes": 3000000,
+   "blocks": 2,
+   "tokens": 865060,
+   "level": 4,
+   "corrections": 481546,
+   "dynamic_blocks": 0,
+   "headers_predicted": 0,
+   "header_bytes": 0,
+   "correction_bytes": 1666249,
+   "recipe_bytes": 1666263,
+   "verified": true,
+   "recipe_bytes_xz": 1004308,
+   "level_made_with": 1
+  },
+  {
+   "stream_bytes": 1143785,
+   "content_bytes": 3000000,
+   "blocks": 38,
+   "tokens": 617193,
+   "level": 7,
+   "corrections": 91759,
+   "dynamic_blocks": 38,
+   "headers_predicted": 38,
+   "header_bytes": 0,
+   "correction_bytes": 325692,
+   "recipe_bytes": 325814,
+   "verified": true,
+   "recipe_bytes_xz": 229716,
+   "level_made_with": 6
+  },
+  {
+   "stream_bytes": 1132978,
+   "content_bytes": 3000000,
+   "blocks": 36,
+   "tokens": 583608,
+   "level": 8,
+   "corrections": 16899,
+   "dynamic_blocks": 36,
+   "headers_predicted": 36,
+   "header_bytes": 0,
+   "correction_bytes": 73209,
+   "recipe_bytes": 73325,
+   "verified": true,
+   "recipe_bytes_xz": 55404,
+   "level_made_with": 9
+  }
+ ]
+}
