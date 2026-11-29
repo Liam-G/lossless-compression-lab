@@ -1,39 +1,117 @@
-"""Column contexts of CM3 on held-out 2 MiB samples (small tables, no LSTM).
+"""Column contexts of CM3 against the same model without them, with ordinary extra contexts, and on the transformed file.
 
-Costs for the baseline, the control and the routed transform; a real archive, decoded and compared, for the columns.
-Usage, from the repository root: python3 research/context-mixer/columns_eval.py CM3 WORKDIR/ RAWDIR/ CORPUS/ OUT.json
+Every size is a real archive that was decoded and compared with its input. Inherited CM3_* settings are cleared.
+
+  small  held-out 2 MiB samples, 2^18 buckets per context
+  large  the three 24 MiB record tables of the ladder, 2^20 buckets, with the ladder's own transforms. The stream
+         hashes, and the ladder's CM3 costs (anchor), must match report/data/ladder.jsonl before anything is measured
+
+Usage, from the repository root (rows already in OUT.jsonl are skipped):
+  python3 research/context-mixer/columns_eval.py small RAWDIR CORPUS WORKDIR OUT.jsonl
+  python3 research/context-mixer/columns_eval.py large RAWDIR CORPUS WORKDIR OUT.jsonl
 """
-import json, os, re, subprocess, sys
-N_,W,D,C,OUT=sys.argv[1:6]
-BASE=dict(CM3_BITS="18",CM3_SLOT="4",CM3_LSTM="0",CM3_MCAND="32",CM3_M2="1",CM3_L2="6",CM3_L2LR="0.00015")
-A="w1o2,s24,st1"
-def run(b,args,**e): return subprocess.run([b,*args],env={**os.environ,**BASE,"CM3_ADD":A,**e},capture_output=True,text=True)
-def cost(f,**e):
-    r=run(N_,[f],**e); assert r.returncode==0,r.stderr; return int(re.search(r"(\d+) bytes",r.stdout).group(1))
-def part(src,off,n,name):
-    with open(src,"rb") as h: h.seek(off); open(W+name,"wb").write(h.read(n))
-    return W+name
-ALL="cf,cfp,cfa,cfl,cfn,cra"; M=2<<20
-def route(d,fc,cc):
-    L={}; f=c=0
-    for b in d:
-        L.setdefault((f,c),bytearray()).append(b)
-        if b==10: f=c=0
-        elif b==44: f=min(fc,f+1); c=0
-        else: c=min(cc,c+1)
-    return b"".join(bytes(L[k]) for k in sorted(L)), 3*len(L)
-F=[("covertype, 16 MiB in",D+"covertype-prefix",16<<20),("noaa-2020",D+"noaa-2020-prefix",0),("noaa-2020, 16 MiB in",D+"noaa-2020-prefix",16<<20),
- ("kennedy.xls",C+"canterbury/kennedy.xls",0),("nci",C+"silesia/nci",8<<20),("osdb",C+"silesia/osdb",0),("sao",C+"silesia/sao",0),
- ("xml",C+"silesia/xml",0),("samba",C+"silesia/samba",4<<20),("webster",C+"silesia/webster",4<<20),("enwik8",C+"enwik8/enwik8",50_000_000),("mozilla",C+"silesia/mozilla",8<<20)]
-out=[]
-for n,src,off in F:
-    f=part(src,off,M,"h"); sz=os.path.getsize(f); r={"file":n,"bytes":sz}
-    r["base"]=cost(f); r["control_4_contexts"]=cost(f,CM3_ADD=A+",o10,h20,o3w,st2")
-    for lab,fc,cc in (("routed_8x16",7,15),("routed_64x16",63,15)):
-        if "covertype" in n or "noaa" in n:
-            t,side=route(open(f,"rb").read(),fc,cc); open(W+"ht","wb").write(t); r[lab]=cost(W+"ht")+side
-    e=dict(CM3_ADD=A+","+ALL,CM3_COLMIX="1")
-    run(N_,["c",f,W+"ha"],**e); run(N_,["d",W+"ha",W+"hb"],**e)
-    r["columns_archive"]=os.path.getsize(W+"ha"); r["decoded_identical"]=open(W+"hb","rb").read()==open(f,"rb").read(); out.append(r)
-    b=r["base"]; print(n,sz,"base",b,{k:f"{v} {100*(v-b)/b:+.2f}%" for k,v in r.items() if k in("control_4_contexts","routed_8x16","routed_64x16","columns_archive")},r["decoded_identical"],flush=True)
-json.dump(out,open(OUT,"w"),indent=1)
+import hashlib
+import json
+import os
+import re
+import subprocess
+import sys
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
+HERE = Path(__file__).resolve().parent
+CM3 = HERE.parent / "build/cm3"
+CLEAN = {k: v for k, v in os.environ.items() if not k.startswith("CM3_")}
+STRONG = dict(CM3_SLOT="4", CM3_LSTM="0", CM3_MCAND="32", CM3_M2="1", CM3_L2="6", CM3_L2LR="0.00015")
+BASE = "w1o2,s24,st1"
+ARMS = {"base": dict(CM3_ADD=BASE),
+        "control": dict(CM3_ADD=BASE + ",o10,h20,o3w,st2"),
+        "columns": dict(CM3_ADD=BASE + ",cf,cfp,cfa,cfl,cfn,cra", CM3_COLMIX="1")}
+MIB = 1 << 20
+SMALL = [("covertype, 16 MiB in", "raw/covertype-prefix", 16 * MIB), ("noaa-2020", "raw/noaa-2020-prefix", 0),
+         ("noaa-2020, 16 MiB in", "raw/noaa-2020-prefix", 16 * MIB), ("kennedy.xls", "corpus/canterbury/kennedy.xls", 0),
+         ("nci", "corpus/silesia/nci", 8 * MIB), ("osdb", "corpus/silesia/osdb", 0), ("sao", "corpus/silesia/sao", 0),
+         ("xml", "corpus/silesia/xml", 0), ("samba", "corpus/silesia/samba", 4 * MIB),
+         ("webster", "corpus/silesia/webster", 4 * MIB), ("enwik8", "corpus/enwik8/enwik8", 50_000_000),
+         ("mozilla", "corpus/silesia/mozilla", 8 * MIB)]
+LARGE = [("noaa-2020-prefix", "lattice-rows-fields"), ("covertype-prefix", "lattice-rows-field-positions"),
+         ("noaa-1990-prefix", "lattice-rows-fields")]
+
+
+def sha(path):
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
+def archive(path, env, work):
+    """Size of a real archive, after decoding it and comparing with the input."""
+    a, b = work / "a", work / "b"
+    for f in (a, b):
+        f.unlink(missing_ok=True)
+    for args in (("c", path, a), ("d", a, b)):
+        subprocess.run([CM3, *args], env={**CLEAN, **env}, check=True, stdout=subprocess.DEVNULL)
+    if b.read_bytes() != Path(path).read_bytes():
+        raise ValueError(f"round trip failed: {path}")
+    return a.stat().st_size
+
+
+def cost(path, env):
+    out = subprocess.run([CM3, path], env={**CLEAN, **env}, check=True, capture_output=True, text=True).stdout
+    return int(re.search(r"(\d+) bytes\s+[0-9.]+ bits/byte", out).group(1))
+
+
+def main():
+    mode, raw, corpus, work, out = sys.argv[1], *map(Path, sys.argv[2:6])
+    work.mkdir(parents=True, exist_ok=True)
+    done = {json.loads(x)["file"] for x in out.open()} if out.exists() else set()
+    binary = sha(CM3)[:16]
+
+    def emit(row):
+        row["cm3_binary_sha256"] = binary
+        for k in ("control", "transformed", "columns"):
+            if k in row:
+                row[k + "_percent"] = round(100 * (row[k] - row["base"]) / row["base"], 2)
+        with out.open("a") as f:
+            print(json.dumps(row), file=f)
+        print(json.dumps(row), flush=True)
+
+    with TemporaryDirectory(dir=work) as td:
+        tmp = Path(td)
+        if mode == "small":
+            for name, rel, off in SMALL:
+                if name in done:
+                    continue
+                kind, rest = rel.split("/", 1)
+                with ((raw if kind == "raw" else corpus) / rest).open("rb") as h:
+                    h.seek(off)
+                    data = h.read(2 * MIB)
+                src = tmp / "input"
+                src.write_bytes(data)
+                emit({"file": name, "bytes": len(data), "sha256": sha(src)[:16], "buckets": "2^18",
+                      **{k: archive(src, {**STRONG, "CM3_BITS": "18", **e}, tmp) for k, e in ARMS.items()}})
+            return
+        sys.path.insert(0, str(HERE.parent / "large-scale"))
+        from preprocess import prepare
+        ladder = {(r["dataset"], r["profile"]): r for r in map(json.loads, (HERE.parents[1] / "report/data/ladder.jsonl").open())}
+        for name, profile in LARGE:
+            if name in done:
+                continue
+            src, view = raw / name, tmp / "transformed"
+            with TemporaryDirectory(dir=tmp) as p:
+                view.write_bytes(prepare(src, profile, Path(p)))
+            anchor = {}
+            for f, prof in ((src, "raw"), (view, profile)):
+                r = ladder[name, prof]
+                assert sha(f) == r["stream_sha256"], (name, prof)
+                anchor[prof] = cost(f, {"CM3_BITS": "20"})
+                print(name, prof, "anchor", anchor[prof], "ladder", r["sizes"]["cm3-cost"], flush=True)
+                assert anchor[prof] == r["sizes"]["cm3-cost"], (name, prof)
+            big = {**STRONG, "CM3_BITS": "20"}
+            emit({"file": name, "bytes": src.stat().st_size, "sha256": sha(src)[:16], "buckets": "2^20", "transform": profile,
+                  "ladder_anchor_cost": anchor, "base": archive(src, {**big, **ARMS["base"]}, tmp),
+                  "transformed": archive(view, {**big, **ARMS["base"]}, tmp),
+                  "control": archive(src, {**big, **ARMS["control"]}, tmp),
+                  "columns": archive(src, {**big, **ARMS["columns"]}, tmp)})
+
+
+if __name__ == "__main__":
+    main()
