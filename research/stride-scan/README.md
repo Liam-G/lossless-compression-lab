@@ -36,8 +36,9 @@ flowchart LR
 
 First MiB of each file. Shape-search sizes are **exact code lengths** (no decoder was written); every other
 number is a real archive. The twelve real files were re-run on November 28, 2026 and every shape-search size
-matches ([log](results/shapes.log), [data](results/shapes.json)); the planted rows are carried over from
-November 23 and are re-run by [`lab-reruns-2.sh`](../lab-reruns-2.sh).
+matches ([log](results/shapes.log), [data](results/shapes.json)); the planted rows were re-run on November 29
+by [`lab-reruns-2.sh`](../lab-reruns-2.sh) and match too ([log](results/shapes-planted.log),
+[data](results/shapes-planted.json)).
 
 | File | xz -9e | Best of gzip/bzip2/zstd/brotli/xz | Shape search (estimate) | What it found |
 |---|---:|---:|---:|---|
@@ -58,7 +59,20 @@ The published cmix result on the whole fax page is 21,883 bytes and on kennedy.x
 here are real but far from the best models for these files.
 
 **Shape first, then a known compressor** (real archives): kennedy.xls with each byte minus the byte 13 positions
-earlier, then bzip2: 130,280 → 20,307 bytes. ptt5 read in columns of width 216, then PPMd: 48,581 → 30,537 bytes.
+earlier, then bzip2: 130,280 → 20,307 bytes. ptt5 read in columns of width 216, then PPMd: 48,581 → 30,537 bytes
+(re-run November 29, identical: [log](results/shape_before_known.log)).
+
+**The exact stride scan** (whole file, every width $w$ from 1 to 4,096, [scans](results/scans/)) finds the width
+without any compressor. The best width is the record or row length wherever there is one:
+
+| File | $H_0$ (bits/byte) | $H(x_i \mid x_{i-1})$ | Best width $w^\ast$ | $H(x_i \mid x_{i-w^\ast})$ | Meaning |
+|---|---:|---:|---:|---:|---|
+| kennedy.xls | 3.57 | 2.78 | **13** | **0.54** | 13-byte spreadsheet records |
+| ptt5 | 1.21 | 0.82 | **216** | **0.49** | 1,728-pixel fax rows (216 bytes) |
+| mr | 3.68 | 3.22 | **1,024** | **2.02** | rows of 1,024 bytes (512 16-bit pixels) |
+| nci | 2.43 | 1.95 | **70** | **1.55** | 70-byte lines (69 characters + newline) |
+| x-ray | 6.61 | 5.58 | 2 (then 3,800) | 3.93 | 16-bit samples; rows of 3,800 bytes |
+| dickens | 4.53 | **3.50** | 1 | 3.50 | text: no width beats the previous byte |
 
 **Compress first, then look for a shape** fails: xz output of enwik8 is 7.9994 bits per byte and no shape or
 tool shrinks it further (best −0.05%).

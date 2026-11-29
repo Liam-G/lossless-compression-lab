@@ -1,0 +1,375 @@
+[
+ {
+  "file": "circles_noisy.bin",
+  "bytes": 1048576,
+  "xz": 251100,
+  "runs": [
+   {
+    "view": "u8",
+    "shape": "grid(1024, 1024)/colmajor",
+    "pred": "none",
+    "rule": [
+     "f:(x2+y2)>>6"
+    ],
+    "bytes": 50037,
+    "determinism": null
+   },
+   {
+    "view": "u8",
+    "shape": "grid(1024, 1024)/diagonal",
+    "pred": "none",
+    "rule": [
+     "f:(x2+y2)>>6"
+    ],
+    "bytes": 50037,
+    "determinism": null
+   },
+   {
+    "view": "bit",
+    "shape": "grid(2048, 4096)/raster",
+    "pred": "none",
+    "rule": [
+     "NN",
+     "N",
+     "f:y",
+     "NE"
+    ],
+    "bytes": 943149,
+    "determinism": 0.6531667709350586
+   },
+   {
+    "view": "bit",
+    "shape": "grid(2048, 4095)/raster",
+    "pred": "none",
+    "rule": [
+     "NW",
+     "f:y",
+     "N"
+    ],
+    "bytes": 998199,
+    "determinism": 0.6140319749694749
+   }
+  ],
+  "lfsr": {
+   "linear_complexity_8192": 4096,
+   "bytes": null
+  },
+  "formula": {
+   "formula": "(x*x+y*y)>>6",
+   "width": 1024,
+   "exceptions": 44759,
+   "bytes": 156681
+  },
+  "best": 50037,
+  "best_run": {
+   "view": "u8",
+   "shape": "grid(1024, 1024)/colmajor",
+   "pred": "none",
+   "rule": [
+    "f:(x2+y2)>>6"
+   ],
+   "bytes": 50037,
+   "determinism": null
+  }
+ },
+ {
+  "file": "lfsr31.bin",
+  "bytes": 1048576,
+  "xz": 1048688,
+  "runs": [
+   {
+    "view": "u8",
+    "shape": "grid(4096, 256)/raster",
+    "pred": "none",
+    "rule": [
+     "N>>0",
+     "NE>>3"
+    ],
+    "bytes": 39243,
+    "determinism": null
+   },
+   {
+    "view": "u8",
+    "shape": "grid(2052, 511)/raster",
+    "pred": "N",
+    "rule": [
+     "NW>>0",
+     "N>>3"
+    ],
+    "bytes": 256316,
+    "determinism": null
+   },
+   {
+    "view": "bit",
+    "shape": "grid(8388608,)/raster",
+    "pred": "none",
+    "rule": [],
+    "bytes": 1048594,
+    "determinism": null
+   },
+   {
+    "view": "bit",
+    "shape": "grid(2311, 3629)/raster",
+    "pred": "none",
+    "rule": [],
+    "bytes": 1048345,
+    "determinism": null
+   }
+  ],
+  "lfsr": {
+   "linear_complexity_8192": 31,
+   "taps": [
+    28,
+    31
+   ],
+   "exceptions": 0,
+   "bytes": 32
+  },
+  "formula": {
+   "formula": "(x*y)>>3",
+   "width": 16,
+   "exceptions": 1044318,
+   "bytes": 3655137
+  },
+  "best": 32,
+  "best_run": {
+   "view": "u8",
+   "shape": "grid(4096, 256)/raster",
+   "pred": "none",
+   "rule": [
+    "N>>0",
+    "NE>>3"
+   ],
+   "bytes": 39243,
+   "determinism": null
+  }
+ },
+ {
+  "file": "rule110_random.bin",
+  "bytes": 1048576,
+  "xz": 124224,
+  "runs": [
+   {
+    "view": "u8",
+    "shape": "grid(4096, 256)/colmajor",
+    "pred": "none",
+    "rule": [
+     "N>>0",
+     "NN>>0",
+     "NN>>6"
+    ],
+    "bytes": 28767,
+    "determinism": null
+   },
+   {
+    "view": "u8",
+    "shape": "grid(4096, 256)/diagonal",
+    "pred": "none",
+    "rule": [
+     "N>>0",
+     "NE>>6"
+    ],
+    "bytes": 15361,
+    "determinism": null
+   },
+   {
+    "view": "bit",
+    "shape": "grid(4096, 2048)/raster",
+    "pred": "none",
+    "rule": [
+     "NW",
+     "NE",
+     "N"
+    ],
+    "bytes": 287,
+    "determinism": 0.9998806715011597
+   },
+   {
+    "view": "bit",
+    "shape": "grid(4098, 2047)/raster",
+    "pred": "none",
+    "rule": [
+     "NWW",
+     "N",
+     "NW",
+     "T1"
+    ],
+    "bytes": 5693,
+    "determinism": 0.9991947410570958
+   }
+  ],
+  "lfsr": {
+   "linear_complexity_8192": 4096,
+   "bytes": null
+  },
+  "formula": {
+   "formula": "x|y",
+   "width": 32,
+   "exceptions": 1041204,
+   "bytes": 3644238
+  },
+  "best": 287,
+  "best_run": {
+   "view": "bit",
+   "shape": "grid(4096, 2048)/raster",
+   "pred": "none",
+   "rule": [
+    "NW",
+    "NE",
+    "N"
+   ],
+   "bytes": 287,
+   "determinism": 0.9998806715011597
+  }
+ },
+ {
+  "file": "rule30_seed.bin",
+  "bytes": 1048576,
+  "xz": 327976,
+  "runs": [
+   {
+    "view": "u8",
+    "shape": "grid(2048, 512)/colmajor",
+    "pred": "none",
+    "rule": [
+     "N>>0",
+     "NW>>0"
+    ],
+    "bytes": 150038,
+    "determinism": null
+   },
+   {
+    "view": "u8",
+    "shape": "grid(2048, 512)/diagonal",
+    "pred": "none",
+    "rule": [
+     "N>>0"
+    ],
+    "bytes": 101114,
+    "determinism": null
+   },
+   {
+    "view": "bit",
+    "shape": "grid(2048, 4096)/raster",
+    "pred": "none",
+    "rule": [
+     "NE",
+     "NW",
+     "N"
+    ],
+    "bytes": 31,
+    "determinism": 0.9999998807907104
+   },
+   {
+    "view": "bit",
+    "shape": "grid(2048, 4095)/raster",
+    "pred": "none",
+    "rule": [
+     "NN",
+     "NEE",
+     "NWW",
+     "N"
+    ],
+    "bytes": 307907,
+    "determinism": 0.8762530763507326
+   }
+  ],
+  "lfsr": {
+   "linear_complexity_8192": 4096,
+   "bytes": null
+  },
+  "formula": {
+   "formula": "x&y",
+   "width": 8,
+   "exceptions": 825952,
+   "bytes": 2890856
+  },
+  "best": 31,
+  "best_run": {
+   "view": "bit",
+   "shape": "grid(2048, 4096)/raster",
+   "pred": "none",
+   "rule": [
+    "NE",
+    "NW",
+    "N"
+   ],
+   "bytes": 31,
+   "determinism": 0.9999998807907104
+  }
+ },
+ {
+  "file": "xor_image.bin",
+  "bytes": 1048576,
+  "xz": 1988,
+  "runs": [
+   {
+    "view": "u8",
+    "shape": "grid(1024, 1024)/raster",
+    "pred": "none",
+    "rule": [
+     "f:x^y"
+    ],
+    "bytes": 1764,
+    "determinism": null
+   },
+   {
+    "view": "u8",
+    "shape": "grid(8192, 128)/colmajor",
+    "pred": "T1",
+    "rule": [
+     "f:y"
+    ],
+    "bytes": 34750,
+    "determinism": null
+   },
+   {
+    "view": "bit",
+    "shape": "grid(4096, 2048)/raster",
+    "pred": "none",
+    "rule": [
+     "N",
+     "f:y",
+     "f:x*y>>3",
+     "f:x"
+    ],
+    "bytes": 259901,
+    "determinism": 0.9378662109375
+   },
+   {
+    "view": "bit",
+    "shape": "grid(4094, 2049)/raster",
+    "pred": "none",
+    "rule": [
+     "NE",
+     "f:y",
+     "f:x*y>>3",
+     "f:x"
+    ],
+    "bytes": 339762,
+    "determinism": 0.937683209820559
+   }
+  ],
+  "lfsr": {
+   "linear_complexity_8192": 1032,
+   "bytes": null
+  },
+  "formula": {
+   "formula": "x^y",
+   "width": 1024,
+   "exceptions": 0,
+   "bytes": 24
+  },
+  "best": 24,
+  "best_run": {
+   "view": "u8",
+   "shape": "grid(1024, 1024)/raster",
+   "pred": "none",
+   "rule": [
+    "f:x^y"
+   ],
+   "bytes": 1764,
+   "determinism": null
+  }
+ }
+]
