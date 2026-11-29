@@ -1,0 +1,8 @@
+kennedy.xls as is                          xz   51,868  bzip2  130,280  brotli   61,498  ppmd  182,229
+kennedy.xls column by column (width 13)    xz   28,768  bzip2   24,815  brotli   30,013  ppmd   30,401
+kennedy.xls minus row above (width 13)     xz   24,312  bzip2   20,307  brotli   27,336  ppmd   23,241
+kennedy.xls minus row above, then columns  xz   33,332  bzip2   26,658  brotli   33,347  ppmd   35,188
+ptt5 as is                                 xz   39,860  bzip2   49,759  brotli   40,939  ppmd   48,581
+ptt5 column by column (width 216)          xz   36,736  bzip2   33,897  brotli   36,931  ppmd   30,537
+ptt5 minus row above (width 216)           xz   47,432  bzip2   55,066  brotli   46,760  ppmd   50,260
+ptt5 minus row above, then columns         xz   42,384  bzip2   41,055  brotli   41,596  ppmd   36,738
