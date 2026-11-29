@@ -65,7 +65,7 @@ after 'th' (134,544 times):
 | CM3 v5: cache-line tables, LSTM with 192 cells | 18,301,523 | 1.464 | archive | carried over |
 | CM3 v7: LSTM learning rate decays with input length | 18,060,601 | 1.445 | archive | carried over |
 | CM3 v8: match model picks the best of 32 earlier candidates | 17,896,981 | 1.432 | archive | carried over |
-| CM3 v9: second mixing layer, second match model, word stems | **17,811,463** | **1.425** | archive | carried over; full rerun queued |
+| CM3 v9: second mixing layer, second match model, word stems | **17,811,463** | **1.425** | archive | re-verified November 29, 2026 (encoded again, decoded, identical) |
 
 "Archive" rows decoded byte-exact on full enwik8 (SHA-256 `2b49720e…`). Original logs:
 [`research/context-mixer/history/logs`](../research/context-mixer/history/logs).

@@ -1,0 +1,4 @@
+{"input": "enwik8", "input_bytes": 100000000, "config": "cm3_v9.config", "archive_bytes": 17811463,
+ "decoded_identical": true, "restored_sha256_prefix": "2b49720ec4d78c3c", "code_length_estimate_bytes": 17814365,
+ "date": "2026-11-29", "build": "before the column contexts were added",
+ "note": "Other jobs ran beside it, so no timings are reported. The decoder's code-length estimate is 0.016% above the archive: the estimate clamps probabilities."}
