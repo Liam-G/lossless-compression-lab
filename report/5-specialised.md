@@ -2,12 +2,17 @@
 
 | | |
 |---|---|
-| **Target** | Scanned manuals, a fax page, distance tables, photos, video, software updates. |
+| **Target** | Rendered manuals, a fax page, distance tables, photos, video, software updates. |
 | **Hypothesis** | A model written for one kind of data beats both general compressors and the domain standards (DjVu, JBIG, JPEG XL, H.264). |
 | **Prediction from theory** | It wins when the model matches how the data was made (a page is fonts placed at positions; a distance table is computed from coordinates), not otherwise. |
 | **Result** | Glyph coding beats DjVu on 3 of 4 manuals (−0.8% to −52%); distance tables −77% vs xz. Photos, video, fax and updates lose by 3% to 2×. |
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="figures/specialised-dark.svg"><img alt="Diverging bar chart. Wins: distances between real places, 77 and 74 percent smaller than xz; Valgrind manual 52 percent smaller than DjVu; Graphviz library 8.5 percent; Graphviz guides 0.8 percent. Losses: NASM manual plus 3 percent vs DjVu; Mesa and NumPy updates plus 16 and 23 percent vs xz; fax page plus 25 percent vs DjVu; video clips plus 46 percent to 2.1 times H.264 lossless; photos plus 53 to 62 percent vs JPEG XL." src="figures/specialised-light.svg"></picture>
+
+> **Correction, November 30, 2026.** Until this date the report called the four manuals *scanned*. They are PDF pages
+> rendered to black and white with `pdftoppm` ([how](../research/large-scale/document_data.py)): no scanner noise, and the
+> same letter is drawn with exactly the same pixels far more often than on paper. The sizes are unchanged, but the glyph
+> results say nothing about real scans. The one real scan here is the fax page `ptt5`, where we lose to DjVu and JBIG.
 
 *Our best archive for each input, relative to the best tool on the same bytes, including the domain standards.
 Every archive decoded byte-exact; re-verified November 2026 except the per-file tools marked in the tables.*
@@ -16,7 +21,7 @@ Every archive decoded byte-exact; re-verified November 2026 except the per-file 
 
 ```mermaid
 flowchart TB
-    subgraph G["Scanned pages"]
+    subgraph G["Rendered pages"]
         G1["page bitmap"] --> G2["connected components<br/>= glyph shapes"] --> G3["dictionary of shapes<br/>+ positions + exact pixel residual"]
     end
     subgraph D["Distance table"]
@@ -31,7 +36,7 @@ flowchart TB
 ```
 
 <!-- BEGIN EX:glyph-residuals -->
-**Real data: one connected component (a printed letter) cut from a scanned manual page.** The page holds 131 components; this exact bitmap occurs 3 times in this strip, so it is stored once and then only its positions are sent.
+**Real data: one connected component (a printed letter) cut from a rendered manual page.** The page holds 131 components; this exact bitmap occurs 3 times in this strip, so it is stored once and then only its positions are sent.
 
 ```text
 ···■■··

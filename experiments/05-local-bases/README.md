@@ -60,11 +60,11 @@ base 255:  4 digits, entropy 2.00 bits/digit, total ≈ 8.0 bits + table
 
 ## Results on 20 MiB inputs
 
-Every archive below decoded byte-exact. *Our archive* is this project's own format. *Our transform → standard tool* reshapes the bytes reversibly and hands the result to gzip, zstd or xz; it is listed only where it beats that same tool on the raw bytes. *Best standard tool* is the smallest of gzip, bzip2, xz, Zstandard, Brotli and PPMd (plus domain codecs for images, scans and video) on the raw bytes. *Difference* compares the better of our two columns with it; negative = ours is smaller.
+Every archive below decoded byte-exact. *Our archive* is this project's own format. *Our transform → standard tool* reshapes the bytes reversibly and hands the result to gzip, zstd or xz; it is listed only where it beats that same tool on the raw bytes. *Best standard tool* is the smallest of gzip, bzip2, xz, Zstandard, Brotli and PPMd (plus domain codecs for images, page rasters and video) on the raw bytes. *Difference* compares the better of our two columns with it; negative = ours is smaller.
 
 | Input | Kind | Raw bytes | Our archive | Our transform → standard tool | Best standard tool | Difference |
 |---|---|---:|---:|---:|---:|---:|
-| Scanned manual: Graphviz guides | real | 24,642,792 | 8,312,441 (`pilot05-local-bytes`) | — | 191,132 (DjVu) | 43.5× larger |
+| Rendered manual: Graphviz guides | real | 24,642,792 | 8,312,441 (`pilot05-local-bytes`) | — | 191,132 (DjVu) | 43.5× larger |
 | Wikipedia text, 24 MiB | real | 25,165,824 | 26,744,147 (`pilot05-local-bytes`) | — | 5,604,383 (PPMd) | 4.8× larger |
 | Wikipedia text, another 24 MiB | real | 25,165,824 | 26,747,076 (`pilot05-local-bytes`) | — | 5,635,275 (PPMd) | 4.7× larger |
 | Census tables printed by our enumerator | self-generated | 33,554,432 | 17,808,940 (`pilot05-local-bytes`) | — | 2,076,250 (PPMd) | 8.6× larger |

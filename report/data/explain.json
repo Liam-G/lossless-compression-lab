@@ -152,7 +152,7 @@
   "hierarchical-gf2": {
     "formula": "$$M_t = F^{\\,t}(M_0),\\qquad M_0 = U V \\oplus E \\text{ (recursively for } U, V)$$",
     "toy": "A 16×16 matrix of rank 4 needs 128 bits as factors; evolved 2 steps by the automaton it looks full rank, and undoing the 2 steps (2 bits to say so) brings back rank 4.",
-    "why": "Works on matrices made this way (planted), not on scans or binaries, where neither low rank nor the automaton is present."
+    "why": "Works on matrices made this way (planted), not on page images or binaries, where neither low rank nor the automaton is present."
   },
   "tensor-orbits": {
     "formula": "$$V = F^{\\,t}\\Big(\\sum_{r=1}^{R} a_r \\otimes b_r \\oplus E\\Big)\\quad\\text{(3-D volume, low-rank panels)}$$",
@@ -161,7 +161,7 @@
   },
   "checkerboard-orbits": {
     "formula": "$$c' = c \\oplus \\big((L \\wedge R) \\oplus (U \\vee D)\\big)\\;\\text{on one parity class per step;}\\quad L = L(t_{\\text{page}}) + \\sum L(\\text{seed}_j)$$",
-    "toy": "If 100 matrices were evolved by the same 1,000 steps, one shared clock (10 bits) replaces 100 clocks (1,000 bits). For scanned pages the separate XOR-with-row-above transform makes 95% of a page zero.",
+    "toy": "If 100 matrices were evolved by the same 1,000 steps, one shared clock (10 bits) replaces 100 clocks (1,000 bits). For rendered pages the separate XOR-with-row-above transform makes 95% of a page zero.",
     "why": "A shared clock helps only if the matrices share a history (planted). The scanline XOR works on real pages because neighbouring rows of a page are similar, a real property of documents."
   },
   "modular-kronecker": {

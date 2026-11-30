@@ -1,4 +1,4 @@
-"""Pipeline B on data that really is two-dimensional: scanned manual pages (1 bit per pixel, 1728 px wide).
+"""Pipeline B on data that really is two-dimensional: rendered manual pages (1 bit per pixel, 1728 px wide).
 
 For each page M (H x 1728 bits, 1 = black):
     rank-k GF(2) factors   M = U V xor E                  (k = 1, 2, 4, 8)

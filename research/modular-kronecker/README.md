@@ -46,11 +46,11 @@ A 16×16 byte panel equal to A ⊗ B is fixed by 32 bytes instead of 256; the au
 
 ## Results on 20 MiB inputs
 
-Every archive below decoded byte-exact. *Our archive* is this project's own format. *Our transform → standard tool* reshapes the bytes reversibly and hands the result to gzip, zstd or xz; it is listed only where it beats that same tool on the raw bytes. *Best standard tool* is the smallest of gzip, bzip2, xz, Zstandard, Brotli and PPMd (plus domain codecs for images, scans and video) on the raw bytes. *Difference* compares the better of our two columns with it; negative = ours is smaller.
+Every archive below decoded byte-exact. *Our archive* is this project's own format. *Our transform → standard tool* reshapes the bytes reversibly and hands the result to gzip, zstd or xz; it is listed only where it beats that same tool on the raw bytes. *Best standard tool* is the smallest of gzip, bzip2, xz, Zstandard, Brotli and PPMd (plus domain codecs for images, page rasters and video) on the raw bytes. *Difference* compares the better of our two columns with it; negative = ours is smaller.
 
 | Input | Kind | Raw bytes | Our archive | Our transform → standard tool | Best standard tool | Difference |
 |---|---|---:|---:|---:|---:|---:|
-| Scanned manual: Graphviz library | real | 24,283,584 | 1,910,515 (`modular-adaptive`) | — | 175,164 (DjVu) | 10.9× larger |
+| Rendered manual: Graphviz library | real | 24,283,584 | 1,910,515 (`modular-adaptive`) | — | 175,164 (DjVu) | 10.9× larger |
 | Silesia numerical files (mr + x-ray + sao) | real | 25,696,748 | 14,949,292 (`modular-direct`) | 15,063,384 (`modular-joint → gzip-6`) | 11,045,191 (PPMd) | +35.3% |
 | Census tables printed by our enumerator | self-generated | 33,554,432 | 3,192,497 (`modular-adaptive`) | — | 2,076,250 (PPMd) | +53.8% |
 | Byte orbit hiding a Kronecker product | planted | 25,165,824 | 4,471,016 (`modular-joint`) | 4,327,872 (`modular-joint → xz-6`) | 25,165,869 (brotli -11) | **−82.8%** |

@@ -1,12 +1,12 @@
 # Repeated glyphs and an exact bitmap residual
 
-> **Verdict: wins on real data.** Best: Scanned manual: Valgrind, −52.4% vs DjVu.
+> **Verdict: wins on real data.** Best: Rendered manual: Valgrind, −52.4% vs DjVu.
 >
 > Part of [chapter 5](../../report/5-specialised.md) of the [report](../../report/README.md). Terms: [glossary](../../report/glossary.md).
 
 ## Question
 
-Scanned manuals are printed from a few hundred letter shapes. Can storing each shape once, plus where it appears and an exact pixel correction, beat DjVu and JBIG?
+Rendered manuals are drawn from a few hundred letter shapes. Can storing each shape once, plus where it appears and an exact pixel correction, beat DjVu and JBIG?
 
 ## How it works
 
@@ -40,7 +40,7 @@ The letter 'e' appears 2,000 times on a page: one 12×14 bitmap (168 bits) plus 
 
 ## Example with real data
 
-**Real data: one connected component (a printed letter) cut from a scanned manual page.** The page holds 131 components; this exact bitmap occurs 3 times in this strip, so it is stored once and then only its positions are sent.
+**Real data: one connected component (a printed letter) cut from a rendered manual page.** The page holds 131 components; this exact bitmap occurs 3 times in this strip, so it is stored once and then only its positions are sent.
 
 ```text
 ···■■··
@@ -67,14 +67,14 @@ The letter 'e' appears 2,000 times on a page: one 12×14 bitmap (168 bits) plus 
 
 ## Results on 20 MiB inputs
 
-Every archive below decoded byte-exact. *Our archive* is this project's own format. *Our transform → standard tool* reshapes the bytes reversibly and hands the result to gzip, zstd or xz; it is listed only where it beats that same tool on the raw bytes. *Best standard tool* is the smallest of gzip, bzip2, xz, Zstandard, Brotli and PPMd (plus domain codecs for images, scans and video) on the raw bytes. *Difference* compares the better of our two columns with it; negative = ours is smaller.
+Every archive below decoded byte-exact. *Our archive* is this project's own format. *Our transform → standard tool* reshapes the bytes reversibly and hands the result to gzip, zstd or xz; it is listed only where it beats that same tool on the raw bytes. *Best standard tool* is the smallest of gzip, bzip2, xz, Zstandard, Brotli and PPMd (plus domain codecs for images, page rasters and video) on the raw bytes. *Difference* compares the better of our two columns with it; negative = ours is smaller.
 
 | Input | Kind | Raw bytes | Our archive | Our transform → standard tool | Best standard tool | Difference |
 |---|---|---:|---:|---:|---:|---:|
-| Scanned manual: Graphviz guides | real | 24,642,792 | 189,603 (`glyph-position`) | — | 191,132 (DjVu) | **−0.8%** |
-| Scanned manual: Graphviz library | real | 24,283,584 | 160,297 (`glyph-position`) | — | 175,164 (DjVu) | **−8.5%** |
-| Scanned manual: NASM | real | 31,809,024 | 195,223 (`glyph-position`) | — | 189,610 (DjVu) | +3.0% |
-| Scanned manual: Valgrind | real | 30,924,288 | 394,104 (`glyph-position`) | — | 828,622 (DjVu) | **−52.4%** |
+| Rendered manual: Graphviz guides | real | 24,642,792 | 189,603 (`glyph-position`) | — | 191,132 (DjVu) | **−0.8%** |
+| Rendered manual: Graphviz library | real | 24,283,584 | 160,297 (`glyph-position`) | — | 175,164 (DjVu) | **−8.5%** |
+| Rendered manual: NASM | real | 31,809,024 | 195,223 (`glyph-position`) | — | 189,610 (DjVu) | +3.0% |
+| Rendered manual: Valgrind | real | 30,924,288 | 394,104 (`glyph-position`) | — | 828,622 (DjVu) | **−52.4%** |
 
 ### Charts
 

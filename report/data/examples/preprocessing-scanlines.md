@@ -1,4 +1,4 @@
-**Real data: 10 scanlines × 48 pixels of a scanned manual page, before and after XOR with the row above.**
+**Real data: 10 scanlines × 48 pixels of a rendered manual page, before and after XOR with the row above.**
 
 ```text
 original                                            after XOR                                       

@@ -93,7 +93,7 @@ after 'th' (134,544 times):
 | *xz -9e* | reference (real archive) | 2,720,256 | 2.176 | | |
 | *PPMd order 10* | reference (real archive) | 2,302,200 | 1.842 | | |
 
-Same input (first 10,000,000 bytes of enwik8), same table budget per family (CM3: `BITS=20`). Sizes are exact coding costs ($\sum -\log_2 p$ over every bit), which a real archive undercuts by about 0.02% (the cost clamps probabilities); run times were not comparable (other jobs shared the machine) and are left out. From the first mixer to CM3 v9 the size falls 12.5% (2,222,042 → 1,944,515); CM3 v9 is 15.5% smaller than PPMd.
+Same input (first 10,000,000 bytes of enwik8), same table budget per family (CM3: `BITS=20`). Sizes are exact coding costs ($\sum -\log_2 p$ over every bit), which an arithmetic coder reaches about 0.02% lower (the cost clamps probabilities); run times were not comparable (other jobs shared the machine) and are left out. From the first mixer to CM3 v9 the size falls 12.5% (2,222,042 → 1,944,515); CM3 v9 is 15.5% smaller than PPMd.
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="figures/cm-history-dark.svg"><img alt="Size of the first 10 MB of enwik8 for every context-mixer version" src="figures/cm-history-light.svg"></picture>
 <!-- END CM-HISTORY-10MB -->

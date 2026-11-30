@@ -79,7 +79,7 @@ further by any transform.
    (chapter 2) test the opposite idea: find the *shortest* description. They fail for a related reason, the price
    of naming the choice.
 5. **How good are the results?** On the mission: no gain beyond 0.075%. On ordinary data: real and large wins
-   against the strongest compressor we have (tables −37% by layout and −43% by telling the model the columns, scanned books −42% to −50%), and the standard
+   against the strongest compressor we have (tables −37% by layout and −43% by telling the model the columns, rendered books −42% to −50%), and the standard
    recompression win on files made by weaker compressors. On text: our compressor reaches 17.8 MB on enwik8,
    better than xz and PPMd, 21% behind cmix.
 
@@ -112,7 +112,7 @@ flowchart TB
     RA & RB & RF --> T["Theory: a search over G candidates<br/>finds log₂G bits and costs log₂G bits;<br/>K(x) ≤ K(T(x)) + K(T⁻¹)"]
     T --> PRE["Preprocessing: make data more<br/>compressible for a given compressor"]
     T --> MOD["Better prediction of the text itself"]
-    PRE --> RPRE["tables, grids, scans: −10% to −47%<br/>page images keep −45% even vs CM3<br/>field splits fade to 0 vs CM3"]
+    PRE --> RPRE["tables, grids, page images: −10% to −47%<br/>page images keep −45% even vs CM3<br/>field splits fade to 0 vs CM3"]
     PRE --> SPEC["Specialised models:<br/>glyphs beat DjVu 3/4; photos/video lose"]
     MOD --> CM["Context mixer CM3 on enwik8:<br/>17,752,803 B (beats paq8l)"]
     classDef fail fill:#fde2e1,stroke:#dc3c3d,color:#191919
@@ -125,11 +125,11 @@ flowchart TB
 
 ## The short answer
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="report/figures/scoreboard-real-dark.svg"><img alt="Diverging bar chart: for every real input, our best archive relative to the best standard tool. Wins: distances between real places, a scanned manual, weather and forest-cover tables, Wikipedia text, Silesia numerical data. Losses: photos and video, software updates, binaries, enwik8 with the grammar compressor, a formula listing." src="report/figures/scoreboard-real-light.svg"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="report/figures/scoreboard-real-dark.svg"><img alt="Diverging bar chart: for every real input, our best archive relative to the best standard tool. Wins: distances between real places, a rendered manual, weather and forest-cover tables, Wikipedia text, Silesia numerical data. Losses: photos and video, software updates, binaries, enwik8 with the grammar compressor, a formula listing." src="report/figures/scoreboard-real-light.svg"></picture>
 
 *Our best archive for each **real** input, relative to the best standard tool on the same bytes (left of
 "same" = smaller = better). Standard tools: gzip, bzip2, xz, Zstandard, Brotli, PPMd, plus JPEG XL / WebP /
-PNG for photos, H.264 lossless / FFV1 for video, DjVu / JBIG for scanned pages. Every archive decoded byte-exact.*
+PNG for photos, H.264 lossless / FFV1 for video, DjVu / JBIG for rendered pages. Every archive decoded byte-exact.*
 
 | Chapter | Question | Answer |
 |---|---|---|
