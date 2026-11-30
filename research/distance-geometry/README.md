@@ -10,7 +10,7 @@ A table of distances between points is fully determined by the points' positions
 
 ## How it works
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="../../report/figures/how-landmarks-dark.svg"><img alt="A globe of 4,600 places with four landmarks. The distances to the landmarks fix every position, every other distance is predicted from the positions, and 94 percent of the errors are minus one, zero or one." src="../../report/figures/how-landmarks-light.svg"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="../../report/figures/how-landmarks-dark.svg"><img alt="A globe of 4,600 places with four landmarks. The distances to the landmarks fix every position, every other distance is predicted from the positions, and 77 percent of the errors are minus one, zero or one." src="../../report/figures/how-landmarks-light.svg"></picture>
 
 The encoder picks three or four well-spread landmarks, stores their full distance columns, recovers each point's coordinates relative to them, predicts every other distance and stores the exact errors.
 
@@ -30,7 +30,7 @@ $$\hat d_{ij} = \|p_i - p_j\|,\quad p_i \text{ recovered from } (d_{i a}, d_{i b
 
 ## Worked example
 
-In the plane, a point is fixed by its distances to 3 landmarks; with 4,600 points, 3 columns (13,800 numbers) predict all 10.6 million distances, leaving only rounding errors.
+In the plane, a point is fixed by its distances to 3 landmarks; with 4,600 points, 3 columns (13,800 numbers) predict all 10.6 million distances, leaving only rounding errors. On the globe the codec uses 4.
 
 ## Example with real data
 

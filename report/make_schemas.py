@@ -147,6 +147,8 @@ def enlarge(b):
 def overview(b):
     cm = [json.loads(x) for x in (ROOT / "research/context-mixer/results/columns-24mib.jsonl").read_text().splitlines()]
     cov = next(r for r in cm if r["file"] == "covertype-prefix")
+    xzcov = next(r["archive_bytes"] for r in map(json.loads, (ROOT / "report/data/baseline-panel.jsonl").read_text().splitlines())
+                 if r["dataset"] == "covertype-prefix" and r["tool"] == "xz-9e")
     e8 = json.loads((ROOT / "report/data/enwik8-ours.json").read_text())["rows"][-1]["bytes"]
     pub = {(r["program"], r["options"] or ""): r["enwik8_bytes"] for r in json.loads((ROOT / "report/data/published.json").read_text())["enwik8"]}
     z = D["deflate"]["enwik8zip"]
@@ -162,11 +164,11 @@ def overview(b):
         [("97 MB record archive", "0.075% at most", "only its program and weights shrank"),
          ("Any other real file", "no useful gain", "naming the formula costs what it saves"),
          ("Data built by the formula", "found in most tests", "so the searches do work")],
-        [("The official enwik8.zip", pct(z["after"]["PPMd o8"], z["original"]["PPMd o8"]) + " with PPMd", f"opened up, rebuilt from {z['recipe_xz']} extra bytes"),
+        [("The official enwik8.zip", pct(z["after"]["PPMd o8"], z["zip"]), f"{z['zip'] / 1e6:.1f} → {z['after']['PPMd o8'] / 1e6:.1f} MB, {z['recipe_xz']} bytes rebuild the ZIP"),
          ("Tables (weather, forest)", "−41% to −54% with xz", "columns stored together"),
          ("Already random data", "nothing", "as the theory says")],
         [("Wikipedia text, 100 MB", f"{e8 / 1e6:.2f} MB", f"xz {pub[('xz', '--lzma2=preset=9e,dict=1GiB,lc=4,pb=0')] / 1e6:.1f} · paq8px {pub[('paq8px_v206fix1', '-12L')] / 1e6:.1f} · best known 14.6"),
-         ("Forest-cover table", pct(cov["columns"], cov["base"]), "against the same model without columns"),
+         ("Forest-cover table", pct(cov["columns"], xzcov) + " vs xz", f"{pct(cov['columns'], cov['base'])} vs our model without columns"),
          ("Photos, video", "worse than JPEG XL, H.264", "decades of tuning win")]]
     best = min(v for v in pub.values())
     rows[2][0] = (rows[2][0][0], rows[2][0][1], rows[2][0][2].replace("14.6", f"{best / 1e6:.1f}"))
@@ -487,7 +489,7 @@ def tiles(b):
     b.text(24, yb, f"The pixel above is {D['pixels']['row_bytes']} bytes back.", 10.5, bold=True)
     b.note(24, yb + 20, "Far away for a model that reads bytes.", 9.5)
     b.text(504, yb, "The pixel above is 1 byte back.", 10.5, bold=True)
-    b.note(504, yb + 20, "Empty 32×32 squares are skipped.", 9.5)
+    b.note(504, yb + 20, "Empty squares are skipped.", 9.5)
     lad = [json.loads(v) for v in (ROOT / "report/data/ladder.jsonl").read_text().splitlines()]
     b.text(20, 336, f"Rendered manual pages, same compressor before and after: {tile_range(lad)}", 11, bold=True, color=b.t["ours"])
     b.note(20, 358, f"Still {djvu_range()} larger than DjVu, a format made for pages. This helps general compressors only.", 9.5)
@@ -596,7 +598,7 @@ def chain(b):
             b.text(x0 + notes * k + 6, y + 13, f"{notes:.0f} bits", 9.5)
         if i:
             b.note(92, y + 13, f"−{r['removed']:.0f} bits", 9)
-    total = s[-1]["bits"] + notes
+    total = s[-1]["bits"] + round(notes)
     b.box(20, 356, 920, 60, "loss")
     b.text(36, 376, f"End: {s[-1]['bits']} bits of number + {notes:.0f} bits of notes = {total:.0f} bits, more than the {s[0]['bits']} we started with.", 10.8, bold=True)
     b.note(36, 398, f"A note names the shift δ (1 of 20,001: {s[1]['note_delta']} bits) and which primes divide ({s[1]['primes']} of {d['table_primes']}: {s[1]['note_primes']:.0f} bits; repeats not even counted).", 9.3)

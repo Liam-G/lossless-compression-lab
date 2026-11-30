@@ -5,7 +5,7 @@ that tried many ways: describing the file with formulas, rewriting it so that it
 better. Every idea was implemented, run on real data and on controls, decoded byte for byte, and compared with the
 standard tools on the same bytes. Failures are published next to the wins.
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="report/figures/how-overview-dark.svg"><img alt="Three routes from one starting point. Describe it shorter (formulas, matrices, automata): no useful gain. Make it longer first (open up compressed files, store table columns together): 41 to 54 percent smaller. Predict it better (our compressor): 17.75 MB on Wikipedia, 43 percent smaller on a table." src="report/figures/how-overview-light.svg"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="report/figures/how-overview-dark.svg"><img alt="Three routes from one starting point. Describe it shorter (formulas, matrices, automata): no useful gain. Make it longer first (open up compressed files, store table columns together): 41 to 54 percent smaller with xz. Predict it better (our compressor): 17.75 MB on Wikipedia, 53 percent smaller than xz on a table." src="report/figures/how-overview-light.svg"></picture>
 
 **In one paragraph.** Looking for a shorter *description* of real data (formulas, matrices, automata, lucky coincidences)
 did not work: naming what you found costs as much as it saves. Making data *longer but more regular* first, then
@@ -21,7 +21,7 @@ each value sits, does better still.
 | Weather records 2020 (24 MiB, never used for tuning) | 1,706,267 (PPMd) | 662,391 | **−61%** | the same |
 | Distances between 4,600 places (21 MB) | 16,711,344 (xz) | 3,850,014 | **−77%** | [positions recovered from 4 columns](research/distance-geometry/README.md) |
 | Wikipedia text, *enwik8* (100 MB) | 21,197,559 (PPMd, published) | 17,752,803 | **−16%** | [our context mixer](report/6-text.md); the research compressors paq8px (15.8 MB) and cmix (14.6 MB, published) are still ahead |
-| The 97 MB Hutter Prize record archive | 96,994,187 (as it is) | 96,920,967 | −0.075% | [only its program and model weights shrank](report/1-record-archive.md) |
+| The 97 MB Hutter Prize record archive | 96,994,187 (as it is) | 96,920,967 | −0.075% | [only its program and model weights shrank](report/1-record-archive.md) (carried over, decoder included; a portable rebuild saves 0.002%) |
 
 *Best standard tool: the smallest of gzip, bzip2, xz, zstd, brotli and PPMd on the same bytes (PPMd is 7-Zip's text
 compressor). Our context mixer is slow and belongs to a heavier class than these tools: against strong context mixers
@@ -36,7 +36,8 @@ video (46% to 106% larger than JPEG XL and H.264), software updates (16% to 23% 
 This is the heart of the research. The goal is **not** to find the shortest mathematical description of a file directly.
 It is to **temporarily increase the size of the data in order to make it more compressible**: a reversible transform
 rewrites the bytes in a longer but more structured form, and an ordinary compressor then packs that form better than the
-original. A real example, 64 KiB of a Dickens novel:
+original. Think of 100 bits that become 150 and then compress to 80. A real example, 64 KiB of a Dickens novel
+(26,208 → 65,536 → 24,405 bytes):
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="report/figures/how-enlarge-dark.svg"><img alt="Real bytes drawn as grey squares. A gzip file of 26,208 bytes looks like noise; opened up it is 65,536 bytes of visibly structured text; compressed again with xz it is 24,404 bytes plus a 1-byte recipe, 6.9 percent smaller, while xz directly on the gzip file gains nothing." src="report/figures/how-enlarge-light.svg"></picture>
 
@@ -94,11 +95,11 @@ Each picture is drawn from real data by [a script](report/make_schemas.py).
 
 **A distance table from four columns.** [Chapter 5](report/5-specialised.md)
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="report/figures/how-landmarks-dark.svg"><img alt="A globe of 4,600 places with four landmarks. The distances to the landmarks fix every position, every other distance is predicted from the positions, and 94 percent of the errors are minus one, zero or one." src="report/figures/how-landmarks-light.svg"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="report/figures/how-landmarks-dark.svg"><img alt="A globe of 4,600 places with four landmarks. The distances to the landmarks fix every position, every other distance is predicted from the positions, and 77 percent of the errors are minus one, zero or one." src="report/figures/how-landmarks-light.svg"></picture>
 
 **Failed: a number as a chain of divisions (pipeline A).** [Chapter 1](report/1-record-archive.md)
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="report/figures/how-chain-dark.svg"><img alt="A 254-bit number shrinks by about 40 bits per division while the notes needed to undo the divisions grow by 44 bits per step, ending at 278 bits." src="report/figures/how-chain-light.svg"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="report/figures/how-chain-dark.svg"><img alt="A 254-bit number shrinks by about 40 bits per division while the notes needed to undo the divisions grow by 44 bits per step, ending at 279 bits." src="report/figures/how-chain-light.svg"></picture>
 
 **Failed: bits as a product of small matrices (pipeline B).** [Chapter 1](report/1-record-archive.md)
 
@@ -129,7 +130,7 @@ and [chapter 0](report/0-mission-and-theory.md) for the theory. Unknown words ar
 | [1 · The record archive](report/1-record-archive.md) | Can the Hutter-record archive (≈ 8 bits/byte) be re-encoded shorter, as a chain of small divisions (number → factors → list of calculations → encoding → compression) or as matrices plus a cellular automaton (bits → U·V ⊕ E → reverse automaton → compression)? | **No.** Both pipelines are exact and both end at the original size (219 million division steps: +107 B; full-rank bit grid, reverse automaton: 0 B saved). 72 chain settings and all 65,536 automaton rules lose too. Only the executable and model weights inside it shrank: 73 kB (0.075%). |
 | [2 · Formulas](report/2-formulas.md) | Can a formula, digit sequence or seed regenerate a whole file or its best block? | **No.** Planted controls are found; on real data the best formula saved 0–0.004%. A search finds as many bits by luck as it costs to name what it found. |
 | [3 · Automata and factors](report/3-dynamics.md) | Does running a reversible automaton backwards expose low rank? | **Only in data built that way:** 2.6–15× smaller on planted fields, 25% to 65× *larger* on real inputs. |
-| [4 · Preprocessing](report/4-preprocessing.md) | Can a reversible transform make data more compressible? | **Yes for tables and rasters** (weather records, forest-cover table, numerical grids); not for prose. Field splits mostly fade against our context mixer, which does better still when told the columns; page images re-laid as 8×8 tiles keep −42% to −50% even against it. |
+| [4 · Preprocessing](report/4-preprocessing.md) | Can a reversible transform make data more compressible? | **Yes for tables and rasters** (weather records, forest-cover table, numerical grids); not for prose. Field splits mostly fade against our context mixer, which does better still when told the columns; page images re-laid as 8×8 tiles keep −42% to −50% even against it, but stay 10% to 3.8× larger than DjVu. |
 | [5 · Specialised models](report/5-specialised.md) | Do models for one kind of data beat the usual tools? | **Sometimes:** glyph coding beats DjVu on 3 of 4 manuals; photo, video and fax models lose to JPEG XL, H.264, JBIG and DjVu. |
 | [6 · Text](report/6-text.md) | How small can our own compressor make enwik8? | **17,752,803 bytes** with our context mixer CM3: better than xz, PPMd, GLZA and paq8l; 12% behind paq8px and 21% behind cmix. |
 
@@ -207,7 +208,7 @@ not redistributed here; the page says how each is built.
 
 ## Status of the numbers
 
-Every number in the report is labelled **re-verified** (rerun for this report on November 28–29, 2026, with a
+Every number in the report is labelled **re-verified** (rerun for this report on November 28–30, 2026, with a
 byte-for-byte round trip), **carried over** (verified earlier in the project; original log kept), or
 **published** (third-party, with a link). See [methods](report/methods.md#labels-on-every-number).
 All 769 published benchmark archives (every input except enwik9) were rebuilt from scratch and are byte-identical

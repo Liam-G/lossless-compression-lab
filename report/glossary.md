@@ -45,7 +45,7 @@ Words and abbreviations used in this repository, in alphabetical order.
 | **PPMd** | Prediction by partial matching, a strong classic text compressor (in 7-Zip). |
 | **Preprocessing** | A reversible transform *T* applied before an ordinary compressor, to make data more compressible for it. Wins when L(T) + \|C(T(x))\| < \|C(x)\|. |
 | **Published** | A third-party number copied from a public table with its link, not measured here. |
-| **Q** | The Hutter-record archive file (`fx2-cmix-transformer` archive9, 96,996,198 bytes) read as one big integer and divided by 3,072. Canonical Q is 96,994,187 bytes. [Chapter 1](1-record-archive.md). |
+| **Q** | The Hutter-record archive file (`fx2-cmix-transformer` archive9; the release studied here is 96,994,188 bytes, the awarded one 96,996,198) read as one big integer and divided by 3,072. Canonical Q is 96,994,187 bytes. [Chapter 1](1-record-archive.md). |
 | **Recipe** | The few bytes that let a decoder rebuild a compressed file exactly from its content. [Recompression](../research/recompression/README.md). |
 | **Repdigit** | A number made of one repeated digit in some base, like 7777 in base 10 or 1111 in base 2. The project's first formula divides one repdigit by another. |
 | **Residual / correction** | What a model gets wrong, stored exactly so decoding is lossless (for example the positions of wrong bits). |

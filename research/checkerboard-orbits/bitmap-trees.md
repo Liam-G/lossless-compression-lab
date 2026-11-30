@@ -4,7 +4,7 @@ A reversible preprocessor for packed monochrome images can discard empty quadran
 
 ## Where the experiment came from
 
-py` tried reading the Canterbury fax by columns and subtracting the row above before ordinary compression.cpp` evolved 8 × 8 toroidal words by updating alternating cell colors. Thesis 7 proposed comparing images with matrices evolved by the matching rule and a different rule. This experiment combines those questions on document-wide strips, using empty space and repeated leaf patterns as the structure to recover. The spatial tree follows the principle of a k²-tree, where a zero occupancy bit skips an entire square. We stop at 8 × 8 leaves and serialize the result for off-the-shelf compressors.pdf)
+Earlier experiments tried reading the Canterbury fax by columns and subtracting the row above before ordinary compression, and evolved 8 × 8 toroidal words by updating alternating cell colors. Thesis 7 proposed comparing images with matrices evolved by the matching rule and a different rule. This experiment combines those questions on document-wide strips, using empty space and repeated leaf patterns as the structure to recover. The spatial tree follows the principle of a k²-tree, where a zero occupancy bit skips an entire square. We stop at 8 × 8 leaves and serialize the result for off-the-shelf compressors.pdf)
 
 ## What each transform does
 

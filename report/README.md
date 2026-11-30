@@ -10,7 +10,7 @@ that way.
 | 1 | [The record archive: can an almost random file be re-encoded?](1-record-archive.md) | Only its non-text parts: 73 kB (0.075%), nowhere near the 1% a prize needs. |
 | 2 | [Can a file be regenerated from a short formula?](2-formulas.md) | No: a search finds as many bits by luck as it costs to name what it found. |
 | 3 | [Do automata and matrix factors expose hidden structure?](3-dynamics.md) | Only in data built that way. |
-| 4 | [Preprocessing: making data more compressible](4-preprocessing.md) | Yes for tables and rasters. Field splits fade to zero against our context mixer; page images re-laid as 8×8 tiles keep −42% to −50%. |
+| 4 | [Preprocessing: making data more compressible](4-preprocessing.md) | Yes for tables and rasters. Against our context mixer, field splits mostly fade (and telling it the columns is better); page images as 8×8 tiles keep −42% to −50%, though DjVu stays smaller. |
 | 5 | [Do specialised models beat the usual tools?](5-specialised.md) | Rendered manuals and distance tables yes; photos, video and fax no. |
 | 6 | [Back to the source: compressing Wikipedia text](6-text.md) | 17.8 MB with our context mixer: better than paq8l, behind paq8px and cmix. |
 

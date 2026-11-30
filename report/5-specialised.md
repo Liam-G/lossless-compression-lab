@@ -21,7 +21,7 @@ Every archive decoded byte-exact; re-verified November 2026 except the per-file 
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="figures/how-glyphs-dark.svg"><img alt="A strip of a page with repeated letters outlined, the dictionary of shapes with how often each occurs, and the list of positions. 4,127 shapes on the page, 251 different ones." src="figures/how-glyphs-light.svg"></picture>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="figures/how-landmarks-dark.svg"><img alt="A globe of 4,600 places with four landmarks. The distances to the landmarks fix every position, every other distance is predicted from the positions, and 94 percent of the errors are minus one, zero or one." src="figures/how-landmarks-light.svg"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="figures/how-landmarks-dark.svg"><img alt="A globe of 4,600 places with four landmarks. The distances to the landmarks fix every position, every other distance is predicted from the positions, and 77 percent of the errors are minus one, zero or one." src="figures/how-landmarks-light.svg"></picture>
 
 The models that lose follow the usual recipes: photos go through a reversible colour transform and an integer wavelet,
 video through motion vectors and a spatial predictor, and both code the exact leftover.
