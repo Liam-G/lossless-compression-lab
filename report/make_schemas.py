@@ -103,6 +103,11 @@ def schema(W, H):
     return wrap
 
 
+def zip_cm3():
+    z = json.loads((ROOT / "research/recompression/results/zip-cm3-enwik8.json").read_text())
+    return pct(z["package_bytes"], z["input_bytes"])
+
+
 def pct(new, old):
     return f"{100 * (new - old) / old:+.1f}%".replace("-", "−")
 
@@ -149,21 +154,25 @@ def overview(b):
     cov = next(r for r in cm if r["file"] == "covertype-prefix")
     xzcov = next(r["archive_bytes"] for r in map(json.loads, (ROOT / "report/data/baseline-panel.jsonl").read_text().splitlines())
                  if r["dataset"] == "covertype-prefix" and r["tool"] == "xz-9e")
+    dist = [int(q.replace(",", "")) for q in re.search(r"\| Distances between 4,600 real places \| derived \| ([\d,]+) \| xz -9e ([\d,]+)",
+                                                       (ROOT / "report/5-specialised.md").read_text()).groups()]
+    fs = {r["stream"]: r["automatic layout"]["xz -9e"] for r in formula_results() if r["kind"] == "standard"}
+    zc = json.loads((ROOT / "research/recompression/results/zip-cm3-enwik8.json").read_text())
     e8 = json.loads((ROOT / "report/data/enwik8-ours.json").read_text())["rows"][-1]["bytes"]
     pub = {(r["program"], r["options"] or ""): r["enwik8_bytes"] for r in json.loads((ROOT / "report/data/published.json").read_text())["enwik8"]}
     z = D["deflate"]["enwik8zip"]
     b.text(16, 26, "Three ways to make a file smaller, all tried here", 14, bold=True)
     b.note(16, 54, "Each line: the file, the change, and what it is compared with.", 10)
     xs = [16, 336, 656]
-    heads = ["1 · Describe it shorter", "2 · Make it longer first", "3 · Predict it better"]
-    subs = ["formulas, matrices, automata,\ncoincidences", "a reversible rewrite that exposes\nstructure, then a normal compressor",
+    heads = ["1 · Find the formula", "2 · Make it longer first", "3 · Predict it better"]
+    subs = ["works where a formula really made\nthe numbers, and nowhere else", "a reversible rewrite that exposes\nstructure, then a normal compressor",
             "our own compressor, told where\neach value sits"]
-    keys = ["loss", "ours", "ours"]
+    keys = ["standard", "ours", "ours"]
     rows = [
-        [("The 97 MB record archive", "no gain from describing it", "only its program, weights: −0.075%"),
-         ("Other real files", "no useful gain", "naming the formula costs what it saves"),
-         ("Data built by the formula", "found in most tests", "so the searches do work")],
-        [("enwik8.zip, opened, then PPMd", pct(z["after"]["PPMd o8"], z["zip"]), f"against the ZIP; {z['recipe_xz']} bytes rebuild it exactly"),
+        [("Distances between 4,600 places", pct(dist[0], dist[1]), "against xz: positions regenerate them"),
+         ("Forest table, sunlight formula", pct(fs["formula"], fs["original"]), "against xz on the same columns layout"),
+         ("Wikipedia, 97 MB record archive", "no gain", "no formula made them (−0.075% at most)")],
+        [("enwik8.zip, opened, then our CM3", pct(zc["package_bytes"], zc["input_bytes"]), "against the ZIP, rebuilt bit for bit"),
          ("3 tables, columns together, xz", "−41% to −54%", "against xz on the table as it is"),
          ("Random bytes, 89 transforms", "nothing", "as the theory says")],
         [("Wikipedia text, 100 MB", f"{e8 / 1e6:.2f} MB", f"xz {pub[('xz', '--lzma2=preset=9e,dict=1GiB,lc=4,pb=0')] / 1e6:.1f} · paq8px {pub[('paq8px_v206fix1', '-12L')] / 1e6:.1f} · cmix 14.6"),
@@ -228,7 +237,7 @@ def recompress(b):
     b.text(630, 348, "bytes, all included", 9.5, ha="center")
     b.arrow(480, 363, 548, 363)
     b.text(728, 318, pct(z["after"]["PPMd o8"], z["zip"]), 17, bold=True, color=b.t["ours"])
-    b.note(728, 350, "against the ZIP. PPMd directly on\n" + f"the ZIP: {z['original']['PPMd o8']:,}", 9)
+    b.note(728, 350, "against the ZIP (our CM3 instead\nof PPMd: " + zip_cm3() + ")", 9)
     b.arrow(375, 386, 375, 420)
     b.box(20, 422, 920, 62, "published")
     b.text(36, 442, "What the recipe holds: only what replaying zlib on the text gets wrong.", 10.5, bold=True)
@@ -710,6 +719,70 @@ def landmarks(b):
     b.text(420, 350, f"xz {x:,} → ours {o:,} bytes ({pct(o, x)})", 12, bold=True, color=b.t["ours"])
     b.note(420, 378, "It works because the table was computed from positions.\nOn a table of random numbers it saves nothing.", 9.5)
 
+
+# ------------------------------------------------------------------------------------------------ hillshade
+def formula_results():
+    return [json.loads(v) for v in (ROOT / "research/formula-columns/results.jsonl").read_text().splitlines()]
+
+
+@schema(960, 560)
+def hillshade(b):
+    d = D["hillshade"]
+    b.text(20, 26, "A formula hidden in a real table", 13, bold=True)
+    b.note(20, 50, "The forest-cover table lists how bright each hillside is at 9 am, noon and 3 pm. Those numbers were computed.", 9.8)
+    # the hill
+    from matplotlib.patches import Polygon
+    b.ax.add_patch(Polygon([[30, 238], [210, 130], [330, 238]], closed=True, fc=b.soft["muted"], ec=b.t["muted"], lw=1.2))
+    b.ax.plot([40, 200], [232, 136], color=b.t["ours"], lw=3)
+    b.text(140, 222, "slope s", 10, color=b.t["text"])
+    b.ax.add_patch(Circle((64, 92), 15, fc="#f5b800", ec="#c98a00", lw=1.2))
+    for q in range(8):
+        x, y = math.cos(q * math.pi / 4), math.sin(q * math.pi / 4)
+        b.ax.plot([64 + 19 * x, 64 + 26 * x], [92 + 19 * y, 92 + 26 * y], color="#c98a00", lw=1.5)
+    b.arrow(82, 108, 120, 178, color="#c98a00", lw=2)
+    b.text(98, 90, "sun: height and direction", 9.5)
+    b.note(228, 128, "aspect a = where the\nhillside faces", 9.5)
+    b.box(380, 78, 560, 74, "ours")
+    b.text(396, 100, "brightness = 255 × (sin(height) cos(s) + cos(height) sin(s) cos(direction − a))", 8.7, bold=True)
+    b.note(396, 128, "Three suns, 18 numbers in all (72 bytes), fitted to the table and stored with it.", 9.5)
+    heads = [(396, "aspect"), (456, "slope"), (520, "real"), (652, "formula says"), (820, "stored instead")]
+    for x, h in heads:
+        b.text(x, 176, h, 9.5, bold=True)
+    for i, r in enumerate(d["rows"]):
+        y = 198 + i * 20
+        b.text(396, y, f"{r['aspect']}°", 9.8, mono=True)
+        b.text(456, y, f"{r['slope']}°", 9.8, mono=True)
+        b.text(520, y, " ".join(f"{v:3d}" for v in r["real"]), 9.8, mono=True)
+        b.text(652, y, " ".join(f"{v:5.1f}" for v in r["predicted"]), 9.8, mono=True)
+        for k, v in enumerate(r["rank"]):
+            b.rect(820 + 26 * k, y - 9, 20, 18, fc=b.soft["ours"] if v == 0 else b.soft["standard"])
+            b.text(830 + 26 * k, y, str(v), 9.8, mono=True, ha="center")
+    b.note(20, 262, "0 = the whole number nearest to the formula,\n1 = the second nearest, …", 9.2)
+    b.note(20, 304, f"{100 * d['rank0']:.0f}% of all values are 0, {100 * d['rank01']:.0f}% are 0 or 1 (first 2 MiB).", 9.2)
+    res = formula_results()
+    st = {r["stream"]: r for r in res if r["kind"] == "standard"}
+    b.text(20, 344, "The whole table, 24 MiB, with xz", 11.5, bold=True)
+    bars = [("as it is", st["original"]["plain"]["xz -9e"], "neutral"), ("formula", st["formula"]["plain"]["xz -9e"], "ours"),
+            ("columns together", st["original"]["automatic layout"]["xz -9e"], "neutral"),
+            ("  + table of past values (control)", st["lookup"]["automatic layout"]["xz -9e"], "published"),
+            ("  + formula", st["formula"]["automatic layout"]["xz -9e"], "ours")]
+    for i, (lab, v, col) in enumerate(bars):
+        y = 366 + i * 24
+        b.text(20, y + 8, lab, 9.5)
+        w = 290 * v / bars[0][1]
+        b.rect(236, y, w, 16, fc=b.t[col])
+        b.text(242 + w, y + 8, f"{v / 1e6:.2f} MB", 9.2)
+    b.text(640, 344, "Our CM3, told the columns", 11.5, bold=True)
+    b.note(640, 366, "2 MiB pieces never looked at before", 9.2)
+    for i, mib in enumerate((32, 48, 64)):
+        h = {r["stream"]: r["cm3 columns"] for r in res if r["kind"] == "heldout" and f" {mib} MiB" in r["file"]}
+        y = 382 + i * 42
+        b.rect(640, y, 150 * h["original"] / 115000, 14, fc=b.t["neutral"])
+        b.rect(640, y + 17, 150 * h["formula"] / 115000, 14, fc=b.t["ours"])
+        b.text(800, y + 16, f"{pct(h['formula'], h['original'])}", 11.5, bold=True, color=b.t["ours"])
+        b.note(874, y + 16, f"at {mib} MiB", 8.8)
+    b.note(20, 516, "Every formula file was decoded and compared. With the hillsides shuffled between rows the formula only makes things worse, so it is not luck.", 9.3)
+    b.note(20, 538, "Only 3 of the 55 columns change.", 9.3)
 
 def main():
     for name in sys.argv[1:] or FIGS:

@@ -154,6 +154,12 @@ chooses. Only the block ends differ: 20 of them end their first block at exactly
 tokens in a single block, more than zlib's default 16,383. Both point to an encoder with zlib's matcher and different
 block-ending rules.
 
+### With our own compressor
+
+[`zip_cm3.py`](zip_cm3.py) stores `enwik8.zip` as our CM3 archive of the text plus 288 bytes (ZIP headers and recipe): **36,445,475 → 17,753,097 bytes
+(−51.3%)** ([data](results/zip-cm3-enwik8.json)). The ZIP was rebuilt byte for byte from the recipe and the text; the CM3 archive inside is the one
+decoded in full in [context mixing](../context-mixer/README.md#columns-in-the-model-instead-of-a-table-transform).
+
 ## The record archive
 
 The same route applied to the Hutter Prize archive: $A$ is the record holder's model (a cmix-class context mixer)

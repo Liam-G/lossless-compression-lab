@@ -10,29 +10,30 @@ Wikipedia; its record archive was the first target here. **PPMd** = the text com
 predictors whose guesses are combined; **CM3** is ours. **Control** = data built to check that a method can work, or that it does not
 cheat. [Full glossary](report/glossary.md).
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="report/figures/how-overview-dark.svg"><img alt="Three ways to make a file smaller. Describe it shorter (formulas, matrices, automata): no useful gain. Make it longer first: enwik8.zip opened and packed with PPMd is 41 percent smaller, tables with their columns together 41 to 54 percent with xz. Predict it better (our compressor): 17.75 MB on Wikipedia, 53 percent smaller than xz on a table." src="report/figures/how-overview-light.svg"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="report/figures/how-overview-dark.svg"><img alt="Three ways to make a file smaller. Find the formula: distances between places 77 percent smaller, a forest table 26 percent smaller with the sunlight formula, no gain on Wikipedia or the record archive. Make it longer first: enwik8.zip opened and packed with our compressor is 51 percent smaller, tables with their columns together 41 to 54 percent. Predict it better: 17.75 MB on Wikipedia, 53 percent smaller than xz on a table." src="report/figures/how-overview-light.svg"></picture>
 
-**In one paragraph.** Looking for a shorter *description* of real data (formulas, matrices, automata, lucky coincidences)
-did not work: naming what you found costs as much as it saves. Making data *longer but more regular* first, then
-compressing it, does work whenever the original compressor missed something. And a compressor of our own, told where
-each value sits, does better still.
+**In one paragraph. The idea works.** A ZIP of Wikipedia that ordinary compressors cannot shrink is opened (36 → 100 MB, longer on purpose) and
+comes back as 17.75 MB: **51% smaller**, and the ZIP is rebuilt bit for bit. Formulas work too, **where a formula really made the numbers**: a distance
+table is regenerated from four columns (−77%), and three columns of a forest table from the geometry of sunlight (the whole table −26% on top of the best column layout). What does *not* work is finding a
+formula in data that no formula made, such as text or the output of a very strong compressor: naming what you found then
+costs as much as it saves. That is why the 97 MB record archive, the first target, resisted everything.
 
 ## The best results
 
 | Data | Best standard tool | Ours | Change | How it works |
 |---|---:|---:|---:|---|
-| `enwik8.zip`, the official download (36.4 MB) | 36,445,475 (as it is) | 21,413,529 | **−41%** | [opened up](research/recompression/README.md#inside-real-files), then packed with PPMd (a standard tool), with 148 bytes to rebuild the ZIP exactly |
-| Forest-cover table (24 MiB) | 2,420,012 (xz) | 1,126,892 | **−53%** | [our context mixer, told the columns](research/context-mixer/README.md#columns-in-the-model-instead-of-a-table-transform) |
-| Weather records 2020 (24 MiB, never used for tuning) | 1,706,267 (PPMd) | 662,391 | **−61%** | the same |
+| `enwik8.zip`, the official download (36.4 MB) | 36,445,475 (as it is) | 17,753,097 | **−51%** | [opened up](research/recompression/README.md#inside-real-files), then our context mixer; 288 bytes rebuild the ZIP exactly (with PPMd, a standard tool: 21,413,529, −41%) |
+| Forest-cover table (24 MiB) | 2,420,012 (xz) | 1,053,740 | **−56%** | columns together and the [sunlight formula](research/formula-columns/README.md), then plain xz (our context mixer told the columns, without the formula: 1,126,892) |
+| Weather records 2020 (24 MiB, never used for tuning) | 1,706,267 (PPMd) | 662,391 | **−61%** | our context mixer, [told the columns](research/context-mixer/README.md#columns-in-the-model-instead-of-a-table-transform) |
 | Table of distances computed between 4,600 real places (21 MB) | 16,711,344 (xz) | 3,850,014 | **−77%** | [positions recovered from 4 columns](research/distance-geometry/README.md) |
 | Wikipedia text, *enwik8* (100 MB) | 21,197,559 (PPMd, published) | 17,752,803 | **−16%** | [our context mixer](report/6-text.md); the research compressors paq8px (15.8 MB) and cmix (14.6 MB, published) are still ahead |
 | The 97 MB Hutter Prize record archive | 96,994,187 (as it is) | 96,920,967 | −0.075% | [only its program and model weights shrank](report/1-record-archive.md) (carried over, decoder included; a portable rebuild saves 0.002%) |
 
-*Best standard tool: the smallest of gzip, bzip2, xz, zstd, brotli and PPMd on the same bytes . Our context mixer is slow and belongs to a heavier class than these tools: against strong context mixers
+*Best standard tool: the smallest of gzip, bzip2, xz, zstd, brotli and PPMd on the same bytes. Our context mixer is slow and belongs to a heavier class than these tools: against strong context mixers
 (paq8px, cmix) we have only published numbers, for enwik8. PPMd appears twice for
 the same text: 21.41 MB is order 8 measured here, 21.20 MB the published order 10.*
 
-**What did not work:** the record archive itself (nothing beyond 0.075%), formulas and automata on any real file, photos and
+**What did not work:** the record archive itself (nothing beyond 0.075%), formulas, primes and automata on data no formula made (text, programs, archives), photos and
 video (46% to 106% larger than JPEG XL and H.264), software updates (16% to 23% larger than xz).
 **[Every idea, with its verdict →](report/ideas.md)**
 
@@ -65,7 +66,7 @@ What the experiments taught us about it:
 
 The method is known as reversible preprocessing (the Burrows–Wheeler transform, PNG filters and column stores are classic
 examples). The open question here is whether *other* mathematical representations (numbers, factors, matrices, automata)
-reveal structure that compressors miss. On the real data tested, they did not.
+reveal structure that compressors miss. They do where the data was made that way (distances, hillshades); on text, programs and archives they did not.
 
 ## How each system works, in pictures
 
@@ -83,6 +84,10 @@ Each picture is drawn from real data by [a script](report/make_schemas.py).
 **Predicting bit by bit.** This is how our compressor CM3 works (CM = context mixing). [Chapter 6](report/6-text.md)
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="report/figures/how-mixer-dark.svg"><img alt="Predicting one bit of the letter t after 'coun': five small models give 35, 31, 32, 95 and 86 percent; the mixer weighs them and outputs 86.6 percent, so the bit costs 0.21 bits." src="report/figures/how-mixer-light.svg"></picture>
+
+**Finding the formula.** Three columns of a table are computed from two others. [Formula columns](research/formula-columns/README.md)
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="report/figures/how-hillshade-dark.svg"><img alt="A hillside lit by the sun and the illumination formula. Six rows of the forest table: real brightness values, what the formula predicts, and the small ranks stored instead, mostly 0. Bars: the whole table shrinks with xz, with the columns together, and on pieces never seen before with CM3." src="report/figures/how-hillshade-light.svg"></picture>
 
 **Telling it the columns.** [Column contexts](research/context-mixer/README.md#columns-in-the-model-instead-of-a-table-transform)
 
@@ -133,7 +138,7 @@ and [chapter 0](report/0-mission-and-theory.md) for the theory. Unknown words ar
 |---|---|---|
 | [0 · Mission and theory](report/0-mission-and-theory.md) | What does Shannon/Kolmogorov theory say about re-encoding an almost random file, and about preprocessing? | A near-optimal compressor's output has no structure left for a short program; a reversible transform cannot lower Kolmogorov complexity, only expose structure to a weaker compressor. |
 | [1 · The record archive](report/1-record-archive.md) | Can the Hutter-record archive (≈ 8 bits/byte) be re-encoded shorter, as a chain of small divisions (number → factors → list of calculations → encoding → compression) or as matrices plus a cellular automaton (bits → U·V ⊕ E → reverse automaton → compression)? | **No.** Both pipelines are exact and both end at the original size (219 million division steps: +107 B; full-rank bit grid, reverse automaton: 0 B saved). 72 chain settings and all 65,536 automaton rules lose too. Only the executable and model weights inside it shrank: 73 kB (0.075%). |
-| [2 · Formulas](report/2-formulas.md) | Can a formula, digit sequence or seed regenerate a whole file or its best block? | **No.** Planted controls are found; on real data the best formula saved 0–0.004%. A search finds as many bits by luck as it costs to name what it found. |
+| [2 · Formulas](report/2-formulas.md) | Can a formula, digit sequence or seed regenerate a whole file or its best block? | **No.** Planted controls are found; on real data the best formula saved 0–0.004%. A search finds as many bits by luck as it costs to name what it found. Formulas do win in tables that were computed ([distances](research/distance-geometry/README.md), [hillshades](research/formula-columns/README.md)). |
 | [3 · Automata and factors](report/3-dynamics.md) | Does running a reversible automaton backwards expose low rank? | **Only in data built that way:** 2.6–15× smaller on planted fields, 25% to 65× *larger* on real inputs. |
 | [4 · Preprocessing](report/4-preprocessing.md) | Can a reversible transform make data more compressible? | **Yes for tables and rasters** (weather records, forest-cover table, numerical grids); not for prose. Field splits mostly fade against our context mixer, which does better still when told the columns; page images re-laid as 8×8 tiles keep −42% to −50% even against it, but stay 10% to 3.8× larger than DjVu. |
 | [5 · Specialised models](report/5-specialised.md) | Do models for one kind of data beat the usual tools? | **Sometimes:** glyph coding beats DjVu on 3 of 4 manuals; photo, video and fax models lose to JPEG XL, H.264, JBIG and DjVu. |
@@ -159,6 +164,7 @@ Here each compressor is compared **with itself**, before and after the transform
 | Five PDFs and a set of PNG icons | expand their [PDF and PNG streams](research/recompression/README.md#pdf-and-png) | | xz −18% to −47%, PPMd −3% to −49% |
 | Forest cover and weather, [layout found automatically](research/lattice-prediction/README.md#automatic-schema) | one lane per field | < +0.1% | xz −41% to −54%, PPMd −18% to −43% |
 | Forest cover, fixed layout | fields re-laid by position | +0.2% | xz −30%, CM3 −26% (−37% without the 8-field cap) |
+| Forest cover, [hillshade columns replaced by the formula's small errors](research/formula-columns/README.md) | −4.6% | xz −18%; after the automatic layout xz −26%, PPMd −26%; CM3 told the columns −19% to −22% on unseen pieces |
 | Weather, fixed layout | each field to its own stream | +0.01% | xz −45% to −49%, PPMd −18% to −20%, CM3 between +1% and −7% depending on its settings |
 | Four rendered manuals | 8×8 tiles | | xz −34% to −45%, CM3 −42% to −50%, but still 10% to 3.8× larger than DjVu |
 | Wikipedia text | capital-letter flags, then BWT | +3.4% | xz −3.2% |

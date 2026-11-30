@@ -349,13 +349,33 @@ def landmarks(a):
             "median_abs_error": float(np.median(np.abs(err)))}
 
 
+def hillshade(a):
+    sys.path.insert(0, str(ROOT / "research/formula-columns"))
+    import formula_columns as F
+    data = (a.raw / "covertype-prefix").read_bytes()[:2 << 20]
+    _, good = F.parse(data)
+    A, S = (np.array([int(f[c]) for _, f in good], np.int64) for c in (F.ASPECT, F.SLOPE))
+    Y = np.array([[int(f[c]) for c in F.SHADE] for _, f in good], np.int64)
+    params = F.fit(A, S, Y)
+    M, r = np.zeros_like(Y), np.zeros_like(Y)
+
+    def known(k, cut, m):
+        M[cut, k] = m
+        r[cut, k] = F.rank_of(Y[cut, k], m)
+        return Y[cut, k]
+    F.predictions(A, S, params, known)
+    return {"params": params, "rows": [{"aspect": int(A[i]), "slope": int(S[i]), "real": Y[i].tolist(),
+                                        "predicted": [round(v / 256, 1) for v in M[i].tolist()], "rank": r[i].tolist()} for i in range(2, 8)],
+            "rank0": round(float((r == 0).mean()), 3), "rank01": round(float((r <= 1).mean()), 3)}
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--raw", type=Path, default=ROOT / "runs/large/raw")
     p.add_argument("--corpus", type=Path, default=ROOT.parent / "corpus")
     a = p.parse_args()
     parts = dict(central=central, deflate=deflate, table=table_rows, mixer=mixer, pixels=pixels, glyphs=glyphs,
-                 chain=chain_steps, gf2=gf2, tiles=tiles, automaton=automaton, landmarks=landmarks)
+                 chain=chain_steps, gf2=gf2, tiles=tiles, automaton=automaton, landmarks=landmarks, hillshade=hillshade)
     out = {k: f(a) for k, f in parts.items()}
     (ROOT / "report/data/schemas.json").write_text(json.dumps(out, indent=0) + "\n")
 

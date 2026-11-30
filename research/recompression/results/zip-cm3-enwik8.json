@@ -1,0 +1,9 @@
+{
+ "input": "enwik8.zip",
+ "input_bytes": 36445475,
+ "package_bytes": 17753097,
+ "cm3_archive_bytes": 17752803,
+ "rest_bytes": 288,
+ "percent": -51.29,
+ "verified": "ZIP rebuilt byte for byte from the package's recipe and the text; the CM3 archive in the package is the one decoded in full in research/context-mixer/results/columns-enwik8.json"
+}

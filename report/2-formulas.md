@@ -247,6 +247,13 @@ was described better than by its own letter counts (0 of 7), while four of five 
 reversible transforms on 8 MiB of random bytes and on xz output of *dickens* is the control for every transform
 in this report. On the xz output of *dickens*, the best of 89 measured transforms (deltas, regroupings, bit-symbol sizes; each measured with xz and zstd) was the one that changes nothing, 2 bytes *larger* than compressing it directly because of its header (re-verified).
 
+## Where formulas do win
+
+On data a formula really produced. Two real tables in this repository: the distances between 4,600 places (−77%,
+[distance geometry](../research/distance-geometry/README.md)) and the hillshade columns of the forest-cover table (the whole table −26% with the best
+layout and xz, [formula columns](../research/formula-columns/README.md)). In both cases the formula is short, regenerates millions of numbers, and was known from
+how the data was made, so there was no search to pay for.
+
 ## Why it fails: the counting argument
 
 A family of *G* rules can produce at most *G* different outputs. For a random-looking target, the chance that
