@@ -2,7 +2,7 @@
 
 > **Verdict: wins on real data.** Best: Wikipedia text, 24 MiB, −10.8% vs PPMd.
 >
-> On the full enwik8 (100 MB): **17,811,463 B**, better than paq8l -8 (17,916,450, published) and xz (24,703,772); see [chapter 6](../../report/6-text.md).
+> On the full enwik8 (100 MB): **17,752,803 B** with column contexts (17,811,463 without), better than paq8l -8 (17,916,450, published) and xz (24,703,772); see [chapter 6](../../report/6-text.md).
 >
 > Part of [chapter 6](../../report/6-text.md) of the [report](../../report/README.md). Terms: [glossary](../../report/glossary.md).
 
@@ -175,6 +175,10 @@ Text and binaries are not hurt by more than 0.06%. Why kennedy.xls, a binary spr
 
 **First 10 MB of enwik8**, full `cm3_v9.config` with the LSTM ([data](results/columns-enwik8-10mb.json)): CM3 v9 1,939,288,
 control 1,939,166 (−0.01%), column contexts **1,933,692 (−0.29%)**.
+
+**Full enwik8** (`cm3_columns.config`, the six new tables at 2²⁰ buckets; [data](results/columns-enwik8.json)): 17,811,463 →
+**17,752,803 bytes (−0.33%)**, decoded and identical. Why prose gains is not known; timings are not reported, because the
+machine was shared and suspended during the run.
 
 A first version of the 2 MiB table compared estimated sizes (baseline) with real archives (columns). The estimate charges
 at least 0.00035 bits per bit, so it was 0.1–0.5% high on the compressible samples and overstated those gains by up to

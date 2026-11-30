@@ -5,9 +5,9 @@
 | **Target** | enwik8 (first 100 MB of English Wikipedia). |
 | **Hypothesis** | Our own compressor, built from scratch, reaches the level of the published state of the art. |
 | **Prediction from theory** | Size = cross-entropy of the model, $-\sum_t \log_2 p(x_t \mid x_{<t})$: every model that predicts better lowers the size; a grammar (Statico) predicts weakly, context mixing strongly. |
-| **Result** | Context mixer CM3: **17,811,463 B** (1.425 bits/byte), better than xz, PPMd, GLZA and paq8l; 12% behind paq8px and 22% behind cmix. Statico: 26.3 MB, worse than xz. |
+| **Result** | Context mixer CM3: **17,752,803 B** (1.420 bits/byte), better than xz, PPMd, GLZA and paq8l; 12% behind paq8px and 21% behind cmix. Statico: 26.3 MB, worse than xz. |
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="figures/enwik8-dark.svg"><img alt="Bar chart of compressed enwik8 sizes. From smallest: cmix 14.62 MB, nncp 14.92, paq8px 15.85, durilca'kingsize 16.21, paq8hp12 16.23, our CM3 v9 17.81, paq8l -8 17.92, our CM2 v10 18.45, lpaq1 19.76, GLZA 20.07, our first CM 20.78, PPMd 21.20, our Statico with better rule choice 23.77, xz 24.70, zstd 25.41, our Statico M1 26.35, bzip2 29.01, gzip 36.45." src="figures/enwik8-light.svg"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="figures/enwik8-dark.svg"><img alt="Bar chart of compressed enwik8 sizes. From smallest: cmix 14.62 MB, nncp 14.92, paq8px 15.85, durilca'kingsize 16.21, paq8hp12 16.23, our CM3 v9 with column contexts 17.75, paq8l -8 17.92, our CM2 v10 18.45, lpaq1 19.76, GLZA 20.07, our first CM 20.78, PPMd 21.20, our Statico with better rule choice 23.77, xz 24.70, zstd 25.41, our Statico M1 26.35, bzip2 29.01, gzip 36.45." src="figures/enwik8-light.svg"></picture>
 
 *Blue: our compressors (real archives except "CM v1", an exact coding cost). Green: published results from the
 [Large Text Compression Benchmark](https://mattmahoney.net/dc/text.html). Numbers in MB = 1,000,000 bytes.*
@@ -65,7 +65,8 @@ after 'th' (134,544 times):
 | CM3 v5: cache-line tables, LSTM with 192 cells | 18,301,523 | 1.464 | archive | carried over |
 | CM3 v7: LSTM learning rate decays with input length | 18,060,601 | 1.445 | archive | carried over |
 | CM3 v8: match model picks the best of 32 earlier candidates | 17,896,981 | 1.432 | archive | carried over |
-| CM3 v9: second mixing layer, second match model, word stems | **17,811,463** | **1.425** | archive | re-verified November 29, 2026 (encoded again, decoded, identical) |
+| CM3 v9: second mixing layer, second match model, word stems | 17,811,463 | 1.425 | archive | re-verified November 29, 2026 (encoded again, decoded, identical) |
+| CM3 v9 + [column contexts](../research/context-mixer/README.md#columns-in-the-model-instead-of-a-table-transform) | **17,752,803** | **1.420** | archive | verified November 30, 2026 |
 
 "Archive" rows decoded byte-exact on full enwik8 (SHA-256 `2b49720e…`). Original logs:
 [`research/context-mixer/history/logs`](../research/context-mixer/history/logs).
@@ -92,7 +93,7 @@ after 'th' (134,544 times):
 | *xz -9e* | reference (real archive) | 2,720,256 | 2.176 | | |
 | *PPMd order 10* | reference (real archive) | 2,302,200 | 1.842 | | |
 
-Same input (first 10,000,000 bytes of enwik8), same table budget per family (CM3: `BITS=20`). Sizes are exact coding costs ($\sum -\log_2 p$ over every bit), which an arithmetic coder reaches within a few bytes; run times were not comparable (other jobs shared the machine) and are left out. From the first mixer to CM3 v9 the size falls 12.5% (2,222,042 → 1,944,515); CM3 v9 is 15.5% smaller than PPMd.
+Same input (first 10,000,000 bytes of enwik8), same table budget per family (CM3: `BITS=20`). Sizes are exact coding costs ($\sum -\log_2 p$ over every bit), which a real archive undercuts by about 0.02% (the cost clamps probabilities); run times were not comparable (other jobs shared the machine) and are left out. From the first mixer to CM3 v9 the size falls 12.5% (2,222,042 → 1,944,515); CM3 v9 is 15.5% smaller than PPMd.
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="figures/cm-history-dark.svg"><img alt="Size of the first 10 MB of enwik8 for every context-mixer version" src="figures/cm-history-light.svg"></picture>
 <!-- END CM-HISTORY-10MB -->

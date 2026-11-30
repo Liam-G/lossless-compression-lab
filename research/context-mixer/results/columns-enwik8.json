@@ -1,0 +1,10 @@
+{
+ "input": "enwik8",
+ "input_bytes": 100000000,
+ "config": "cm3_columns.config",
+ "archive_bytes": 17752803,
+ "without_columns_bytes": 17811463,
+ "decoded_identical": true,
+ "restored_sha256_prefix": "2b49720ec4d78c3c",
+ "date": "2026-11-30"
+}

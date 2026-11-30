@@ -12,6 +12,7 @@
     {"system": "CM3 v5 (+ LSTM 192)", "family": "cm", "bytes": 18301523, "kind": "archive", "status": "carried over", "date": "2026-11-25"},
     {"system": "CM3 v7 (+ LSTM learning-rate decay)", "family": "cm", "bytes": 18060601, "kind": "archive", "status": "carried over", "date": "2026-11-25"},
     {"system": "CM3 v8 (+ 32-candidate match)", "family": "cm", "bytes": 17896981, "kind": "archive", "status": "carried over", "date": "2026-11-25"},
-    {"system": "CM3 v9 (+ 2nd mixing layer, 2nd match, stem)", "family": "cm", "bytes": 17811463, "kind": "archive", "status": "re-verified 2026-11-29", "date": "2026-11-25"}
+    {"system": "CM3 v9 (+ 2nd mixing layer, 2nd match, stem)", "family": "cm", "bytes": 17811463, "kind": "archive", "status": "re-verified 2026-11-29", "date": "2026-11-25"},
+    {"system": "CM3 v9 + column contexts", "family": "cm", "bytes": 17752803, "kind": "archive", "status": "verified", "date": "2026-11-30"}
   ]
 }
