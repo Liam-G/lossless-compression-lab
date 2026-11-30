@@ -23,6 +23,11 @@ A model can also be *told* where it is, without moving any byte:
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="figures/how-columns-dark.svg"><img alt="The same weather records. To predict the next character the model looks at the field to the left and the same field one row above. Bars: telling the model the columns beats re-laying the bytes on three tables." src="figures/how-columns-light.svg"></picture>
 
+Some columns are not just similar, they were *computed* from others. Then a formula can regenerate them
+([formula columns](../research/formula-columns/README.md)):
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="figures/how-hillshade-dark.svg"><img alt="A hillside lit by the sun and the illumination formula. Six rows of the forest table: real brightness values, what the formula predicts, and the small ranks stored instead, mostly 0. Bars: the whole table shrinks with xz, with the columns together, and on pieces never seen before with CM3." src="figures/how-hillshade-light.svg"></picture>
+
 ## The ladder: the same transform, weak to strong compressors
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="figures/ladder-dark.svg"><img alt="Dot chart. For each transform and input, the change in compressed size for gzip, bzip2, xz, PPMd and our context mixer CM3. For field splitting and word codes the gain shrinks to zero toward CM3; for the rendered pages stored as tiles it stays near −45% for every compressor." src="figures/ladder-light.svg"></picture>

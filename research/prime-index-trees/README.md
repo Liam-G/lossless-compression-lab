@@ -132,6 +132,30 @@ The test includes all 96,994,187 bytes of canonical Q and a separate 24 MiB unif
 
 The four whole-Q archives were 97,005,287 (fixed), 97,006,292 (tree), 98,625,024 (exploratory) and 104,419,953 bytes (sums). On this source the fixed representation came closest to raw size. [Full archive sizes, times and hashes](../large-scale/results/by-dataset.md)
 
+## The recursive version: add, factor, index, repeat
+
+A stronger form of the idea: add a small number $d$, factor, replace every prime by its index, treat every index as a new number and do
+the same again, down to small literals. [`recursive_index.cpp`](recursive_index.cpp) finds the **cheapest such tree for every 24-bit number** by dynamic
+programming, so no better choice of $d$ or of the recursion exists for these choices of code. Two things are given away free, in the method's favour: the probabilities of the
+choices (fitted to the data, from three starting points) and the order of the factors.
+
+| 24-bit words of | As they are | Best tree for every word (R = largest d) | Tree or as it is, whichever is shorter | Plain byte statistics |
+|---|---:|---:|---:|---:|
+| random | 24 | 26.05 (R = 15) | 24.00 | 24.02 |
+| dickens (text) | 24 | 24.94 (R = 15) | 24.00 | 13.55 |
+| dickens.xz | 24 | 26.05 (R = 15) | 24.00 | 24.02 |
+| record archive Q | 24 | 26.05 (R = 15) | 24.00 | 24.02 |
+| planted | 24 | 17.63 (R = 0) | 17.64 | 23.36 |
+
+*Bits per word, 200,000 words ([data](recursive.jsonl)). Planted: products of the first 16 primes.*
+
+- On planted products the tree is found and saves 27%.
+- On random bytes, xz output and the record archive every word costs 2 bits more as a tree, and leaving words alone is best. An
+  index is shorter than its prime (by $\log_2 \ln p$ bits), but the decoder must also be told how many factors there are and how long each
+  index is. A number has exactly one factorisation, so a list of factors is another name for the same number: averaged over all 24-bit numbers
+  no decodable code of this kind can be shorter than 24 bits.
+- Text does not help it: plain byte statistics give 13.6 bits, because text is regular in its letters, not in its prime factors.
+
 ## Run it
 
 Run these commands from the repository root. The [large-suite instructions](../large-scale/README.md) give input preparation, dependencies and the complete benchmark command.
