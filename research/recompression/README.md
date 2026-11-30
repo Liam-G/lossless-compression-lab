@@ -116,6 +116,29 @@ after xz, 5% of the stream) and 481,546 of 865,060 at level 1 (1,004,308 bytes, 
 would have gained. The recipe adds only that the *original compressed file* comes back too. The technique is known
 (precomp, preflate). `reflate` is an independent, smaller implementation of it.
 
+### PDF and PNG
+
+`zipexpand.py --zlib --png` expands every zlib stream (PDF pages and images; PNG pixel rows) and joins PNG chunks first.
+All inputs are documents and icons installed with Linux packages. Every file was rebuilt from the expanded file and the
+recipes and compared byte for byte ([data](results/)).
+
+| File as found | Streams rebuilt | Wrong predictions | Recipes (xz) | Size: found → expanded | xz -9e: found → expanded + recipes | PPMd order 8: found → expanded + recipes |
+|---|---:|---:|---:|---:|---:|---:|
+| Ghostscript.pdf | 593 of 593 | 0 | 3,652 | 4,717,677 → 42,352,289 (**+797.7%**) | 4,648,060 → 3,227,048 (**−30.6%**) | 4,694,266 → 3,288,922 (**−29.9%**) |
+| valgrind_manual.pdf | 365 of 365 | 0 | 2,520 | 1,362,346 → 4,287,569 (**+214.7%**) | 882,584 → 556,124 (**−37.0%**) | 900,509 → 547,252 (**−39.2%**) |
+| nasmdoc.pdf | 371 of 371 | 0 | 2,024 | 1,386,723 → 2,963,341 (**+113.7%**) | 722,364 → 386,356 (**−46.5%**) | 751,034 → 381,395 (**−49.2%**) |
+| speex manual.pdf | 72 of 72 | 0 | 676 | 439,545 → 1,874,326 (**+326.4%**) | 411,376 → 258,872 (**−37.1%**) | 420,806 → 275,196 (**−34.6%**) |
+| libguide.pdf | 70 of 70 | 0 | 608 | 345,600 → 727,005 (**+110.4%**) | 343,908 → 276,136 (**−19.7%**) | 350,516 → 269,063 (**−23.2%**) |
+| 2,808 PNG icons (tar) | 2,239 of 2,239 | 717,605 | 703,784 | 9,912,320 → 105,912,188 (**+968.5%**) | 6,495,836 → 5,298,664 (**−18.4%**) | 6,548,695 → 6,327,199 (**−3.4%**) |
+
+- **PDFs are a clear win:** four of the five have streams of a plain zlib encoder; `reflate` predicts them almost completely,
+  and the pages are text that a compressor without a 32 KiB window models better.
+- **The icons show the limit.** They were written by PNG optimisers, not zlib. Every stream is still rebuilt, but with
+  717,605 corrections and only 616 of 2,375 Huffman headers predicted; the recipes cost 704 kB, so xz keeps 18% and PPMd 3%.
+- A file is scanned once for zlib headers; a header counts only if its stream decodes to the end with a correct checksum.
+- `enwik9.zip` was not run: the splitter needs about 4 GB of memory for it (411 MB measured on enwik8), above the limit
+  set for this machine.
+
 ### A correction: the library was the limit
 
 The first version of this page reported −2.9% (xz) on *mozilla*, rebuilding streams by calling Python's `zlib` at

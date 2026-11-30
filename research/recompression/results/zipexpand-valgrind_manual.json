@@ -1,0 +1,39 @@
+{
+ "input": "valgrind_manual.pdf",
+ "input_bytes": 1362346,
+ "input_sha256": "14a4d14f0f47b74d",
+ "expanded_bytes": 4287569,
+ "passes": [
+  {
+   "streams_found": 365,
+   "streams_rebuilt": 365,
+   "stream_bytes": 862374,
+   "content_bytes": 3787597,
+   "corrections": 0,
+   "dynamic_blocks": 364,
+   "headers_predicted": 364,
+   "levels": {
+    "5": 38,
+    "6": 327
+   },
+   "recipe_bytes": 5133,
+   "not_rebuilt": []
+  }
+ ],
+ "recipe_bytes": 5136,
+ "recipe_bytes_xz": 2520,
+ "original": {
+  "xz -9e": 882584,
+  "PPMd o8": 900509,
+  "seconds": 1
+ },
+ "expanded_plus_recipe": {
+  "xz -9e": 556124,
+  "PPMd o8": 547252
+ },
+ "gain_percent": {
+  "xz -9e": 36.99,
+  "PPMd o8": 39.23
+ },
+ "verified": "decoded from the expanded file and recipes only, compared byte for byte"
+}

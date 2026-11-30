@@ -1,0 +1,43 @@
+{
+ "input": "libguide.pdf",
+ "input_bytes": 345600,
+ "input_sha256": "2e32307ef936a027",
+ "expanded_bytes": 727005,
+ "passes": [
+  {
+   "streams_found": 70,
+   "streams_rebuilt": 70,
+   "stream_bytes": 338183,
+   "content_bytes": 719588,
+   "corrections": 0,
+   "dynamic_blocks": 70,
+   "headers_predicted": 70,
+   "levels": {
+    "4": 4,
+    "5": 21,
+    "6": 3,
+    "7": 7,
+    "8": 34,
+    "9": 1
+   },
+   "recipe_bytes": 938,
+   "not_rebuilt": []
+  }
+ ],
+ "recipe_bytes": 941,
+ "recipe_bytes_xz": 608,
+ "original": {
+  "xz -9e": 343908,
+  "PPMd o8": 350516,
+  "seconds": 0
+ },
+ "expanded_plus_recipe": {
+  "xz -9e": 276136,
+  "PPMd o8": 269063
+ },
+ "gain_percent": {
+  "xz -9e": 19.71,
+  "PPMd o8": 23.24
+ },
+ "verified": "decoded from the expanded file and recipes only, compared byte for byte"
+}
