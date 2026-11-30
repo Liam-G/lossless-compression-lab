@@ -10,11 +10,7 @@ Rendered manuals are drawn from a few hundred letter shapes. Can storing each sh
 
 ## How it works
 
-```mermaid
-flowchart LR
-    I["Packed document raster"] --> T["Find repeated components and model placements"]
-    T --> W["Store glyphs, positions and correction pixels"]
-```
+<picture><source media="(prefers-color-scheme: dark)" srcset="../../report/figures/how-glyphs-dark.svg"><img alt="A strip of a page with repeated letters outlined, the dictionary of shapes with how often each occurs, and the list of positions. 4,127 shapes on the page, 251 different ones." src="../../report/figures/how-glyphs-light.svg"></picture>
 
 Connected components are extracted, similar ones share one stored bitmap, their positions are coded, and an exact residual fixes every pixel that differs.
 
@@ -60,10 +56,6 @@ The letter 'e' appears 2,000 times on a page: one 12×14 bitmap (168 bits) plus 
 ··■■■··
 ■■■■■■■
 ```
-
-## Entropy before and after
-
-*Not applicable or not yet measured: this method writes its own archive rather than a reshaped stream for another compressor, or the entropy run has not reached it yet.*
 
 ## Results on 20 MiB inputs
 

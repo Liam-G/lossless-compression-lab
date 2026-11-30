@@ -36,10 +36,6 @@ $$L = L(x \mid \text{ref}) + [\text{ref not owned}]\cdot|\text{ref}|$$
 
 Given the exact record archive, Q is the archive divided by 3,072: a 46-byte descriptor. Without the archive, the 97 MB reference must be delivered.
 
-## Entropy before and after
-
-*Not applicable or not yet measured: this method writes its own archive rather than a reshaped stream for another compressor, or the entropy run has not reached it yet.*
-
 ## Results on 20 MiB inputs
 
 Every archive below decoded byte-exact. *Our archive* is this project's own format. *Our transform → standard tool* reshapes the bytes reversibly and hands the result to gzip, zstd or xz; it is listed only where it beats that same tool on the raw bytes. *Best standard tool* is the smallest of gzip, bzip2, xz, Zstandard, Brotli and PPMd (plus domain codecs for images, page rasters and video) on the raw bytes. *Difference* compares the better of our two columns with it; negative = ours is smaller.

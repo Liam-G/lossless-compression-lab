@@ -10,17 +10,7 @@ If many matrices lie on the same automaton orbit, is it cheaper to send one cloc
 
 ## How it works
 
-```mermaid
-flowchart LR
-    P["Packed strip"] --> D["Direct pixels"]
-    P --> X["XOR adjacent scanlines"]
-    P --> O["Reverse checkerboard rule"]
-    D --> T["Occupancy tree"]
-    X --> T
-    O --> T
-    T --> L["Nonempty tiles or dictionary IDs"]
-    L --> B["Same backend as raw"]
-```
+<picture><source media="(prefers-color-scheme: dark)" srcset="../../report/figures/how-automaton-dark.svg"><img alt="A grid with 4 ones spreads into a random-looking grid in 9 steps and is found again by running backwards. The same search on 8 bytes of Wikipedia only goes from 30 to 22 ones." src="../../report/figures/how-automaton-light.svg"></picture>
 
 Matrices are evolved backwards with a shared or individual step count. For documents, each scanline is XORed with the one above and empty quadrants are skipped.
 

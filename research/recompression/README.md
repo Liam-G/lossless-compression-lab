@@ -19,12 +19,7 @@ case where that works literally, on data that is already compressed?
 
 ## How it works
 
-```mermaid
-flowchart LR
-    Y["found file y = A(x)<br/>≈ 8 bits/byte"] -->|"expand: x = A⁻¹(y)<br/>2.6–3.7× longer"| X["x, plus recipe r<br/>(which command rebuilds y)"]
-    X -->|"stronger compressor B"| Z["archive = B(x) + r"]
-    Z -->|"B⁻¹, then A with recipe r"| Y2["y, byte for byte"]
-```
+<picture><source media="(prefers-color-scheme: dark)" srcset="../../report/figures/how-enlarge-dark.svg"><img alt="Real bytes drawn as grey squares. A gzip file of 26,208 bytes looks like noise; opened up it is 65,536 bytes of visibly structured text; compressed again with xz it is 24,404 bytes plus a 1-byte recipe, 6.9 percent smaller, while xz directly on the gzip file gains nothing." src="../../report/figures/how-enlarge-light.svg"></picture>
 
 The recipe is found by running every level of the producing tool on $x$ and keeping the one whose output equals
 $y$ exactly. The tool family is known from the file's own header (gzip `1f 8b`, xz `fd 37 7a 58 5a`, …).
@@ -77,6 +72,8 @@ The same idea on files that *contain* compressed parts. A deflate stream (ZIP, J
 three things: which token the encoder chose at each position, where it ended each block, and which Huffman code it
 built per block. [`reflate.cpp`](reflate.cpp) decodes a stream, replays zlib's matcher and Huffman tree builder on
 the content, and stores only what the replay gets wrong, plus the block lengths.
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="../../report/figures/how-recompress-dark.svg"><img alt="Three lines of Dickens split into the letters and copies a deflate stream stores. Below: enwik8.zip is decoded to its text plus a 148-byte recipe; zlib's choices are replayed on the text, so only the block ends are stored." src="../../report/figures/how-recompress-light.svg"></picture>
 
 ```mermaid
 flowchart LR
@@ -161,7 +158,7 @@ block-ending rules.
 
 The same route applied to the Hutter Prize archive: $A$ is the record holder's model (a cmix-class context mixer)
 and $x$ is enwik9. Expanding is possible in principle (run the record decompressor), but no $B$ we have models
-Wikipedia better than $A$: on enwik8 our best compressor, CM3, is 22% larger than cmix
+Wikipedia better than $A$: on enwik8 our best compressor, CM3, is 21% larger than cmix
 ([chapter 6](../../report/6-text.md)). Recompressing the expanded archive with CM3 would make it about that
 much **larger**. For this route to shrink the archive, $B$ has to beat the record, which is the prize itself.
 

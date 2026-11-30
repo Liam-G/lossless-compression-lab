@@ -40,10 +40,6 @@ $$\min_{\text{cuts}} \sum_{\text{intervals } I}\Big( L(\text{method}_I) + L(I\mi
 
 If bytes 0–99 compress best with method A and 100–199 with B, switching once costs a selector and a model reset; switching pays only if the two halves really differ.
 
-## Entropy before and after
-
-*Not applicable or not yet measured: this method writes its own archive rather than a reshaped stream for another compressor, or the entropy run has not reached it yet.*
-
 ## Results on 20 MiB inputs
 
 Every archive below decoded byte-exact. *Our archive* is this project's own format. *Our transform → standard tool* reshapes the bytes reversibly and hands the result to gzip, zstd or xz; it is listed only where it beats that same tool on the raw bytes. *Best standard tool* is the smallest of gzip, bzip2, xz, Zstandard, Brotli and PPMd (plus domain codecs for images, page rasters and video) on the raw bytes. *Difference* compares the better of our two columns with it; negative = ours is smaller.

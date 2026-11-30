@@ -147,8 +147,8 @@ saved 86 bytes in total, from runs of zeros and a few repdigits ([chapter 1](1-r
 ## 2.4 The sixteen thesis experiments
 
 The original plan listed sixteen questions. Each has a small runnable codec in [`experiments/`](../experiments)
-and was then run on 24 MiB inputs. Every one finds its planted structure. On real inputs they all lose to xz
-except one format-specific case.
+and was then run on 24 MiB inputs. Most find their planted structure (01 and 02 find it but still lose to zstd). On real inputs they all
+lose to xz except one format-specific case.
 
 | # | Idea | Planted input: ours / zstd | Real input, 24 MiB: ours | Real vs xz -9e |
 |---|---|---|---|---|
@@ -157,7 +157,7 @@ except one format-specific case.
 | 03 | Powers and generator sums with residuals | 384 → 60 / 169 B | Wikipedia: 26,751,758 B | 4.0× larger |
 | 04 | Sums of irrational numbers with checkpoints | 192 → 44 / 107 B | Wikipedia: 27,248,340 B | 4.1× larger |
 | 05 | Local number bases | 512 → 236 / 288 B | Wikipedia: 26,747,076 B | 4.0× larger |
-| 10 | Affine instruction chains | — | archived formula instructions: **6,304,526 B** | **8% smaller** |
+| 10 | Affine instruction chains | — | archived formula instructions: **6,304,526 B** | **8% smaller** (but 0.6% larger than bzip2) |
 | 11 | Grammars / shared subexpressions | — | formula listing: 9,357,678 B | 5.3× larger |
 | 15 | Regenerate binary regions (ELF headers, local formulas) | — | Firefox binaries: 35,313,184 B | 2.6× larger |
 | 16 | Choose the best method per interval | — | rendered manual: 2,157,752 B | 1.7× larger |
@@ -245,7 +245,7 @@ was described better than by its own letter counts (0 of 7), while four of five 
 
 **Transforms on data that is already random** ([code](../research/transform-controls/README.md)): a search over
 reversible transforms on 8 MiB of random bytes and on xz output of *dickens* is the control for every transform
-in this report. On the xz output of *dickens*, the best of 178 measured transforms (deltas, regroupings, bit-symbol sizes) was the one that changes nothing, 2 bytes *larger* than compressing it directly because of its header (re-verified).
+in this report. On the xz output of *dickens*, the best of 89 measured transforms (deltas, regroupings, bit-symbol sizes; each measured with xz and zstd) was the one that changes nothing, 2 bytes *larger* than compressing it directly because of its header (re-verified).
 
 ## Why it fails: the counting argument
 

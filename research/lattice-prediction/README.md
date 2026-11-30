@@ -10,11 +10,7 @@ Many files are secretly tables: fixed-width records or grids of numbers. Can a d
 
 ## How it works
 
-```mermaid
-flowchart LR
-    I["Numeric words or ragged text rows"] --> T["Align lags, byte lanes or corresponding text fields"]
-    T --> W["Store reversible layout, predictor and residuals"]
-```
+<picture><source media="(prefers-color-scheme: dark)" srcset="../../report/figures/how-lanes-dark.svg"><img alt="Six weather records with each field in its own colour, then the same bytes with all stations together, all dates together, and so on. As one long line the colours alternate before and are grouped after." src="../../report/figures/how-lanes-light.svg"></picture>
 
 A scan finds widths and strides where values repeat, numbers are predicted from the row above or the previous sample, bit planes are separated, and variable-length records are split into one stream per field before a standard back end.
 
@@ -760,6 +756,8 @@ On 25,696,748 numerical bytes, layout alone gave 13,018,122, prediction alone 13
 `xz -6` and keeps the best one, or leaves the file alone. There is no field cap. Every stream is decoded and compared
 ([data](auto-table.jsonl)); layout description and lane lengths are inside the stream. *Fixed* is the layout the benchmark
 used before, chosen by hand, with at most 8 fields.
+
+Every input is the first 24 MiB (or the whole file if shorter), so sizes differ from whole-file tables elsewhere.
 
 | Input | Schema found | xz -9e, original | xz, fixed layout | xz, automatic | PPMd order 10 |
 |---|---|---:|---:|---:|---:|

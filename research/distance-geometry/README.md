@@ -10,11 +10,7 @@ A table of distances between points is fully determined by the points' positions
 
 ## How it works
 
-```mermaid
-flowchart LR
-    I["Triangular distance table"] --> T["Reconstruct coordinates relative to landmarks"]
-    T --> W["Send landmark columns and exact distance errors"]
-```
+<picture><source media="(prefers-color-scheme: dark)" srcset="../../report/figures/how-landmarks-dark.svg"><img alt="A globe of 4,600 places with four landmarks. The distances to the landmarks fix every position, every other distance is predicted from the positions, and 94 percent of the errors are minus one, zero or one." src="../../report/figures/how-landmarks-light.svg"></picture>
 
 The encoder picks three or four well-spread landmarks, stores their full distance columns, recovers each point's coordinates relative to them, predicts every other distance and stores the exact errors.
 
@@ -43,10 +39,6 @@ In the plane, a point is fixed by its distances to 3 landmarks; with 4,600 point
 ```text
 d(0,1) … d(0,10): 26006 57636 57737 59311 58884 3778 52453 32835 45355 44990
 ```
-
-## Entropy before and after
-
-*Not applicable or not yet measured: this method writes its own archive rather than a reshaped stream for another compressor, or the entropy run has not reached it yet.*
 
 ## Results on 20 MiB inputs
 

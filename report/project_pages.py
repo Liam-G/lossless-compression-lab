@@ -25,7 +25,8 @@ sys.path.insert(0, str(ROOT / "research/large-scale"))
 sys.path.insert(0, str(ROOT / "report"))
 from report import experiment_pages  # noqa: E402
 from build_scoreboard import INPUTS, NICE, STANDARD  # noqa: E402
-import sanitize  # noqa: E402
+import sanitize
+import schemas  # noqa: E402
 
 START = "<!-- BEGIN generated project measurements -->"
 END = "<!-- END generated project measurements -->"
@@ -259,12 +260,13 @@ def build(folder, groups, receipts, std):
     plain = json.loads((ROOT / "report/data/plain.json").read_text()).get(key)
     if plain:
         tech = re.search(r"<details><summary>Technical details</summary>\n\n(.*?)\n\n</details>", how, flags=re.S)
-        diagram = re.search(r"```mermaid\n.*?```", how, flags=re.S)
+        diagram = re.search(r"```mermaid\n.*?```|<picture>.*?</picture>", how, flags=re.S)
         diagram = diagram.group(0) if diagram else ""
+        old, diagram = diagram, schemas.show(schemas.PAGE[key], "../../report/figures") if key in schemas.PAGE else diagram
         if tech:
             technical = tech.group(1)
         else:
-            rest = how.replace(diagram, "").strip()
+            rest = how.replace(old, "").strip()
             technical = (question.strip() + "\n\n" + rest).strip()
         question = plain[0]
         how = "\n\n".join(x for x in (diagram, plain[1], "<details><summary>Technical details</summary>\n\n"
@@ -289,8 +291,9 @@ def build(folder, groups, receipts, std):
     exfile = ROOT / "report/data/examples" / f"{key}.md"
     if exfile.exists():
         parts += ["## Example with real data", "", exfile.read_text().strip(), ""]
+    entropy = entropy_table(folder, groups)
     parts += [
-             "## Entropy before and after", "", entropy_table(folder, groups), "",
+             *(["## Entropy before and after", "", entropy, ""] if not entropy.startswith("*Not applicable") else []),
              "## Results on 20 MiB inputs", "",
              "Every archive below decoded byte-exact. *Our archive* is this project's own format. *Our transform → "
              "standard tool* reshapes the bytes reversibly and hands the result to gzip, zstd or xz; it is listed only "

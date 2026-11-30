@@ -2,10 +2,10 @@
 
 | | |
 |---|---|
-| **Target** | The Hutter-record archive of enwik9 (96,996,198 B, fx2-cmix-transformer) and a later entry's self-extracting archive (Neif, 89,346,392 B). |
+| **Target** | The Hutter-record archive of enwik9 (fx2-cmix-transformer; 96,996,198 B as awarded, 96,994,188 B in the earlier release studied here) and a later entry's self-extracting archive (Neif, 89,346,392 B). |
 | **Hypothesis** | Read as one number, the archive can be rewritten as a short chain of calculations, or as small matrices plus a cellular automaton, plus corrections, and that description compresses better than the archive. |
 | **Prediction from theory** | No. A program $P$ with $\lvert P\rvert < \lvert A\rvert - c$ that prints the archive $A$ would compress enwik9 $c$ bytes better than the record, since $K(x) \le \lvert P\rvert + \lvert D\rvert + O(1)$. Only the parts the record compressor did not model (executable, weights, container) can shrink. |
-| **Result** | Confirmed. Both pipelines end at the original size (±0.003%). The only saving, 73,220 B (0.075%), comes from rebuilding the executable and the model weights. |
+| **Result** | Confirmed. Both pipelines end at the original size or just above it (+107 bytes; +2,557 to +6,116 bytes, at most +0.007%). The only saving, 73,220 B (0.075%), comes from rebuilding the executable and the model weights. |
 
 ## 1.1 How random is the archive?
 
@@ -39,6 +39,8 @@ flowchart LR
     L --> E["encoding<br/>(text, binary, columns)"]
     E --> C["gzip / bzip2 / xz /<br/>zstd / PPMd"]
 ```
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="figures/how-chain-dark.svg"><img alt="A 254-bit number shrinks by about 40 bits per division while the notes needed to undo the divisions grow by 44 bits per step, ending at 278 bits." src="figures/how-chain-light.svg"></picture>
 
 **Method.** One step and its inverse:
 
@@ -169,45 +171,9 @@ $$
 L = kW + Hk + L(E'),\qquad L(E') \approx \log_2\binom{HW}{m} + 8B\qquad (m = \text{ones left},\; B = \text{number of blocks})
 $$
 
-<!-- BEGIN EX:pipeline-b-factors -->
-**Real data: 32 bytes of Wikipedia as a 16×16 bit matrix, factorised over GF(2) (1+1 = 0) as M = U·V ⊕ E with rank 2.** Rank of this M: 13 (full = 16).
+<picture><source media="(prefers-color-scheme: dark)" srcset="figures/how-factors-dark.svg"><img alt="A bit grid built from two small factors is rebuilt with no errors; the bits of 32 bytes of Wikipedia leave 47 errors, which cost as much as the data." src="figures/how-factors-light.svg"></picture>
 
-```text
-M (32 bytes of text,    U (16×2)    V (2×16)            E = M ⊕ U·V     
-16×16 bits)                                             51 of 256 ones  
-0010011100100111        10          0110011101100000    0100000001000111
-0010011101000001        10          0110100101101101    0100000000100001
-0110111001100001        10                              0000100100000001
-0111001001100011        10                              0001010100000011
-0110100001101001        01                              0000000100000100
-0111001101101101        01                              0001101000000000
-0010011100100111        10                              0100000001000111
-0010011100100000        10                              0100000001000000
-0110111101110010        10                              0000100000010010
-0110100101100111        01                              0000000000001010
-0110100101101110        01                              0000000000000011
-0110000101110100        10                              0000011000010100
-0110010101100100        10                              0000001000000100
-0010000001100001        00                              0010000001100001
-0111001100100000        10                              0001010001000000
-0110000100100000        10                              0000011001000000
-```
-
-**Planted control: a true rank-2 matrix is rebuilt with E = 0.**
-
-```text
-planted M = U·V     U found    V found             E               
-(rank 2, 8×16)                                     46 ones         
-0011100011110011    00         0000000000000000    0011100011110011
-0010111011100100    00         0000000000000000    0010111011100100
-0010111011100100    00                             0010111011100100
-0001011000010111    00                             0001011000010111
-0001011000010111    00                             0001011000010111
-0000000000000000    00                             0000000000000000
-0001011000010111    00                             0001011000010111
-0000000000000000    00                             0000000000000000
-```
-<!-- END EX:pipeline-b-factors -->
+*The same numbers bit by bit: [chapter 3](3-dynamics.md#the-method-in-one-picture).*
 
 **Result on the Neif archive (carried over).** Grid 26,734 × 26,736 bits.
 
@@ -222,38 +188,7 @@ planted M = U·V     U found    V found             E
 | Planted controls: rule 30, rule 110, Game of Life | 1 MiB / 1 MiB / 16 KiB | 119 B, 352 B, 195 B: **found** |
 | Random control | 64 KiB | 65,585 B: no gain |
 
-<!-- BEGIN EX:pipeline-b -->
-**Real data: one 8×8 block of Wikipedia bits through the reversible checkerboard automaton c ← c ⊕ ((L∧R) ⊕ (U∨D)).** The search keeps the sparsest state within 255 steps back; the block needs its 8 bytes of state *plus* one byte for t.
-
-```text
-8 bytes of text    sparsest state,      t steps forward
-"'''Anarc"         t = 12 steps back    (decoder)      
-··■··■■■           ·····■··             ··■··■■■       
-··■··■■■           ■·■■···■             ··■··■■■       
-··■··■■■           ··■■····             ··■··■■■       
-·■·····■           ■··■■···             ·■·····■       
-·■■·■■■·           ··■·■·■·             ·■■·■■■·       
-·■■····■           ·······■             ·■■····■       
-·■■■··■·           ··■·■■·■             ·■■■··■·       
-·■■···■■           ■■····■■             ·■■···■■       
-30 ones            22 ones              identical: True
-```
-
-**Planted control: a sparse seed evolved 9 steps is recovered exactly.**
-
-```text
-planted seed    after 9 steps    found by the 
-(4 ones)        forward          search: t = 9
-·····■··        ■·■■···■         ·····■··     
-···■···■        ····■■■·         ···■···■     
-········        ····■■■·         ········     
-········        ·■·■·■·■         ········     
-········        ····■·■·         ········     
-········        ········         ········     
-·■······        ■·■·■■■·         ·■······     
-········        ■·■■···■         ········     
-```
-<!-- END EX:pipeline-b -->
+*The automaton step in pictures: [chapter 3](3-dynamics.md#the-method-in-one-picture).*
 
 **Result on 64 KiB samples (re-run for this report, [code](../research/matrix-cellular/README.md)).**
 
