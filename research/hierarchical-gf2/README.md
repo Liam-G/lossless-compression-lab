@@ -10,7 +10,7 @@ Does running a cellular automaton backwards before factoring a bit matrix expose
 
 ## How it works
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="../../report/figures/how-factors-dark.svg"><img alt="A bit grid built from two small factors is rebuilt with no errors; the bits of 32 bytes of Wikipedia leave 47 errors, which cost as much as the data." src="../../report/figures/how-factors-light.svg"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="../../report/figures/how-factors-dark.svg"><img alt="A bit grid built from two small factors is rebuilt with no errors; the bits of 32 bytes of Wikipedia leave 47 errors, which take 172 of the 236 bits." src="../../report/figures/how-factors-light.svg"></picture>
 
 Files are cut into 16×16 bit matrices; each matrix may be evolved backwards, then factored recursively as basis rows, coefficients and an error mask.
 

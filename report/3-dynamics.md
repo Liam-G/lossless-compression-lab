@@ -27,7 +27,7 @@ flowchart LR
     K --> A
 ```
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="figures/how-factors-dark.svg"><img alt="A bit grid built from two small factors is rebuilt with no errors; the bits of 32 bytes of Wikipedia leave 47 errors, which cost as much as the data." src="figures/how-factors-light.svg"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="figures/how-factors-dark.svg"><img alt="A bit grid built from two small factors is rebuilt with no errors; the bits of 32 bytes of Wikipedia leave 47 errors, which take 172 of the 236 bits." src="figures/how-factors-light.svg"></picture>
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="figures/how-automaton-dark.svg"><img alt="A grid with 4 ones spreads into a random-looking grid in 9 steps and is found again by running backwards. The same search on 8 bytes of Wikipedia only goes from 30 to 22 ones." src="figures/how-automaton-light.svg"></picture>
 
