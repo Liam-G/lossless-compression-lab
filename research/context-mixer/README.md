@@ -178,6 +178,12 @@ A first version of the 2 MiB table compared estimated sizes (baseline) with real
 at least 0.00035 bits per bit, so it was 0.1–0.5% high on the compressible samples and overstated those gains by up to
 half a point. All arms are archives now.
 
+## Pixel contexts (evaluation running)
+
+`CM3_PIX=1` gives the model the pixels around each bit of a 1-bit page image ([`pixel_state.hpp`](pixel_state.hpp)). The code and
+settings were frozen on November 30, 2026, before the evaluation ([script](pixels_eval.py)); the results, good or bad, will be
+published here. It is off by default and no number in this report uses it yet.
+
 ## Run it
 
 ```sh

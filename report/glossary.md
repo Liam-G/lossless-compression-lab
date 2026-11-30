@@ -41,7 +41,7 @@ Words and abbreviations used in this repository, in alphabetical order.
 | **Neif** | `cmix-neif 2.0`, a 2026 enwik9 entry whose 89,346,392-byte self-extracting archive is studied in [chapter 1](1-record-archive.md). |
 | **Orbit** | The sequence of states an automaton passes through. "Reversing the orbit" means running it backwards to an earlier, simpler state. |
 | **Pipeline A, pipeline B** | The two attempts on the record archive: a chain of divisions (A), bit matrices and an automaton (B). [Chapter 1](1-record-archive.md). |
-| **Pixel contexts** | Telling the context mixer the pixels around the one to predict. |
+| **Pixel contexts** | Telling the context mixer the pixels around the one to predict ([evaluation running](../research/context-mixer/README.md#pixel-contexts-evaluation-running)). |
 | **PPMd** | Prediction by partial matching, a strong classic text compressor (in 7-Zip). |
 | **Preprocessing** | A reversible transform *T* applied before an ordinary compressor, to make data more compressible for it. Wins when L(T) + \|C(T(x))\| < \|C(x)\|. |
 | **Published** | A third-party number copied from a public table with its link, not measured here. |
