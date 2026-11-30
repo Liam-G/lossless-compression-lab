@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Target** | The Hutter-record archive of enwik9 (fx2-cmix-transformer; 96,996,198 B as awarded, 96,994,188 B in the earlier release studied here) and a later entry's self-extracting archive (Neif, 89,346,392 B). |
+| **Target** | The Hutter-record archive of enwik9 (fx2-cmix-transformer; 96,996,198 B as awarded; the release studied here is 96,994,188 B) and a later entry's self-extracting archive (Neif, 89,346,392 B). |
 | **Hypothesis** | Read as one number, the archive can be rewritten as a short chain of calculations, or as small matrices plus a cellular automaton, plus corrections, and that description compresses better than the archive. |
 | **Prediction from theory** | No. A program $P$ with $\lvert P\rvert < \lvert A\rvert - c$ that prints the archive $A$ would compress enwik9 $c$ bytes better than the record, since $K(x) \le \lvert P\rvert + \lvert D\rvert + O(1)$. Only the parts the record compressor did not model (executable, weights, container) can shrink. |
 | **Result** | Confirmed. Both pipelines end at the original size or just above it (+107 bytes; +2,557 to +6,116 bytes, at most +0.007%). The only saving, 73,220 B (0.075%), comes from rebuilding the executable and the model weights. |
@@ -40,7 +40,7 @@ flowchart LR
     E --> C["gzip / bzip2 / xz /<br/>zstd / PPMd"]
 ```
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="figures/how-chain-dark.svg"><img alt="A 254-bit number shrinks by about 40 bits per division while the notes needed to undo the divisions grow by 44 bits per step, ending at 278 bits." src="figures/how-chain-light.svg"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="figures/how-chain-dark.svg"><img alt="A 254-bit number shrinks by about 40 bits per division while the notes needed to undo the divisions grow by 44 bits per step, ending at 279 bits." src="figures/how-chain-light.svg"></picture>
 
 **Method.** One step and its inverse:
 

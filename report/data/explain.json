@@ -186,7 +186,7 @@
   },
   "distance-geometry": {
     "formula": "$$\\hat d_{ij} = \\|p_i - p_j\\|,\\quad p_i \\text{ recovered from } (d_{i a}, d_{i b}, d_{i c}) \\text{ to landmarks},\\qquad e_{ij} = d_{ij} - \\hat d_{ij}$$",
-    "toy": "In the plane, a point is fixed by its distances to 3 landmarks; with 4,600 points, 3 columns (13,800 numbers) predict all 10.6 million distances, leaving only rounding errors.",
+    "toy": "In the plane, a point is fixed by its distances to 3 landmarks; with 4,600 points, 3 columns (13,800 numbers) predict all 10.6 million distances, leaving only rounding errors. On the globe the codec uses 4.",
     "why": "The table is a deterministic function of 4,600 positions: its Kolmogorov complexity is about the size of the positions, and the codec finds that description."
   },
   "shape-context": {

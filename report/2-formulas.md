@@ -157,7 +157,7 @@ lose to xz except one format-specific case.
 | 03 | Powers and generator sums with residuals | 384 → 60 / 169 B | Wikipedia: 26,751,758 B | 4.0× larger |
 | 04 | Sums of irrational numbers with checkpoints | 192 → 44 / 107 B | Wikipedia: 27,248,340 B | 4.1× larger |
 | 05 | Local number bases | 512 → 236 / 288 B | Wikipedia: 26,747,076 B | 4.0× larger |
-| 10 | Affine instruction chains | — | archived formula instructions: **6,304,526 B** | **8% smaller** (but 0.6% larger than bzip2) |
+| 10 | Affine instruction chains | — | archived formula instructions: **6,304,526 B** | **8% smaller** (0.6% larger than bzip2; its transform with Brotli: 0.4% smaller than bzip2) |
 | 11 | Grammars / shared subexpressions | — | formula listing: 9,357,678 B | 5.3× larger |
 | 15 | Regenerate binary regions (ELF headers, local formulas) | — | Firefox binaries: 35,313,184 B | 2.6× larger |
 | 16 | Choose the best method per interval | — | rendered manual: 2,157,752 B | 1.7× larger |

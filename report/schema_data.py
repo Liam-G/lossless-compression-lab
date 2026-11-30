@@ -7,6 +7,7 @@ script reads only this file and the published result files, so the pictures can 
 """
 import argparse
 import collections
+import importlib.util
 import json
 import math
 import re
@@ -307,10 +308,18 @@ def landmarks(a):
     full = np.zeros((n, n))
     full[np.tril_indices(n, -1)] = tri                   # rows of the triangle: d(1,0); d(2,0) d(2,1); ...
     full += full.T
-    anchors = [0]                                        # four well-spread places
-    for _ in range(3):
-        anchors.append(int(np.argmax(full[anchors].min(axis=0))))
-    # coordinates of every place from its four distances only
+    spec = importlib.util.spec_from_file_location("distance_codec", ROOT / "research/distance-geometry/codec.py")
+    C = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(C)
+    words = np.fromfile(a.raw / "place-distances", "<u2")
+    anchors, cols = C.landmarks(words, n, 3)             # the codec's own landmarks and exact integer prediction
+    radii, dots, weights = C.coordinates(anchors, cols)
+
+    def predict(i, j):
+        paired = ((dots[j] * weights[i]).sum(-1) + (1 << (C.PRECISION - 1))) >> C.PRECISION
+        return C.exact_root(radii[j] + radii[i] - paired).astype(int)
+
+    # positions for the picture, from the four distances only
     D = full[np.ix_(anchors, anchors)] ** 2
     J = np.eye(4) - 0.25
     val, vec = np.linalg.eigh(-0.5 * J @ D @ J)
@@ -322,7 +331,7 @@ def landmarks(a):
     i, j = rng.integers(0, n, (2, 20000))
     keep = i != j
     i, j = i[keep], j[keep]
-    err = np.rint(np.sqrt(((X[i] - X[j]) ** 2).sum(1))) - full[i, j]
+    err = predict(np.maximum(i, j), np.minimum(i, j)) - full[i, j].astype(int)
     centre = np.linalg.lstsq(np.c_[2 * X, np.ones(n)], (X ** 2).sum(1), rcond=None)[0][:3]     # the sphere through the places
     P = (X - centre) / 32767.5
     v = P.mean(0) + 0.9 * P[anchors[0]]                  # the side of the globe the picture shows
@@ -334,9 +343,9 @@ def landmarks(a):
     near = [q for q in range(n) if view[q, 2] > 0.45]
     k = min(near, key=lambda q: np.hypot(view[q, 0] + 0.45, view[q, 1] + 0.35))
     l = min(near, key=lambda q: np.hypot(view[q, 0] - 0.45, view[q, 1] - 0.35))
-    p = float(np.sqrt(((X[k] - X[l]) ** 2).sum()))
-    return {"n": n, "entries": len(tri), "anchors": anchors, "view": np.round(view, 3).tolist(), "pair": [k, l],
-            "true": int(full[k, l]), "predicted": round(p), "within_1": round(float((np.abs(err) <= 1).mean()), 4),
+    p = int(predict(np.array([max(k, l)]), np.array([min(k, l)]))[0])
+    return {"n": n, "entries": len(tri), "anchors": [int(v) for v in anchors], "view": np.round(view, 3).tolist(), "pair": [k, l],
+            "true": int(full[k, l]), "predicted": p, "within_1": round(float((np.abs(err) <= 1).mean()), 4),
             "median_abs_error": float(np.median(np.abs(err)))}
 
 
