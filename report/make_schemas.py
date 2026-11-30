@@ -143,7 +143,7 @@ def enlarge(b):
 
 
 # ------------------------------------------------------------------------------------------------ overview
-@schema(960, 470)
+@schema(960, 436)
 def overview(b):
     cm = [json.loads(x) for x in (ROOT / "research/context-mixer/results/columns-24mib.jsonl").read_text().splitlines()]
     cov = next(r for r in cm if r["file"] == "covertype-prefix")
@@ -152,33 +152,31 @@ def overview(b):
     e8 = json.loads((ROOT / "report/data/enwik8-ours.json").read_text())["rows"][-1]["bytes"]
     pub = {(r["program"], r["options"] or ""): r["enwik8_bytes"] for r in json.loads((ROOT / "report/data/published.json").read_text())["enwik8"]}
     z = D["deflate"]["enwik8zip"]
-    b.box(256, 14, 448, 58)
-    b.text(480, 34, "Start: an archive that is almost pure noise", 10.5, bold=True, ha="center")
-    b.note(480, 54, "Wikipedia, squeezed by the Hutter Prize record holder: 97 MB", 9, ha="center")
+    b.text(16, 26, "Three ways to make a file smaller, all tried here", 14, bold=True)
+    b.note(16, 54, "Each line: the file, the change, and what it is compared with.", 10)
     xs = [16, 336, 656]
     heads = ["1 · Describe it shorter", "2 · Make it longer first", "3 · Predict it better"]
     subs = ["formulas, matrices, automata,\ncoincidences", "a reversible rewrite that exposes\nstructure, then a normal compressor",
             "our own compressor, told where\neach value sits"]
     keys = ["loss", "ours", "ours"]
     rows = [
-        [("97 MB record archive", "0.075% at most", "only its program and weights shrank"),
-         ("Any other real file", "no useful gain", "naming the formula costs what it saves"),
+        [("The 97 MB record archive", "no gain from describing it", "only its program, weights: −0.075%"),
+         ("Other real files", "no useful gain", "naming the formula costs what it saves"),
          ("Data built by the formula", "found in most tests", "so the searches do work")],
-        [("The official enwik8.zip", pct(z["after"]["PPMd o8"], z["zip"]), f"{z['zip'] / 1e6:.1f} → {z['after']['PPMd o8'] / 1e6:.1f} MB, {z['recipe_xz']} bytes rebuild the ZIP"),
-         ("Tables (weather, forest)", "−41% to −54% with xz", "columns stored together"),
-         ("Already random data", "nothing", "as the theory says")],
-        [("Wikipedia text, 100 MB", f"{e8 / 1e6:.2f} MB", f"xz {pub[('xz', '--lzma2=preset=9e,dict=1GiB,lc=4,pb=0')] / 1e6:.1f} · paq8px {pub[('paq8px_v206fix1', '-12L')] / 1e6:.1f} · best known 14.6"),
-         ("Forest-cover table", pct(cov["columns"], xzcov) + " vs xz", f"{pct(cov['columns'], cov['base'])} vs our model without columns"),
-         ("Photos, video", "worse than JPEG XL, H.264", "decades of tuning win")]]
+        [("enwik8.zip, opened, then PPMd", pct(z["after"]["PPMd o8"], z["zip"]), f"against the ZIP; {z['recipe_xz']} bytes rebuild it exactly"),
+         ("3 tables, columns together, xz", "−41% to −54%", "against xz on the table as it is"),
+         ("Random bytes, 89 transforms", "nothing", "as the theory says")],
+        [("Wikipedia text, 100 MB", f"{e8 / 1e6:.2f} MB", f"xz {pub[('xz', '--lzma2=preset=9e,dict=1GiB,lc=4,pb=0')] / 1e6:.1f} · paq8px {pub[('paq8px_v206fix1', '-12L')] / 1e6:.1f} · cmix 14.6"),
+         ("Forest-cover table, 24 MiB", pct(cov["columns"], xzcov), f"against xz ({pct(cov['columns'], cov['base'])} against itself)"),
+         ("Photos, video (simple models)", "worse", "than JPEG XL and H.264 lossless")]]
     best = min(v for v in pub.values())
     rows[2][0] = (rows[2][0][0], rows[2][0][1], rows[2][0][2].replace("14.6", f"{best / 1e6:.1f}"))
     for k, x in enumerate(xs):
-        b.arrow(480, 72, x + 144, 108, rad=0)
-        b.box(x, 110, 288, 344, keys[k], lw=1.5)
-        b.text(x + 16, 136, heads[k], 12.5, bold=True)
-        b.note(x + 16, 170, subs[k], 9.5)
+        b.box(x, 78, 288, 344, keys[k], lw=1.5)
+        b.text(x + 16, 104, heads[k], 12.5, bold=True)
+        b.note(x + 16, 138, subs[k], 9.5)
         for j, (what, res, why) in enumerate(rows[k]):
-            y = 212 + j * 80
+            y = 180 + j * 80
             b.ax.plot([x + 14, x + 274], [y - 12] * 2, color=b.t["muted"], lw=0.5)
             b.text(x + 16, y + 2, what, 9.5)
             b.text(x + 16, y + 23, res, 11.5, bold=True)
@@ -190,7 +188,7 @@ def overview(b):
 def recompress(b):
     d = D["deflate"]
     b.text(20, 24, "What is inside a ZIP, gzip, PDF or PNG stream", 12, bold=True)
-    b.note(20, 46, f"64 KiB of Dickens as gzip stores it: {d['tokens']:,} tokens. Grey = a letter sent as it is. Blue = “copy n letters from d back”.", 9.5)
+    b.note(20, 46, f"64 KiB of Dickens as gzip stores it: {d['tokens']:,} tokens. Grey = a letter sent as it is. Blue = “n letters from d back” (label on the longer ones).", 9.5)
     cw, y = 11.6, 78
     spans = {s[0]: s for s in d["spans"]}
     kind = {}
@@ -205,10 +203,10 @@ def recompress(b):
             if k and k[2] and (pos == k[0] or j == 0):
                 left = min(k[1] - (pos - k[0]), len(line) + 1 - j)
                 b.rect(x + 0.6, y - 12, left * cw - 1.2, 24, fc=b.soft["ours"], ec=b.t["ours"], lw=0.9)
-                if left >= 5 and pos == k[0]:
-                    b.text(x + left * cw / 2, y + 20, f"{k[1]} from {k[2]:,}", 6.6, color=b.t["muted"], ha="center")
+                if pos == k[0] and left >= 5:
+                    b.text(x + left * cw / 2, y + 20, f"{k[1]} from {k[2]:,}" + ("…" if left < k[1] else ""), 6.2, color=b.t["muted"], ha="center")
             elif k and not k[2]:
-                b.rect(x + 0.6, y - 12, cw - 1.2, 24, fc=b.soft["muted"])
+                b.rect(x + 0.6, y - 12, cw - 1.2, 24, fc=blend(b.t["surface"], b.t["muted"], 0.38))
             b.text(x + cw / 2, y, ch, 10.5, mono=True, ha="center")
             x += cw
             pos += 1
@@ -229,13 +227,13 @@ def recompress(b):
     b.text(630, 322, f"{z['after']['PPMd o8']:,}", 13, bold=True, ha="center", color=b.t["ours"])
     b.text(630, 348, "bytes, all included", 9.5, ha="center")
     b.arrow(480, 363, 548, 363)
-    b.text(728, 318, pct(z["after"]["PPMd o8"], z["original"]["PPMd o8"]), 17, bold=True, color=b.t["ours"])
-    b.note(728, 350, "against PPMd on the ZIP itself\n" + f"({z['original']['PPMd o8']:,} bytes)", 9)
+    b.text(728, 318, pct(z["after"]["PPMd o8"], z["zip"]), 17, bold=True, color=b.t["ours"])
+    b.note(728, 350, "against the ZIP. PPMd directly on\n" + f"the ZIP: {z['original']['PPMd o8']:,}", 9)
     b.arrow(375, 386, 375, 420)
     b.box(20, 422, 920, 62, "published")
     b.text(36, 442, "What the recipe holds: only what replaying zlib on the text gets wrong.", 10.5, bold=True)
     b.text(36, 466, f"copy choices corrected: {z['corrections']}      Huffman tables corrected: {z['blocks'] - z['headers_predicted']} of {z['blocks']}"
-                    f"      where each of the {z['blocks']} blocks ends: stored", 9.8)
+                    f"      {z['blocks']} block ends: stored (under 2 bits each)", 9.8)
 
 
 # ------------------------------------------------------------------------------------------------ tables
@@ -298,7 +296,7 @@ def lanes(b):
     auto = [json.loads(v) for v in (ROOT / "research/lattice-prediction/auto-table.jsonl").read_text().splitlines()]
     n90 = next(r for r in auto if r["file"] == "noaa-1990-prefix")
     xz0, xz1 = n90["before"]["xz -9e"], n90["after"]["xz -9e"]
-    b.text(20, 456, f"24 MiB of these records with xz: {xz0:,} → {xz1:,} bytes ({pct(xz1, xz0)})", 11.5, bold=True, color=b.t["ours"])
+    b.text(20, 456, f"Weather 1990, 24 MiB, automatic layout, xz: {xz0:,} → {xz1:,} bytes ({pct(xz1, xz0)})", 11.5, bold=True, color=b.t["ours"])
 
 
 @schema(960, 464)
@@ -341,7 +339,9 @@ def columns(b):
     b.note(342, y + 43, "“field 4, left of it SNOW, above it 0”: all from past bytes, nothing is stored", 9.5)
     cm = [json.loads(x) for x in (ROOT / "research/context-mixer/results/columns-24mib.jsonl").read_text().splitlines()]
     names = {"covertype-prefix": "Forest cover", "noaa-1990-prefix": "Weather 1990", "noaa-2020-prefix": "Weather 2020"}
-    b.text(20, 350, "24 MiB of each, the same model CM3 (smaller is better)", 10.5, bold=True)
+    b.text(20, 350, "24 MiB of each, the same model CM3 (each table on its own scale)", 10.5, bold=True)
+    best = next(v for v in cm if v["file"].startswith("covertype") and "64x16" in v["file"])
+    b.note(940, 350, f"re-laid = the benchmark layout; best forest layout: {best['transformed'] / 1000:,.0f} kB", 8.8, ha="right")
     for k, f in enumerate(names):
         r = next(v for v in cm if v["file"] == f)
         x = 20 + k * 312
@@ -367,7 +367,7 @@ def mixer(b):
     done = "".join(str(q["bit"]) for q in m["bits"][:m["show"]])
     b.note(20, 86, f"Letters are 8 bits. The first {m['show']} bits ({done}) are already known; this is bit {m['show'] + 1}.", 9.5)
     b.text(20, 120, "1. Every small model says what it has seen", 11, bold=True)
-    b.text(430, 120, "2. The mixer weighs them", 11, bold=True)
+    b.text(430, 120, "2. The mixer adds them up", 11, bold=True)
     b.text(700, 120, "3. One probability", 11, bold=True)
     ctx = ["after “" + m["before"][-k:] + "”" for k in (1, 2, 3, 4)] + ["word “" + m["before"].split()[-1] + "…”"]
     ys = [150 + 46 * k for k in range(5)]
@@ -396,7 +396,8 @@ def mixer(b):
     b.text(36, 442, "5. Learn, then repeat for the next bit", 11, bold=True)
     b.text(36, 466, "Models that were right get more weight; every table moves towards the bit that came. The decoder has the same past,", 9.5)
     b.text(36, 486, "so it makes the same guess: no tables or weights are sent.", 9.5)
-    b.note(20, 400, f"Real numbers from a 5-model miniature after {m['bytes_before']:,} bytes of Wikipedia; CM3 mixes dozens of inputs.", 8.4)
+    b.note(20, 384, "It adds weight × ln(p ÷ (1 − p)), then turns the sum back into a percentage.", 8.6)
+    b.note(20, 402, f"Real numbers from a 5-model miniature after {m['bytes_before']:,} bytes of Wikipedia; CM3 has dozens.", 8.4)
 
 
 # ------------------------------------------------------------------------------------------------ pixel contexts
@@ -488,8 +489,8 @@ def tiles(b):
     yb = 66 + h * c + 24
     b.text(24, yb, f"The pixel above is {D['pixels']['row_bytes']} bytes back.", 10.5, bold=True)
     b.note(24, yb + 20, "Far away for a model that reads bytes.", 9.5)
-    b.text(504, yb, "The pixel above is 1 byte back.", 10.5, bold=True)
-    b.note(504, yb + 20, "Empty squares are skipped.", 9.5)
+    b.text(504, yb, "Inside a tile, the pixel above is 1 byte back.", 10.5, bold=True)
+    b.note(504, yb + 20, "Empty squares are skipped; rows are XORed with the one above.", 9.5)
     lad = [json.loads(v) for v in (ROOT / "report/data/ladder.jsonl").read_text().splitlines()]
     b.text(20, 336, f"Rendered manual pages, same compressor before and after: {tile_range(lad)}", 11, bold=True, color=b.t["ours"])
     b.note(20, 358, f"Still {djvu_range()} larger than DjVu, a format made for pages. This helps general compressors only.", 9.5)
@@ -518,8 +519,8 @@ def tile_range(lad):
 @schema(960, 480)
 def glyphs(b):
     g = D["glyphs"]
-    pal = field_colors(b)[:4] + [b.t["win"], b.t["loss"]]
-    b.text(20, 24, "1. A rendered page", 12, bold=True)
+    pal = field_colors(b)[:4] + ["#c98a00", b.t["loss"]]
+    b.text(20, 24, "1. A rendered page (Graphviz library manual)", 12, bold=True)
     c = 560 / len(g["crop"][0])
     w, h = b.bitmap(g["crop"], 20, 42, c, off=b.t["surface"])
     b.rect(20, 42, w, h, ec=b.t["muted"], z=3)
@@ -597,19 +598,19 @@ def chain(b):
             b.rect(x0, y, notes * k, 26, fc=b.t["standard"])
             b.text(x0 + notes * k + 6, y + 13, f"{notes:.0f} bits", 9.5)
         if i:
-            b.note(92, y + 13, f"−{r['removed']:.0f} bits", 9)
+            b.note(92, y + 13, f"−{s[i - 1]['bits'] - r['bits']} bits", 9)
     total = s[-1]["bits"] + round(notes)
     b.box(20, 356, 920, 60, "loss")
     b.text(36, 376, f"End: {s[-1]['bits']} bits of number + {notes:.0f} bits of notes = {total:.0f} bits, more than the {s[0]['bits']} we started with.", 10.8, bold=True)
-    b.note(36, 398, f"A note names the shift δ (1 of 20,001: {s[1]['note_delta']} bits) and which primes divide ({s[1]['primes']} of {d['table_primes']}: {s[1]['note_primes']:.0f} bits; repeats not even counted).", 9.3)
+    b.note(36, 398, f"A note: which number was added (1 of 20,001: {s[1]['note_delta']} bits) and which primes divide ({s[1]['primes']} of {d['table_primes']}: {s[1]['note_primes']:.0f} bits; repeats not even counted).", 9.3)
 
 
 # ------------------------------------------------------------------------------------------------ pipeline B
 @schema(960, 440)
 def factors(b):
     c = 8.2
-    for k, (key, lab, col) in enumerate((("planted", "Built that way (control): two small pieces rebuild everything", "ours"),
-                                         ("text", "32 bytes of Wikipedia: the correction is nearly as big as the data", "loss"))):
+    for k, (key, lab, col) in enumerate((("planted", "A bit grid M built from two thin ones (control): U × V rebuilds it, with 1 + 1 = 0", "ours"),
+                                         ("text", "32 bytes of Wikipedia: most of the cost is correcting errors", "loss"))):
         g = D["gf2"][key]
         y = 50 + k * 200
         b.text(20, y - 24, lab, 12, bold=True)
@@ -631,7 +632,7 @@ def factors(b):
         b.note(x3, y + n + 14, f"E: {g['ones']} bits to correct", 9)
         b.box(x3 + n + 30, y + 18, 940 - (x3 + n + 30), 96, col)
         tx = x3 + n + 44
-        b.text(tx, y + 42, f"rank {g['rank']} of 16", 11, bold=True)
+        b.text(tx, y + 42, "Two patterns are enough" if key == "planted" else f"It would need {g['rank']} patterns, not 2", 11, bold=True)
         if key == "planted":
             b.text(tx, y + 80, "256 bits become\n64 bits. E is empty.", 10)
         else:
@@ -697,8 +698,8 @@ def landmarks(b):
     b.note(20, 404, "orange: the 4 landmarks (hollow = behind)   blue: two places", 9)
     steps = [("1. Store four columns", f"the distance of every place to 4 landmarks: {4 * d['n']:,} numbers"),
              ("2. Work out where every place is", "four distances fix a point in space (dotted lines)"),
-             ("3. Predict every other distance", f"the blue line: predicted {d['predicted']:,}, real {d['true']:,}"),
-             ("4. Store the small errors", f"{100 * d['within_1']:.0f}% of them are −1, 0 or +1 (a sample of 20,000)")]
+             ("3. Predict every other distance", f"the blue line: {d['predicted'] * 6371 / 32767.5:,.1f} km straight through the globe; real {d['true'] * 6371 / 32767.5:,.1f}"),
+             ("4. Store the small errors", f"{100 * d['within_1']:.0f}% are −1, 0 or +1 unit of 194 m (a sample of 20,000)")]
     for i, (h, s) in enumerate(steps):
         y = 56 + i * 68
         b.box(420, y, 520, 56, "ours" if i in (1, 2) else None)

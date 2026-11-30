@@ -5,7 +5,7 @@
 | **Target** | Real tables (weather records, forest cover), numerical grids, rendered pages, Wikipedia text; shuffled controls. |
 | **Hypothesis** | A reversible transform $T$ makes data more compressible for a compressor $C$: $L(T) + \lvert C(T(x))\rvert < \lvert C(x)\rvert$. |
 | **Prediction from theory** | $K(T(x)) \ge K(x) - K(T^{-1}) - O(1)$: $T$ adds no information, it can only expose structure that $C$ misses. A stronger $C$ misses less, so the gain should shrink as $C$ gets stronger, and vanish when the structure is shuffled away. |
-| **Result** | Two kinds of transform. **(a)** Transforms that do work a good model already does (splitting record fields, word codes, numeric deltas) give −10% to −49% with gzip/bzip2/xz and **≈ 0 with our context mixer** in the ladder (−5% to −7% on weather records with its stronger settings). **(b)** Transforms that change the layout so that 2-D neighbours become byte neighbours (page images stored as 8×8 tiles with empty space skipped; field positions in the forest table) **keep their gain with the strongest compressor**: −26% to −50% with CM3. The page results compare a general compressor with itself: the best one is still 10% to 3.8× larger than DjVu, the page format. **But for tables, telling the model the column is better than moving the bytes:** CM3 with [column contexts](../research/context-mixer/README.md#columns-in-the-model-instead-of-a-table-transform) reaches −43% on forest-cover (best layout: −37%) and −16% to −19% on weather records. Prose and the shuffled-scanline control: ≈ 0 for every compressor. |
+| **Result** | Two kinds of transform. **(a)** Transforms that do work a good model already does (splitting record fields, word codes, numeric deltas) give −10% to −49% with gzip/bzip2/xz (up to −54% with the [automatic layout](../research/lattice-prediction/README.md#automatic-schema)) and **≈ 0 with our context mixer** in the ladder (−5% to −7% on weather records with its stronger settings). **(b)** Transforms that change the layout so that 2-D neighbours become byte neighbours (page images stored as 8×8 tiles with empty space skipped; field positions in the forest table) **keep their gain with the strongest compressor**: −26% to −50% with CM3. The page results compare a general compressor with itself: the best one is still 10% to 3.8× larger than DjVu, the page format. **But for tables, telling the model the column is better than moving the bytes:** CM3 with [column contexts](../research/context-mixer/README.md#columns-in-the-model-instead-of-a-table-transform) reaches −43% on forest-cover (best layout: −37%) and −16% to −19% on weather records. Prose and the shuffled-scanline control: ≈ 0 for every compressor. |
 
 ## The idea in pictures
 
@@ -17,7 +17,7 @@ near each other:
 
 A page image has the same problem in two dimensions: the pixel above is a whole row away.
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="figures/how-tiles-dark.svg"><img alt="A piece of a page read row by row, where the pixel above is 216 bytes back, and the same piece read in 8 by 8 tiles, where the pixel above is 1 byte back." src="figures/how-tiles-light.svg"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="figures/how-tiles-dark.svg"><img alt="A piece of a page read row by row, where the pixel above is 216 bytes back, and the same piece read in 8 by 8 tiles, where inside a tile the pixel above is 1 byte back." src="figures/how-tiles-light.svg"></picture>
 
 A model can also be *told* where it is, without moving any byte:
 

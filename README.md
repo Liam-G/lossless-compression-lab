@@ -5,7 +5,12 @@ that tried many ways: describing the file with formulas, rewriting it so that it
 better. Every idea was implemented, run on real data and on controls, decoded byte for byte, and compared with the
 standard tools on the same bytes. Failures are published next to the wins.
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="report/figures/how-overview-dark.svg"><img alt="Three routes from one starting point. Describe it shorter (formulas, matrices, automata): no useful gain. Make it longer first (open up compressed files, store table columns together): 41 to 54 percent smaller with xz. Predict it better (our compressor): 17.75 MB on Wikipedia, 53 percent smaller than xz on a table." src="report/figures/how-overview-light.svg"></picture>
+*Words you need:* **enwik8** = the first 100 MB of English Wikipedia, a standard test file. **Hutter Prize** = a contest to compress
+Wikipedia; its record archive was the first target here. **PPMd** = the text compressor inside 7-Zip. **Context mixing (CM)** = many small
+predictors whose guesses are combined; **CM3** is ours. **Control** = data built to check that a method can work, or that it does not
+cheat. [Full glossary](report/glossary.md).
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="report/figures/how-overview-dark.svg"><img alt="Three ways to make a file smaller. Describe it shorter (formulas, matrices, automata): no useful gain. Make it longer first: enwik8.zip opened and packed with PPMd is 41 percent smaller, tables with their columns together 41 to 54 percent with xz. Predict it better (our compressor): 17.75 MB on Wikipedia, 53 percent smaller than xz on a table." src="report/figures/how-overview-light.svg"></picture>
 
 **In one paragraph.** Looking for a shorter *description* of real data (formulas, matrices, automata, lucky coincidences)
 did not work: naming what you found costs as much as it saves. Making data *longer but more regular* first, then
@@ -16,16 +21,16 @@ each value sits, does better still.
 
 | Data | Best standard tool | Ours | Change | How it works |
 |---|---:|---:|---:|---|
-| `enwik8.zip`, the official download (36.4 MB) | 36,445,475 (as it is) | 21,413,529 | **−41%** | [opened up](research/recompression/README.md#inside-real-files), then PPMd, with 148 bytes to rebuild the ZIP exactly |
+| `enwik8.zip`, the official download (36.4 MB) | 36,445,475 (as it is) | 21,413,529 | **−41%** | [opened up](research/recompression/README.md#inside-real-files), then packed with PPMd (a standard tool), with 148 bytes to rebuild the ZIP exactly |
 | Forest-cover table (24 MiB) | 2,420,012 (xz) | 1,126,892 | **−53%** | [our context mixer, told the columns](research/context-mixer/README.md#columns-in-the-model-instead-of-a-table-transform) |
 | Weather records 2020 (24 MiB, never used for tuning) | 1,706,267 (PPMd) | 662,391 | **−61%** | the same |
-| Distances between 4,600 places (21 MB) | 16,711,344 (xz) | 3,850,014 | **−77%** | [positions recovered from 4 columns](research/distance-geometry/README.md) |
+| Table of distances computed between 4,600 real places (21 MB) | 16,711,344 (xz) | 3,850,014 | **−77%** | [positions recovered from 4 columns](research/distance-geometry/README.md) |
 | Wikipedia text, *enwik8* (100 MB) | 21,197,559 (PPMd, published) | 17,752,803 | **−16%** | [our context mixer](report/6-text.md); the research compressors paq8px (15.8 MB) and cmix (14.6 MB, published) are still ahead |
 | The 97 MB Hutter Prize record archive | 96,994,187 (as it is) | 96,920,967 | −0.075% | [only its program and model weights shrank](report/1-record-archive.md) (carried over, decoder included; a portable rebuild saves 0.002%) |
 
-*Best standard tool: the smallest of gzip, bzip2, xz, zstd, brotli and PPMd on the same bytes (PPMd is 7-Zip's text
-compressor). Our context mixer is slow and belongs to a heavier class than these tools: against strong context mixers
-(paq8px, cmix) we have only published numbers, for enwik8.*
+*Best standard tool: the smallest of gzip, bzip2, xz, zstd, brotli and PPMd on the same bytes . Our context mixer is slow and belongs to a heavier class than these tools: against strong context mixers
+(paq8px, cmix) we have only published numbers, for enwik8. PPMd appears twice for
+the same text: 21.41 MB is order 8 measured here, 21.20 MB the published order 10.*
 
 **What did not work:** the record archive itself (nothing beyond 0.075%), formulas and automata on any real file, photos and
 video (46% to 106% larger than JPEG XL and H.264), software updates (16% to 23% larger than xz).
@@ -51,9 +56,9 @@ $$
 What the experiments taught us about it:
 
 1. **The extra size is allowed, but it is not the cause.** The gain comes from what the longer form *exposes*: the text inside
-   a gzip file, the columns of a table, the row above a pixel. Size that exposes nothing (writing bytes in base 2, 3 or 4) always lost.
+   a gzip file (2.7 times longer), but also table columns and pixel rows that are only *reordered*, with almost no extra size. Size that exposes nothing (writing bytes in base 2, 3 or 4) always lost.
 2. **It works on already-compressed data if the new compressor understands the content better than the old one did.** xz gains
-   nothing over xz, PPMd gains 17–22% over it.
+   nothing over xz; PPMd gains 17–22% over xz, bzip2 and zstd files.
 3. **That is why the record archive resists.** It was made by the strongest Wikipedia model there is. On enwik8 our best model
    is 21% behind cmix, so opening the archive and packing it again would make it larger.
 4. **Telling a strong model where things are can replace the transform**, and did better on tables.
@@ -87,7 +92,7 @@ Each picture is drawn from real data by [a script](report/make_schemas.py).
 
 **Page images as 8×8 tiles.** [Chapter 4](report/4-preprocessing.md)
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="report/figures/how-tiles-dark.svg"><img alt="A piece of a page read row by row, where the pixel above is 216 bytes back, and the same piece read in 8 by 8 tiles, where the pixel above is 1 byte back." src="report/figures/how-tiles-light.svg"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="report/figures/how-tiles-dark.svg"><img alt="A piece of a page read row by row, where the pixel above is 216 bytes back, and the same piece read in 8 by 8 tiles, where inside a tile the pixel above is 1 byte back." src="report/figures/how-tiles-light.svg"></picture>
 
 **Pages as a dictionary of letters.** [Chapter 5](report/5-specialised.md)
 
@@ -103,7 +108,7 @@ Each picture is drawn from real data by [a script](report/make_schemas.py).
 
 **Failed: bits as a product of small matrices (pipeline B).** [Chapter 1](report/1-record-archive.md)
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="report/figures/how-factors-dark.svg"><img alt="A bit grid built from two small factors is rebuilt with no errors; the bits of 32 bytes of Wikipedia leave 47 errors, which cost as much as the data." src="report/figures/how-factors-light.svg"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="report/figures/how-factors-dark.svg"><img alt="A bit grid built from two small factors is rebuilt with no errors; the bits of 32 bytes of Wikipedia leave 47 errors, which take 172 of the 236 bits." src="report/figures/how-factors-light.svg"></picture>
 
 **Failed: running an automaton backwards (pipeline B).** [Chapter 3](report/3-dynamics.md)
 

@@ -171,7 +171,7 @@ $$
 L = kW + Hk + L(E'),\qquad L(E') \approx \log_2\binom{HW}{m} + 8B\qquad (m = \text{ones left},\; B = \text{number of blocks})
 $$
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="figures/how-factors-dark.svg"><img alt="A bit grid built from two small factors is rebuilt with no errors; the bits of 32 bytes of Wikipedia leave 47 errors, which cost as much as the data." src="figures/how-factors-light.svg"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="figures/how-factors-dark.svg"><img alt="A bit grid built from two small factors is rebuilt with no errors; the bits of 32 bytes of Wikipedia leave 47 errors, which take 172 of the 236 bits." src="figures/how-factors-light.svg"></picture>
 
 *The same numbers bit by bit: [chapter 3](3-dynamics.md#the-method-in-one-picture).*
 
