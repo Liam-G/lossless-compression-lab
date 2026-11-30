@@ -131,10 +131,11 @@ recipes and compared byte for byte ([data](results/)).
 | libguide.pdf | 70 of 70 | 0 | 608 | 345,600 → 727,005 (**+110.4%**) | 343,908 → 276,136 (**−19.7%**) | 350,516 → 269,063 (**−23.2%**) |
 | 2,808 PNG icons (tar) | 2,239 of 2,239 | 717,605 | 703,784 | 9,912,320 → 105,912,188 (**+968.5%**) | 6,495,836 → 5,298,664 (**−18.4%**) | 6,548,695 → 6,327,199 (**−3.4%**) |
 
-- **PDFs are a clear win:** four of the five have streams of a plain zlib encoder; `reflate` predicts them almost completely,
-  and the pages are text that a compressor without a 32 KiB window models better.
-- **The icons show the limit.** They were written by PNG optimisers, not zlib. Every stream is still rebuilt, but with
-  717,605 corrections and only 616 of 2,375 Huffman headers predicted; the recipes cost 704 kB, so xz keeps 18% and PPMd 3%.
+- **PDFs are a clear win:** in all five, `reflate` predicts every stream exactly (0 corrections, every Huffman header), so
+  the recipes are a few kilobytes and the page content is exposed to the stronger compressor.
+- **The icons show the limit.** Every stream is still rebuilt, but with 717,605 corrections and only 616 of 2,375 Huffman
+  headers predicted: their encoder is not the one `reflate` replays (we did not identify it). The recipes cost 704 kB, so
+  xz keeps 18% and PPMd 3%.
 - A file is scanned once for zlib headers; a header counts only if its stream decodes to the end with a correct checksum.
 - `enwik9.zip` was not run: the splitter needs about 4 GB of memory for it (411 MB measured on enwik8), above the limit
   set for this machine.
