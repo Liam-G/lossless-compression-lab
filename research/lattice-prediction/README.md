@@ -775,9 +775,9 @@ used before, chosen by hand, with at most 8 fields.
 | kennedy.xls | left alone | 51,868 | — | 52,584 (**+1.4%**) | 134,378 → 134,362 (**−0.0%**) |
 | enwik8 | left alone | 6,602,488 | — | 6,602,416 (**+0.0%**) | 5,604,335 → 5,604,340 (**+0.0%**) |
 
-- The tables gain 4 to 12 percentage points over the fixed layouts, and the layout is found without being told the format.
-- It does nothing to text, source code and binaries, as it should. The 8-byte header changes xz by up to 1.4%
-  (kennedy.xls, where it shifts the records); nci is aligned with spaces and is not recognised as a table.
+- With xz the tables gain 5 to 11 percentage points over the fixed layouts, and the layout is found without being told the format.
+- It does nothing to text, source code and binaries, as it should. The 8-byte header
+  changes xz by up to 1.4% (kennedy.xls). nci, which the column contexts help, is not recognised as a table.
 - Against our context mixer this matters less: [CM3 told the column](../context-mixer/README.md#columns-in-the-model-instead-of-a-table-transform)
   beats every layout. It helps the standard tools.
 
