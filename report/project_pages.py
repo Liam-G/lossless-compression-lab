@@ -180,8 +180,8 @@ EXTRA = {
     "shape-context": "On the complete Canterbury fax file `ptt5` (513,216 B): **28,037 B**, better than CCITT "
                      "Group 4 (32,344) and xz -9e (39,868) but worse than JBIG (25,917) and lossless DjVu (22,490); "
                      "cmix, published: 21,883.",
-    "context-mixer": "On the full enwik8 (100 MB): **17,811,463 B**, better than paq8l -8 (17,916,450, published) "
-                     "and xz (24,703,772); see [chapter 6](../../report/6-text.md).",
+    "context-mixer": "On the full enwik8 (100 MB): **17,752,803 B** with column contexts (17,811,463 without), better "
+                     "than paq8l -8 (17,916,450, published) and xz (24,703,772); see [chapter 6](../../report/6-text.md).",
     "statico": "On the full enwik8: 26,346,968 B; with GLZA-style rule choice 23,774,125 B "
                "([grammar probes](../grammar-probes/README.md)).",
     "repdigit-census": "Counting every number below 2²⁸ under a decodable price: 974 of 268 million get any "
@@ -233,6 +233,12 @@ def entropy_table(folder, groups):
             "second row is smaller than the first. Measured November 2026 with "
             "[`entropy_ladder.py`](../../research/large-scale/entropy_ladder.py).*"]
     return "\n".join(out)
+
+
+GENERATED = {"Question", "Question and prior work", "Provenance", "How it works", "Variants and format", "Run it",
+             "Run the experiment", "Small-scale results", "Inputs and measurement", "Results", "Large-file benchmark",
+             "Results on 20 MiB inputs", "The formula", "Worked example", "Example with real data",
+             "Entropy before and after", "Why it won or lost (theory)"}
 
 
 def build(folder, groups, receipts, std):
@@ -289,7 +295,7 @@ def build(folder, groups, receipts, std):
              "Every archive below decoded byte-exact. *Our archive* is this project's own format. *Our transform → "
              "standard tool* reshapes the bytes reversibly and hands the result to gzip, zstd or xz; it is listed only "
              "where it beats that same tool on the raw bytes. *Best standard tool* is the smallest of gzip, bzip2, "
-             "xz, Zstandard, Brotli and PPMd (plus domain codecs for images, scans and video) on the raw bytes. "
+             "xz, Zstandard, Brotli and PPMd (plus domain codecs for images, page rasters and video) on the raw bytes. "
              "*Difference* compares the better of our two columns with it; negative = ours is smaller.", "", results_table(rows), ""]
     if block:
         figs = re.findall(r"^!\[[^\]]*\]\(figures/[^)]+\.svg\)$", block, flags=re.M)
@@ -305,6 +311,9 @@ def build(folder, groups, receipts, std):
         parts += ["## Why it won or lost (theory)", "", ex["why"], ""]
     if small:
         parts += ["## Small-scale results", "", small.strip(), ""]
+    for name, body in s.items():                        # hand-written sections stay, in their order
+        if name not in GENERATED:
+            parts += [f"## {name}", "", body.strip(), ""]
     parts += ["## Run it", "", run.strip(), ""]
     new = "\n".join(parts).rstrip() + "\n"
     new = sanitize.clean(new)

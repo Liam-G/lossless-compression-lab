@@ -327,7 +327,7 @@ def ex_scanlines(a):
     m = np.array(rows)
     x = m.copy()
     x[1:] ^= m[:-1]
-    return ("**Real data: 10 scanlines × 48 pixels of a scanned manual page, before and after XOR with the row "
+    return ("**Real data: 10 scanlines × 48 pixels of a rendered manual page, before and after XOR with the row "
             "above.**\n\n" + code(side("original\n" + grid(m), "after XOR\n" + grid(x)) +
                                   f"\n\nblack pixels: {int(m.sum())} -> {int(x.sum())}"))
 
@@ -357,7 +357,7 @@ def ex_glyph(a):
     h, w = key[-2], key[-1]
     g = np.frombuffer(key[:-2], bool).reshape(h, w)
     distinct = len(set(page[s].tobytes() for s in objs if s is not None))
-    return ("**Real data: one connected component (a printed letter) cut from a scanned manual page.** The page holds "
+    return ("**Real data: one connected component (a printed letter) cut from a rendered manual page.** The page holds "
             f"{n} components; this exact bitmap occurs {count} times in this strip, so it is stored once and then "
             f"only its positions are sent.\n\n" + code(grid(g)))
 

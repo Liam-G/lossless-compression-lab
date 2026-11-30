@@ -43,7 +43,7 @@ Symbols: ✅ beats the best standard tool on real data · ➖ ties or wins only 
 | Idea | Where | Tested on | Result | Verdict |
 |---|---|---|---|---|
 | Reversible automata with stored step counts (exp. 06) | [experiments/06](../experiments/06-reversible-automata/README.md) | plants | finds planted steps | ➖ |
-| Automaton + recursive GF(2) factorization (exp. 07) | [hierarchical-gf2](../research/hierarchical-gf2/README.md) | plants; scanned manual | 16× DjVu on the manual | ❌ |
+| Automaton + recursive GF(2) factorization (exp. 07) | [hierarchical-gf2](../research/hierarchical-gf2/README.md) | plants; rendered manual | 16× DjVu on the manual | ❌ |
 | Equivalent factor bases (exp. 08) | [experiments/08](../experiments/08-equivalent-factors/README.md) | plants; numerical | 2.1× xz | ❌ |
 | Walsh–Hadamard bit planes (exp. 09) | [experiments/09](../experiments/09-walsh-bitplanes/README.md) | plants; manuals | 65× DjVu | ❌ |
 | 3-D automata + matrix panels | [tensor-orbits](../research/tensor-orbits/README.md) | planted volume; numerical, samba, MR | planted −61%; real +24% to +83% | ➖ |
@@ -60,7 +60,7 @@ Symbols: ✅ beats the best standard tool on real data · ➖ ties or wins only 
 |---|---|---|---|---|
 | Route each field of a record to its own stream | [lattice-prediction](../research/lattice-prediction/ragged-rows.md) | NOAA weather, Covertype | forest cover −30% vs the best standard tool; NOAA weather −42% to −47% vs xz | ✅ |
 | Integer lattice prediction, separated bit planes | [lattice-prediction](../research/lattice-prediction/README.md) | Silesia numerical | −10.6% vs xz -9e | ✅ |
-| Scanline XOR + quadtree of empty regions | [checkerboard-orbits/bitmap-trees](../research/checkerboard-orbits/bitmap-trees.md) | 4 scanned manuals | −33% to −39% for zstd, but 4–6× DjVu | ❌ |
+| Scanline XOR + quadtree of empty regions | [checkerboard-orbits/bitmap-trees](../research/checkerboard-orbits/bitmap-trees.md) | 4 rendered manuals | −33% to −39% for zstd, but 4–6× DjVu | ❌ |
 | Stride scan: find the row width of a file | [stride-scan](../research/stride-scan/README.md) | Silesia, Canterbury | finds widths in images and tables | 🔬 |
 | Shape search: fold into shapes, walk in formula orders | [stride-scan](../research/stride-scan/README.md) | first MiB of 12 files | only raster and column-major orders win (fax, spreadsheet) | ➖ |
 | Reversible text views: BWT, MTF, spelling, field normalisation | [text-views](../research/text-views/README.md) | Wikipedia | helps gzip and zstd, hurts xz | ❌ |
@@ -76,14 +76,14 @@ Symbols: ✅ beats the best standard tool on real data · ➖ ties or wins only 
 
 | Idea | Where | Tested on | Result | Verdict |
 |---|---|---|---|---|
-| Glyph dictionary + exact page residual | [glyph-residuals](../research/glyph-residuals/README.md) | 4 scanned manuals | beats DjVu on 3 of 4 | ✅ |
+| Glyph dictionary + exact page residual | [glyph-residuals](../research/glyph-residuals/README.md) | 4 rendered manuals | beats DjVu on 3 of 4 | ✅ |
 | Raster shape context (fax) | [shape-context](../research/shape-context/README.md) | Canterbury ptt5 | 28,037 B: beats Group 4 (32,344) and xz, loses to JBIG (25,917) and DjVu (22,490) | ❌ vs the right tool |
 | Distances from landmark columns | [distance-geometry](../research/distance-geometry/README.md) | distances between 4,600 real places | −77% vs xz | ✅ derived data |
 | Reversible colour transform + wavelets | [reversible-wavelets](../research/reversible-wavelets/README.md) | 3 photos | +53% to +62% vs JPEG XL | ❌ |
 | Motion vectors + spatial prediction | [motion-residuals](../research/motion-residuals/README.md) | 3 video clips | +46% to 2.1× H.264 lossless | ❌ |
 | Patches against the previous software release | [arithmetic-references](../research/arithmetic-references/README.md) | NumPy, Mesa updates | +16% to +23% vs xz | ❌ |
 | Regenerate ELF headers, local formulas (exp. 15) | [experiments/15](../experiments/15-binary-regions/README.md) | Firefox binaries | 2.6× xz | ❌ |
-| Per-interval method selection (exp. 16) | [experiments/16](../experiments/16-joint-selection/README.md) | scanned manual | 1.7× xz | ❌ |
+| Per-interval method selection (exp. 16) | [experiments/16](../experiments/16-joint-selection/README.md) | rendered manual | 1.7× xz | ❌ |
 | Relative patches (exp. 12) | [experiments/12](../experiments/12-relative-patches/README.md) | Wikipedia vs Wikipedia | 2.3× xz | ❌ |
 | BWT + prediction (exp. 13), sparse residual coding (exp. 14) | [experiments/13](../experiments/13-bwt-prediction/README.md), [14](../experiments/14-sparse-residuals/README.md) | Wikipedia; numerical | 4× and 1.8× xz | ❌ |
 

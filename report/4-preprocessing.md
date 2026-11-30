@@ -2,14 +2,14 @@
 
 | | |
 |---|---|
-| **Target** | Real tables (weather records, forest cover), numerical grids, scanned pages, Wikipedia text; shuffled controls. |
+| **Target** | Real tables (weather records, forest cover), numerical grids, rendered pages, Wikipedia text; shuffled controls. |
 | **Hypothesis** | A reversible transform $T$ makes data more compressible for a compressor $C$: $L(T) + \lvert C(T(x))\rvert < \lvert C(x)\rvert$. |
 | **Prediction from theory** | $K(T(x)) \ge K(x) - K(T^{-1}) - O(1)$: $T$ adds no information, it can only expose structure that $C$ misses. A stronger $C$ misses less, so the gain should shrink as $C$ gets stronger, and vanish when the structure is shuffled away. |
 | **Result** | Two kinds of transform. **(a)** Transforms that do work a good model already does (splitting record fields, word codes, numeric deltas) give −10% to −49% with gzip/bzip2/xz and **≈ 0 with our context mixer**: the prediction holds. **(b)** Transforms that change the layout so that 2-D neighbours become byte neighbours (page images stored as 8×8 tiles with empty space skipped; field positions in the forest table) **keep their gain with the strongest compressor**: −26% to −50% with CM3. **But for tables, telling the model the column is better than moving the bytes:** CM3 with [column contexts](../research/context-mixer/README.md#columns-in-the-model-instead-of-a-table-transform) reaches −43% on forest-cover (best layout: −37%) and −16% to −19% on weather records. Prose and the shuffled-scanline control: ≈ 0 for every compressor. |
 
 ## The ladder: the same transform, weak to strong compressors
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="figures/ladder-dark.svg"><img alt="Dot chart. For each transform and input, the change in compressed size for gzip, bzip2, xz, PPMd and our context mixer CM3. For field splitting and word codes the gain shrinks to zero toward CM3; for the scanned pages stored as tiles it stays near −45% for every compressor." src="figures/ladder-light.svg"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="figures/ladder-dark.svg"><img alt="Dot chart. For each transform and input, the change in compressed size for gzip, bzip2, xz, PPMd and our context mixer CM3. For field splitting and word codes the gain shrinks to zero toward CM3; for the rendered pages stored as tiles it stays near −45% for every compressor." src="figures/ladder-light.svg"></picture>
 
 *Each row is one reversible transform on one input. Grey dots: ordinary compressors from weak (light) to strong
 (dark); blue diamond: our context mixer CM3. Every transform stream was inverted and compared with the original;
@@ -27,10 +27,10 @@ every compressed size except CM3's (an exact coding cost) was decoded and compar
 |  | Silesia numerical files (mr + x-ray + sao) · `lattice-joint` | -23.9% | -10.4% | +0.7% |
 |  | Our archived formula instructions · `pilot10-fixed` | -30.8% | -8.2% | -0.5% |
 |  | Silesia nci (chemical database) · `lattice-rows-prefix` | -1.3% | +4.3% | -0.5% |
-| **Changes the layout so that 2-D neighbours become neighbours in the byte stream: the gain stays** | Scanned manual: Graphviz guides · `checker-bitmap-xor-tree` | -29.6% | -34.2% | -41.9% |
-|  | Scanned manual: Graphviz library · `checker-bitmap-xor-tree` | -30.9% | -45.2% | -49.5% |
-|  | Scanned manual: NASM · `checker-bitmap-xor-tree` | -32.6% | -43.2% | -46.9% |
-|  | Scanned manual: Valgrind · `checker-bitmap-xor-tree` | -25.4% | -43.3% | -48.0% |
+| **Changes the layout so that 2-D neighbours become neighbours in the byte stream: the gain stays** | Rendered manual: Graphviz guides · `checker-bitmap-xor-tree` | -29.6% | -34.2% | -41.9% |
+|  | Rendered manual: Graphviz library · `checker-bitmap-xor-tree` | -30.9% | -45.2% | -49.5% |
+|  | Rendered manual: NASM · `checker-bitmap-xor-tree` | -32.6% | -43.2% | -46.9% |
+|  | Rendered manual: Valgrind · `checker-bitmap-xor-tree` | -25.4% | -43.3% | -48.0% |
 |  | UCI forest-cover table · `lattice-rows-field-positions` | -35.9% | -30.0% | -26.0% |
 | **Helps weak compressors, hurts strong ones** | first 10 MB of enwik8 · `view-bwt` | -18.4% | -3.3% | +16.2% |
 |  | first 10 MB of enwik8 · `view-words+bwt` | -22.7% | -5.7% | +18.0% |
@@ -71,10 +71,10 @@ tried. The ladder's CM3 sizes are code-length estimates, which read slightly hig
 | Our formula listing as text | `pilot11-dag` | 3.61 → 1.78 | 0.89 → 0.56 | **−21.4%** | **−4.9%** | **−9.0%** | **−6.2%** | **−5.4%** |
 | Graphviz pages with scanlines shuffled | `checker-bitmap-direct-flat` | 0.76 → 0.76 | 0.50 → 0.50 | +0.090% | +0.093% | +1.1% | +0.087% | +0.092% |
 | Video clip 1 (grayscale frames) | `learned-coupled` | 6.09 → 1.12 | 1.86 → 0.41 | **−81.6%** | **−55.4%** | +31.9% | **−46.3%** | **−15.0%** |
-| Scanned manual: Graphviz guides | `checker-bitmap-xor-tree` | 0.76 → 0.44 | 0.50 → 0.34 | **−29.6%** | **−38.6%** | **−34.2%** | **−48.2%** | **−41.9%** |
-| Scanned manual: Graphviz library | `checker-bitmap-xor-tree` | 1.09 → 0.65 | 0.70 → 0.48 | **−30.9%** | **−43.6%** | **−45.2%** | **−54.3%** | **−49.5%** |
-| Scanned manual: NASM | `checker-bitmap-xor-tree` | 0.99 → 0.54 | 0.58 → 0.40 | **−32.6%** | **−42.8%** | **−43.2%** | **−53.0%** | **−46.9%** |
-| Scanned manual: Valgrind | `checker-bitmap-xor-tree` | 1.30 → 0.90 | 0.72 → 0.61 | **−25.4%** | **−37.0%** | **−43.3%** | **−52.4%** | **−48.0%** |
+| Rendered manual: Graphviz guides | `checker-bitmap-xor-tree` | 0.76 → 0.44 | 0.50 → 0.34 | **−29.6%** | **−38.6%** | **−34.2%** | **−48.2%** | **−41.9%** |
+| Rendered manual: Graphviz library | `checker-bitmap-xor-tree` | 1.09 → 0.65 | 0.70 → 0.48 | **−30.9%** | **−43.6%** | **−45.2%** | **−54.3%** | **−49.5%** |
+| Rendered manual: NASM | `checker-bitmap-xor-tree` | 0.99 → 0.54 | 0.58 → 0.40 | **−32.6%** | **−42.8%** | **−43.2%** | **−53.0%** | **−46.9%** |
+| Rendered manual: Valgrind | `checker-bitmap-xor-tree` | 1.30 → 0.90 | 0.72 → 0.61 | **−25.4%** | **−37.0%** | **−43.3%** | **−52.4%** | **−48.0%** |
 | Silesia nci (chemical database) | `lattice-rows-prefix` | 2.43 → 2.49 | 1.35 → 1.19 | **−1.3%** | **−1.1%** | +4.3% | **−1.0%** | **−0.5%** |
 | nci with characters shuffled inside rows | `lattice-rows-columns` | 2.43 → 2.48 | 2.29 → 2.15 | **−7.7%** | **−5.4%** | **−6.4%** | **−5.9%** | **−6.2%** |
 | NOAA weather records 1990 | `lattice-rows-fields` | 3.98 → 3.98 | 1.79 → 1.64 | **−39.3%** | **−23.0%** | **−48.8%** | **−17.8%** | +0.053% |
@@ -112,14 +112,14 @@ field 1 and 2 are now runs of one value; field 3 cycles through 6 codes; only fi
 
 ## Same compressor before and after (gzip, zstd, xz)
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="figures/reshape-dark.svg"><img alt="Grouped bar chart of the change in compressed size after reshaping, for gzip, zstd and xz. NOAA 1990 and 2020 weather fields: about minus 42 to 47 percent with every compressor. Forest-cover table: minus 35 to 38 percent. Silesia numerical with lattice prediction: minus 24 percent for gzip and zstd, minus 10 percent for xz. Scanned manual with scanline XOR and quadtree: minus 32 to 39 percent. Wikipedia BWT views: minus 8 percent gzip, minus 3 percent zstd, plus 9 percent xz. Silesia webster: no change. Silesia nci: minus 26 percent gzip, minus 12 zstd, minus 0.5 xz. Control nci with characters shuffled within rows: minus 6 to 7 percent. Control manual with shuffled scanlines: plus 27 to 34 percent." src="figures/reshape-light.svg"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="figures/reshape-dark.svg"><img alt="Grouped bar chart of the change in compressed size after reshaping, for gzip, zstd and xz. NOAA 1990 and 2020 weather fields: about minus 42 to 47 percent with every compressor. Forest-cover table: minus 35 to 38 percent. Silesia numerical with lattice prediction: minus 24 percent for gzip and zstd, minus 10 percent for xz. Rendered manual with scanline XOR and quadtree: minus 32 to 39 percent. Wikipedia BWT views: minus 8 percent gzip, minus 3 percent zstd, plus 9 percent xz. Silesia webster: no change. Silesia nci: minus 26 percent gzip, minus 12 zstd, minus 0.5 xz. Control nci with characters shuffled within rows: minus 6 to 7 percent. Control manual with shuffled scanlines: plus 27 to 34 percent." src="figures/reshape-light.svg"></picture>
 
 *Same compressor and settings on the original bytes and on the reshaped stream (which includes everything needed
 to undo the reshape). Every pair decoded byte-exact. Carried over; the underlying archives were re-verified in the
 rerun.*
 
 <!-- BEGIN EX:preprocessing-scanlines -->
-**Real data: 10 scanlines × 48 pixels of a scanned manual page, before and after XOR with the row above.**
+**Real data: 10 scanlines × 48 pixels of a rendered manual page, before and after XOR with the row above.**
 
 ```text
 original                                            after XOR                                       

@@ -305,11 +305,11 @@ median rule.
 
 ### The same pipeline on data that really is two-dimensional
 
-Compressed bytes have no geometry, so a 2-D method has nothing to hold on to. A scanned page does. Pipeline B
-on three pages of a scanned manual, against JBIG (the fax standard's bilevel coder):
+Compressed bytes have no geometry, so a 2-D method has nothing to hold on to. A rendered page does. Pipeline B
+on three pages of a rendered manual, against JBIG (the fax standard's bilevel coder):
 
 <!-- BEGIN CH1-PAGES -->
-| 3 pages of a scanned manual (1728 × 2237 px each) | Black pixels | Order-0 cost (bytes) | xz -9e (bytes) | JBIG (bytes) |
+| 3 pages of a rendered manual (1728 × 2237 px each) | Black pixels | Order-0 cost (bytes) | xz -9e (bytes) | JBIG (bytes) |
 |---|---:|---:|---:|---:|
 | page as is | 360,363 (—) | 280,432 (—) | 78,276 (—) | **52,197** (—) |
 | rank-1 factors: E | 360,363 (—) | 281,919 (+0.5%) | 78,280 (+0.0%) | **52,413** (+0.4%) |
@@ -321,7 +321,7 @@ on three pages of a scanned manual, against JBIG (the fax standard's bilevel cod
 
 Order-0 cost = $\log_2(n+1) + \log_2\binom{n}{m}$ for the $n$ pixels with $m$ black, plus the side information (U and V; which blocks moved and their step counts). xz compresses the stream and its side information together; for JBIG the side information is xz-compressed and added. Every transform was inverted and compared with the page. Code: [`pages.py`](../research/matrix-cellular/pages.py).
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="figures/page-transforms-dark.svg"><img alt="Four crops of the same scanned page: as is, the rank-4 GF(2) residual (almost unchanged), the reverse automaton (fewer black pixels but letters broken into scattered dots) and scanline XOR (letter outlines only)." src="figures/page-transforms-light.svg"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="figures/page-transforms-dark.svg"><img alt="Four crops of the same rendered page: as is, the rank-4 GF(2) residual (almost unchanged), the reverse automaton (fewer black pixels but letters broken into scattered dots) and scanline XOR (letter outlines only)." src="figures/page-transforms-light.svg"></picture>
 <!-- END CH1-PAGES -->
 
 **Lower entropy, larger file.** The automaton removes 28% of the black pixels and lowers the order-0 cost by

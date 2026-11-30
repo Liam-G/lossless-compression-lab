@@ -46,11 +46,11 @@ If bytes 0–99 compress best with method A and 100–199 with B, switching once
 
 ## Results on 20 MiB inputs
 
-Every archive below decoded byte-exact. *Our archive* is this project's own format. *Our transform → standard tool* reshapes the bytes reversibly and hands the result to gzip, zstd or xz; it is listed only where it beats that same tool on the raw bytes. *Best standard tool* is the smallest of gzip, bzip2, xz, Zstandard, Brotli and PPMd (plus domain codecs for images, scans and video) on the raw bytes. *Difference* compares the better of our two columns with it; negative = ours is smaller.
+Every archive below decoded byte-exact. *Our archive* is this project's own format. *Our transform → standard tool* reshapes the bytes reversibly and hands the result to gzip, zstd or xz; it is listed only where it beats that same tool on the raw bytes. *Best standard tool* is the smallest of gzip, bzip2, xz, Zstandard, Brotli and PPMd (plus domain codecs for images, page rasters and video) on the raw bytes. *Difference* compares the better of our two columns with it; negative = ours is smaller.
 
 | Input | Kind | Raw bytes | Our archive | Our transform → standard tool | Best standard tool | Difference |
 |---|---|---:|---:|---:|---:|---:|
-| Scanned manual: Graphviz library | real | 24,283,584 | 2,157,752 (`pilot16-intervals-regions`) | — | 175,164 (DjVu) | 12.3× larger |
+| Rendered manual: Graphviz library | real | 24,283,584 | 2,157,752 (`pilot16-intervals-regions`) | — | 175,164 (DjVu) | 12.3× larger |
 | Wikipedia text, another 24 MiB | real | 25,165,824 | 33,206,752 (`pilot16-fixed`) | — | 5,635,275 (PPMd) | 5.9× larger |
 
 ### Charts

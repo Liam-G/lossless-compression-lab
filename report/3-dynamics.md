@@ -2,12 +2,12 @@
 
 | | |
 |---|---|
-| **Target** | Silesia numerical data and source code, video frames, scanned pages, the Neif archive; planted fields. |
+| **Target** | Silesia numerical data and source code, video frames, rendered pages, the Neif archive; planted fields. |
 | **Hypothesis** | Data are a simple state evolved by a reversible cellular automaton and/or a low-rank matrix; reversing the automaton and factoring ($M = U V \oplus E$ over GF(2)) exposes it. |
 | **Prediction from theory** | An automaton is a bijection: it cannot lower $K(x)$, and as many states evolve *into* simple ones as out of them. Only data generated this way can benefit. |
 | **Result** | Confirmed. Planted fields: 2.6–15× smaller than the best standard tool. Every real input: 25% to 65× *larger*. |
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="figures/dynamics-dark.svg"><img alt="Diverging bar chart. On planted inputs the automaton methods are 61% to 93% smaller than the best standard tool. On real inputs (Silesia numerical and samba, video clips, scanned manuals) the same methods are 24% to 65 times larger." src="figures/dynamics-light.svg"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="figures/dynamics-dark.svg"><img alt="Diverging bar chart. On planted inputs the automaton methods are 61% to 93% smaller than the best standard tool. On real inputs (Silesia numerical and samba, video clips, rendered manuals) the same methods are 24% to 65 times larger." src="figures/dynamics-light.svg"></picture>
 
 *Each bar compares our complete archive with the best standard tool on the same bytes (xz, zstd, bzip2, Brotli,
 PPMd, or the domain codec: H.264 lossless for video, DjVu for scans). Blue = smaller, red = larger. All archives
@@ -74,9 +74,9 @@ planted M = U·V     U found    V found             E
 | Project | What it adds | Planted result | Real result |
 |---|---|---|---|
 | [Reversible automata, step counts](../experiments/06-reversible-automata/README.md) (exp. 06) | checkerboard and Margolus rules, fixed or searched step | finds the step on planted orbits | — |
-| [Recursive GF(2) factorization](../research/hierarchical-gf2/README.md) (exp. 07) | automaton before or after a recursive bit-matrix factorization | 8,205 → 4,492 B on 256 evolved rank-4 matrices | scanned manual: 16× larger than DjVu |
+| [Recursive GF(2) factorization](../research/hierarchical-gf2/README.md) (exp. 07) | automaton before or after a recursive bit-matrix factorization | 8,205 → 4,492 B on 256 evolved rank-4 matrices | rendered manual: 16× larger than DjVu |
 | [Equivalent factor bases](../experiments/08-equivalent-factors/README.md) (exp. 08) | change basis so U and V cost fewer bits | small gains on plants | Silesia numerical: 2.1× xz |
-| [Walsh–Hadamard bit planes](../experiments/09-walsh-bitplanes/README.md) (exp. 09) | spectral prediction of each bit plane | — | scanned manual: 65× DjVu |
+| [Walsh–Hadamard bit planes](../experiments/09-walsh-bitplanes/README.md) (exp. 09) | spectral prediction of each bit plane | — | rendered manual: 65× DjVu |
 | [3-D automata + matrix panels](../research/tensor-orbits/README.md) | volumes instead of planes | 25.2 → 9.6 MB | numerical +24.5%, samba +83% |
 | [4-D automata + factors](../research/four-dimensional-factors/README.md) | noisy space-time, equivalent bases | 25.2 → 9.4 MB | numerical +37%, samba +56% |
 | [Byte orbits + Kronecker factors](../research/modular-kronecker/README.md) | full byte cells, arithmetic mod 256 | 25.2 → 4.5 MB | numerical +28% |

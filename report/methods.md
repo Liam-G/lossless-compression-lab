@@ -42,7 +42,7 @@ the same panel, each with a round trip:
 | PPMd | `7z -m0=PPMd:mem=768m:o=10` |
 
 For pictures, documents and video, the matching domain codecs are added: JPEG XL, PNG and WebP for images;
-DjVu, JBIG and CCITT Group 4 for scanned pages; FFV1 and lossless H.264 for video.
+DjVu, JBIG and CCITT Group 4 for rendered pages; FFV1 and lossless H.264 for video.
 "Best standard" in the charts means the smallest of all of these on that input.
 Code: [`research/large-scale/baseline_panel.py`](../research/large-scale/baseline_panel.py).
 
@@ -52,7 +52,7 @@ Every input belongs to one of four kinds, and the charts never mix them:
 
 | Kind | Example | What a good result means |
 |---|---|---|
-| **Real** | enwik8 text, Silesia files, weather records, scanned manuals, photos, video frames | The method helps on data nobody prepared for it. |
+| **Real** | enwik8 text, Silesia files, weather records, rendered manuals, photos, video frames | The method helps on data nobody prepared for it. |
 | **Derived from real** | distances between real map coordinates; the record archive read as an integer | It helps on a real thing seen in a particular way. |
 | **Self-generated** | tables printed by our own enumeration program | Only that the program can be re-run. Not compression. |
 | **Planted (detector test)** | a field built with a hidden automaton rule; random bytes | The method can find the structure it was designed for. Says nothing about real files. |

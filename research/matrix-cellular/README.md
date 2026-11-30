@@ -4,7 +4,7 @@
 > rank over GF(2); rank-k factors leave about half the bits to correct on compressed data; running the automaton
 > backwards lowers the bit entropy of each block but the stored step counts make the total larger. Trying all
 > 65,536 reversible rules of the same family saves 16–18 bits per block on real data, 6–8 bits less than naming the
-> rule costs (the hidden rule of every planted block is found). On scanned pages, where the data really is 2-D,
+> rule costs (the hidden rule of every planted block is found). On rendered pages, where the data really is 2-D,
 > the automaton removes 28% of the black pixels and makes the JBIG file 2.4× larger.
 >
 > Part of [chapter 1](../../report/1-record-archive.md#13-pipeline-b-bits--matrices--cellular-automaton--compression) of the [report](../../report/README.md).
@@ -147,12 +147,12 @@ Planted blocks: the true rule takes 48 of 48 blocks back to a state at least as 
 <picture><source media="(prefers-color-scheme: dark)" srcset="../../report/figures/tournament-dark.svg"><img alt="Strip chart: bits saved per block by the best of 65,536 rules, for each input, with a line at the 24 bits it costs to name the rule and step. Planted blocks sit above the line; text, xz output, archive Q and random sit below it." src="../../report/figures/tournament-light.svg"></picture>
 <!-- END TOURNAMENT -->
 
-## On scanned pages
+## On rendered pages
 
-The pipeline on data that really is two-dimensional: three pages of a scanned manual, against JBIG.
+The pipeline on data that really is two-dimensional: three pages of a rendered manual, against JBIG.
 
 <!-- BEGIN PAGES -->
-| 3 pages of a scanned manual (1728 × 2237 px each) | Black pixels | Order-0 cost (bytes) | xz -9e (bytes) | JBIG (bytes) |
+| 3 pages of a rendered manual (1728 × 2237 px each) | Black pixels | Order-0 cost (bytes) | xz -9e (bytes) | JBIG (bytes) |
 |---|---:|---:|---:|---:|
 | page as is | 360,363 (—) | 280,432 (—) | 78,276 (—) | **52,197** (—) |
 | rank-1 factors: E | 360,363 (—) | 281,919 (+0.5%) | 78,280 (+0.0%) | **52,413** (+0.4%) |
@@ -164,7 +164,7 @@ The pipeline on data that really is two-dimensional: three pages of a scanned ma
 
 Order-0 cost = $\log_2(n+1) + \log_2\binom{n}{m}$ for the $n$ pixels with $m$ black, plus the side information (U and V; which blocks moved and their step counts). xz compresses the stream and its side information together; for JBIG the side information is xz-compressed and added. Every transform was inverted and compared with the page. Code: [`pages.py`](pages.py).
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="../../report/figures/page-transforms-dark.svg"><img alt="Four crops of the same scanned page: as is, the rank-4 GF(2) residual (almost unchanged), the reverse automaton (fewer black pixels but letters broken into scattered dots) and scanline XOR (letter outlines only)." src="../../report/figures/page-transforms-light.svg"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="../../report/figures/page-transforms-dark.svg"><img alt="Four crops of the same rendered page: as is, the rank-4 GF(2) residual (almost unchanged), the reverse automaton (fewer black pixels but letters broken into scattered dots) and scanline XOR (letter outlines only)." src="../../report/figures/page-transforms-light.svg"></picture>
 <!-- END PAGES -->
 
 ## Aligned to the record length

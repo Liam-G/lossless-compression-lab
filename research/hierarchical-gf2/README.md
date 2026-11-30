@@ -1,6 +1,6 @@
 # Hierarchical GF(2) with checkerboard evolution
 
-> **Verdict: loses on real data.** Best real input: Scanned manual: Graphviz guides, 16.2× larger vs DjVu.
+> **Verdict: loses on real data.** Best real input: Rendered manual: Graphviz guides, 16.2× larger vs DjVu.
 >
 > Part of [chapter 3](../../report/3-dynamics.md) of the [report](../../report/README.md). Terms: [glossary](../../report/glossary.md).
 
@@ -82,11 +82,11 @@ planted M = U·V     U found    V found             E
 
 ## Results on 20 MiB inputs
 
-Every archive below decoded byte-exact. *Our archive* is this project's own format. *Our transform → standard tool* reshapes the bytes reversibly and hands the result to gzip, zstd or xz; it is listed only where it beats that same tool on the raw bytes. *Best standard tool* is the smallest of gzip, bzip2, xz, Zstandard, Brotli and PPMd (plus domain codecs for images, scans and video) on the raw bytes. *Difference* compares the better of our two columns with it; negative = ours is smaller.
+Every archive below decoded byte-exact. *Our archive* is this project's own format. *Our transform → standard tool* reshapes the bytes reversibly and hands the result to gzip, zstd or xz; it is listed only where it beats that same tool on the raw bytes. *Best standard tool* is the smallest of gzip, bzip2, xz, Zstandard, Brotli and PPMd (plus domain codecs for images, page rasters and video) on the raw bytes. *Difference* compares the better of our two columns with it; negative = ours is smaller.
 
 | Input | Kind | Raw bytes | Our archive | Our transform → standard tool | Best standard tool | Difference |
 |---|---|---:|---:|---:|---:|---:|
-| Scanned manual: Graphviz guides | real | 24,642,792 | 3,098,408 (`gfh-3-1`) | — | 191,132 (DjVu) | 16.2× larger |
+| Rendered manual: Graphviz guides | real | 24,642,792 | 3,098,408 (`gfh-3-1`) | — | 191,132 (DjVu) | 16.2× larger |
 
 ### Charts
 
@@ -138,7 +138,7 @@ python3 research/large-scale/primary.py runs/replay-hierarchical-gf2 --project h
 
 ## Why it won or lost (theory)
 
-Works on matrices made this way (planted), not on scans or binaries, where neither low rank nor the automaton is present.
+Works on matrices made this way (planted), not on page images or binaries, where neither low rank nor the automaton is present.
 
 ## Small-scale results
 

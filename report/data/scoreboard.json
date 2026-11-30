@@ -244,7 +244,7 @@
  {
   "dataset": "manual-graphs",
   "kind": "real",
-  "label": "Scanned manual: Graphviz guides",
+  "label": "Rendered manual: Graphviz guides",
   "chapter": 5,
   "input_bytes": 24642792,
   "ours_codec": "glyph-position",
@@ -270,7 +270,7 @@
  {
   "dataset": "manual-library",
   "kind": "real",
-  "label": "Scanned manual: Graphviz library",
+  "label": "Rendered manual: Graphviz library",
   "chapter": 5,
   "input_bytes": 24283584,
   "ours_codec": "glyph-position",
@@ -296,7 +296,7 @@
  {
   "dataset": "manual-transfer",
   "kind": "real",
-  "label": "Scanned manual: NASM",
+  "label": "Rendered manual: NASM",
   "chapter": 5,
   "input_bytes": 31809024,
   "ours_codec": "glyph-position",
@@ -319,7 +319,7 @@
  {
   "dataset": "manual-valgrind",
   "kind": "real",
-  "label": "Scanned manual: Valgrind",
+  "label": "Rendered manual: Valgrind",
   "chapter": 5,
   "input_bytes": 30924288,
   "ours_codec": "glyph-position",

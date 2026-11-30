@@ -179,8 +179,8 @@ def dynamics():
         ("Equivalent factor bases (exp. 08) · Silesia numerical", "numerical", ["pilot08-"]),
         ("Learned cellular rule · video clip 1", "luma-jake", ["learned-"]),
         ("Learned cellular rule · video clip 3", "luma-rei", ["learned-"]),
-        ("Recursive GF(2) factors · scanned manual", "manual-graphs", ["gfh-", "pilot07-"]),
-        ("Walsh–Hadamard bit planes (exp. 09) · scanned manual", "manual-graphs", ["pilot09-"]),
+        ("Recursive GF(2) factors · rendered manual", "manual-graphs", ["gfh-", "pilot07-"]),
+        ("Walsh–Hadamard bit planes (exp. 09) · rendered manual", "manual-graphs", ["pilot09-"]),
     ]
     ratio_chart("dynamics", method_rows(spec))
 
@@ -295,7 +295,7 @@ def reshape():
         ("NOAA weather 2020: fields to streams", "noaa-2020-prefix", ["lattice-rows"]),
         ("Forest-cover table: fields to streams", "covertype-prefix", ["lattice-rows"]),
         ("Silesia numerical: lattice prediction", "numerical", ["lattice-"]),
-        ("Scanned manual: scanline XOR + quadtree", "manual-graphs", ["checker-bitmap-xor"]),
+        ("Rendered manual: scanline XOR + quadtree", "manual-graphs", ["checker-bitmap-xor"]),
         ("Wikipedia: BWT and spelling views", "wiki-transfer", ["views-"]),
         ("Silesia webster: fields to streams", "webster", ["lattice-rows"]),
         ("Silesia nci: fields to streams", "nci", ["lattice-rows"]),

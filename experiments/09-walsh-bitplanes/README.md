@@ -1,6 +1,6 @@
 # Experiment 09 · Walsh–Hadamard prediction and bit planes
 
-> **Verdict: loses on real data.** Best real input: Scanned manual: Graphviz guides, 65.1× larger vs DjVu.
+> **Verdict: loses on real data.** Best real input: Rendered manual: Graphviz guides, 65.1× larger vs DjVu.
 >
 > Part of [chapter 3](../../report/3-dynamics.md) of the [report](../../report/README.md). Terms: [glossary](../../report/glossary.md).
 
@@ -56,12 +56,12 @@ largest |c|: #3: 12, #2: 12, #5: -12  (one dominant coefficient = the ASCII top 
 
 ## Results on 20 MiB inputs
 
-Every archive below decoded byte-exact. *Our archive* is this project's own format. *Our transform → standard tool* reshapes the bytes reversibly and hands the result to gzip, zstd or xz; it is listed only where it beats that same tool on the raw bytes. *Best standard tool* is the smallest of gzip, bzip2, xz, Zstandard, Brotli and PPMd (plus domain codecs for images, scans and video) on the raw bytes. *Difference* compares the better of our two columns with it; negative = ours is smaller.
+Every archive below decoded byte-exact. *Our archive* is this project's own format. *Our transform → standard tool* reshapes the bytes reversibly and hands the result to gzip, zstd or xz; it is listed only where it beats that same tool on the raw bytes. *Best standard tool* is the smallest of gzip, bzip2, xz, Zstandard, Brotli and PPMd (plus domain codecs for images, page rasters and video) on the raw bytes. *Difference* compares the better of our two columns with it; negative = ours is smaller.
 
 | Input | Kind | Raw bytes | Our archive | Our transform → standard tool | Best standard tool | Difference |
 |---|---|---:|---:|---:|---:|---:|
-| Scanned manual: Graphviz guides | real | 24,642,792 | 12,437,412 (`pilot09-direct`) | — | 191,132 (DjVu) | 65.1× larger |
-| Scanned manual: Graphviz library | real | 24,283,584 | 13,922,627 (`pilot09-combined`) | — | 175,164 (DjVu) | 79.5× larger |
+| Rendered manual: Graphviz guides | real | 24,642,792 | 12,437,412 (`pilot09-direct`) | — | 191,132 (DjVu) | 65.1× larger |
+| Rendered manual: Graphviz library | real | 24,283,584 | 13,922,627 (`pilot09-combined`) | — | 175,164 (DjVu) | 79.5× larger |
 
 ### Charts
 

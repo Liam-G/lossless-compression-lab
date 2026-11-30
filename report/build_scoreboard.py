@@ -37,10 +37,10 @@ INPUTS = {
     "noaa-1990-prefix": ("real", "NOAA weather records 1990", 4),
     "noaa-2020-prefix": ("real", "NOAA weather records 2020", 4),
     "covertype-prefix": ("real", "UCI forest-cover table", 4),
-    "manual-graphs": ("real", "Scanned manual: Graphviz guides", 5),
-    "manual-library": ("real", "Scanned manual: Graphviz library", 5),
-    "manual-transfer": ("real", "Scanned manual: NASM", 5),
-    "manual-valgrind": ("real", "Scanned manual: Valgrind", 5),
+    "manual-graphs": ("real", "Rendered manual: Graphviz guides", 5),
+    "manual-library": ("real", "Rendered manual: Graphviz library", 5),
+    "manual-transfer": ("real", "Rendered manual: NASM", 5),
+    "manual-valgrind": ("real", "Rendered manual: Valgrind", 5),
     "luma-jake": ("real", "Video clip 1 (grayscale frames)", 5),
     "luma-kath": ("real", "Video clip 2 (grayscale frames)", 5),
     "luma-rei": ("real", "Video clip 3 (grayscale frames)", 5),
@@ -535,7 +535,7 @@ def tournament_table():
 
 
 def pages_table():
-    """Pipeline B on scanned pages: totals over the measured pages, relative to the page as is."""
+    """Pipeline B on rendered pages: totals over the measured pages, relative to the page as is."""
     f = ROOT / "research/matrix-cellular/results/pages-manual-graphs.json"
     if not f.exists():
         return
@@ -548,7 +548,7 @@ def pages_table():
                 a[k] += r[k]
     base = tot["page as is"]
     rel = lambda x, y: "—" if x == y else f"{100 * (x - y) / y:+.1f}%"
-    lines = [f"| {len(d['pages'])} pages of a scanned manual (1728 × 2237 px each) | Black pixels | Order-0 cost (bytes) | xz -9e (bytes) | JBIG (bytes) |",
+    lines = [f"| {len(d['pages'])} pages of a rendered manual (1728 × 2237 px each) | Black pixels | Order-0 cost (bytes) | xz -9e (bytes) | JBIG (bytes) |",
              "|---|---:|---:|---:|---:|"]
     for name, a in tot.items():
         lines.append(f"| {name} | {a['ones']:,} ({rel(a['ones'], base['ones'])}) | "
@@ -560,7 +560,7 @@ def pages_table():
               "transform was inverted and compared with the page. Code: "
               "[`pages.py`](../research/matrix-cellular/pages.py).",
               "", "<picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"figures/page-transforms-dark.svg\">"
-              "<img alt=\"Four crops of the same scanned page: as is, the rank-4 GF(2) residual (almost unchanged), "
+              "<img alt=\"Four crops of the same rendered page: as is, the rank-4 GF(2) residual (almost unchanged), "
               "the reverse automaton (fewer black pixels but letters broken into scattered dots) and scanline XOR "
               "(letter outlines only).\" src=\"figures/page-transforms-light.svg\"></picture>"]
     body = "\n".join(lines)

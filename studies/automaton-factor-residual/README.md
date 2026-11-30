@@ -1,6 +1,6 @@
 # Automata, factors and residual coding
 
-> **Verdict: loses on real data.** Best real input: Scanned manual: Graphviz guides, 76.7× larger vs DjVu. Planted control: 4-D noisy field from a hidden automaton, +26.3% vs brotli -11.
+> **Verdict: loses on real data.** Best real input: Rendered manual: Graphviz guides, 76.7× larger vs DjVu. Planted control: 4-D noisy field from a hidden automaton, +26.3% vs brotli -11.
 >
 > Part of [chapter 3](../../report/3-dynamics.md) of the [report](../../report/README.md). Terms: [glossary](../../report/glossary.md).
 
@@ -42,11 +42,11 @@ If a matrix was made by evolving a rank-2 matrix 3 steps, undoing the 3 steps re
 
 ## Results on 20 MiB inputs
 
-Every archive below decoded byte-exact. *Our archive* is this project's own format. *Our transform → standard tool* reshapes the bytes reversibly and hands the result to gzip, zstd or xz; it is listed only where it beats that same tool on the raw bytes. *Best standard tool* is the smallest of gzip, bzip2, xz, Zstandard, Brotli and PPMd (plus domain codecs for images, scans and video) on the raw bytes. *Difference* compares the better of our two columns with it; negative = ours is smaller.
+Every archive below decoded byte-exact. *Our archive* is this project's own format. *Our transform → standard tool* reshapes the bytes reversibly and hands the result to gzip, zstd or xz; it is listed only where it beats that same tool on the raw bytes. *Best standard tool* is the smallest of gzip, bzip2, xz, Zstandard, Brotli and PPMd (plus domain codecs for images, page rasters and video) on the raw bytes. *Difference* compares the better of our two columns with it; negative = ours is smaller.
 
 | Input | Kind | Raw bytes | Our archive | Our transform → standard tool | Best standard tool | Difference |
 |---|---|---:|---:|---:|---:|---:|
-| Scanned manual: Graphviz guides | real | 24,642,792 | 14,653,191 (`study18-direct-enumerative`) | — | 191,132 (DjVu) | 76.7× larger |
+| Rendered manual: Graphviz guides | real | 24,642,792 | 14,653,191 (`study18-direct-enumerative`) | — | 191,132 (DjVu) | 76.7× larger |
 | 4-D noisy field from a hidden automaton | planted | 25,165,824 | 31,450,511 (`study18-direct-enumerative`) | — | 24,900,193 (brotli -11) | +26.3% |
 
 ### Charts

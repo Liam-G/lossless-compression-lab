@@ -160,7 +160,7 @@ except one format-specific case.
 | 10 | Affine instruction chains | — | archived formula instructions: **6,304,526 B** | **8% smaller** |
 | 11 | Grammars / shared subexpressions | — | formula listing: 9,357,678 B | 5.3× larger |
 | 15 | Regenerate binary regions (ELF headers, local formulas) | — | Firefox binaries: 35,313,184 B | 2.6× larger |
-| 16 | Choose the best method per interval | — | scanned manual: 2,157,752 B | 1.7× larger |
+| 16 | Choose the best method per interval | — | rendered manual: 2,157,752 B | 1.7× larger |
 
 Even on their own planted inputs, experiments 01 and 02 lost to plain zstd: the plant was not strong enough to
 pay for the recipe headers.

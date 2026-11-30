@@ -42,7 +42,7 @@ In a fax, a black pixel whose left and upper neighbours are black is black again
 
 ## Example with real data
 
-**Real data: one connected component (a printed letter) cut from a scanned manual page.** The page holds 131 components; this exact bitmap occurs 3 times in this strip, so it is stored once and then only its positions are sent.
+**Real data: one connected component (a printed letter) cut from a rendered manual page.** The page holds 131 components; this exact bitmap occurs 3 times in this strip, so it is stored once and then only its positions are sent.
 
 ```text
 ···■■··
@@ -69,13 +69,13 @@ In a fax, a black pixel whose left and upper neighbours are black is black again
 
 ## Results on 20 MiB inputs
 
-Every archive below decoded byte-exact. *Our archive* is this project's own format. *Our transform → standard tool* reshapes the bytes reversibly and hands the result to gzip, zstd or xz; it is listed only where it beats that same tool on the raw bytes. *Best standard tool* is the smallest of gzip, bzip2, xz, Zstandard, Brotli and PPMd (plus domain codecs for images, scans and video) on the raw bytes. *Difference* compares the better of our two columns with it; negative = ours is smaller.
+Every archive below decoded byte-exact. *Our archive* is this project's own format. *Our transform → standard tool* reshapes the bytes reversibly and hands the result to gzip, zstd or xz; it is listed only where it beats that same tool on the raw bytes. *Best standard tool* is the smallest of gzip, bzip2, xz, Zstandard, Brotli and PPMd (plus domain codecs for images, page rasters and video) on the raw bytes. *Difference* compares the better of our two columns with it; negative = ours is smaller.
 
 | Input | Kind | Raw bytes | Our archive | Our transform → standard tool | Best standard tool | Difference |
 |---|---|---:|---:|---:|---:|---:|
-| Scanned manual: Graphviz guides | real | 24,642,792 | 901,604 (`shape`) | — | 191,132 (DjVu) | 4.7× larger |
-| Scanned manual: Graphviz library | real | 24,283,584 | 1,283,911 (`shape`) | — | 175,164 (DjVu) | 7.3× larger |
-| Scanned manual: NASM | real | 31,809,024 | 1,331,683 (`shape`) | — | 189,610 (DjVu) | 7.0× larger |
+| Rendered manual: Graphviz guides | real | 24,642,792 | 901,604 (`shape`) | — | 191,132 (DjVu) | 4.7× larger |
+| Rendered manual: Graphviz library | real | 24,283,584 | 1,283,911 (`shape`) | — | 175,164 (DjVu) | 7.3× larger |
+| Rendered manual: NASM | real | 31,809,024 | 1,331,683 (`shape`) | — | 189,610 (DjVu) | 7.0× larger |
 | Silesia nci (chemical database) | real | 33,553,445 | 8,743,426 (`shape`) | — | 1,449,272 (xz -9e) | 6.0× larger |
 | Silesia numerical files (mr + x-ray + sao) | real | 25,696,748 | 16,165,523 (`shape`) | — | 11,045,191 (PPMd) | +46.4% |
 | Silesia samba (source tarball) | real | 21,606,400 | 15,955,462 (`shape`) | — | 3,739,524 (xz -9e) | 4.3× larger |

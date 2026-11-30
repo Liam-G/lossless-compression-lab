@@ -1,12 +1,12 @@
 # A shared clock for 8 × 8 checkerboard automata
 
-> **Verdict: detector only.** Best real input: Scanned manual: Valgrind, +9.9% vs DjVu. Planted control: Stamps evolved by an automaton, −92.2% vs PPMd.
+> **Verdict: detector only.** Best real input: Rendered manual: Valgrind, +9.9% vs DjVu. Planted control: Stamps evolved by an automaton, −92.2% vs PPMd.
 >
 > Part of [chapter 3](../../report/3-dynamics.md) of the [report](../../report/README.md). Terms: [glossary](../../report/glossary.md).
 
 ## Question
 
-If many matrices lie on the same automaton orbit, is it cheaper to send one clock (step count) for a whole page than one per matrix? Separately: does a scanline XOR plus a tree of empty regions help scanned pages?
+If many matrices lie on the same automaton orbit, is it cheaper to send one clock (step count) for a whole page than one per matrix? Separately: does a scanline XOR plus a tree of empty regions help rendered pages?
 
 ## How it works
 
@@ -42,7 +42,7 @@ $$c' = c \oplus \big((L \wedge R) \oplus (U \vee D)\big)\;\text{on one parity cl
 
 ## Worked example
 
-If 100 matrices were evolved by the same 1,000 steps, one shared clock (10 bits) replaces 100 clocks (1,000 bits). For scanned pages the separate XOR-with-row-above transform makes 95% of a page zero.
+If 100 matrices were evolved by the same 1,000 steps, one shared clock (10 bits) replaces 100 clocks (1,000 bits). For rendered pages the separate XOR-with-row-above transform makes 95% of a page zero.
 
 ## Example with real data
 
@@ -83,27 +83,27 @@ planted seed    after 9 steps    found by the
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | Graphviz pages with scanlines shuffled | original | 0.765 | 0.529 | 0.448 | 0.502 | 1,978,447 | 1,461,241 | 1,258,316 | 1,202,180 | 1,189,974 |
 | Graphviz pages with scanlines shuffled | `checker-bitmap-direct-flat` | 0.765 | 0.529 | 0.448 | 0.503 | 1,980,237 | 1,462,606 | 1,271,684 | 1,203,231 | 1,191,067 |
-| Scanned manual: Graphviz guides | original | 0.765 | 0.529 | 0.448 | 0.502 | 1,421,644 | 1,258,983 | 930,864 | 1,143,179 | 992,494 |
-| Scanned manual: Graphviz guides | `checker-bitmap-xor-tree` | 0.436 | 0.351 | 0.279 | 0.340 | 1,001,179 | 772,707 | 612,464 | 591,977 | 576,564 |
-| Scanned manual: Graphviz library | original | 1.090 | 0.769 | 0.640 | 0.700 | 2,078,263 | 1,741,873 | 1,304,420 | 1,465,390 | 1,313,429 |
-| Scanned manual: Graphviz library | `checker-bitmap-xor-tree` | 0.648 | 0.521 | 0.415 | 0.483 | 1,436,982 | 982,957 | 715,252 | 669,031 | 663,108 |
-| Scanned manual: NASM | original | 0.993 | 0.645 | 0.543 | 0.577 | 2,145,609 | 1,789,773 | 1,354,964 | 1,548,118 | 1,361,556 |
-| Scanned manual: NASM | `checker-bitmap-xor-tree` | 0.539 | 0.436 | 0.356 | 0.396 | 1,445,134 | 1,023,085 | 769,956 | 727,104 | 722,457 |
-| Scanned manual: Valgrind | original | 1.304 | 0.809 | 0.659 | 0.719 | 2,831,935 | 2,341,159 | 1,795,240 | 1,911,707 | 1,739,214 |
-| Scanned manual: Valgrind | `checker-bitmap-xor-tree` | 0.903 | 0.715 | 0.548 | 0.614 | 2,112,119 | 1,474,745 | 1,018,696 | 910,571 | 905,043 |
+| Rendered manual: Graphviz guides | original | 0.765 | 0.529 | 0.448 | 0.502 | 1,421,644 | 1,258,983 | 930,864 | 1,143,179 | 992,494 |
+| Rendered manual: Graphviz guides | `checker-bitmap-xor-tree` | 0.436 | 0.351 | 0.279 | 0.340 | 1,001,179 | 772,707 | 612,464 | 591,977 | 576,564 |
+| Rendered manual: Graphviz library | original | 1.090 | 0.769 | 0.640 | 0.700 | 2,078,263 | 1,741,873 | 1,304,420 | 1,465,390 | 1,313,429 |
+| Rendered manual: Graphviz library | `checker-bitmap-xor-tree` | 0.648 | 0.521 | 0.415 | 0.483 | 1,436,982 | 982,957 | 715,252 | 669,031 | 663,108 |
+| Rendered manual: NASM | original | 0.993 | 0.645 | 0.543 | 0.577 | 2,145,609 | 1,789,773 | 1,354,964 | 1,548,118 | 1,361,556 |
+| Rendered manual: NASM | `checker-bitmap-xor-tree` | 0.539 | 0.436 | 0.356 | 0.396 | 1,445,134 | 1,023,085 | 769,956 | 727,104 | 722,457 |
+| Rendered manual: Valgrind | original | 1.304 | 0.809 | 0.659 | 0.719 | 2,831,935 | 2,341,159 | 1,795,240 | 1,911,707 | 1,739,214 |
+| Rendered manual: Valgrind | `checker-bitmap-xor-tree` | 0.903 | 0.715 | 0.548 | 0.614 | 2,112,119 | 1,474,745 | 1,018,696 | 910,571 | 905,043 |
 
 *Entropies in bits per **original** byte (H: plug-in, optimistic; adaptive: what a decoder that learns as it goes really pays). Sizes in bytes: gzip -9, bzip2 -9, xz -9e, PPMd order 10 (round-trip checked) and CM3 (our context mixer, cost only). A transform makes data more compressible for a tool when the second row is smaller than the first. Measured November 2026 with [`entropy_ladder.py`](../../research/large-scale/entropy_ladder.py).*
 
 ## Results on 20 MiB inputs
 
-Every archive below decoded byte-exact. *Our archive* is this project's own format. *Our transform → standard tool* reshapes the bytes reversibly and hands the result to gzip, zstd or xz; it is listed only where it beats that same tool on the raw bytes. *Best standard tool* is the smallest of gzip, bzip2, xz, Zstandard, Brotli and PPMd (plus domain codecs for images, scans and video) on the raw bytes. *Difference* compares the better of our two columns with it; negative = ours is smaller.
+Every archive below decoded byte-exact. *Our archive* is this project's own format. *Our transform → standard tool* reshapes the bytes reversibly and hands the result to gzip, zstd or xz; it is listed only where it beats that same tool on the raw bytes. *Best standard tool* is the smallest of gzip, bzip2, xz, Zstandard, Brotli and PPMd (plus domain codecs for images, page rasters and video) on the raw bytes. *Difference* compares the better of our two columns with it; negative = ours is smaller.
 
 | Input | Kind | Raw bytes | Our archive | Our transform → standard tool | Best standard tool | Difference |
 |---|---|---:|---:|---:|---:|---:|
-| Scanned manual: Graphviz guides | real | 24,642,792 | 883,584 (`checker-bitmap-xor-tree`) | 591,977 (`checker-bitmap-xor-tree → PPMd`) | 191,132 (DjVu) | 3.1× larger |
-| Scanned manual: Graphviz library | real | 24,283,584 | 1,162,890 (`checker-bitmap-xor-tree`) | 669,031 (`checker-bitmap-xor-tree → PPMd`) | 175,164 (DjVu) | 3.8× larger |
-| Scanned manual: NASM | real | 31,809,024 | 1,307,015 (`checker-bitmap-xor-tree`) | 727,104 (`checker-bitmap-xor-tree → PPMd`) | 189,610 (DjVu) | 3.8× larger |
-| Scanned manual: Valgrind | real | 30,924,288 | 1,738,368 (`checker-bitmap-xor-tree`) | 910,571 (`checker-bitmap-xor-tree → PPMd`) | 828,622 (DjVu) | +9.9% |
+| Rendered manual: Graphviz guides | real | 24,642,792 | 883,584 (`checker-bitmap-xor-tree`) | 591,977 (`checker-bitmap-xor-tree → PPMd`) | 191,132 (DjVu) | 3.1× larger |
+| Rendered manual: Graphviz library | real | 24,283,584 | 1,162,890 (`checker-bitmap-xor-tree`) | 669,031 (`checker-bitmap-xor-tree → PPMd`) | 175,164 (DjVu) | 3.8× larger |
+| Rendered manual: NASM | real | 31,809,024 | 1,307,015 (`checker-bitmap-xor-tree`) | 727,104 (`checker-bitmap-xor-tree → PPMd`) | 189,610 (DjVu) | 3.8× larger |
+| Rendered manual: Valgrind | real | 30,924,288 | 1,738,368 (`checker-bitmap-xor-tree`) | 910,571 (`checker-bitmap-xor-tree → PPMd`) | 828,622 (DjVu) | +9.9% |
 | Silesia numerical files (mr + x-ray + sao) | real | 25,696,748 | 15,272,238 (`checker-direct`) | — | 11,045,191 (PPMd) | +38.3% |
 | Stamps evolved by an automaton | planted | 28,311,552 | 622,703 (`checker-bitmap-orbit-book`) | 560,916 (`checker-bitmap-orbit-book → xz-6`) | 7,183,888 (PPMd) | **−92.2%** |
 | Matrices 1,000 automaton steps from simple | planted | 25,165,824 | 12,415,836 (`checker-joint`) | — | 18,676,609 (PPMd) | **−33.5%** |
