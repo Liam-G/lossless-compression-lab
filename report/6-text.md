@@ -39,6 +39,8 @@ contexts, combine the predictions; a learned second layer combines the mixers; r
 remaining biases; an arithmetic coder writes the bit. The decoder runs the same model and makes the same
 predictions.
 
+<picture><source media="(prefers-color-scheme: dark)" srcset="figures/how-mixer-dark.svg"><img alt="Predicting one bit of the letter t after 'coun': five small models give 35, 31, 32, 95 and 86 percent; the mixer weighs them and outputs 86.6 percent, so the bit costs 0.21 bits." src="figures/how-mixer-light.svg"></picture>
+
 <!-- BEGIN EX:context-mixer -->
 **Real data: what follows the two letters 'th' in the first 10 MB of enwik8 (an order-2 model).** A context mixer combines many such tables (orders 1–8, words, matches) into one probability per bit.
 
@@ -105,7 +107,7 @@ Same input (first 10,000,000 bytes of enwik8), same table budget per family (CM3
 | **Better symbol coding inside Statico** (recency, order-1 on rules) | about −8% (to 24.3 MB); a shuffled-context control kept −3.5%, so the real context gain is ~1% | The grammar already absorbs most pair statistics; most of the gap to GLZA is in which rules are built. |
 | **BWT, then mixing** ([BWT lab](../research/bwt-lab/README.md)) | 2,390,774 bytes on 10 MB vs about 2.0 MB for raw-text CM | Sorting by context helps weak models (−31%) but throws away the order that word and match models use. |
 | **Text rewrites before compressing** (capital-letter flags, word codes, header columns) | xz −5.9%, bzip2 −8.6%, Statico −2.1%, CM: none (+0.5% to +1.9%) | They do the modelling a weak compressor lacks; a strong model already does it. |
-| **Article reordering** (pages sorted by title or topic) | measured in [article order](../research/article-order/README.md) | Leaders on enwik9 reorder articles; on enwik8 the gain is small. |
+| **Article reordering** (pages sorted by title or topic) | xz −0.65%, PPMd −0.25% at best ([article order](../research/article-order/README.md)) | Leaders on enwik9 reorder articles; on enwik8 the gain is small. |
 | **Generators as an extra mixer input** (digits of π, fixed patterns) | +150 and +15 bytes on 3 MB (worse) | A rule that does not predict the text is noise to the mixer. See [chapter 2](2-formulas.md). |
 | **"Find the longest block" by trying many earlier positions** | the one generator idea that paid: −0.91% at 100 MB | Long *copies* of earlier text are real structure in Wikipedia (12.5% of enwik8 lies in repeats of ≥ 32 bytes). |
 | **Bigger LSTM (256 cells)** | −0.48% on 30 MB, at +74% time | Too slow for the prize's time limit on one core without more engineering. |
@@ -114,8 +116,8 @@ Same input (first 10,000,000 bytes of enwik8), same table budget per family (CM3
 
 The prize is judged on enwik9 (10× larger) and counts the decompressor too. Scaling our enwik8 ratio gives an
 estimated 130–135 MB, against a record of **100,424,672 bytes** (fx2-cmix-transformer, which also uses a
-transformer pre-trained offline on GPUs). The distance from CM3 to the record is about the same as the
-distance from CM3 to cmix on enwik8. Closing it would need what the leaders have: a much larger model with
+transformer pre-trained offline on GPUs). That is about 30% behind the record, more than the 21% that
+separate CM3 from cmix on enwik8. Closing it would need what the leaders have: a much larger model with
 pre-trained weights, a dictionary transform and article reordering, and a few times more compute.
 
 ## Limits

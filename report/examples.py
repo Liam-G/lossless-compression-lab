@@ -129,18 +129,20 @@ def ex_gf2(a):
     import pipeline as P
     data = (a.corpus / "enwik8/enwik8").read_bytes()[4123:4123 + 32]
     m = np.unpackbits(np.frombuffer(data, np.uint8)).reshape(16, 16)
-    u, v, e = P.fit(m, 2)
+    best = lambda x: min((P.fit(x, 2, seed=s) for s in range(32)), key=lambda f: int(f[2].sum()))
+    u, v, e = best(m)
     rng = np.random.default_rng(5)
     up = rng.integers(0, 2, (8, 2)); vp = rng.integers(0, 2, (2, 16))
     mp = ((up @ vp) % 2).astype(np.uint8)
-    u2, v2, e2 = P.fit(mp, 2)
+    u2, v2, e2 = best(mp)
     rows = lambda x: "\n".join("".join(str(int(b)) for b in r) for r in x)
     s1 = side("M (32 bytes of text,\n16×16 bits)\n" + rows(m), "U (16×2)\n\n" + rows(u), "V (2×16)\n\n" + rows(v),
               f"E = M ⊕ U·V\n{int(e.sum())} of 256 ones\n" + rows(e))
     s2 = side("planted M = U·V\n(rank 2, 8×16)\n" + rows(mp), "U found\n\n" + rows(u2), "V found\n\n" + rows(v2),
               f"E\n{int(e2.sum())} ones\n" + rows(e2))
     return ("**Real data: 32 bytes of Wikipedia as a 16×16 bit matrix, factorised over GF(2) (1+1 = 0) as "
-            "M = U·V ⊕ E with rank 2.** Rank of this M: " + str(P.gf2_rank(m)) + " (full = 16).\n\n" + code(s1) +
+            "M = U·V ⊕ E with rank 2.** Rank of this M: " + str(P.gf2_rank(m)) + " (full = 16). The fit is a local "
+            "search: one start can get stuck, so the best of 32 random starts is shown.\n\n" + code(s1) +
             "\n\n**Planted control: a true rank-2 matrix is rebuilt with E = 0.**\n\n" + code(s2))
 
 

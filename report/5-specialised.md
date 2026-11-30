@@ -17,46 +17,15 @@
 *Our best archive for each input, relative to the best tool on the same bytes, including the domain standards.
 Every archive decoded byte-exact; re-verified November 2026 except the per-file tools marked in the tables.*
 
-## Four models in one picture
+## The two models that win, in pictures
 
-```mermaid
-flowchart TB
-    subgraph G["Rendered pages"]
-        G1["page bitmap"] --> G2["connected components<br/>= glyph shapes"] --> G3["dictionary of shapes<br/>+ positions + exact pixel residual"]
-    end
-    subgraph D["Distance table"]
-        D1["n×n distances"] --> D2["pick 4 landmarks,<br/>recover coordinates"] --> D3["landmark columns<br/>+ exact residual"]
-    end
-    subgraph P["Photos"]
-        P1["RGB pixels"] --> P2["reversible colour transform<br/>+ integer wavelet"] --> P3["context-coded coefficients"]
-    end
-    subgraph V["Video"]
-        V1["frames"] --> V2["motion vectors<br/>+ spatial predictor"] --> V3["coded residual"]
-    end
-```
+<picture><source media="(prefers-color-scheme: dark)" srcset="figures/how-glyphs-dark.svg"><img alt="A strip of a page with repeated letters outlined, the dictionary of shapes with how often each occurs, and the list of positions. 4,127 shapes on the page, 251 different ones." src="figures/how-glyphs-light.svg"></picture>
 
-<!-- BEGIN EX:glyph-residuals -->
-**Real data: one connected component (a printed letter) cut from a rendered manual page.** The page holds 131 components; this exact bitmap occurs 3 times in this strip, so it is stored once and then only its positions are sent.
+<picture><source media="(prefers-color-scheme: dark)" srcset="figures/how-landmarks-dark.svg"><img alt="A globe of 4,600 places with four landmarks. The distances to the landmarks fix every position, every other distance is predicted from the positions, and 94 percent of the errors are minus one, zero or one." src="figures/how-landmarks-light.svg"></picture>
 
-```text
-···■■··
-■■■■■··
-·■■■■■·
-··■■■··
-··■■■··
-··■■■··
-··■■■··
-··■■■··
-··■■■··
-··■■■··
-··■■■··
-··■■■··
-··■■■··
-··■■■··
-··■■■··
-■■■■■■■
-```
-<!-- END EX:glyph-residuals -->
+The models that lose follow the usual recipes: photos go through a reversible colour transform and an integer wavelet,
+video through motion vectors and a spatial predictor, and both code the exact leftover.
+
 
 ## Results
 
@@ -80,18 +49,6 @@ Per-input details: [glyph residuals](../research/glyph-residuals/README.md) ·
 [reversible wavelets](../research/reversible-wavelets/README.md) · [motion residuals](../research/motion-residuals/README.md) ·
 [reference patches](../research/arithmetic-references/README.md). Fax tools measured for this report:
 [data/fax.json](data/fax.json).
-
-<!-- BEGIN EX:reversible-wavelets -->
-**Real data: a 4×4 patch of green values from a photo and one level of the integer Haar step (average, difference).**
-
-```text
-pixels             averages    differences
- 19  19  19  19     19  19       0   0    
- 19  19  19  19     19  19       0   0    
- 19  19  19  19     19  19       0   0    
- 19  19  19  19     19  19       0   0    
-```
-<!-- END EX:reversible-wavelets -->
 
 ## Why (interpretation)
 

@@ -22,7 +22,7 @@ The coder detects the row width, then range-codes each bit with a context made o
 
 <details><summary>Technical details</summary>
 
-py` found a 1,729-bit row and a useful neighborhood on the Canterbury fax. Its 29,745-byte result was an estimated description and sequential code length. SCX1 uses this observation, encodes the bits with the original Statico range coder, and decodes them from the archive alone.
+An earlier shape search found a 1,729-bit row and a useful neighborhood on the Canterbury fax. Its 29,745-byte result was an estimated description and sequential code length. SCX1 uses this observation, encodes the bits with the original Statico range coder, and decodes them from the archive alone.
 
 **Mechanism and test.** The right stride puts nearby pixels into a causal context. A wrong stride feeds the coder unrelated neighbors. Manual rasters and ordinary byte streams test the importance of a meaningful row geometry.
 
@@ -62,10 +62,6 @@ In a fax, a black pixel whose left and upper neighbours are black is black again
 ··■■■··
 ■■■■■■■
 ```
-
-## Entropy before and after
-
-*Not applicable or not yet measured: this method writes its own archive rather than a reshaped stream for another compressor, or the entropy run has not reached it yet.*
 
 ## Results on 20 MiB inputs
 

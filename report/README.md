@@ -1,8 +1,8 @@
 # Report
 
 The project began as an attempt to re-encode the Hutter-record archive, an almost random binary, into something shorter. Chapter 0 gives the theory needed to judge that; chapters 1–3 follow the attempt; chapters 4–6 follow what the project turned to: making data more compressible, and modelling the text itself. Read in order, or jump to the chapter you care about. Each chapter starts with its question and a one-paragraph
-answer, then shows one diagram of the method, one chart of the results, the table behind the chart, and why it
-came out that way.
+answer, then shows how the method works in pictures, a chart of the results, the tables behind it, and why it came out
+that way.
 
 | | Chapter | One-line answer |
 |---|---|---|
@@ -22,4 +22,6 @@ Reference pages: [methods](methods.md) · [glossary](glossary.md) · [every idea
 - Every chart is drawn by [`make_figures.py`](make_figures.py) from the receipts in
   [`research/large-scale/results`](../research/large-scale/results) and the files in [`data/`](data).
 - [`build_scoreboard.py`](build_scoreboard.py) pairs each input with our best archive and the best standard tool.
-- Each chart is written in a light and a dark version and switches with your GitHub theme.
+- The pictures of how each system works are drawn by [`make_schemas.py`](make_schemas.py) from real data cut by
+  [`schema_data.py`](schema_data.py).
+- Every chart and picture has a light and a dark version and switches with your GitHub theme.

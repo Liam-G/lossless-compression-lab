@@ -1,136 +1,127 @@
 # Lossless Compression Lab
 
-A research notebook (November 2026). The mission: take the **Hutter Prize record archive** (an already compressed,
-almost random 97 MB file) and **re-encode it shorter**, starting from a formula that describes a number
-as a ratio of two repeated-digit numbers. When that hit the limits that Shannon and Kolmogorov predict, the work
-turned to **preprocessing** (reversible transforms that make data more compressible for an ordinary compressor)
-and finally to modelling the Wikipedia text itself with our own context-mixing compressor. Every idea was implemented, run on real data and on planted
-controls, decoded byte for byte, and compared with the standard tools on the same bytes.
+Can a file that is *already compressed* be made smaller still? This repository is a research notebook (November 2026)
+that tried many ways: describing the file with formulas, rewriting it so that its structure shows, and predicting it
+better. Every idea was implemented, run on real data and on controls, decoded byte for byte, and compared with the
+standard tools on the same bytes. Failures are published next to the wins.
 
-**[Read the report →](report/README.md)**
+<picture><source media="(prefers-color-scheme: dark)" srcset="report/figures/how-overview-dark.svg"><img alt="Three routes from one starting point. Describe it shorter (formulas, matrices, automata): no useful gain. Make it longer first (open up compressed files, store table columns together): 41 to 54 percent smaller. Predict it better (our compressor): 17.75 MB on Wikipedia, 43 percent smaller on a table." src="report/figures/how-overview-light.svg"></picture>
+
+**In one paragraph.** Looking for a shorter *description* of real data (formulas, matrices, automata, lucky coincidences)
+did not work: naming what you found costs as much as it saves. Making data *longer but more regular* first, then
+compressing it, does work whenever the original compressor missed something. And a compressor of our own, told where
+each value sits, does better still.
+
+## The best results
+
+| Data | Best standard tool | Ours | Change | How it works |
+|---|---:|---:|---:|---|
+| `enwik8.zip`, the official download (36.4 MB) | 36,445,475 (as it is) | 21,413,529 | **−41%** | [opened up](research/recompression/README.md#inside-real-files), then PPMd, with 148 bytes to rebuild the ZIP exactly |
+| Forest-cover table (24 MiB) | 2,420,012 (xz) | 1,126,892 | **−53%** | [our context mixer, told the columns](research/context-mixer/README.md#columns-in-the-model-instead-of-a-table-transform) |
+| Weather records 2020 (24 MiB, never used for tuning) | 1,706,267 (PPMd) | 662,391 | **−61%** | the same |
+| Distances between 4,600 places (21 MB) | 16,711,344 (xz) | 3,850,014 | **−77%** | [positions recovered from 4 columns](research/distance-geometry/README.md) |
+| Wikipedia text, *enwik8* (100 MB) | 21,197,559 (PPMd, published) | 17,752,803 | **−16%** | [our context mixer](report/6-text.md); the research compressors paq8px (15.8 MB) and cmix (14.6 MB, published) are still ahead |
+| The 97 MB Hutter Prize record archive | 96,994,187 (as it is) | 96,920,967 | −0.075% | [only its program and model weights shrank](report/1-record-archive.md) |
+
+*Best standard tool: the smallest of gzip, bzip2, xz, zstd, brotli and PPMd on the same bytes (PPMd is 7-Zip's text
+compressor). Our context mixer is slow and belongs to a heavier class than these tools: against strong context mixers
+(paq8px, cmix) we have only published numbers, for enwik8.*
+
+**What did not work:** the record archive itself (nothing beyond 0.075%), formulas and automata on any real file, photos and
+video (46% to 106% larger than JPEG XL and H.264), software updates (16% to 23% larger than xz).
+**[Every idea, with its verdict →](report/ideas.md)**
 
 ## The central idea: make data bigger to make it more compressible
 
-The heart of this research is **not** to find the shortest mathematical description of a file directly. It is to
-**temporarily increase the size of the data in order to make it more compressible**: a reversible transform
-rewrites the bytes in a longer but more structured form, and an ordinary entropy coder then compresses that
-form better than the original.
+This is the heart of the research. The goal is **not** to find the shortest mathematical description of a file directly.
+It is to **temporarily increase the size of the data in order to make it more compressible**: a reversible transform
+rewrites the bytes in a longer but more structured form, and an ordinary compressor then packs that form better than the
+original. A real example, 64 KiB of a Dickens novel:
 
-```mermaid
-flowchart LR
-    A["<b>100 bits</b><br/>original data,<br/>apparently incompressible"] -->|"reversible<br/>mathematical<br/>transformation"| B["<b>150 bits</b><br/>longer, but more<br/>structured"]
-    B -->|"entropy<br/>coding"| C["<b>80 bits</b><br/>final compressed<br/>representation"]
-```
+<picture><source media="(prefers-color-scheme: dark)" srcset="report/figures/how-enlarge-dark.svg"><img alt="Real bytes drawn as grey squares. A gzip file of 26,208 bytes looks like noise; opened up it is 65,536 bytes of visibly structured text; compressed again with xz it is 24,404 bytes plus a 1-byte recipe, 6.9 percent smaller, while xz directly on the gzip file gains nothing." src="report/figures/how-enlarge-light.svg"></picture>
 
-*The 100 → 150 → 80 example is hypothetical (a 20% reduction), to show the shape of the idea.*
-
-The goal is to maximise the **compressibility** of the representation, not to minimise its length: to expose
-hidden patterns, correlations and statistical regularities that a compressor's model cannot see in the original
-order. This is known as **reversible preprocessing** or **transform-based compression**, an established
-research area (the Burrows–Wheeler transform, PNG's row filters and column stores are classic examples). The open
-question this project explores is whether **alternative mathematical representations** (numbers, factors,
-matrices, automata, formulas) can reveal structure that conventional compressors fail to detect, **particularly
-in already compressed data**.
-
-It does not violate Shannon's theory: the transform $T$ keeps all the information, it only makes it easier for one
-particular model to exploit. Everything needed to undo it counts in the final size:
+Shannon's theory is not violated: the transform $T$ keeps all the information and only makes it easier to exploit. Everything
+needed to undo it counts in the final size, and truly incompressible data cannot shrink this way:
 
 $$
 \underbrace{L(T^{-1})}_{\text{how to undo it}} \;+\; \underbrace{|C(T(x))|}_{\text{the longer form, compressed}} \;<\; \underbrace{|C(x)|}_{\text{the original, compressed}}
 $$
 
-and data that is truly incompressible (random, or the output of a near-optimal compressor) cannot be compressed
-further by any transform.
+What the experiments taught us about it:
 
-**What the measurements say** (every stream decoded back byte for byte):
+1. **The extra size is allowed, but it is not the cause.** The gain comes from what the longer form *exposes*: the text inside
+   a gzip file, the columns of a table, the row above a pixel. Size that exposes nothing (writing bytes in base 2, 3 or 4) always lost.
+2. **It works on already-compressed data if the new compressor understands the content better than the old one did.** xz gains
+   nothing over xz, PPMd gains 17–22% over it.
+3. **That is why the record archive resists.** It was made by the strongest Wikipedia model there is. On enwik8 our best model
+   is 21% behind cmix, so opening the archive and packing it again would make it larger.
+4. **Telling a strong model where things are can replace the transform**, and did better on tables.
 
-| Data | Transform | Size of the longer form | Compressed: change against the same compressor on the original |
-|---|---|---:|---|
-| **gzip file of Wikipedia text** (≈ 8 bits/byte) | expand it back to the text + a 1-byte recipe that rebuilds the gzip file exactly | **+171%** | **PPMd −38%** ([recompression](research/recompression/README.md)) |
-| xz / bzip2 / zstd file of the same text | the same | +240% to +270% | PPMd −17% to −22%; xz on an xz file: ±0 |
-| **The official `enwik8.zip`** (36.4 MB) | expand it to *enwik8* + a 148-byte recipe that rebuilds the zip exactly | **+174%** | **xz −32%, PPMd −43%** ([recompression](research/recompression/README.md#inside-real-files)) |
-| A 51 MB tar of Mozilla binaries (contains JAR files) | expand all 2,310 deflate streams + recipes | +13% | xz −11%, PPMd −11% |
-| Forest-cover table | fields re-laid by position | +0.2% | xz −30%, **our strongest compressor CM3 −26%** |
-| Forest-cover and weather, [schema found automatically](research/lattice-prediction/README.md#automatic-schema) | one lane per field (and position) | < +0.1% | xz **−41% to −54%**, PPMd −18% to −43% |
-| Weather records (1990, 2020) | each field to its own stream | +0.01% | xz −45% to −49%, PPMd −18% to −20%, CM3 0 to +1% (−5% to −7% with stronger CM3 settings) |
-| The same three tables | *no transform:* CM3 is told the field and the row above | 0 | CM3 **−16% to −19%** (weather), **−43%** (forest-cover; best layout −37%) ([column contexts](research/context-mixer/README.md#columns-in-the-model-instead-of-a-table-transform)) |
-| Wikipedia text | capital-letter flags, then BWT | +3.4% | xz −3.2% |
-| Wikipedia text | bytes written in base 2, 3 or 4 | +300% to +700% | xz +3% to +12%, zstd +14% to +27% |
-| Random bytes and xz output | 2,064 reversible transforms, the 89 most promising measured | — | the best is the one that changes nothing: +2 bytes |
-| The record archive (89 MB) | division chain (pipeline A); reverse automaton (pipeline B) | longer | +107 bytes; 0 bytes saved |
+The method is known as reversible preprocessing (the Burrows–Wheeler transform, PNG filters and column stores are classic
+examples). The open question here is whether *other* mathematical representations (numbers, factors, matrices, automata)
+reveal structure that compressors miss. On the real data tested, they did not.
 
-### Does the idea hold up? A critical reading of the results
+## How each system works, in pictures
 
-1. **The enlargement is allowed, not the cause.** In every win above, the gain comes from what the longer form
-   *exposes*: the original text inside a gzip file, a table's columns, the row above a pixel. Size added without
-   exposing anything (base 2/3/4: 4–8× longer) always lost. The right target is the one in the formula,
-   $L(T^{-1}) + |C(T(x))|$; the length of $T(x)$ itself does not matter.
-2. **On already-compressed data it works under one condition.** Expanding a gzip, bzip2, xz or zstd file and
-   recompressing it with PPMd saves 17–42%, because "compressed" only means "random for the model that made
-   it". The new compressor must model the content better than the original one did: xz on an xz file gains
-   nothing, and xz on a bzip2 file of Dickens loses 1%.
-3. **That condition is why the mission is so hard.** The record archive was made by the strongest Wikipedia model
-   there is. Expanding it gives back enwik9, and our best model (CM3) is 21% larger than cmix on enwik8: this
-   route makes the archive about 21% *larger*. Re-encoding its bytes directly (pipelines A and B, formulas,
-   automata) found nothing, as the counting argument predicts for the output of a near-optimal model. The only
-   real saving, 73 kB, came from the parts the record compressor did *not* model: its own executable and stored
-   weights.
-4. **Not every chapter tests this idea.** The two pipelines (chapter 1), the automata (chapter 3), the
-   preprocessing (chapter 4) and recompression test it directly. The formula and coincidence searches
-   (chapter 2) test the opposite idea: find the *shortest* description. They fail for a related reason, the price
-   of naming the choice.
-5. **How good are the results?** On the mission: no gain beyond 0.075%. On ordinary data: real and large wins
-   against the strongest compressor we have (tables −37% by layout and −43% by telling the model the columns, rendered books −42% to −50%), and the standard
-   recompression win on files made by weaker compressors. On text: our compressor reaches 17.8 MB on enwik8,
-   better than xz and PPMd, 21% behind cmix.
+Each picture is drawn from real data by [a script](report/make_schemas.py).
 
-**How it could be made better.**
-- *Extend recompression beyond ZIP.* [Done for ZIP and JAR](research/recompression/README.md#inside-real-files),
-  nested ones included. PNG and PDF use deflate too, and encoders unlike classic zlib need their own predictor.
-- *Move the winning layouts into the model.* A context mixer with "same column in the previous record" and
-  "pixel above" contexts would capture the table and page gains without a transform. This is how paq8px-class
-  compressors beat transforms.
-- *Choose the transform per block by real code length*, paying $\log_2$ (number of choices) per block, so a file
-  can mix layouts.
+**Opening compressed files.** The decoder does not store the old compressor's choices; it makes them again.
+[Recompression](research/recompression/README.md)
 
-Chapters [0](report/0-mission-and-theory.md#4-preprocessing-making-data-more-compressible) (theory),
-[1](report/1-record-archive.md) (the record archive) and [4](report/4-preprocessing.md) (preprocessing) give the
-details.
+<picture><source media="(prefers-color-scheme: dark)" srcset="report/figures/how-recompress-dark.svg"><img alt="Three lines of Dickens split into the letters and copies a deflate stream stores. Below: enwik8.zip is decoded to its text plus a 148-byte recipe; zlib's choices are replayed on the text, so only the block ends are stored." src="report/figures/how-recompress-light.svg"></picture>
 
-## Map of the research
+**Re-laying a table.** [Tables and grids](research/lattice-prediction/README.md)
 
-```mermaid
-flowchart TB
-    M(["Mission: re-encode the Hutter-record archive<br/>(97 MB, ≈ 8 bits/byte) into fewer bytes"])
-    M --> A["Pipeline A<br/>number → divisions N+δ = D·N′<br/>→ list of steps → encoding → xz/PPMd"]
-    M --> B["Pipeline B<br/>bits → U·V ⊕ E over GF(2)<br/>→ reverse automaton → xz/PPMd"]
-    M --> F["Formulas on the whole number<br/>or the best block: repdigit ratios,<br/>powers, sums, seeds, digits of √2…"]
-    M --> P["Recognise what is inside:<br/>executable + model weights"]
-    A --> RA["+107 B on 89 MB<br/>(chain = number in base 44,100)"]
-    B --> RB["full rank; 0 B saved"]
-    F --> RF["0 to −0.004%;<br/>planted controls found"]
-    P --> RP["−73,220 B (−0.075%)"]
-    RA & RB & RF --> T["Theory: a search over G candidates<br/>finds log₂G bits and costs log₂G bits;<br/>K(x) ≤ K(T(x)) + K(T⁻¹)"]
-    T --> PRE["Preprocessing: make data more<br/>compressible for a given compressor"]
-    T --> MOD["Better prediction of the text itself"]
-    PRE --> RPRE["tables, grids, page images: −10% to −47%<br/>page images keep −45% even vs CM3<br/>field splits fade to 0 vs CM3"]
-    PRE --> SPEC["Specialised models:<br/>glyphs beat DjVu 3/4; photos/video lose"]
-    MOD --> CM["Context mixer CM3 on enwik8:<br/>17,752,803 B (beats paq8l)"]
-    classDef fail fill:#fde2e1,stroke:#dc3c3d,color:#191919
-    classDef win fill:#dbe9fb,stroke:#1b64be,color:#191919
-    classDef tiny fill:#fff3d6,stroke:#c98a00,color:#191919
-    class RA,RB,RF fail
-    class RP tiny
-    class RPRE,SPEC,CM win
-```
+<picture><source media="(prefers-color-scheme: dark)" srcset="report/figures/how-lanes-dark.svg"><img alt="Six weather records with each field in its own colour, then the same bytes with all stations together, all dates together, and so on. As one long line the colours alternate before and are grouped after." src="report/figures/how-lanes-light.svg"></picture>
 
-## The short answer
+**Predicting bit by bit.** This is how our compressor CM3 works (CM = context mixing). [Chapter 6](report/6-text.md)
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="report/figures/how-mixer-dark.svg"><img alt="Predicting one bit of the letter t after 'coun': five small models give 35, 31, 32, 95 and 86 percent; the mixer weighs them and outputs 86.6 percent, so the bit costs 0.21 bits." src="report/figures/how-mixer-light.svg"></picture>
+
+**Telling it the columns.** [Column contexts](research/context-mixer/README.md#columns-in-the-model-instead-of-a-table-transform)
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="report/figures/how-columns-dark.svg"><img alt="The same weather records. To predict the next character the model looks at the field to the left and the same field one row above. Bars: telling the model the columns beats re-laying the bytes on three tables." src="report/figures/how-columns-light.svg"></picture>
+
+<details><summary><b>More pictures:</b> page tiles, glyphs, distances, and the ideas that failed (divisions, matrices, automata)</summary>
+
+**Page images as 8×8 tiles.** [Chapter 4](report/4-preprocessing.md)
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="report/figures/how-tiles-dark.svg"><img alt="A piece of a page read row by row, where the pixel above is 216 bytes back, and the same piece read in 8 by 8 tiles, where the pixel above is 1 byte back." src="report/figures/how-tiles-light.svg"></picture>
+
+**Pages as a dictionary of letters.** [Chapter 5](report/5-specialised.md)
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="report/figures/how-glyphs-dark.svg"><img alt="A strip of a page with repeated letters outlined, the dictionary of shapes with how often each occurs, and the list of positions. 4,127 shapes on the page, 251 different ones." src="report/figures/how-glyphs-light.svg"></picture>
+
+**A distance table from four columns.** [Chapter 5](report/5-specialised.md)
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="report/figures/how-landmarks-dark.svg"><img alt="A globe of 4,600 places with four landmarks. The distances to the landmarks fix every position, every other distance is predicted from the positions, and 94 percent of the errors are minus one, zero or one." src="report/figures/how-landmarks-light.svg"></picture>
+
+**Failed: a number as a chain of divisions (pipeline A).** [Chapter 1](report/1-record-archive.md)
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="report/figures/how-chain-dark.svg"><img alt="A 254-bit number shrinks by about 40 bits per division while the notes needed to undo the divisions grow by 44 bits per step, ending at 278 bits." src="report/figures/how-chain-light.svg"></picture>
+
+**Failed: bits as a product of small matrices (pipeline B).** [Chapter 1](report/1-record-archive.md)
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="report/figures/how-factors-dark.svg"><img alt="A bit grid built from two small factors is rebuilt with no errors; the bits of 32 bytes of Wikipedia leave 47 errors, which cost as much as the data." src="report/figures/how-factors-light.svg"></picture>
+
+**Failed: running an automaton backwards (pipeline B).** [Chapter 3](report/3-dynamics.md)
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="report/figures/how-automaton-dark.svg"><img alt="A grid with 4 ones spreads into a random-looking grid in 9 steps and is found again by running backwards. The same search on 8 bytes of Wikipedia only goes from 30 to 22 ones." src="report/figures/how-automaton-light.svg"></picture>
+
+</details>
+
+## All inputs at a glance
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="report/figures/scoreboard-real-dark.svg"><img alt="Diverging bar chart: for every real input, our best archive relative to the best standard tool. Wins: distances between real places, a rendered manual, weather and forest-cover tables, Wikipedia text, Silesia numerical data. Losses: photos and video, software updates, binaries, enwik8 with the grammar compressor, a formula listing." src="report/figures/scoreboard-real-light.svg"></picture>
 
 *Our best archive for each **real** input, relative to the best standard tool on the same bytes (left of
 "same" = smaller = better). Standard tools: gzip, bzip2, xz, Zstandard, Brotli, PPMd, plus JPEG XL / WebP /
 PNG for photos, H.264 lossless / FFV1 for video, DjVu / JBIG for rendered pages. Every archive decoded byte-exact.*
+
+## The report, chapter by chapter
+
+New here? Read [chapter 4](report/4-preprocessing.md) for what worked, [chapter 1](report/1-record-archive.md) for the original mission,
+and [chapter 0](report/0-mission-and-theory.md) for the theory. Unknown words are in the [glossary](report/glossary.md).
 
 | Chapter | Question | Answer |
 |---|---|---|
@@ -142,16 +133,37 @@ PNG for photos, H.264 lossless / FFV1 for video, DjVu / JBIG for rendered pages.
 | [5 · Specialised models](report/5-specialised.md) | Do models for one kind of data beat the usual tools? | **Sometimes:** glyph coding beats DjVu on 3 of 4 manuals; photo, video and fax models lose to JPEG XL, H.264, JBIG and DjVu. |
 | [6 · Text](report/6-text.md) | How small can our own compressor make enwik8? | **17,752,803 bytes** with our context mixer CM3: better than xz, PPMd, GLZA and paq8l; 12% behind paq8px and 21% behind cmix. |
 
-What survives: **predictive modelling** (chapter 6) and **format-aware preprocessing** (chapters 4–5). What does not:
-**describing real or already-compressed data with formulas, coincidences or automata** (chapters 1–3). Planted controls show those
-detectors work; the data simply does not contain what they look for.
-
 **Why searching cannot win on real data, in one picture.** Each search below tries many candidates (division
 steps, automaton rules, number generators) and keeps the best. The decoder must be told which one was kept,
 about $\log_2(\text{number of candidates})$ bits. Planted data, built by the rule being searched for, lands above
 the diagonal; every real input lands 2–9 bits below it ([chapter 0](report/0-mission-and-theory.md#2-kolmogorov-complexity-the-shortest-program)).
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="report/figures/price-of-choice-dark.svg"><img alt="Scatter plot on log scales: bits needed to name the chosen candidate against bits it saves, for the division chain, the automaton rule tournament and the coincidence hunt. Planted inputs sit above the diagonal; text, xz output, the archive's number Q and random bytes sit 2 to 9 bits below it." src="report/figures/price-of-choice-light.svg" width="520"></picture>
+
+<details><summary><b>What preprocessing does, transform by transform</b></summary>
+
+Here each compressor is compared **with itself**, before and after the transform (not with the best tool).
+
+| Data | Transform | Size of the longer form | Change in compressed size |
+|---|---|---:|---|
+| gzip file of Wikipedia text (≈ 8 bits/byte) | expand it, 1-byte recipe | +171% | PPMd −38% ([recompression](research/recompression/README.md)) |
+| xz / bzip2 / zstd file of the same text | the same | +240% to +270% | PPMd −17% to −22%; xz on an xz file ±0 |
+| `enwik8.zip` (36.4 MB) | expand it, 148-byte recipe | +174% | xz −32%, PPMd −43% |
+| Tar of Mozilla binaries with JAR files (51 MB) | expand all 2,310 deflate streams + recipes | +13% | xz −11%, PPMd −11% |
+| Five PDFs and a set of PNG icons | expand their [PDF and PNG streams](research/recompression/README.md#pdf-and-png) | | xz −18% to −47%, PPMd −3% to −49% |
+| Forest cover and weather, [layout found automatically](research/lattice-prediction/README.md#automatic-schema) | one lane per field | < +0.1% | xz −41% to −54%, PPMd −18% to −43% |
+| Forest cover, fixed layout | fields re-laid by position | +0.2% | xz −30%, CM3 −26% (−37% without the 8-field cap) |
+| Weather, fixed layout | each field to its own stream | +0.01% | xz −45% to −49%, PPMd −18% to −20%, CM3 between +1% and −7% depending on its settings |
+| Four rendered manuals | 8×8 tiles | | xz −34% to −45%, CM3 −42% to −50%, but still 10% to 3.8× larger than DjVu |
+| Wikipedia text | capital-letter flags, then BWT | +3.4% | xz −3.2% |
+| Wikipedia text | bytes written in base 2, 3 or 4 | +300% to +700% | xz +3% to +12%, zstd +14% to +27% |
+| Random bytes and xz output | 89 reversible transforms | | best: the one that changes nothing, +2 bytes |
+| Record archive (89 MB, Neif) | division chain; bit matrices + automaton | longer | +107 bytes; +2,557 to +6,116 bytes |
+
+</details>
+
+**Still open.** Choosing the layout per block by real code length; letter shapes combined with a text model; other deflate
+encoders than zlib's; CM3 on the full 1 GB enwik9.
 
 ## Repository map
 
@@ -184,6 +196,7 @@ python3 research/large-scale/paired_panel.py runs/large/raw runs/paired.jsonl # 
 CORPUS=../corpus bash research/lab-reruns.sh runs/lab                       # coincidence hunt, CM history, ...
 CORPUS=../corpus bash research/lab-reruns-2.sh runs/lab                     # shape search, stride scans
 python3 report/build_scoreboard.py && python3 report/make_figures.py        # tables and charts
+python3 report/make_schemas.py                                              # picture schemas
 python3 report/project_pages.py && python3 report/check_links.py            # project pages, link check
 ```
 

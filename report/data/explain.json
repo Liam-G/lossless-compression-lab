@@ -226,7 +226,7 @@
   },
   "context-mixer": {
     "formula": "$$p = \\sigma\\Big(\\sum_i w_i\\,\\mathrm{st}(p_i)\\Big),\\;\\mathrm{st}(p)=\\ln\\tfrac{p}{1-p},\\qquad w_i \\leftarrow w_i + \\eta\\,(y-p)\\,\\mathrm{st}(p_i),\\qquad L = -\\sum_t \\log_2 p_t(y_t)$$",
-    "toy": "Predicting the bit after `th`: the order-2 model says 'e' is likely (p = 0.6 for the next bit pattern), the word model agrees (0.8), the mixer weights them by how often each was right recently and outputs 0.85; the arithmetic coder spends −log₂ 0.85 ≈ 0.23 bits if the guess is right.",
+    "toy": "Wikipedia after `ll but 7 coun`, fourth bit of the next letter: models that remember 1, 2 and 3 letters give 35%, 31% and 32% for a 1; the ones that remember 4 letters and the word give 95% and 86%. The mixer has learned to trust the last two and outputs 86.6%. The bit is 1, so it costs −log₂ 0.866 ≈ 0.21 bits (a 5-model miniature, [numbers](../../report/data/schemas.json)).",
     "why": "Compression is prediction: CM3 lowers the cross-entropy directly, and every extra model that predicts better lowers the size."
   },
   "statico": {

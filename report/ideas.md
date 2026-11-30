@@ -1,6 +1,6 @@
 # Every idea we tried
 
-One line per idea, grouped by chapter. **Verdict** compares with the best standard tool on the same bytes
+One line per idea (a few small probes are grouped), grouped by chapter. **Verdict** compares with the best standard tool on the same bytes
 (see [methods](methods.md)). **Where**: a folder in this repository (runnable) or "notes only" (the original
 tsv); the code
 depended on third-party archives or GPL sources that are not redistributed).
@@ -26,10 +26,10 @@ Symbols: ✅ beats the best standard tool on real data · ➖ ties or wins only 
 | Factor trees: split cofactors, recurse | [factor-trees](../research/factor-trees/README.md), [carry-trees](../research/carry-trees/README.md) | Q | +27 to +31 B; with factor 12: −3,772 B | ❌ |
 | Prime-index trees | [prime-index-trees](../research/prime-index-trees/README.md) | Q | literal root wins | ❌ |
 | Recursive fourth-power quotients | [quartic-trees](../research/quartic-trees/README.md) | Q | 2.6× larger | ❌ |
-| Division chains (219 million divisions) and their patterns | notes only (reports 023–026) | Neif | inversion exact; no pattern pays | ❌ |
+| Division chains (219 million divisions), 72 settings | [division-chain](../research/division-chain/README.md); notes (reports 023–026) | Neif, samples | inversion exact; no pattern pays | ❌ |
 | Learned finite-field recurrences, modular differences, periodic edits | notes only (reports 133, 135, 136) | Q windows | no fit; planted rules found | ❌ |
 | Affine instruction chains (exp. 10) | [experiments/10](../experiments/10-affine-chains/README.md) | our archived instruction stream | 0.6% larger than bzip2 -9 | ➖ |
-| Shared subexpressions, expression DAG (exp. 11) | [experiments/11](../experiments/11-shared-subexpressions/README.md) | our formula listing | 5.3× xz | ❌ |
+| Shared subexpressions, expression DAG (exp. 11) | [experiments/11](../experiments/11-shared-subexpressions/README.md) | our formula listing | 5.3× xz as an archive; its transform gives PPMd −6.2% | ➖ |
 | Coincidence hunt: any rule matching 300 characters | [coincidence-hunt](../research/coincidence-hunt/README.md) | enwik8 Anarchism article | best "win" is ASCII layout, worse than letter statistics | ❌ |
 | Rules recreating noise (automata, XOR pairs, LFSRs) | [rules-vs-noise](../research/rules-vs-noise/README.md) | xz/PPMd output, random | bits found = bits to name the rule | 🔬 counting argument |
 | Digits of √2, √3, √5, e, π and their sums | [rules-vs-noise](../research/rules-vs-noise/README.md) | text, xz output, random | 26 bits found vs 26 bits to name the position | 🔬 counting argument |
@@ -52,7 +52,7 @@ Symbols: ✅ beats the best standard tool on real data · ➖ ties or wins only 
 | Learning the cellular rule and residual basis jointly | [learned-cellular-rules](../research/learned-cellular-rules/README.md) | planted field; 3 video clips | planted −62%; video +55% to 2.1× H.264 | ➖ |
 | One shared automaton clock per page | [checkerboard-orbits](../research/checkerboard-orbits/README.md) | planted; numerical | real +31% | ➖ |
 | Checkerboard automaton on 11 million 8-byte matrices of Neif | notes only (reports 004–005) | Neif | lower bit entropy, archive 4% larger | ❌ |
-| GF(2) grids, cellular automata with XOR corrections on Neif | notes only (reports 028–031) | Neif | no gain | ❌ |
+| GF(2) grids, all 65,536 cellular rules | [matrix-cellular](../research/matrix-cellular/README.md); notes (reports 028–031) | Neif, samples | no gain | ❌ |
 
 ## 3 · Reshaping data for a standard compressor
 
@@ -66,6 +66,8 @@ Symbols: ✅ beats the best standard tool on real data · ➖ ties or wins only 
 | Reversible text views: BWT, MTF, spelling, field normalisation | [text-views](../research/text-views/README.md) | Wikipedia | helps gzip and zstd, hurts xz | ❌ |
 | Tournament: 381 reversible reshape chains × 3 compressors | [reshape-tournament](../research/reshape-tournament/README.md) | 10 MB of enwik8 | best: words + BWT, xz −5.7% | ➖ |
 | Capital-letter flags, word codes, header columns | [text-views](../research/text-views/README.md) (textfront) | enwik8 | xz −5.9%, bzip2 −8.6%, CM none | ➖ helps weak back ends |
+| **Recompression**: open gzip, ZIP, JAR, PDF or PNG streams, keep a recipe, compress again | [recompression](../research/recompression/README.md) | enwik8.zip, mozilla, 5 PDFs, icons | enwik8.zip −41%; PDFs −20% to −47% (xz) | ✅ |
+| Table layout found automatically | [lattice-prediction](../research/lattice-prediction/README.md#automatic-schema) | 3 tables, 8 controls | tables: xz −41% to −54%; controls unchanged | ✅ |
 | Article reordering | [article-order](../research/article-order/README.md) | enwik8 | category order −0.25% to −0.67% | ➖ |
 | xz option search (lc/lp/pb, x86 filter) | notes only | Silesia | small per-file gains | ➖ |
 | Grammar from arithmetic (split, multiply, remainder, references) | notes only (report 119) | random, xz output, planted products | random +15 B; planted −58% | ➖ |
@@ -99,6 +101,7 @@ Symbols: ✅ beats the best standard tool on real data · ➖ ties or wins only 
 | LSTM as an extra predictor (with learning-rate decay) | [context-mixer](../research/context-mixer/README.md) | enwik8 | −1.3% at 100 MB | ✅ |
 | Best of 32 earlier matches ("longest block") | [context-mixer](../research/context-mixer/README.md) | enwik8 | −0.91% | ✅ |
 | Learned second mixing layer, second match model, word stems | [context-mixer](../research/context-mixer/README.md) | enwik8 | −0.57% | ✅ |
+| Column contexts: tell the model the field and the row above | [context-mixer](../research/context-mixer/README.md#columns-in-the-model-instead-of-a-table-transform) | 3 tables, enwik8 | tables −16% to −43%; enwik8 −0.33% | ✅ |
 | Generators (π digits, patterns) as mixer inputs | notes only | 3 MB of enwik8 | +150 B and +15 B (worse) | ❌ |
 | Wikipedia structure: page order, templates, primed CM3 members | [wiki-structures](../research/wiki-structures/README.md) | 2 × 24 MiB of Wikipedia | 5.31 MB vs xz 6.64 | ✅ vs xz |
 

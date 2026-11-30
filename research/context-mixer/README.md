@@ -12,11 +12,7 @@ How well can a context-mixing compressor written from scratch in this project co
 
 ## How it works
 
-```mermaid
-flowchart LR
-    I["Decoded bit prefix"] --> T["Blend context, match and learned predictions"]
-    T --> W["Arithmetic-code the next bit and update state"]
-```
+<picture><source media="(prefers-color-scheme: dark)" srcset="../../report/figures/how-mixer-dark.svg"><img alt="Predicting one bit of the letter t after 'coun': five small models give 35, 31, 32, 95 and 86 percent; the mixer weighs them and outputs 86.6 percent, so the bit costs 0.21 bits." src="../../report/figures/how-mixer-light.svg"></picture>
 
 Dozens of small models (previous bytes, words, markup, long matches, a small LSTM network) each predict the next bit; learned mixers combine them and an arithmetic coder writes the result.
 
@@ -36,7 +32,7 @@ $$p = \sigma\Big(\sum_i w_i\,\mathrm{st}(p_i)\Big),\;\mathrm{st}(p)=\ln\tfrac{p}
 
 ## Worked example
 
-Predicting the bit after `th`: the order-2 model says 'e' is likely (p = 0.6 for the next bit pattern), the word model agrees (0.8), the mixer weights them by how often each was right recently and outputs 0.85; the arithmetic coder spends −log₂ 0.85 ≈ 0.23 bits if the guess is right.
+Wikipedia after `ll but 7 coun`, fourth bit of the next letter: models that remember 1, 2 and 3 letters give 35%, 31% and 32% for a 1; the ones that remember 4 letters and the word give 95% and 86%. The mixer has learned to trust the last two and outputs 86.6%. The bit is 1, so it costs −log₂ 0.866 ≈ 0.21 bits (a 5-model miniature, [numbers](../../report/data/schemas.json)).
 
 ## Example with real data
 
@@ -50,10 +46,6 @@ after 'th' (134,544 times):
   next = 'o'   p = 0.038  cost  4.70 bits
   next = 'i'   p = 0.038  cost  4.73 bits
 ```
-
-## Entropy before and after
-
-*Not applicable or not yet measured: this method writes its own archive rather than a reshaped stream for another compressor, or the entropy run has not reached it yet.*
 
 ## Results on 20 MiB inputs
 
@@ -124,6 +116,8 @@ The primary trial measures `cm3-mix` on the complete `wiki-dev` input (25,165,82
 On the first 131,072 bytes of enwik8, small context tables produced a 34,010-byte archive. The match and second-layer profile produced 33,759. Adding a 32-cell LSTM reduced that to 33,727. The original full 100,000,000-byte run used larger context tables and a 192-cell LSTM. Its verified archive measured 17,811,463 bytes. The prefix run was repeated here. The full result comes from the retained encode/decode log. [Fresh benchmark](results/enwik8-prefix.csv) · [Historical full-file log](results/original-enwik8.log)
 
 ## Columns in the model instead of a table transform
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="../../report/figures/how-columns-dark.svg"><img alt="The same weather records. To predict the next character the model looks at the field to the left and the same field one row above. Bars: telling the model the columns beats re-laying the bytes on three tables." src="../../report/figures/how-columns-light.svg"></picture>
 
 > **Result.** Telling CM3 which field it is in shrinks three 24 MiB tables by 16% to 43%, more than re-laying their bytes
 > first. It stores nothing extra. On the first 10 MB of enwik8 (full v9 model, LSTM included) it saves 0.29%.

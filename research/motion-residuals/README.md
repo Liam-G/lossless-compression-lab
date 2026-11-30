@@ -36,10 +36,6 @@ $$e_{t}(p) = x_t(p) - x_{t-1}(p + v_B),\qquad L = \sum_B L(v_B) + L(e)$$
 
 If a block moved 3 pixels right, predicting from 3 pixels left in the previous frame makes the residual near zero, for the cost of one vector.
 
-## Entropy before and after
-
-*Not applicable or not yet measured: this method writes its own archive rather than a reshaped stream for another compressor, or the entropy run has not reached it yet.*
-
 ## Results on 20 MiB inputs
 
 Every archive below decoded byte-exact. *Our archive* is this project's own format. *Our transform → standard tool* reshapes the bytes reversibly and hands the result to gzip, zstd or xz; it is listed only where it beats that same tool on the raw bytes. *Best standard tool* is the smallest of gzip, bzip2, xz, Zstandard, Brotli and PPMd (plus domain codecs for images, page rasters and video) on the raw bytes. *Difference* compares the better of our two columns with it; negative = ours is smaller.

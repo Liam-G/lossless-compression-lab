@@ -5,7 +5,23 @@
 | **Target** | Real tables (weather records, forest cover), numerical grids, rendered pages, Wikipedia text; shuffled controls. |
 | **Hypothesis** | A reversible transform $T$ makes data more compressible for a compressor $C$: $L(T) + \lvert C(T(x))\rvert < \lvert C(x)\rvert$. |
 | **Prediction from theory** | $K(T(x)) \ge K(x) - K(T^{-1}) - O(1)$: $T$ adds no information, it can only expose structure that $C$ misses. A stronger $C$ misses less, so the gain should shrink as $C$ gets stronger, and vanish when the structure is shuffled away. |
-| **Result** | Two kinds of transform. **(a)** Transforms that do work a good model already does (splitting record fields, word codes, numeric deltas) give −10% to −49% with gzip/bzip2/xz and **≈ 0 with our context mixer**: the prediction holds. **(b)** Transforms that change the layout so that 2-D neighbours become byte neighbours (page images stored as 8×8 tiles with empty space skipped; field positions in the forest table) **keep their gain with the strongest compressor**: −26% to −50% with CM3. **But for tables, telling the model the column is better than moving the bytes:** CM3 with [column contexts](../research/context-mixer/README.md#columns-in-the-model-instead-of-a-table-transform) reaches −43% on forest-cover (best layout: −37%) and −16% to −19% on weather records. Prose and the shuffled-scanline control: ≈ 0 for every compressor. |
+| **Result** | Two kinds of transform. **(a)** Transforms that do work a good model already does (splitting record fields, word codes, numeric deltas) give −10% to −49% with gzip/bzip2/xz and **≈ 0 with our context mixer** in the ladder (−5% to −7% on weather records with its stronger settings). **(b)** Transforms that change the layout so that 2-D neighbours become byte neighbours (page images stored as 8×8 tiles with empty space skipped; field positions in the forest table) **keep their gain with the strongest compressor**: −26% to −50% with CM3. The page results compare a general compressor with itself: the best one is still 10% to 3.8× larger than DjVu, the page format. **But for tables, telling the model the column is better than moving the bytes:** CM3 with [column contexts](../research/context-mixer/README.md#columns-in-the-model-instead-of-a-table-transform) reaches −43% on forest-cover (best layout: −37%) and −16% to −19% on weather records. Prose and the shuffled-scanline control: ≈ 0 for every compressor. |
+
+## The idea in pictures
+
+A general compressor looks for repeats in a one-dimensional byte stream. Records interleave unrelated fields, so each
+field's regularity is broken up. Putting each field next to its own kind hands the compressor a stream whose repeats are
+near each other:
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="figures/how-lanes-dark.svg"><img alt="Six weather records with each field in its own colour, then the same bytes with all stations together, all dates together, and so on. As one long line the colours alternate before and are grouped after." src="figures/how-lanes-light.svg"></picture>
+
+A page image has the same problem in two dimensions: the pixel above is a whole row away.
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="figures/how-tiles-dark.svg"><img alt="A piece of a page read row by row, where the pixel above is 216 bytes back, and the same piece read in 8 by 8 tiles, where the pixel above is 1 byte back." src="figures/how-tiles-light.svg"></picture>
+
+A model can also be *told* where it is, without moving any byte:
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="figures/how-columns-dark.svg"><img alt="The same weather records. To predict the next character the model looks at the field to the left and the same field one row above. Bars: telling the model the columns beats re-laying the bytes on three tables." src="figures/how-columns-light.svg"></picture>
 
 ## The ladder: the same transform, weak to strong compressors
 
@@ -59,6 +75,8 @@ two mixing layers) the same transform gives −5% to −7%. And for tables the g
 a model that is told the field and the row above gets more from the original order (−16% to −43%) than from any layout we
 tried. The ladder's CM3 sizes are code-length estimates, which read slightly high on compressible files.
 
+<details><summary>All transforms with entropies and five compressors</summary>
+
 <!-- BEGIN LADDER-TABLE -->
 | Input | Transform | H₀ before → after | adaptive order 2 before → after | gzip -9 | bzip2 -9 | xz -9e | PPMd | CM3 (ours) |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
@@ -86,6 +104,8 @@ tried. The ladder's CM3 sizes are code-length estimates, which read slightly hig
 
 *Each cell: change in compressed size when the tool gets the transformed stream instead of the original (negative = more compressible). Entropies in bits per original byte.*
 <!-- END LADDER-TABLE -->
+
+</details>
 
 <!-- BEGIN EX:preprocessing-fields -->
 **Real data: six NOAA weather records, as stored and after routing each field to its own stream.**
@@ -157,22 +177,6 @@ BWT:   "asfddem'at''m$'''g   n nareesstto aicrgfhrsAi  aoeiauuirsa b "
 runs of equal characters: input 57, BWT 50
 ```
 <!-- END EX:13 -->
-
-## The idea in one picture
-
-```mermaid
-flowchart LR
-    R["records:<br/>ID,DATE,ELEMENT,VALUE,FLAGS<br/>ID,DATE,ELEMENT,VALUE,FLAGS<br/>…"] --> S["reversible reshape"]
-    S --> F1["stream of IDs"]
-    S --> F2["stream of dates"]
-    S --> F3["stream of values"]
-    S --> F4["stream of flags"]
-    F1 & F2 & F3 & F4 --> C["the same standard compressor"]
-```
-
-A general compressor looks for repeats in a one-dimensional byte stream. Records interleave unrelated fields,
-so each field's regularity is broken up. Putting each field next to its own kind (or predicting a number from the
-one above it) hands the compressor a stream whose repeats are near each other.
 
 ## Results against the best standard tool
 

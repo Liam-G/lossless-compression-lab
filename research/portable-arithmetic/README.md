@@ -26,7 +26,7 @@ Does the small saving on an already compressed integer survive delivery of a wor
 
 The encoder prices deterministic ZIP applications with a literal payload, Zstandard, XZ, and the SCL1 whole-integer scale and sparse-interval representation. XZ is considered when its prefix screen saves at least 1%. The winning package includes Python extraction code, any arithmetic and interval decoder modules, ZIP metadata and the payload. Reproduction uses Python 3.14 with the standard compression modules. The application runs with isolated mode and site packages disabled.
 
-The historical code separately rebuilds QWX8 from the preserved QWX7 weight branch and compares the reconstructed contents using both inverse implementations. It replays the pinned complete V15 package against canonical Q. The tracked V15 result therefore records a fresh branch rebuild and full decode of the retained artifact.json)
+The historical code separately rebuilds QWX8 from the preserved QWX7 weight branch and compares the reconstructed contents using both inverse implementations. It replays the pinned complete V15 package against canonical Q. The tracked V15 result therefore records a fresh branch rebuild and full decode of the retained artifact.
 
 </details>
 
@@ -37,10 +37,6 @@ $$L = |\text{decoder}| + L(\text{ELF model}) + L(\text{weights} \mid \text{model
 ## Worked example
 
 An ELF unwind table repeats the same 8-byte pattern per function with small changes; predicting each record from the previous one stores only the changes.
-
-## Entropy before and after
-
-*Not applicable or not yet measured: this method writes its own archive rather than a reshaped stream for another compressor, or the entropy run has not reached it yet.*
 
 ## Results on 20 MiB inputs
 
