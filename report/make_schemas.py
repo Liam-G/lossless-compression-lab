@@ -115,7 +115,7 @@ def enlarge(b):
     cells = 64
     cols = [("A file that is already compressed", "gzip", c["gzip"], c["h_gzip"], "hex_gzip"),
             ("The same content, opened up", "text", c["text"], c["h_text"], "hex_text"),
-            ("Compressed again, better", "xz_of_text", c["xz_of_text"], c["h_xz"], "hex_xz")]
+            ("Compressed again", "xz_of_text", c["xz_of_text"], c["h_xz"], "hex_xz")]
     xs = [20, 345, 730]
     for k, (title, _, n, h, hx) in enumerate(cols):
         w = n * scale
@@ -438,8 +438,8 @@ def pixels(b):
         b.text(x, y + 10 * c + 14, lab, 9.5)
     b.box(728, y0 + 40, 212, 92)
     b.rect(742, y0 + 56, 11, 11, fc=b.t["standard"]); b.text(760, y0 + 62, "the pixel to predict", 9)
-    b.rect(742, y0 + 78, 11, 11, fc=b.t["ours"]); b.text(760, y0 + 84, "looked at, black", 9)
-    b.rect(742, y0 + 100, 11, 11, fc=blend(b.t["surface"], b.t["ours"], 0.38)); b.text(760, y0 + 106, "looked at, white", 9)
+    b.rect(742, y0 + 78, 11, 11, fc=b.t["ours"]); b.text(760, y0 + 84, "looked at: ink", 9)
+    b.rect(742, y0 + 100, 11, 11, fc=blend(b.t["surface"], b.t["ours"], 0.38)); b.text(760, y0 + 106, "looked at: paper", 9)
     y = 356
     b.text(20, y, "3. Remember where this neighbourhood was seen before, and copy from there", 12, bold=True)
     g = D["glyphs"]["dictionary"][0]["bitmap"]
