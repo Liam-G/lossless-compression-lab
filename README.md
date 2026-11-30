@@ -51,6 +51,7 @@ further by any transform.
 | **The official `enwik8.zip`** (36.4 MB) | expand it to *enwik8* + a 148-byte recipe that rebuilds the zip exactly | **+174%** | **xz −32%, PPMd −43%** ([recompression](research/recompression/README.md#inside-real-files)) |
 | A 51 MB tar of Mozilla binaries (contains JAR files) | expand all 2,310 deflate streams + recipes | +13% | xz −11%, PPMd −11% |
 | Forest-cover table | fields re-laid by position | +0.2% | xz −30%, **our strongest compressor CM3 −26%** |
+| Forest-cover and weather, [schema found automatically](research/lattice-prediction/README.md#automatic-schema) | one lane per field (and position) | < +0.1% | xz **−41% to −54%**, PPMd −18% to −43% |
 | Weather records (1990, 2020) | each field to its own stream | +0.01% | xz −45% to −49%, PPMd −18% to −20%, CM3 0 to +1% (−5% to −7% with stronger CM3 settings) |
 | The same three tables | *no transform:* CM3 is told the field and the row above | 0 | CM3 **−16% to −19%** (weather), **−43%** (forest-cover; best layout −37%) ([column contexts](research/context-mixer/README.md#columns-in-the-model-instead-of-a-table-transform)) |
 | Wikipedia text | capital-letter flags, then BWT | +3.4% | xz −3.2% |
