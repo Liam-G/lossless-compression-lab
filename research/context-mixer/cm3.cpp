@@ -15,6 +15,7 @@
 #include <cstdlib>
 #include <cstring>
 #include <string>
+#include <memory>
 #include <vector>
 #include "../statico/src/io.hpp"
 #include "../statico/src/sha256.hpp"
@@ -22,6 +23,7 @@
 #include "pattern_predictor.hpp"
 #include "skeleton_predictor.hpp"
 #include "column_state.hpp"
+#include "pixel_state.hpp"
 static double now() { return std::chrono::duration<double>(std::chrono::steady_clock::now().time_since_epoch()).count(); }
 static std::string env(const char* k, const char* d) { const char* v = std::getenv(k); return v ? v : d; }
 static float RT[1024], STT[4096];
@@ -112,13 +114,17 @@ int main(int argc, char** argv) {
     PatternPredictor patterns(pattern_models);
     const unsigned skeleton_models = std::atoi(env("CM3_SKELETON", "0").c_str()) & 7;
     SkeletonPredictor skeleton(skeleton_models);
-    const int NI = 2 * NC + 1 + 2 + (LN ? 2 : 0) + 1 + (M2MODE ? 2 : 0);
+    const int PIX = env("CM3_PIX", "0") == "1";
+    std::unique_ptr<PixelModel> pix(PIX ? new PixelModel((size_t)std::atoi(env("CM3_PIXW", "0").c_str())) : nullptr);
+    const int NI = (PIX ? PixelModel::INPUTS : 0) + 2 * NC + 1 + 2 + (LN ? 2 : 0) + 1 + (M2MODE ? 2 : 0);
     size_t mptr2 = 0, mlen2 = 0; std::vector<float> MM2(64 * 2 * 256, 0.5f); std::vector<uint16_t> MM2n(64 * 2 * 256, 0);
     const float LR0 = 0.02f, LRD = 150000, LRMIN = 0.0015f, APMR = 0.02f, FBW = 0.5f, SSW = 0.3f; const int LIM = 511, MINLEN = 6;
     Mixer M1(NI, 16 * 8 * 8, LR0), M2(NI, 256 * 8, LR0), M3(NI, 4096, LR0), FA(5, 8 * 16, 0.003f); for (auto& w : FA.w) w = 0.2f;
     const int L2 = std::atoi(env("CM3_L2", "0").c_str()); const float L2LR = (float)std::atof(env("CM3_L2LR", "0.001").c_str());   // 0 = average of 3; 3 = learned over 3; 6 = learned over 6
+    const int PIXMIX = L2 && PIX;
     const int COLMIX = L2 && env("CM3_COLMIX", "0") == "1";
-    Mixer M4(NI, 1024 * 8, LR0), M5(NI, 64 * 8, LR0), M6(NI, 65536 / 8 * 8, LR0), FL(L2 + 1 + COLMIX, 8 * 16, L2LR); for (auto& w : FL.w) w = L2 ? 1.0f / (L2 + COLMIX) : 0;
+    Mixer M4(NI, 1024 * 8, LR0), M5(NI, 64 * 8, LR0), M6(NI, 65536 / 8 * 8, LR0), FL(L2 + 1 + COLMIX + 2 * PIXMIX, 8 * 16, L2LR); for (auto& w : FL.w) w = L2 ? 1.0f / (L2 + COLMIX + 2 * PIXMIX) : 0;
+    Mixer M8(NI, PIX ? 1024 : 1, LR0), M9(NI, PIX ? 64 * 32 : 1, LR0);
     Mixer M7(NI, COLMIX ? 256 * 8 : 1, LR0);
     APM A1(256 * 256), A2(65536), A3(1024 * 64), A4(16 * 2 * 256);
     const bool H4 = env("CM3_H4", "0") == "1";
@@ -170,6 +176,7 @@ int main(int argc, char** argv) {
         int expected = mlen ? x[mptr] : -1; int expected2 = mlen2 ? x[mptr2] : -1; int c1 = (int)B(1), c2 = (int)B(2);
         if (pattern_models) patterns.start_byte(x.data(), i);
         if (skeleton_models) skeleton.start_byte(x.data(), i, expected);
+        if (PIX) pix->start_byte(x.data(), i);
         int node = 1;
         for (int b = 7; b >= 0; b--) {
             if (b == 7 || b == 3) for (int j = 0; j < NC; j++) { uint64_t hh = H(hc[j] + (b == 3 ? (uint64_t)(node & 15) * 0x9E3779B1ull + 1 : 0));
@@ -188,6 +195,7 @@ int main(int argc, char** argv) {
             int lb2 = 0; if (M2MODE) { float mv2 = 0; if (expected2 >= 0 && ((expected2 + 256) >> (b + 1)) == node) { lb2 = (int)std::min<size_t>(15, mlen2 / 4 + 1); mv2 = stq(MM2[(lb2 * 2 + (expected2 >> b & 1)) * 256 + node]); }
                 M1.in[k] = M2.in[k] = M3.in[k] = mv2; k++; M1.in[k] = M2.in[k] = M3.in[k] = (lb2 && lb) ? ((expected2 >> b & 1) == (expected >> b & 1) ? 1.0f : -1.0f) : 0.0f; k++; }
             if (lstm) { float sl = stq(lstm->pbit(node, b)); M1.in[k] = M2.in[k] = M3.in[k] = sl; k++; M1.in[k] = M2.in[k] = M3.in[k] = lb ? sl * 0.5f : 0.0f; k++; }
+            if (PIX) { pix->predict(node, b); for (int q = 0; q < PixelModel::INPUTS; q++) { M1.in[k] = M2.in[k] = M3.in[k] = pix->in[q]; k++; } }
             M1.in[k] = M2.in[k] = M3.in[k] = 0.25f;
             float lr = std::max(LRMIN, LR0 / (1.0f + (float)i / LRD)); M1.lr = M2.lr = M3.lr = lr;
             int kb = std::min(7, known * 8 / NC);
@@ -198,11 +206,14 @@ int main(int argc, char** argv) {
                 if (L2 == 6) { for (int q = 0; q < NI; q++) M4.in[q] = M5.in[q] = M6.in[q] = M1.in[q];
                     FL.in[3] = stq(M4.mix((int)(word & 1023) * 8 + (7 - b))); FL.in[4] = stq(M5.mix((brk * 8 + std::min(7, fmt)) * 8 + (7 - b))); FL.in[5] = stq(M6.mix((int)((c1 << 8 | c2) * 0x9E37u >> 19 & 1023) * 8 + (7 - b))); }
                 if (COLMIX) { M7.in = M1.in; M7.lr = M1.lr; FL.in[L2] = stq(M7.mix((int)std::min<size_t>(255, col.field) * 8 + (7 - b))); }
-                FL.in[L2 + COLMIX] = 0.25f; pm = FL.mix((7 - b) * 16 + std::min(15, lb)); }
+                if (PIXMIX) { M8.in = M1.in; M9.in = M1.in; M8.lr = M9.lr = M1.lr; FL.in[L2 + COLMIX] = stq(M8.mix((int)(pix->small & 1023)));
+                    FL.in[L2 + COLMIX + 1] = stq(M9.mix(pix->matched * 32 + (int)(pix->small >> 5 & 31))); }
+                FL.in[L2 + COLMIX + 2 * PIXMIX] = 0.25f; pm = FL.mix((7 - b) * 16 + std::min(15, lb)); }
             float pa = A1.pp(pm, c1 * 256 + node), pb = A2.pp(pm, (c1 << 8 | c2) & 0xFFFF), pc = A3.pp(pm, (int)((H(hist & 0xFFFFFF) >> 20) & 1023) * 64 + (node & 63));
             FA.in[0] = stq(pm); FA.in[1] = stq(pa); FA.in[2] = stq(pb); FA.in[3] = stq(pc); FA.in[4] = 0.25f;
             float pf = FA.mix((7 - b) * 16 + std::min(15, lb)); pf = pf * FBW + (1 - FBW) * (2 * pm + pa + pb + 2 * pc) / 6;
             { float pd = A4.pp(pf, lb ? ((lb * 2 + (expected >> b & 1)) * 256 + node) : node); pf = pf * (1 - SSW) + pd * SSW; }
+            if (PIX) pf = pix->refine(pf);
             if (pattern_models) pf = patterns.mix(pf, b);
             if (skeleton_models) pf = skeleton.mix(pf, b, node);
             int bit;
@@ -223,6 +234,8 @@ int main(int argc, char** argv) {
             }
             if (pattern_models) patterns.observe_bit(bit, b);
             if (skeleton_models) skeleton.observe_bit(bit, b);
+            if (PIX) pix->update(bit);
+            if (PIXMIX) { M8.update(bit); M9.update(bit); }
             if (COLMIX) M7.update(bit); if (L2) FL.update(bit); if (L2 == 6) { M4.update(bit); M5.update(bit); M6.update(bit); }
             A4.update(bit, APMR); M1.update(bit); M2.update(bit); M3.update(bit); FA.update(bit); A1.update(bit, APMR); A2.update(bit, APMR); A3.update(bit, APMR);
             for (int j = 0; j < NC; j++) { uint8_t& zs = *ss[j];
@@ -241,6 +254,7 @@ int main(int argc, char** argv) {
         }
         if (mode == 2) x[i] = (uint8_t)(node & 255);
         col.observe(x[i], i);
+        if (PIX) pix->detect(x.data(), i + 1);
         if (pattern_models) patterns.observe_byte(x.data(), i);
         if (skeleton_models) skeleton.observe_byte(x.data(), i);
         if (lstm) lstm->update(x[i], lstm->skip_matches && mlen >= 16 && expected == x[i]);
