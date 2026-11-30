@@ -51,7 +51,7 @@ def style(ax, t, grid_axis="x"):
 def render(name, draw, size=(8, 4.5), tight=True):
     """draw(fig, ax, theme_dict) for both themes; writes figures/<name>-light.svg and -dark.svg."""
     FIGURES.mkdir(exist_ok=True)
-    plt.rcParams.update({"font.family": "DejaVu Sans", "svg.fonttype": "path", "font.size": 10})
+    plt.rcParams.update({"font.family": "DejaVu Sans", "svg.fonttype": "path", "font.size": 10, "svg.hashsalt": "report"})
     for mode, t in THEMES.items():
         fig, ax = plt.subplots(figsize=size)
         fig.patch.set_facecolor(t["surface"])
