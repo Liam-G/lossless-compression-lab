@@ -1,0 +1,43 @@
+{
+ "input": "Ghostscript.pdf",
+ "input_bytes": 4717677,
+ "input_sha256": "d21153a0a044ed8c",
+ "expanded_bytes": 42352289,
+ "passes": [
+  {
+   "streams_found": 593,
+   "streams_rebuilt": 593,
+   "stream_bytes": 4660468,
+   "content_bytes": 42295080,
+   "corrections": 0,
+   "dynamic_blocks": 739,
+   "headers_predicted": 739,
+   "levels": {
+    "4": 18,
+    "5": 19,
+    "6": 28,
+    "7": 41,
+    "8": 453,
+    "9": 34
+   },
+   "recipe_bytes": 8349,
+   "not_rebuilt": []
+  }
+ ],
+ "recipe_bytes": 8352,
+ "recipe_bytes_xz": 3652,
+ "original": {
+  "xz -9e": 4648060,
+  "PPMd o8": 4694266,
+  "seconds": 3
+ },
+ "expanded_plus_recipe": {
+  "xz -9e": 3227048,
+  "PPMd o8": 3288922
+ },
+ "gain_percent": {
+  "xz -9e": 30.57,
+  "PPMd o8": 29.94
+ },
+ "verified": "decoded from the expanded file and recipes only, compared byte for byte"
+}

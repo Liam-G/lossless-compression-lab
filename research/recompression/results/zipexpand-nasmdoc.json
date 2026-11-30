@@ -1,0 +1,40 @@
+{
+ "input": "nasmdoc.pdf",
+ "input_bytes": 1386723,
+ "input_sha256": "797274b0faa59c03",
+ "expanded_bytes": 2963341,
+ "passes": [
+  {
+   "streams_found": 371,
+   "streams_rebuilt": 371,
+   "stream_bytes": 667830,
+   "content_bytes": 2244448,
+   "corrections": 0,
+   "dynamic_blocks": 360,
+   "headers_predicted": 360,
+   "levels": {
+    "4": 16,
+    "5": 34,
+    "6": 321
+   },
+   "recipe_bytes": 4826,
+   "not_rebuilt": []
+  }
+ ],
+ "recipe_bytes": 4829,
+ "recipe_bytes_xz": 2024,
+ "original": {
+  "xz -9e": 722364,
+  "PPMd o8": 751034,
+  "seconds": 1
+ },
+ "expanded_plus_recipe": {
+  "xz -9e": 386356,
+  "PPMd o8": 381395
+ },
+ "gain_percent": {
+  "xz -9e": 46.52,
+  "PPMd o8": 49.22
+ },
+ "verified": "decoded from the expanded file and recipes only, compared byte for byte"
+}

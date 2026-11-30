@@ -1,0 +1,43 @@
+{
+ "input": "icons.tar",
+ "input_bytes": 9912320,
+ "input_sha256": "baceee5a3598b860",
+ "expanded_bytes": 105912188,
+ "passes": [
+  {
+   "streams_found": 2239,
+   "streams_rebuilt": 2239,
+   "stream_bytes": 6793196,
+   "content_bytes": 102796016,
+   "corrections": 717605,
+   "dynamic_blocks": 2375,
+   "headers_predicted": 616,
+   "levels": {
+    "4": 52,
+    "5": 204,
+    "6": 511,
+    "7": 297,
+    "8": 773,
+    "9": 402
+   },
+   "recipe_bytes": 1813963,
+   "not_rebuilt": []
+  }
+ ],
+ "recipe_bytes": 1814740,
+ "recipe_bytes_xz": 703784,
+ "original": {
+  "xz -9e": 6495836,
+  "PPMd o8": 6548695,
+  "seconds": 7
+ },
+ "expanded_plus_recipe": {
+  "xz -9e": 5298664,
+  "PPMd o8": 6327199
+ },
+ "gain_percent": {
+  "xz -9e": 18.43,
+  "PPMd o8": 3.38
+ },
+ "verified": "decoded from the expanded file and recipes only, compared byte for byte"
+}

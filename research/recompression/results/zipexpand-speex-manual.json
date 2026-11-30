@@ -1,0 +1,40 @@
+{
+ "input": "manual.pdf",
+ "input_bytes": 439545,
+ "input_sha256": "7b3c242882ff7da7",
+ "expanded_bytes": 1874326,
+ "passes": [
+  {
+   "streams_found": 72,
+   "streams_rebuilt": 72,
+   "stream_bytes": 403184,
+   "content_bytes": 1837965,
+   "corrections": 0,
+   "dynamic_blocks": 74,
+   "headers_predicted": 74,
+   "levels": {
+    "4": 6,
+    "5": 3,
+    "6": 63
+   },
+   "recipe_bytes": 1032,
+   "not_rebuilt": []
+  }
+ ],
+ "recipe_bytes": 1035,
+ "recipe_bytes_xz": 676,
+ "original": {
+  "xz -9e": 411376,
+  "PPMd o8": 420806,
+  "seconds": 0
+ },
+ "expanded_plus_recipe": {
+  "xz -9e": 258872,
+  "PPMd o8": 275196
+ },
+ "gain_percent": {
+  "xz -9e": 37.07,
+  "PPMd o8": 34.6
+ },
+ "verified": "decoded from the expanded file and recipes only, compared byte for byte"
+}

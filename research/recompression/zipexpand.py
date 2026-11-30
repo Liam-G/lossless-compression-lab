@@ -9,7 +9,11 @@ the outer ones, and the result is compared with the original byte for byte.
 
     archive = B(expanded file) + xz(recipes)             compared with B(original file)
 
-Usage: python3 zipexpand.py INPUT OUT.json [--work DIR] [--reflate PATH] [--passes 3] [--no-ppmd]
+With --zlib it also expands zlib streams (PDF FlateDecode, single-chunk PNG and others: a 0x78 header whose stream
+decodes to the end with a correct Adler-32, kept as plain bytes around the content). With --png it first joins the
+IDAT chunks of every PNG into one run; the chunk lengths are stored, the CRCs are recomputed and checked.
+
+Usage: python3 zipexpand.py INPUT OUT.json [--work DIR] [--reflate PATH] [--passes 3] [--no-ppmd] [--zlib] [--png]
 """
 import argparse
 import hashlib
@@ -70,11 +74,96 @@ def find_entries(d):
         pos = start + cs
 
 
-def expand(d, work, reflate):
+def find_zlib(d, skip=()):
+    """zlib streams (deflate data only, without the 2-byte header and the Adler-32), not inside the ranges in skip."""
+    skip, k, pos = sorted(skip), 0, 0
+    while True:
+        i = d.find(b"\x78", pos)
+        if i < 0 or i + 8 > len(d):
+            return
+        pos = i + 1
+        while k < len(skip) and skip[k][1] <= i:
+            k += 1
+        if k < len(skip) and skip[k][0] <= i:
+            pos = skip[k][1]
+            continue
+        if d[i + 1] not in (1, 0x5E, 0x9C, 0xDA):
+            continue
+        z = zlib.decompressobj()
+        try:                                       # fail fast on false headers
+            if z.decompress(d[i:i + 2048], 4096) is None:
+                continue
+            z = zlib.decompressobj()
+            body = z.decompress(d[i:])
+        except zlib.error:
+            continue
+        if not z.eof or len(body) < 64:
+            continue
+        end = len(d) - len(z.unused_data)
+        yield i + 2, end - 4 - (i + 2)
+        pos = end
+
+
+def join_png(d):
+    """Join the IDAT chunks of every PNG: returns the file and, per PNG, the chunk lengths."""
+    parts, side, last, pos = [], [], 0, 0
+    while True:
+        i = d.find(b"\x89PNG\r\n\x1a\n", pos)
+        if i < 0:
+            break
+        pos = q = i + 8
+        first, lens, end = None, [], None
+        while q + 12 <= len(d):
+            n = int.from_bytes(d[q:q + 4], "big")
+            t = d[q + 4:q + 8]
+            if q + 12 + n > len(d) or zlib.crc32(d[q + 4:q + 8 + n]) != int.from_bytes(d[q + 8 + n:q + 12 + n], "big"):
+                break
+            if t == b"IDAT":
+                first = q if first is None else first
+                lens.append(n)
+                end = q + 12 + n
+            elif first is not None:
+                break
+            q += 12 + n
+            if t == b"IEND":
+                break
+        if len(lens) < 2:
+            continue
+        parts.append(d[last:first])
+        q = first
+        for n in lens:
+            parts.append(d[q + 8:q + 8 + n])
+            q += 12 + n
+        side.append(vput(first - last) + vput(len(lens)) + b"".join(vput(n) for n in lens))
+        last = pos = end
+    parts.append(d[last:])
+    return b"".join(parts), b"".join(side)
+
+
+def split_png(t, side):
+    out, pos, k = [], 0, 0
+    while k < len(side):
+        gap, k = vget(side, k)
+        c, k = vget(side, k)
+        out.append(t[pos:pos + gap])
+        pos += gap
+        for _ in range(c):
+            n, k = vget(side, k)
+            b = b"IDAT" + t[pos:pos + n]
+            out.append(n.to_bytes(4, "big") + b + zlib.crc32(b).to_bytes(4, "big"))
+            pos += n
+    out.append(t[pos:])
+    return b"".join(out)
+
+
+def expand(d, work, reflate, with_zlib=False):
     """One pass: returns the expanded file, the recipes and per-entry statistics."""
     parts, side, stats, last = [], [], [], 0
     s_in, s_body, s_rec = work / "s.deflate", work / "s.content", work / "s.recipe"
-    for start, cs in find_entries(d):
+    found = list(find_entries(d))
+    if with_zlib:
+        found = sorted(found + list(find_zlib(d, [(a, a + n) for a, n in found])))
+    for start, cs in found:
         s_in.write_bytes(d[start:start + cs])
         r = subprocess.run([reflate, "split", s_in, s_body, s_rec], capture_output=True, text=True)
         if r.returncode:
@@ -137,14 +226,17 @@ def main():
     ap.add_argument("--reflate", default=str(ROOT / "build" / "reflate"))
     ap.add_argument("--passes", type=int, default=3)
     ap.add_argument("--no-ppmd", action="store_true")
+    ap.add_argument("--zlib", action="store_true", help="also expand zlib streams (PDF, PNG)")
+    ap.add_argument("--png", action="store_true", help="join PNG IDAT chunks first")
     ap.add_argument("--keep", help="write the expanded file here")
     a = ap.parse_args()
     work = Path(tempfile.mkdtemp(dir=a.work or Path(a.out).resolve().parent, prefix="zipexpand-"))
     try:
         d = Path(a.input).read_bytes()
-        layers, cur = [], d
+        layers = []
+        cur, png_side = join_png(d) if a.png else (d, b"")
         for p in range(a.passes):
-            t, side, stats = expand(cur, work, a.reflate)
+            t, side, stats = expand(cur, work, a.reflate, a.zlib)
             if not side:
                 break
             layers.append((side, stats))
@@ -153,8 +245,9 @@ def main():
         back = cur
         for side, _ in reversed(layers):
             back = unexpand(back, side, work, a.reflate)
+        back = split_png(back, png_side) if png_side else back
         assert back == d, "round trip failed"
-        recipes = b"".join(vput(len(s)) + s for s, _ in layers)
+        recipes = b"".join(vput(len(s)) + s for s, _ in layers) + (vput(len(png_side)) + png_side if a.png else b"")
         recipes_xz = lzma.compress(recipes, preset=9 | lzma.PRESET_EXTREME)
         if a.keep:
             Path(a.keep).write_bytes(cur)
