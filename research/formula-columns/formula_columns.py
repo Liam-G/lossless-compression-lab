@@ -30,7 +30,6 @@ BITS = 28                                                # fixed point of the si
 PI = 3373259426                                          # pi * 2^30, for the integer Taylor series
 CELL = re.compile(rb"0|[1-9][0-9]{0,2}")
 TOP = 255
-GAUSS = None
 
 
 def isin_table():
@@ -39,7 +38,6 @@ def isin_table():
     out = np.zeros(n + 1, np.int64)
     for k in range(n // 4 + 1):
         x = (PI * k * 2 // n) << 30                      # angle in radians * 2^60
-        x >>= 0
         term = total = x
         for j in range(1, 14):
             term = -(term * x >> 60) * x // ((2 * j) * (2 * j + 1)) >> 60
@@ -92,17 +90,13 @@ W = weight_table()
 def rank_of(v, m):
     """Rank of the whole number v among 0..TOP sorted by distance to m (1/256 units), ties to the smaller."""
     v = v.astype(np.int64)
-    d = np.abs(v * 256 - m)
-    # numbers strictly nearer, plus the equally near smaller one
-    lo = -((d - m) // 256) if False else None
     below = np.floor_divide(m, 256)                      # candidates below or at m: below, below-1, ...
-    r = np.where(v <= below, 2 * (below - v), 0)
     first_low = (m - below * 256) <= ((below + 1) * 256 - m)
     r_low = 2 * (below - v) + np.where(first_low, 0, 1)
     r_high = 2 * (v - below - 1) + np.where(first_low, 1, 0)
     # near an end of 0..TOP one side runs out: plain counting
     nl, nh = below + 1, TOP - below
-    r_low = np.where(below - v >= nh + np.where(first_low, 0, 0), np.minimum(r_low, (below - v) + nh), r_low)
+    r_low = np.where(below - v >= nh, np.minimum(r_low, (below - v) + nh), r_low)
     r_high = np.where(v - below - 1 >= nl, (v - below - 1) + nl, r_high)
     return np.where(v <= below, np.minimum(r_low, below - v + nh), np.minimum(r_high, v - below - 1 + nl))
 
@@ -175,15 +169,17 @@ def parse(data):
 
 def encode(data, mode):
     rows, good = parse(data)
+    if len(good) < 100:                                  # not such a table: every row stays as it is
+        good = []
     a = np.array([int(f[ASPECT]) for _, f in good], np.int64)
     s = np.array([int(f[SLOPE]) for _, f in good], np.int64)
-    Y = np.array([[int(f[c]) for c in SHADE] for _, f in good], np.int64)
+    Y = np.array([[int(f[c]) for c in SHADE] for _, f in good], np.int64).reshape(-1, 3)
     pa, ps = a, s
     if mode == "shuffled":                               # control: the formula gets the aspect and slope of another row
         o = np.random.default_rng(1).permutation(len(a))
         pa, ps = a[o], s[o]
     ranks = np.zeros_like(Y)
-    if mode == "lookup":
+    if mode == "lookup" or not good:
         params = [[0] * 6] * 3
         for k in range(3):
             m = lookup(list(zip(a.tolist(), s.tolist())), None, lambda i, _: int(Y[i, k]))
@@ -204,7 +200,7 @@ def encode(data, mode):
     head = MAGIC + bytes([("formula", "lookup", "shuffled").index(mode)]) + b"".join(struct.pack("<6i", *p) for p in params)
     head += struct.pack("<I", len(raw)) + b"".join(struct.pack("<I", i) for i in raw)
     return head + b"\n".join(rows), {"rows": len(good), "rows_left_alone": len(raw), "header_bytes": len(head), "params": params,
-                                     "rank0_share": [round(float((ranks[:, k] == 0).mean()), 4) for k in range(3)]}
+                                     "rank0_share": [round(float((ranks[:, k] == 0).mean()), 4) for k in range(3)] if good else None}
 
 
 def decode(t):
@@ -219,7 +215,7 @@ def decode(t):
     good = [(i, r.split(b",", SHADE[-1] + 1)) for i, r in enumerate(rows) if i not in raw]
     a = np.array([int(f[ASPECT]) for _, f in good], np.int64)
     s = np.array([int(f[SLOPE]) for _, f in good], np.int64)
-    ranks = np.array([[int(f[c]) for c in SHADE] for _, f in good], np.int64)
+    ranks = np.array([[int(f[c]) for c in SHADE] for _, f in good], np.int64).reshape(-1, 3)
     Y = np.zeros_like(ranks)
     if mode == 1:
         for k in range(3):
