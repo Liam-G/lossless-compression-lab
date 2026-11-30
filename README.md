@@ -69,8 +69,8 @@ further by any transform.
    it". The new compressor must model the content better than the original one did: xz on an xz file gains
    nothing, and xz on a bzip2 file of Dickens loses 1%.
 3. **That condition is why the mission is so hard.** The record archive was made by the strongest Wikipedia model
-   there is. Expanding it gives back enwik9, and our best model (CM3) is 22% larger than cmix on enwik8: this
-   route makes the archive about 22% *larger*. Re-encoding its bytes directly (pipelines A and B, formulas,
+   there is. Expanding it gives back enwik9, and our best model (CM3) is 21% larger than cmix on enwik8: this
+   route makes the archive about 21% *larger*. Re-encoding its bytes directly (pipelines A and B, formulas,
    automata) found nothing, as the counting argument predicts for the output of a near-optimal model. The only
    real saving, 73 kB, came from the parts the record compressor did *not* model: its own executable and stored
    weights.
@@ -79,9 +79,9 @@ further by any transform.
    (chapter 2) test the opposite idea: find the *shortest* description. They fail for a related reason, the price
    of naming the choice.
 5. **How good are the results?** On the mission: no gain beyond 0.075%. On ordinary data: real and large wins
-   against the strongest compressor we have (tables −26%, scanned books −42% to −50%), and the standard
+   against the strongest compressor we have (tables −37% by layout and −43% by telling the model the columns, scanned books −42% to −50%), and the standard
    recompression win on files made by weaker compressors. On text: our compressor reaches 17.8 MB on enwik8,
-   better than xz and PPMd, 22% behind cmix.
+   better than xz and PPMd, 21% behind cmix.
 
 **How it could be made better.**
 - *Extend recompression beyond ZIP.* [Done for ZIP and JAR](research/recompression/README.md#inside-real-files),
@@ -114,7 +114,7 @@ flowchart TB
     T --> MOD["Better prediction of the text itself"]
     PRE --> RPRE["tables, grids, scans: −10% to −47%<br/>page images keep −45% even vs CM3<br/>field splits fade to 0 vs CM3"]
     PRE --> SPEC["Specialised models:<br/>glyphs beat DjVu 3/4; photos/video lose"]
-    MOD --> CM["Context mixer CM3 on enwik8:<br/>17,811,463 B (beats paq8l)"]
+    MOD --> CM["Context mixer CM3 on enwik8:<br/>17,752,803 B (beats paq8l)"]
     classDef fail fill:#fde2e1,stroke:#dc3c3d,color:#191919
     classDef win fill:#dbe9fb,stroke:#1b64be,color:#191919
     classDef tiny fill:#fff3d6,stroke:#c98a00,color:#191919
@@ -139,7 +139,7 @@ PNG for photos, H.264 lossless / FFV1 for video, DjVu / JBIG for scanned pages. 
 | [3 · Automata and factors](report/3-dynamics.md) | Does running a reversible automaton backwards expose low rank? | **Only in data built that way:** 2.6–15× smaller on planted fields, 25% to 65× *larger* on real inputs. |
 | [4 · Preprocessing](report/4-preprocessing.md) | Can a reversible transform make data more compressible? | **Yes for tables and rasters** (weather records, forest-cover table, numerical grids); not for prose. Field splits mostly fade against our context mixer, which does better still when told the columns; page images re-laid as 8×8 tiles keep −42% to −50% even against it. |
 | [5 · Specialised models](report/5-specialised.md) | Do models for one kind of data beat the usual tools? | **Sometimes:** glyph coding beats DjVu on 3 of 4 manuals; photo, video and fax models lose to JPEG XL, H.264, JBIG and DjVu. |
-| [6 · Text](report/6-text.md) | How small can our own compressor make enwik8? | **17,811,463 bytes** with our context mixer CM3: better than xz, PPMd, GLZA and paq8l; 12% behind paq8px and 22% behind cmix. |
+| [6 · Text](report/6-text.md) | How small can our own compressor make enwik8? | **17,752,803 bytes** with our context mixer CM3: better than xz, PPMd, GLZA and paq8l; 12% behind paq8px and 21% behind cmix. |
 
 What survives: **predictive modelling** (chapter 6) and **format-aware preprocessing** (chapters 4–5). What does not:
 **describing real or already-compressed data with formulas, coincidences or automata** (chapters 1–3). Planted controls show those

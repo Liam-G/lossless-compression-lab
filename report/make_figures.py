@@ -53,7 +53,7 @@ def enwik8():
         ("lpaq1", pub[("lpaq1", "9")], "published"),
         ("CM2 v10 (ours)", ours[7]["bytes"], "ours"),
         ("paq8l -8", pub[("paq8l", "-8")], "published"),
-        ("CM3 v9 (ours, best)", ours[-1]["bytes"], "ours"),
+        ("CM3 v9 + columns (ours, best)", ours[-1]["bytes"], "ours"),
         ("paq8hp12 (dictionary-tuned for enwik)", pub[("paq8hp12any", "-8")], "published"),
         ("durilca'kingsize (PPM, 13 GB RAM)", pub[("durilca'kingsize", "-m13000 -o41 -t2")], "published"),
         ("paq8px v206 -12L", pub[("paq8px_v206fix1", "-12L")], "published"),

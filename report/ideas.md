@@ -95,7 +95,7 @@ Symbols: ✅ beats the best standard tool on real data · ➖ ties or wins only 
 | GLZA-style rule scoring | [grammar-probes](../research/grammar-probes/README.md) | enwik8 | 23.77 MB | ✅ vs xz, ❌ vs PPMd |
 | Better symbol coding for the grammar | [grammar-probes](../research/grammar-probes/README.md) | enwik8 | about −8% | ➖ |
 | BWT + context mixing | [bwt-lab](../research/bwt-lab/README.md) | 10 MB of enwik8 | 2.39 MB vs ~2.0 MB for raw-text CM | ❌ |
-| Context mixing CM → CM2 → CM3 | [context-mixer](../research/context-mixer/README.md) | enwik8 | **17,811,463 B** | ✅ beats paq8l, PPMd, xz |
+| Context mixing CM → CM2 → CM3 | [context-mixer](../research/context-mixer/README.md) | enwik8 | **17,752,803 B** | ✅ beats paq8l, PPMd, xz |
 | LSTM as an extra predictor (with learning-rate decay) | [context-mixer](../research/context-mixer/README.md) | enwik8 | −1.3% at 100 MB | ✅ |
 | Best of 32 earlier matches ("longest block") | [context-mixer](../research/context-mixer/README.md) | enwik8 | −0.91% | ✅ |
 | Learned second mixing layer, second match model, word stems | [context-mixer](../research/context-mixer/README.md) | enwik8 | −0.57% | ✅ |

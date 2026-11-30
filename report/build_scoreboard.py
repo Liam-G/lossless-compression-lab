@@ -403,7 +403,7 @@ def cm_history_table():
     first, last = rows[0][2], rows[-1][2]
     lines += ["", f"Same input (first 10,000,000 bytes of enwik8), same table budget per family (CM3: `BITS=20`). "
               "Sizes are exact coding costs ($\\sum -\\log_2 p$ over every bit), which an arithmetic coder reaches "
-              "within a few bytes; run times were not comparable (other jobs shared the machine) and are left out. "
+              "about 0.02% lower (the cost clamps probabilities); run times were not comparable (other jobs shared the machine) and are left out. "
               f"From the first mixer to CM3 v9 the size falls {100 * (first - last) / first:.1f}% "
               f"({first:,} → {last:,}); CM3 v9 is {100 * (panel.get('ppmd-o10', last) - last) / panel.get('ppmd-o10', last):.1f}% "
               f"smaller than PPMd.",
