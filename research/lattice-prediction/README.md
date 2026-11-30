@@ -754,6 +754,33 @@ The numerical file concatenates complete Silesia mr, x-ray and sao in that order
 
 On 25,696,748 numerical bytes, layout alone gave 13,018,122, prediction alone 13,025,639 and their joint Zstd-3 representation 11,654,765. Repricing with Zstd-19 gave 11,006,699. The matched blocked XZ control was 11,846,741 and the joint XZ archive 10,421,725. Whole-file XZ extreme gave 11,662,476. The gain disappeared on the held-out Wikipedia text. [Full archive sizes, times and hashes](../large-scale/results/by-dataset.md)
 
+## Automatic schema
+
+[`auto_table.py`](auto_table.py) finds the delimiter and the number of fields, tries a few layouts on the first 1 MiB with
+`xz -6` and keeps the best one, or leaves the file alone. There is no field cap. Every stream is decoded and compared
+([data](auto-table.jsonl)); layout description and lane lengths are inside the stream. *Fixed* is the layout the benchmark
+used before, chosen by hand, with at most 8 fields.
+
+| Input | Schema found | xz -9e, original | xz, fixed layout | xz, automatic | PPMd order 10 |
+|---|---|---:|---:|---:|---:|
+| covertype-prefix | `,`, 55 fields × 64 positions | 2,420,012 | 1,693,852 | 1,418,472 (**−41.4%**) | 2,538,196 → 1,435,520 (**−43.4%**) |
+| noaa-1990-prefix | `,`, 8 fields | 1,771,300 | 907,168 | 819,932 (**−53.7%**) | 1,662,549 → 1,356,108 (**−18.4%**) |
+| noaa-2020-prefix | `,`, 8 fields | 1,797,372 | 994,396 | 900,440 (**−49.9%**) | 1,706,203 → 1,353,175 (**−20.7%**) |
+| nci | left alone | 1,085,804 | — | 1,086,160 (**+0.0%**) | 1,538,015 → 1,538,017 (**+0.0%**) |
+| xml | left alone | 434,892 | — | 434,280 (**−0.1%**) | 411,317 → 411,320 (**+0.0%**) |
+| samba | left alone | 3,739,524 | — | 3,738,984 (**−0.0%**) | 3,875,719 → 3,875,730 (**+0.0%**) |
+| webster | left alone | 5,163,268 | — | 5,163,284 (**+0.0%**) | 3,929,137 → 3,929,141 (**+0.0%**) |
+| osdb | left alone | 2,844,556 | — | 2,842,848 (**−0.1%**) | 2,371,105 → 2,371,108 (**+0.0%**) |
+| sao | left alone | 4,425,664 | — | 4,425,568 (**+0.0%**) | 4,781,929 → 4,781,931 (**+0.0%**) |
+| kennedy.xls | left alone | 51,868 | — | 52,584 (**+1.4%**) | 134,378 → 134,362 (**−0.0%**) |
+| enwik8 | left alone | 6,602,488 | — | 6,602,416 (**+0.0%**) | 5,604,335 → 5,604,340 (**+0.0%**) |
+
+- The tables gain 4 to 12 percentage points over the fixed layouts, and the layout is found without being told the format.
+- It does nothing to text, source code and binaries, as it should. The 8-byte header changes xz by up to 1.4%
+  (kennedy.xls, where it shifts the records); nci is aligned with spaces and is not recognised as a table.
+- Against our context mixer this matters less: [CM3 told the column](../context-mixer/README.md#columns-in-the-model-instead-of-a-table-transform)
+  beats every layout. It helps the standard tools.
+
 ## Run it
 
 Run these commands from the repository root. The [large-suite instructions](../large-scale/README.md) give input preparation, dependencies and the complete benchmark command.
