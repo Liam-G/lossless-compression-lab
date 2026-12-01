@@ -1,0 +1,384 @@
+[
+ {
+  "group": "all",
+  "tables": 191,
+  "found": 133,
+  "median": -2.38,
+  "mean": -8.8,
+  "total": {
+   "formula": -10.07,
+   "constant": 1.0,
+   "lookup": -2.69
+  }
+ },
+ {
+  "group": "no column-name twin (half of the names shared) in either part",
+  "tables": 153,
+  "found": 105,
+  "median": -2.18,
+  "mean": -9.02,
+  "total": {
+   "formula": -9.99,
+   "constant": 1.13,
+   "lookup": -2.5
+  }
+ },
+ {
+  "group": "without wooldridge",
+  "tables": 172,
+  "found": 114,
+  "median": -1.8,
+  "mean": -6.15,
+  "total": {
+   "formula": -7.4,
+   "constant": 1.81,
+   "lookup": -1.21
+  }
+ },
+ {
+  "group": "wooldridge only",
+  "tables": 19,
+  "found": 19,
+  "median": -35.76,
+  "mean": -32.83,
+  "total": {
+   "formula": -32.78,
+   "constant": -5.86,
+   "lookup": -15.3
+  }
+ },
+ {
+  "group": "without twins and without wooldridge",
+  "tables": 136,
+  "found": 88,
+  "median": -1.7,
+  "mean": -6.25,
+  "total": {
+   "formula": -7.51,
+   "constant": 1.65,
+   "lookup": -1.13
+  }
+ },
+ {
+  "group": "at least one exact formula",
+  "tables": 63,
+  "found": 63,
+  "median": -17.45,
+  "mean": -20.15,
+  "total": {
+   "formula": -19.64,
+   "constant": 0.87,
+   "lookup": -6.28
+  }
+ },
+ {
+  "share of the saved bytes in tables with an exact formula": 84.2
+ },
+ {
+  "twins": [
+   [
+    "pharmaverseadam/adrs_onco",
+    [
+     "pharmaverseadam/adpp",
+     "pharmaverseadam/adex",
+     "pharmaverseadam/adcm"
+    ],
+    []
+   ],
+   [
+    "pharmaverseadam/advfq_ophtha",
+    [
+     "pharmaverseadam/adpp",
+     "pharmaverseadam/adex",
+     "pharmaverseadam/adeg"
+    ],
+    [
+     "pharmaverseadam/adrs_onco"
+    ]
+   ],
+   [
+    "pharmaverseadam/adcoeq_metabolic",
+    [
+     "pharmaverseadam/adpp",
+     "pharmaverseadam/adex",
+     "pharmaverseadam/adeg"
+    ],
+    [
+     "pharmaverseadam/adrs_onco",
+     "pharmaverseadam/advfq_ophtha"
+    ]
+   ],
+   [
+    "Lahman/Fielding",
+    [
+     "Lahman/FieldingOFsplit"
+    ],
+    []
+   ],
+   [
+    "openintro/nycflights",
+    [],
+    [
+     "nycflights13/flights"
+    ]
+   ],
+   [
+    "ratdat/complete",
+    [
+     "ratdat/complete_old"
+    ],
+    []
+   ],
+   [
+    "causaldata/nhefs_complete",
+    [],
+    [
+     "causaldata/nhefs"
+    ]
+   ],
+   [
+    "wooldridge/crime4",
+    [
+     "plm/Crime"
+    ],
+    []
+   ],
+   [
+    "Lahman/PitchingPost",
+    [],
+    [
+     "Lahman/Pitching"
+    ]
+   ],
+   [
+    "Lahman/FieldingPost",
+    [
+     "Lahman/FieldingOFsplit"
+    ],
+    [
+     "Lahman/Fielding"
+    ]
+   ],
+   [
+    "Ecdat/VietNamI",
+    [],
+    [
+     "camerondata/vietnam_ind"
+    ]
+   ],
+   [
+    "ratdat/surveys",
+    [
+     "ratdat/complete_old"
+    ],
+    [
+     "ratdat/complete"
+    ]
+   ],
+   [
+    "Ecdat/MedExp",
+    [
+     "Ecdat/DoctorContacts"
+    ],
+    []
+   ],
+   [
+    "openintro/sp500_1950_2018",
+    [
+     "gt/sp500"
+    ],
+    []
+   ],
+   [
+    "openintro/epa2012",
+    [],
+    [
+     "openintro/epa2021"
+    ]
+   ],
+   [
+    "DAAG/cps1",
+    [
+     "causaldata/cps_mixtape"
+    ],
+    []
+   ],
+   [
+    "plm/Males",
+    [
+     "Ecdat/Males"
+    ],
+    []
+   ],
+   [
+    "bayesrules/hotel_bookings",
+    [
+     "modeldata/hotel_rates"
+    ],
+    []
+   ],
+   [
+    "fivethirtyeight/governor_state_forecast",
+    [],
+    [
+     "fivethirtyeight/senate_seat_forecast"
+    ]
+   ],
+   [
+    "wooldridge/elem94_95",
+    [],
+    [
+     "wooldridge/benefits"
+    ]
+   ],
+   [
+    "tsibbledata/gafa_stock",
+    [
+     "gt/sp500"
+    ],
+    [
+     "openintro/sp500_1950_2018"
+    ]
+   ],
+   [
+    "Ecdat/Hmda",
+    [],
+    [
+     "Ecdat/Hdma"
+    ]
+   ],
+   [
+    "COUNT/rwm1984",
+    [],
+    [
+     "COUNT/rwm5yr"
+    ]
+   ],
+   [
+    "camerondata/laborpanelprec",
+    [
+     "camerondata/laborpanel",
+     "Ecdat/LaborSupply"
+    ],
+    []
+   ],
+   [
+    "agridat/george.wheat",
+    [
+     "agridat/edwards.oats"
+    ],
+    []
+   ],
+   [
+    "openintro/email_test",
+    [
+     "openintro/email"
+    ],
+    []
+   ],
+   [
+    "mosaicData/Births",
+    [
+     "mosaicData/Birthdays",
+     "fivethirtyeight/US_births_2000_2014",
+     "mosaicData/BirthsCDC"
+    ],
+    []
+   ],
+   [
+    "generalCorr/mtx0",
+    [
+     "generalCorr/rhs1"
+    ],
+    []
+   ],
+   [
+    "fishdata/adult_growth",
+    [],
+    [
+     "fishdata/juvenile_growth"
+    ]
+   ],
+   [
+    "mosaicData/BirthsSSA",
+    [
+     "mosaicData/Birthdays",
+     "fivethirtyeight/US_births_2000_2014",
+     "mosaicData/BirthsCDC"
+    ],
+    [
+     "mosaicData/Births"
+    ]
+   ],
+   [
+    "crimedatasets/NVCAdata_tbl_df",
+    [],
+    [
+     "crimedatasets/NCAdata_tbl_df"
+    ]
+   ],
+   [
+    "camerondata/incpanel",
+    [],
+    [
+     "Ecdat/PSID"
+    ]
+   ],
+   [
+    "DAAG/nswpsid1",
+    [
+     "causaldata/cps_mixtape"
+    ],
+    [
+     "DAAG/cps1"
+    ]
+   ],
+   [
+    "DAAG/psid1",
+    [
+     "causaldata/cps_mixtape"
+    ],
+    [
+     "DAAG/cps1",
+     "DAAG/nswpsid1"
+    ]
+   ],
+   [
+    "DAAG/nsw74psid1",
+    [
+     "causaldata/cps_mixtape"
+    ],
+    [
+     "DAAG/cps1",
+     "DAAG/nswpsid1",
+     "DAAG/psid1"
+    ]
+   ],
+   [
+    "COUNT/azpro",
+    [
+     "COUNT/azprocedure"
+    ],
+    []
+   ],
+   [
+    "DAAG/cps2",
+    [
+     "causaldata/cps_mixtape"
+    ],
+    [
+     "DAAG/cps1",
+     "DAAG/nswpsid1",
+     "DAAG/psid1"
+    ]
+   ],
+   [
+    "folio/intcal13",
+    [],
+    [
+     "folio/intcal20"
+    ]
+   ]
+  ]
+ }
+]
