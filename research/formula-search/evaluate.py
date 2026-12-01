@@ -44,7 +44,10 @@ def prepare(data):
 
 def shuffled(data):
     """Every column permuted on its own (complete rows only, first row kept)."""
-    delim, rows, k = S.load(data)
+    got = S.load(data)
+    if not got:
+        return data
+    delim, rows, k = got
     at = [i for i, r in enumerate(rows) if len(r) == k][1:]
     rng = random.Random(7)
     cols = [[rows[i][c] for i in at] for c in range(k)]

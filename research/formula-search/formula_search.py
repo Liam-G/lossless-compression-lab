@@ -16,6 +16,7 @@ The search uses floating point; everything the decoder needs is exact integer an
 import json
 import lzma
 import math
+import random
 import re
 import struct
 import sys
@@ -780,9 +781,17 @@ class Search:
 
 def load(data):
     found = auto_table.detect(data[:1 << 20])
-    if not found:
-        return None
     best = None
+    if not found:                                        # delimiters inside quotes hide the columns from it
+        for delim in (b",", b"\t", b";"):
+            rows = split(data, delim)
+            counts = {}
+            for r in rows:
+                counts[len(r)] = counts.get(len(r), 0) + 1
+            k = max(counts, key=counts.get)
+            if k >= 3 and counts[k] >= 0.9 * len(rows):
+                return delim, rows, k
+        return None
     for d, _ in found:
         delim = bytes([d])
         rows = split(data, delim)
@@ -994,6 +1003,10 @@ def encode(data, log=None, accept=None):
             trial_constant = dict(cells)
             trial_constant[f.target] = replace(body, columns, g)
             bar = min(best, size(stream(delim, k, formulas + [g], columns, rows, trial_constant)))
+            if b < bar - margin:                         # and the same predictions given to the wrong rows
+                trial_mixed = dict(cells)
+                trial_mixed[f.target] = replace(body, columns, f, mixed(f.predictions(columns, n)))
+                bar = min(bar, size(stream(delim, k, formulas + [f], columns, rows, trial_mixed)))
         else:
             bar = best
         if log:
@@ -1016,6 +1029,17 @@ def constant(columns, t):
     col = columns[t]
     v = sorted(q for q in col.v if q is not None)
     return Formula(t, 0, [(Fraction(v[len(v) // 2], 10 ** col.d), ())])
+
+
+def mixed(p, seed=11):
+    """The predictions shuffled over the rows that have one."""
+    at = [i for i, q in enumerate(p) if q is not None]
+    to = list(at)
+    random.Random(seed).shuffle(to)
+    p = list(p)
+    for i, q in zip(at, [p[j] for j in to]):
+        p[i] = q
+    return p
 
 
 def rank0(cells):
