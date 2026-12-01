@@ -5,7 +5,7 @@
 | **Target** | Rendered manuals, a fax page, distance tables, photos, video, software updates. |
 | **Hypothesis** | A model written for one kind of data beats both general compressors and the domain standards (DjVu, JBIG, JPEG XL, H.264). |
 | **Prediction from theory** | It wins when the model matches how the data was made (a page is fonts placed at positions; a distance table is computed from coordinates), not otherwise. |
-| **Result** | Distance tables −77% vs xz. Glyph coding is level with DjVu on clean rendered pages (−8.5% to +3.3% on five documents); its −52% on Valgrind was mostly a [dot pattern](#correction-the-dots). The fax page is now −2% vs DjVu with [pixel contexts](#predicting-pixels-instead). Updates (+16% to +23%), photos (+53% to +87%) and video (+46% to 2.1×) lose. |
+| **Result** | Distance tables −77% vs xz. Glyph coding is about level with DjVu on rendered pages (−8.5% to +3.3% on five documents without the dots); its −52% on Valgrind was mostly a [dot pattern](#correction-the-dots). The fax page is now −2% vs DjVu with [pixel contexts](#predicting-pixels-instead). Updates (+16% to +23%), photos (+53% to +87%) and video (+46% to 2.1×) lose. |
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="figures/specialised-dark.svg"><img alt="Diverging bar chart. Smaller: distances between real places, 77 and 74 percent smaller than xz; Valgrind manual 52 percent smaller than DjVu, but only 6.5 percent without its grey-box dots; Graphviz library 8.5 percent; fax page with pixel contexts 2.2 percent; Graphviz guides 0.8 percent. Larger: NASM manual plus 3.0 and Ghostscript manual plus 3.3 percent vs DjVu; Mesa and NumPy updates plus 16 and 23 percent vs xz; video clips plus 46 percent to 2.1 times H.264 lossless; photos plus 53 to 87 percent vs the best tool." src="figures/specialised-light.svg"></picture>
 
@@ -57,9 +57,10 @@ Per-input details: [glyph residuals](../research/glyph-residuals/README.md) ·
 ### Correction: the dots
 
 > **December 1, 2026.** The Valgrind pages have light grey boxes, which the renderer draws as a regular pattern of isolated
-> dots (976,000 of them). DjVu's letter dictionary is not made for dots. Rendered again without them, the same pages take
+> dots (976,000 of them). DjVu's letter dictionary is not made for dots. Rendered again in grey and thresholded, which
+> removes the dots (and changes some letter edges too), the same pages take
 > 331,025 bytes with DjVu and 309,456 with our glyph coder: **−6.5%, not −52%**. The 40 Ghostscript pages behave the
-> same way: −60.7% with dots, +3.3% without. All sizes published before are right; the conclusion that the glyph model halves
+> same way: −60.7% with dots, +3.3% without. The Graphviz guides have some dots too (76,000); the other two manuals fewer than 30 each. All sizes published before are right; the conclusion that the glyph model halves
 > a manual was wrong. [Measurements](../research/context-mixer/README.md#the-dot-pattern).
 
 ## Predicting pixels instead
@@ -68,7 +69,8 @@ Per-input details: [glyph residuals](../research/glyph-residuals/README.md) ·
 
 Our context mixer can also be told the geometry of the page: each bit is predicted from the pixels around it, and the row
 width is found from the bytes already decoded ([details and controls](../research/context-mixer/README.md#pixels-in-the-model-instead-of-tiles)).
-Settings were frozen before the evaluation.
+Settings were frozen before the evaluation. (DjVu sizes here are 6 to 8 bytes below the first table: the archive stores shorter file
+names. The glyph coder's fax size is its JBIG fallback.)
 
 | Page images | CM3 told the pixels | Glyph coder | DjVu | JBIG | Pixels against DjVu |
 |---|---:|---:|---:|---:|---:|

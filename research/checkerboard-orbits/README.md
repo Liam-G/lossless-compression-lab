@@ -1,6 +1,8 @@
 # A shared clock for 8 × 8 checkerboard automata
 
-> **Verdict: detector only.** Best real input: Rendered manual: Valgrind, +9.9% vs DjVu. Planted control: Stamps evolved by an automaton, −92.2% vs PPMd.
+> **Verdict: detector only.** Best real input: Silesia numerical files (mr + x-ray + sao), +38.3% vs PPMd. Planted control: Stamps evolved by an automaton, −92.2% vs PPMd.
+>
+> The Valgrind pages have a dot pattern that DjVu packs badly; on the three other manuals the tiles are 3.1× to 3.8× larger than DjVu ([dots](../context-mixer/README.md#the-dot-pattern)).
 >
 > Part of [chapter 3](../../report/3-dynamics.md) of the [report](../../report/README.md). Terms: [glossary](../../report/glossary.md).
 
@@ -79,8 +81,8 @@ planted seed    after 9 steps    found by the
 | Rendered manual: Graphviz library | `checker-bitmap-xor-tree` | 0.648 | 0.521 | 0.415 | 0.483 | 1,436,982 | 982,957 | 715,252 | 669,031 | 663,108 |
 | Rendered manual: NASM | original | 0.993 | 0.645 | 0.543 | 0.577 | 2,145,609 | 1,789,773 | 1,354,964 | 1,548,118 | 1,361,556 |
 | Rendered manual: NASM | `checker-bitmap-xor-tree` | 0.539 | 0.436 | 0.356 | 0.396 | 1,445,134 | 1,023,085 | 769,956 | 727,104 | 722,457 |
-| Rendered manual: Valgrind | original | 1.304 | 0.809 | 0.659 | 0.719 | 2,831,935 | 2,341,159 | 1,795,240 | 1,911,707 | 1,739,214 |
-| Rendered manual: Valgrind | `checker-bitmap-xor-tree` | 0.903 | 0.715 | 0.548 | 0.614 | 2,112,119 | 1,474,745 | 1,018,696 | 910,571 | 905,043 |
+| Rendered manual: Valgrind (dots in grey boxes) | original | 1.304 | 0.809 | 0.659 | 0.719 | 2,831,935 | 2,341,159 | 1,795,240 | 1,911,707 | 1,739,214 |
+| Rendered manual: Valgrind (dots in grey boxes) | `checker-bitmap-xor-tree` | 0.903 | 0.715 | 0.548 | 0.614 | 2,112,119 | 1,474,745 | 1,018,696 | 910,571 | 905,043 |
 
 *Entropies in bits per **original** byte (H: plug-in, optimistic; adaptive: what a decoder that learns as it goes really pays). Sizes in bytes: gzip -9, bzip2 -9, xz -9e, PPMd order 10 (round-trip checked) and CM3 (our context mixer, cost only). A transform makes data more compressible for a tool when the second row is smaller than the first. Measured November 2026 with [`entropy_ladder.py`](../../research/large-scale/entropy_ladder.py).*
 
@@ -93,7 +95,7 @@ Every archive below decoded byte-exact. *Our archive* is this project's own form
 | Rendered manual: Graphviz guides | real | 24,642,792 | 883,584 (`checker-bitmap-xor-tree`) | 591,977 (`checker-bitmap-xor-tree → PPMd`) | 191,132 (DjVu) | 3.1× larger |
 | Rendered manual: Graphviz library | real | 24,283,584 | 1,162,890 (`checker-bitmap-xor-tree`) | 669,031 (`checker-bitmap-xor-tree → PPMd`) | 175,164 (DjVu) | 3.8× larger |
 | Rendered manual: NASM | real | 31,809,024 | 1,307,015 (`checker-bitmap-xor-tree`) | 727,104 (`checker-bitmap-xor-tree → PPMd`) | 189,610 (DjVu) | 3.8× larger |
-| Rendered manual: Valgrind | real | 30,924,288 | 1,738,368 (`checker-bitmap-xor-tree`) | 910,571 (`checker-bitmap-xor-tree → PPMd`) | 828,622 (DjVu) | +9.9% |
+| Rendered manual: Valgrind (dots in grey boxes) | real | 30,924,288 | 1,738,368 (`checker-bitmap-xor-tree`) | 910,571 (`checker-bitmap-xor-tree → PPMd`) | 828,622 (DjVu) | +9.9% |
 | Silesia numerical files (mr + x-ray + sao) | real | 25,696,748 | 15,272,238 (`checker-direct`) | — | 11,045,191 (PPMd) | +38.3% |
 | Stamps evolved by an automaton | planted | 28,311,552 | 622,703 (`checker-bitmap-orbit-book`) | 560,916 (`checker-bitmap-orbit-book → xz-6`) | 7,183,888 (PPMd) | **−92.2%** |
 | Matrices 1,000 automaton steps from simple | planted | 25,165,824 | 12,415,836 (`checker-joint`) | — | 18,676,609 (PPMd) | **−33.5%** |

@@ -62,7 +62,7 @@ What the experiments taught us about it:
    nothing over xz; PPMd gains 17–22% over xz, bzip2 and zstd files.
 3. **That is why the record archive resists.** It was made by the strongest Wikipedia model there is. On enwik8 our best model
    is 21% behind cmix, so opening the archive and packing it again would make it larger.
-4. **Telling a strong model where things are can replace the transform**, and did better on tables.
+4. **Telling a strong model where things are can replace the transform**, and did better on tables and on page images.
 
 The method is known as reversible preprocessing (the Burrows–Wheeler transform, PNG filters and column stores are classic
 examples). The open question here is whether *other* mathematical representations (numbers, factors, matrices, automata)
@@ -127,7 +127,7 @@ Each picture is drawn from real data by [a script](report/make_schemas.py).
 
 ## All inputs at a glance
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="report/figures/scoreboard-real-dark.svg"><img alt="Diverging bar chart: for every real input, our best archive relative to the best standard tool. Wins: distances between real places, a rendered manual, weather and forest-cover tables, Wikipedia text, Silesia numerical data. Losses: photos and video, software updates, binaries, enwik8 with the grammar compressor, a formula listing." src="report/figures/scoreboard-real-light.svg"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="report/figures/scoreboard-real-dark.svg"><img alt="Diverging bar chart: for every real input, our best archive relative to the best standard tool. Wins: distances between real places, a rendered manual (mostly because of a dot pattern), weather and forest-cover tables, Wikipedia text, Silesia numerical data. Losses: photos and video, software updates, binaries, enwik8 with the grammar compressor, a formula listing." src="report/figures/scoreboard-real-light.svg"></picture>
 
 *Our best archive for each **real** input, relative to the best standard tool on the same bytes (left of
 "same" = smaller = better). Standard tools: gzip, bzip2, xz, Zstandard, Brotli, PPMd, plus JPEG XL / WebP /
@@ -144,7 +144,7 @@ and [chapter 0](report/0-mission-and-theory.md) for the theory. Unknown words ar
 | [1 · The record archive](report/1-record-archive.md) | Can the Hutter-record archive (≈ 8 bits/byte) be re-encoded shorter, as a chain of small divisions (number → factors → list of calculations → encoding → compression) or as matrices plus a cellular automaton (bits → U·V ⊕ E → reverse automaton → compression)? | **No.** Both pipelines are exact and both end at the original size (219 million division steps: +107 B; full-rank bit grid, reverse automaton: 0 B saved). 72 chain settings and all 65,536 automaton rules lose too. Only the executable and model weights inside it shrank: 73 kB (0.075%). |
 | [2 · Formulas](report/2-formulas.md) | Can a formula, digit sequence or seed regenerate a whole file or its best block? | **No.** Planted controls are found; on real data the best formula saved 0–0.004%. A search finds as many bits by luck as it costs to name what it found. Formulas do win in tables that were computed ([distances](research/distance-geometry/README.md), [hillshades](research/formula-columns/README.md)). |
 | [3 · Automata and factors](report/3-dynamics.md) | Does running a reversible automaton backwards expose low rank? | **Only in data built that way:** 2.6–15× smaller on planted fields, 25% to 65× *larger* on real inputs. |
-| [4 · Preprocessing](report/4-preprocessing.md) | Can a reversible transform make data more compressible? | **Yes for tables and rasters** (weather records, forest-cover table, numerical grids); not for prose. Field splits mostly fade against our context mixer, which does better still when told the columns; page images re-laid as 8×8 tiles keep −42% to −50% even against it, but stay 10% to 3.8× larger than DjVu. |
+| [4 · Preprocessing](report/4-preprocessing.md) | Can a reversible transform make data more compressible? | **Yes for tables and rasters** (weather records, forest-cover table, numerical grids); not for prose. Field splits mostly fade against our context mixer, which does better still when told the columns; page images re-laid as 8×8 tiles keep −42% to −50% even against it, but stay 3.1× to 3.8× larger than DjVu (+10% on one manual with a dot pattern). |
 | [5 · Specialised models](report/5-specialised.md) | Do models for one kind of data beat the usual tools? | **Sometimes:** distance tables −77%; pages are about level with DjVu (letters −8.5% to +3.3%, the real fax scan −2% with pixel contexts); photo and video models lose to JPEG XL and H.264. |
 | [6 · Text](report/6-text.md) | How small can our own compressor make enwik8? | **17,752,803 bytes** with our context mixer CM3: better than xz, PPMd, GLZA and paq8l; 12% behind paq8px and 21% behind cmix. |
 
@@ -170,7 +170,7 @@ Here each compressor is compared **with itself**, before and after the transform
 | Forest cover, fixed layout | fields re-laid by position | +0.2% | xz −30%, CM3 −26% (−37% without the 8-field cap) |
 | Forest cover, [hillshade columns replaced by the formula's small errors](research/formula-columns/README.md) | −4.6% | xz −18%; after the automatic layout xz −26%, PPMd −26%; CM3 told the columns −19% to −22% on unseen pieces |
 | Weather, fixed layout | each field to its own stream | +0.01% | xz −45% to −49%, PPMd −18% to −20%, CM3 between +1% and −7% depending on its settings |
-| Four rendered manuals | 8×8 tiles | | xz −34% to −45%, CM3 −42% to −50%, but still 10% to 3.8× larger than DjVu; [telling CM3 the pixels](research/context-mixer/README.md#pixels-in-the-model-instead-of-tiles) is three times smaller than the tiles |
+| Four rendered manuals | 8×8 tiles | | xz −34% to −45%, CM3 −42% to −50%, but still 3.1× to 3.8× larger than DjVu (+10% on the dotted one); [telling CM3 the pixels](research/context-mixer/README.md#pixels-in-the-model-instead-of-tiles) is three times smaller than the tiles |
 | Wikipedia text | capital-letter flags, then BWT | +3.4% | xz −3.2% |
 | Wikipedia text | bytes written in base 2, 3 or 4 | +300% to +700% | xz +3% to +12%, zstd +14% to +27% |
 | Random bytes and xz output | 89 reversible transforms | | best: the one that changes nothing, +2 bytes |

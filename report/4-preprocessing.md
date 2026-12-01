@@ -5,7 +5,7 @@
 | **Target** | Real tables (weather records, forest cover), numerical grids, rendered pages, Wikipedia text; shuffled controls. |
 | **Hypothesis** | A reversible transform $T$ makes data more compressible for a compressor $C$: $L(T) + \lvert C(T(x))\rvert < \lvert C(x)\rvert$. |
 | **Prediction from theory** | $K(T(x)) \ge K(x) - K(T^{-1}) - O(1)$: $T$ adds no information, it can only expose structure that $C$ misses. A stronger $C$ misses less, so the gain should shrink as $C$ gets stronger, and vanish when the structure is shuffled away. |
-| **Result** | Two kinds of transform. **(a)** Transforms that do work a good model already does (splitting record fields, word codes, numeric deltas) give −10% to −49% with gzip/bzip2/xz (up to −54% with the [automatic layout](../research/lattice-prediction/README.md#automatic-schema)) and **≈ 0 with our context mixer** in the ladder (−5% to −7% on weather records with its stronger settings). **(b)** Transforms that change the layout so that 2-D neighbours become byte neighbours (page images stored as 8×8 tiles with empty space skipped; field positions in the forest table) **keep their gain with the strongest compressor**: −26% to −50% with CM3. The page results compare a general compressor with itself: the best one is still 10% to 3.8× larger than DjVu, the page format. **But for tables, telling the model the column is better than moving the bytes:** CM3 with [column contexts](../research/context-mixer/README.md#columns-in-the-model-instead-of-a-table-transform) reaches −43% on forest-cover (best layout: −37%) and −16% to −19% on weather records. Prose and the shuffled-scanline control: ≈ 0 for every compressor. |
+| **Result** | Two kinds of transform. **(a)** Transforms that do work a good model already does (splitting record fields, word codes, numeric deltas) give −10% to −49% with gzip/bzip2/xz (up to −54% with the [automatic layout](../research/lattice-prediction/README.md#automatic-schema)) and **≈ 0 with our context mixer** in the ladder (−5% to −7% on weather records with its stronger settings). **(b)** Transforms that change the layout so that 2-D neighbours become byte neighbours (page images stored as 8×8 tiles with empty space skipped; field positions in the forest table) **keep their gain with the strongest compressor**: −26% to −50% with CM3. The page results compare a general compressor with itself: the best one is still 3.1× to 3.8× larger than DjVu, the page format (+10% on Valgrind, whose [dot pattern](../research/context-mixer/README.md#the-dot-pattern) DjVu packs badly). **But telling the model where it is beats moving the bytes:** on page images CM3 told the pixels is about [a third of CM3 on the tiles](../research/context-mixer/README.md#pixels-in-the-model-instead-of-tiles), and CM3 with [column contexts](../research/context-mixer/README.md#columns-in-the-model-instead-of-a-table-transform) reaches −43% on forest-cover (best layout: −37%) and −16% to −19% on weather records. Prose and the shuffled-scanline control: ≈ 0 for every compressor. |
 
 ## The idea in pictures
 
@@ -51,7 +51,7 @@ every compressed size except CM3's (an exact coding cost) was decoded and compar
 | **Changes the layout so that 2-D neighbours become neighbours in the byte stream: the gain stays** | Rendered manual: Graphviz guides · `checker-bitmap-xor-tree` | -29.6% | -34.2% | -41.9% |
 |  | Rendered manual: Graphviz library · `checker-bitmap-xor-tree` | -30.9% | -45.2% | -49.5% |
 |  | Rendered manual: NASM · `checker-bitmap-xor-tree` | -32.6% | -43.2% | -46.9% |
-|  | Rendered manual: Valgrind · `checker-bitmap-xor-tree` | -25.4% | -43.3% | -48.0% |
+|  | Rendered manual: Valgrind (dots in grey boxes) · `checker-bitmap-xor-tree` | -25.4% | -43.3% | -48.0% |
 |  | UCI forest-cover table · `lattice-rows-field-positions` | -35.9% | -30.0% | -26.0% |
 | **Helps weak compressors, hurts strong ones** | first 10 MB of enwik8 · `view-bwt` | -18.4% | -3.3% | +16.2% |
 |  | first 10 MB of enwik8 · `view-words+bwt` | -22.7% | -5.7% | +18.0% |
@@ -72,7 +72,8 @@ every compressed size except CM3's (an exact coding cost) was decoded and compar
 
 So the theorem does not say "preprocessing is useless against strong compressors". It says a transform helps
 only by structure the compressor's own model cannot express. For a byte-stream context mixer that structure is
-geometric (which byte sits next to which), not statistical.
+geometric (which byte sits next to which), not statistical. And a model that is told the geometry needs no transform at all: that holds
+for table columns and, measured later, for [page images](../research/context-mixer/README.md#pixels-in-the-model-instead-of-tiles).
 
 **Two corrections from a later experiment** ([column contexts](../research/context-mixer/README.md#columns-in-the-model-instead-of-a-table-transform)).
 The "≈ 0 with CM3" for weather records holds for the ladder's CM3 settings; with a stronger profile (second match model,
@@ -97,7 +98,7 @@ tried. The ladder's CM3 sizes are code-length estimates, which read slightly hig
 | Rendered manual: Graphviz guides | `checker-bitmap-xor-tree` | 0.76 → 0.44 | 0.50 → 0.34 | **−29.6%** | **−38.6%** | **−34.2%** | **−48.2%** | **−41.9%** |
 | Rendered manual: Graphviz library | `checker-bitmap-xor-tree` | 1.09 → 0.65 | 0.70 → 0.48 | **−30.9%** | **−43.6%** | **−45.2%** | **−54.3%** | **−49.5%** |
 | Rendered manual: NASM | `checker-bitmap-xor-tree` | 0.99 → 0.54 | 0.58 → 0.40 | **−32.6%** | **−42.8%** | **−43.2%** | **−53.0%** | **−46.9%** |
-| Rendered manual: Valgrind | `checker-bitmap-xor-tree` | 1.30 → 0.90 | 0.72 → 0.61 | **−25.4%** | **−37.0%** | **−43.3%** | **−52.4%** | **−48.0%** |
+| Rendered manual: Valgrind (dots in grey boxes) | `checker-bitmap-xor-tree` | 1.30 → 0.90 | 0.72 → 0.61 | **−25.4%** | **−37.0%** | **−43.3%** | **−52.4%** | **−48.0%** |
 | Silesia nci (chemical database) | `lattice-rows-prefix` | 2.43 → 2.49 | 1.35 → 1.19 | **−1.3%** | **−1.1%** | +4.3% | **−1.0%** | **−0.5%** |
 | nci with characters shuffled inside rows | `lattice-rows-columns` | 2.43 → 2.48 | 2.29 → 2.15 | **−7.7%** | **−5.4%** | **−6.4%** | **−5.9%** | **−6.2%** |
 | NOAA weather records 1990 | `lattice-rows-fields` | 3.98 → 3.98 | 1.79 → 1.64 | **−39.3%** | **−23.0%** | **−48.8%** | **−17.8%** | +0.053% |

@@ -205,7 +205,7 @@ archive, decoded and compared; so are JBIG and DjVu.
 
 - **Control.** With a width wrong by one byte the archive is 15% to 93% larger; with the rows shuffled it gains 1.4% over plain
   CM3 (and the wrong width 0.9%), so the gain is the geometry of the page.
-- **The fax page** is the only real scan. 22,001 bytes against DjVu 22,490, JBIG 25,917 and our older fax coder 28,037. The
+- **The fax page** is the only real scan. 22,001 bytes against DjVu 22,490, JBIG 25,917 and our older fax coder 28,037 (the glyph coder only reaches its JBIG fallback, 25,938). The
   published cmix size is 21,883, 0.5% smaller. paq8px also has a model for 1-bit images; neither was run here.
 - **The synthetic scan** (grey rendering, rotated, blurred, noise, thresholded; seeded) ties with DjVu (+0.3%).
   The glyph coder falls back to JBIG there (1,466,332 bytes, +25% against DjVu).
@@ -216,9 +216,10 @@ archive, decoded and compared; so are JBIG and DjVu.
 ### The dot pattern
 
 `pdftoppm -mono` draws a light grey box as a regular pattern of isolated black dots. The Valgrind and Ghostscript pages have
-such boxes (about 976,000 and 1,675,000 isolated dots); the NASM and Graphviz library pages have none, the Graphviz guides few.
+such boxes (about 976,000 and 1,675,000 isolated dots); the Graphviz guides have 76,000, and NASM, the Graphviz library and the
+fax page fewer than 30 each: [counts](results/pixels-dots.jsonl).
 DjVu's letter dictionary is not made for dots. We rendered both documents again in grey and thresholded at one half, which
-removes the dots and leaves the letters ([script](pixels_dither.py), [data](results/pixels-dither.jsonl)):
+removes the dots. Letter edges change a little too, so the two renderings are not the same letters exactly ([script](pixels_dither.py), [data](results/pixels-dither.jsonl)):
 
 | Pages | JBIG | DjVu | Glyph coder | Glyph coder against DjVu | CM3 + pixels |
 |---|---:|---:|---:|---:|---:|
@@ -228,8 +229,8 @@ removes the dots and leaves the letters ([script](pixels_dither.py), [data](resu
 | Ghostscript, without dots | 1,020,003 | 235,128 | 242,798 | **+3.3%** | *running* |
 
 So most of the −52% this report claimed against DjVu on Valgrind was the dots, and DjVu wins on the Ghostscript pages without them.
-The sizes were right; the conclusion about letters was not. Found on December 1, 2026. (DjVu sizes differ by 8 bytes
-from the benchmark, which used longer file names.)
+The sizes were right; the conclusion about letters was not. Found on December 1, 2026. (DjVu sizes are 6 to 8 bytes
+below the benchmark's, which stored longer file names.)
 
 ## Run it
 

@@ -5,6 +5,7 @@ and thresholded at one half, so a light grey box becomes white and no dots remai
 
 Usage, from the repository root: python3 research/context-mixer/pixels_dither.py VALGRIND.pdf GHOSTSCRIPT.pdf WORKDIR OUT.jsonl [cheap]
 The synthetic noisy scan of pixels_eval.py (kind "noise") is added for the glyph coder only.
+       python3 research/context-mixer/pixels_dither.py count RAWDIR CORPUS OUT.jsonl   (dots in the full files)
 cheap = JBIG, DjVu and the glyph coder only. Rows already in OUT.jsonl are skipped.
 """
 import json
@@ -59,7 +60,21 @@ def glyphs(path, width, work):
     return a.stat().st_size
 
 
+def count(raw, corpus, out):
+    """Dots in the full benchmark pages and the fax page, and the glyph coder on the fax page."""
+    rows = []
+    for path in [*(raw / n for n in ("manual-library", "manual-transfer", "manual-graphs", "manual-valgrind")),
+                 corpus / "canterbury/ptt5"]:
+        iso, black = isolated(path.read_bytes(), 216)
+        rows.append({"file": path.name, "sha256": sha(path)[:16], "isolated_dots": iso, "black": black})
+    with TemporaryDirectory() as t:
+        rows[-1]["glyphs"] = glyphs(path.resolve(), 216, Path(t))
+    out.write_text("".join(json.dumps(r) + "\n" for r in rows))
+
+
 def main():
+    if sys.argv[1] == "count":
+        return count(*map(Path, sys.argv[2:5]))
     valgrind, ghost, work, out = map(Path, sys.argv[1:5])
     cheap = sys.argv[5:] == ["cheap"]
     work.mkdir(parents=True, exist_ok=True)

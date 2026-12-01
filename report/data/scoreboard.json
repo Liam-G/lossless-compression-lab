@@ -319,7 +319,7 @@
  {
   "dataset": "manual-valgrind",
   "kind": "real",
-  "label": "Rendered manual: Valgrind",
+  "label": "Rendered manual: Valgrind (dots in grey boxes)",
   "chapter": 5,
   "input_bytes": 30924288,
   "ours_codec": "glyph-position",

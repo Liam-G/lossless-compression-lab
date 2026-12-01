@@ -40,7 +40,7 @@ INPUTS = {
     "manual-graphs": ("real", "Rendered manual: Graphviz guides", 5),
     "manual-library": ("real", "Rendered manual: Graphviz library", 5),
     "manual-transfer": ("real", "Rendered manual: NASM", 5),
-    "manual-valgrind": ("real", "Rendered manual: Valgrind", 5),
+    "manual-valgrind": ("real", "Rendered manual: Valgrind (dots in grey boxes)", 5),
     "luma-jake": ("real", "Video clip 1 (grayscale frames)", 5),
     "luma-kath": ("real", "Video clip 2 (grayscale frames)", 5),
     "luma-rei": ("real", "Video clip 3 (grayscale frames)", 5),
