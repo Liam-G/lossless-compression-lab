@@ -45,6 +45,11 @@ control, which is not meant to be decoded):
 - *Shuffled rows* gives the formula the aspect and slope of another row: it must not gain, and it loses.
 - xz after both steps (1,053,740 bytes) is smaller than CM3 told the columns on the original table (1,126,892).
 
+**24 MiB, CM3 told the columns** (2²⁰ buckets, real archives, decoded and compared): original 1,126,892, **formula 921,268
+(−18.2%)**, past values 950,051 (−15.7%). This is the smallest size we have for this table: 62% below xz on the table as it is.
+The formula itself is worth only 3.0% over the control here; the rest is knowing that the brightness depends on
+aspect and slope, which a long table lets the control learn. The shuffled control was not run at this size.
+
 **2 MiB pieces, CM3 told the columns** (2¹⁸ buckets, real archives, decoded and compared). The code was written while looking at
 the first 24 MiB; the pieces from 32 MiB on were not touched before this measurement. The 18 parameters are fitted per piece and included.
 
@@ -62,7 +67,8 @@ the first 24 MiB; the pieces from 32 MiB on were not touched before this measure
   tried the textbook illumination formula. The fit then found the sun positions.
 - It is one data set. Tables with computed columns are common, but each needs its own formula; a general search for
   formulas between columns is not done.
-- CM3 on the full 24 MiB with 2²⁰ buckets is still running and will be added.
+- On a long table a lookup of past values gets close to the formula (15.7% against 18.2% with CM3 on 24 MiB); on 2 MiB the
+  formula gains three to five times as much as the lookup on the unseen pieces.
 - Encoding and decoding take seconds for the transform; the fit needs SciPy, the decoder only NumPy.
 
 ## Run it
