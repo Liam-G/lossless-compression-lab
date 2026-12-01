@@ -23,7 +23,7 @@ costs as much as it saves. That is why the 97 MB record archive, the first targe
 | Data | Best standard tool | Ours | Change | How it works |
 |---|---:|---:|---:|---|
 | `enwik8.zip`, the official download (36.4 MB) | 36,445,475 (as it is) | 17,753,097 | **−51%** | [opened up](research/recompression/README.md#inside-real-files), then our context mixer; 288 bytes rebuild the ZIP exactly (with PPMd, a standard tool: 21,413,529, −41%) |
-| Forest-cover table (24 MiB) | 2,420,012 (xz) | 1,053,740 | **−56%** | columns together and the [sunlight formula](research/formula-columns/README.md), then plain xz (our context mixer told the columns, without the formula: 1,126,892) |
+| Forest-cover table (24 MiB) | 2,420,012 (xz) | 921,268 | **−62%** | the [sunlight formula](research/formula-columns/README.md), then our context mixer told the columns (without the formula: 1,126,892; predicting from past values instead of the formula: 950,051; formula with plain xz: 1,053,740) |
 | Weather records 2020 (24 MiB, never used for tuning) | 1,706,267 (PPMd) | 662,391 | **−61%** | our context mixer, [told the columns](research/context-mixer/README.md#columns-in-the-model-instead-of-a-table-transform) |
 | Table of distances computed between 4,600 real places (21 MB) | 16,711,344 (xz) | 3,850,014 | **−77%** | [positions recovered from 4 columns](research/distance-geometry/README.md) |
 | Wikipedia text, *enwik8* (100 MB) | 21,197,559 (PPMd, published) | 17,752,803 | **−16%** | [our context mixer](report/6-text.md); the research compressors paq8px (15.8 MB) and cmix (14.6 MB, published) are still ahead |
