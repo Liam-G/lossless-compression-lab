@@ -341,8 +341,8 @@ def specialised():
     rows.append(("Fax test page (ptt5), CM3 pixel contexts", min(fax["ours"].values()), best[1],
                  best[0].split(" (")[0]))
     for r in map(json.loads, (ROOT / "research/context-mixer/results/pixels-dither.jsonl").read_text().splitlines()):
-        if r["kind"] == "no-dots":
-            rows.append((f"{r['file'].capitalize()} manual without its grey-box dots", r["glyphs"], r["djvu"], "DjVu"))
+        if r["kind"] == "erased":
+            rows.append((f"{r['file'].capitalize()} manual, dots erased", r["glyphs"], r["djvu"], "DjVu"))
     ratio_chart("specialised", rows)
 
 

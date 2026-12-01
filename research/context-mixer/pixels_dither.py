@@ -1,7 +1,8 @@
 """Control for the page results: how much of the gain is the dot pattern that pdftoppm -mono draws in grey boxes?
 
 The Valgrind pages (the 64 of the benchmark) and the 40 Ghostscript pages of pixels_eval.py are rendered again in grey
-and thresholded at one half, so a light grey box becomes white and no dots remain. Every archive is decoded and compared.
+and thresholded at one half, so a light grey box becomes white and no dots remain (kind "no-dots"; this also changes letter
+edges). Kind "erased" is the original bitmap with every isolated black pixel made white: the letters stay as they were. Every archive is decoded and compared.
 
 Usage, from the repository root: python3 research/context-mixer/pixels_dither.py VALGRIND.pdf GHOSTSCRIPT.pdf WORKDIR OUT.jsonl [cheap]
 The synthetic noisy scan of pixels_eval.py (kind "noise") is added for the glyph coder only.
@@ -33,6 +34,19 @@ def isolated(data, width):
         count += int(((p == 1) & (near == 0)).sum())
         black += int(p.sum())
     return count, black
+
+
+def erase(data, width):
+    """The same bitmap with every isolated black pixel made white; everything else is untouched."""
+    a = np.frombuffer(data, np.uint8).reshape(-1, width)
+    out = []
+    for y in range(0, len(a), 2000):
+        lo = max(0, y - 1)
+        p = np.pad(np.unpackbits(a[lo:y + 2001], axis=1), 1)
+        near = sum(np.roll(p, (i, j), (0, 1)) for i in (-1, 0, 1) for j in (-1, 0, 1)) - p
+        p[(p == 1) & (near == 0)] = 0
+        out.append(np.packbits(p[1:-1, 1:-1], axis=1)[y - lo:y - lo + min(2000, len(a) - y)].tobytes())
+    return b"".join(out)
 
 
 def render(pdf, work, first, last, pixels, mono):
@@ -80,7 +94,7 @@ def main():
     work.mkdir(parents=True, exist_ok=True)
     done = {(json.loads(x)["file"], json.loads(x)["kind"]) for x in out.open()} if out.exists() else set()
     for name, pdf, first, last, width in (("valgrind", valgrind, 1, 64, 216), ("ghostscript", ghost, 21, 60, 275)):
-        for kind in ("dots", "no-dots", *(["noise"] if name == "ghostscript" else [])):
+        for kind in ("dots", "no-dots", "erased", *(["noise"] if name == "ghostscript" else [])):
             if (name, kind) in done:
                 continue
             with TemporaryDirectory(dir=work) as t:
@@ -88,14 +102,16 @@ def main():
                 if kind == "noise":
                     data = noisy(pdf, tmp, "gs-scan")
                 else:
-                    data = render(pdf, tmp, first, last, 8 * width, kind == "dots")
+                    data = render(pdf, tmp, first, last, 8 * width, kind != "no-dots")
+                if kind == "erased":
+                    data = erase(data, width)
                 path = tmp / name
                 path.write_bytes(data)
                 iso, black = isolated(data, width)
                 row = {"file": name, "kind": kind, "bytes": len(data), "sha256": sha(path)[:16],
                        "pdf_sha256": sha(pdf)[:16], "isolated_dots": iso, "black": black,
                        "jbig": jbig(data, width, tmp), "djvu": djvu(data, width, tmp), "glyphs": glyphs(path, width, tmp)}
-                if not cheap and kind == "no-dots":
+                if not cheap and kind in ("no-dots", "erased"):
                     row["pixels"] = archive(path, PIX, tmp)
             with out.open("a") as f:
                 print(json.dumps(row), file=f)
