@@ -254,6 +254,10 @@ On data a formula really produced. Two real tables in this repository: the dista
 layout and xz, [formula columns](../research/formula-columns/README.md)). In both cases the formula is short, regenerates millions of numbers, and was known from
 how the data was made, so there was no search to pay for.
 
+The search itself works too, when it runs between the columns of a table: on 191 tables never seen before it kept formulas in 133 and
+made the set 10.1% smaller with xz ([formula search](../research/formula-search/README.md)). That does not contradict the counting argument below: a formula between columns names one rule
+and predicts thousands of cells, a formula for a file names one rule and predicts one file.
+
 ## Why it fails: the counting argument
 
 A family of *G* rules can produce at most *G* different outputs. For a random-looking target, the chance that

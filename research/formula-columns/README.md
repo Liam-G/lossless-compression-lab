@@ -66,7 +66,7 @@ the first 24 MiB; the pieces from 32 MiB on were not touched before this measure
 - The formula was not discovered by a search: we knew from the data set's description that the columns are hillshades and
   tried the textbook illumination formula. The fit then found the sun positions.
 - It is one data set. Tables with computed columns are common, but each needs its own formula; a general search for
-  formulas between columns is not done.
+  formulas between columns is in [formula search](../formula-search/README.md).
 - On a long table a lookup of past values gets close to the formula (15.7% against 18.2% with CM3 on 24 MiB); on 2 MiB the
   formula gains three to five times as much as the lookup on the unseen pieces.
 - Encoding and decoding take seconds for the transform; the fit needs SciPy, the decoder only NumPy.

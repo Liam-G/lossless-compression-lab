@@ -12,6 +12,7 @@ C = D["central"]
 ALT = {
     "overview": "Three ways to make a file smaller. Find the formula: distances between places 77 percent smaller, a forest table 26 percent smaller with the sunlight formula, no gain on Wikipedia or the record archive. Make it longer first: enwik8.zip opened and packed with our compressor is 51 percent smaller, tables with their columns together 41 to 54 percent. Predict it better: 17.75 MB on Wikipedia, 53 percent smaller than xz on a table.",
     "hillshade": "A hillside lit by the sun and the illumination formula. Six rows of the forest table: real brightness values, what the formula predicts, and the small ranks stored instead, mostly 0. Bars: the whole table shrinks with xz, with the columns together, and on pieces never seen before with CM3.",
+    "search": "Leaf measurements: the program found diameter = 1.128379 times the root of the area, compactness = perimeter squared over area and circularity = 12.56637 over compactness, so most cells become 0. Four steps: read every cell exactly, try formulas, shorten the numbers, keep only what pays. On 191 tables never seen before formulas were kept in 133 and the total is 10.1 percent smaller; controls without formulas: 2.7 percent smaller and 1.0 percent larger.",
     "enlarge": "Real bytes drawn as grey squares. A gzip file of 26,208 bytes looks like noise; opened up it is 65,536 bytes of visibly structured text; compressed again with xz it is 24,404 bytes plus a 1-byte recipe, 6.9 percent smaller, while xz directly on the gzip file gains nothing.",
     "recompress": "Three lines of Dickens split into the letters and copies a deflate stream stores. Below: enwik8.zip is decoded to its text plus a 148-byte recipe; zlib's choices are replayed on the text, so only the block ends are stored.",
     "lanes": "Six weather records with each field in its own colour, then the same bytes with all stations together, all dates together, and so on. As one long line the colours alternate before and are grouped after.",
@@ -26,7 +27,7 @@ ALT = {
     "landmarks": "A globe of 4,600 places with four landmarks. The distances to the landmarks fix every position, every other distance is predicted from the positions, and 77 percent of the errors are minus one, zero or one.",
 }
 
-PAGE = {"context-mixer": "mixer", "recompression": "recompress", "lattice-prediction": "lanes", "glyph-residuals": "glyphs",
+PAGE = {"context-mixer": "mixer", "recompression": "recompress", "lattice-prediction": "lanes", "formula-search": "search", "glyph-residuals": "glyphs",
         "distance-geometry": "landmarks", "checkerboard-orbits": "automaton", "hierarchical-gf2": "factors"}
 
 

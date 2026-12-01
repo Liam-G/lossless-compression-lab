@@ -8,7 +8,7 @@ that way.
 |---|---|---|
 | 0 | [The mission and the theory](0-mission-and-theory.md) | Shannon entropy, Kolmogorov complexity, MDL and why preprocessing can only expose structure, never create it. |
 | 1 | [The record archive: can an almost random file be re-encoded?](1-record-archive.md) | Only its non-text parts: 73 kB (0.075%), nowhere near the 1% a prize needs. |
-| 2 | [Can a file be regenerated from a short formula?](2-formulas.md) | No: a search finds as many bits by luck as it costs to name what it found. |
+| 2 | [Can a file be regenerated from a short formula?](2-formulas.md) | No for files; between the columns of a table yes: a search for formulas made 191 unseen tables 10.1% smaller. |
 | 3 | [Do automata and matrix factors expose hidden structure?](3-dynamics.md) | Only in data built that way. |
 | 4 | [Preprocessing: making data more compressible](4-preprocessing.md) | Yes for tables and rasters. Against our context mixer, field splits mostly fade (and telling it the columns is better); page images as 8×8 tiles keep −42% to −50%, though DjVu stays smaller. |
 | 5 | [Do specialised models beat the usual tools?](5-specialised.md) | Distance tables yes; page images are level with DjVu (a little ahead on the fax scan); photos and video no. |

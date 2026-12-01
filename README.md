@@ -14,7 +14,8 @@ cheat. [Full glossary](report/glossary.md).
 
 **In one paragraph. The idea works.** A ZIP of Wikipedia that ordinary compressors cannot shrink is opened (36 → 100 MB, longer on purpose) and
 comes back as 17.75 MB: **51% smaller**, and the ZIP is rebuilt bit for bit. Formulas work too, **where a formula really made the numbers**: a distance
-table is regenerated from four columns (−77%), and three columns of a forest table from the geometry of sunlight (the whole table −26% on top of the best column layout). What does *not* work is finding a
+table is regenerated from four columns (−77%), and three columns of a forest table from the geometry of sunlight (the whole table −26% on top of the best column layout). A program can also **find such formulas by itself**: on 191 real tables it had never seen it kept
+formulas in 133, for a total of 10.1% less (a control without formulas: 2.7%). What does *not* work is finding a
 formula in data that no formula made, such as text or the output of a very strong compressor: naming what you found then
 costs as much as it saves. That is why the 97 MB record archive, the first target, resisted everything.
 
@@ -88,6 +89,10 @@ Each picture is drawn from real data by [a script](report/make_schemas.py).
 **Finding the formula.** Three columns of a table are computed from two others. [Formula columns](research/formula-columns/README.md)
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="report/figures/how-hillshade-dark.svg"><img alt="A hillside lit by the sun and the illumination formula. Six rows of the forest table: real brightness values, what the formula predicts, and the small ranks stored instead, mostly 0. Bars: the whole table shrinks with xz, with the columns together, and on pieces never seen before with CM3." src="report/figures/how-hillshade-light.svg"></picture>
+
+**Letting the computer look for formulas.** On 191 tables it had never seen it made the set 10.1% smaller. [Formula search](research/formula-search/README.md)
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="report/figures/how-search-dark.svg"><img alt="Leaf measurements: the program found diameter = 1.128379 times the root of the area, compactness = perimeter squared over area and circularity = 12.56637 over compactness, so most cells become 0. Four steps: read every cell exactly, try formulas, shorten the numbers, keep only what pays. On 191 tables never seen before formulas were kept in 133 and the total is 10.1 percent smaller; controls without formulas: 2.7 percent smaller and 1.0 percent larger." src="report/figures/how-search-light.svg"></picture>
 
 **Telling it the columns.** [Column contexts](research/context-mixer/README.md#columns-in-the-model-instead-of-a-table-transform)
 
