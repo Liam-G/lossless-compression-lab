@@ -118,7 +118,7 @@ def run(task):
                 row["shuffled"] = {"formulas": [q["text"] for q in i2["formulas"]], "original": sizes(b"\0" + d, td), "formula": sizes(o2, td)}
         return row
     except Exception:
-        return {"table": t["table"], "part": t["part"], "error": traceback.format_exc()[-600:], "seconds": round(time.time() - t0)}
+        return {"table": t["table"], "part": t["part"], "error": traceback.format_exc().strip().splitlines()[-1][:200], "seconds": round(time.time() - t0)}
 
 
 def cm3_row(task):
