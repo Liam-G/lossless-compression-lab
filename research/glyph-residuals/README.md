@@ -2,7 +2,7 @@
 
 > **Verdict: wins on real data.** Best: Rendered manual: Graphviz library, −8.5% vs DjVu.
 >
-> **Correction, December 1, 2026:** the −52.4% on Valgrind is mostly a dot pattern in grey boxes, which DjVu packs badly. Without the dots the same pages give −6.5%, 40 Ghostscript pages +3.3%, and a synthetic noisy scan +25% ([measurements](../context-mixer/README.md#the-dot-pattern)).
+> **Correction, December 1, 2026:** the −52.4% on Valgrind is mostly a dot pattern in grey boxes, which DjVu packs badly. With the dots erased the same pages give −4.2% and 40 Ghostscript pages −6.9% (rendered in grey: −6.5% and +3.3%); a synthetic noisy scan gives +25% ([measurements](../context-mixer/README.md#the-dot-pattern)).
 >
 > Part of [chapter 5](../../report/5-specialised.md) of the [report](../../report/README.md). Terms: [glossary](../../report/glossary.md).
 
@@ -184,7 +184,7 @@ Two complete Graphviz manual sets supplied the first comparison. Two different b
 | NASM | 31,809,024 | 225,552 | 195,223 | 189,610 |
 | Valgrind | 30,924,288 | 435,746 | 394,104 | 828,622 |
 
-Learning positions saved bytes on all four inputs. The wider-strip DjVu archive remained 5,613 bytes smaller on NASM. These are digitally typeset PDFs rendered to monochrome; the Valgrind row is dominated by a dot pattern in grey boxes ([−6.5% without it](../context-mixer/README.md#the-dot-pattern)), and on a synthetic noisy scan this coder falls back to JBIG, 25% larger than DjVu. [Individual archives, timing and hashes](../large-scale/results/by-dataset.md#manual-graphs)
+Learning positions saved bytes on all four inputs. The wider-strip DjVu archive remained 5,613 bytes smaller on NASM. These are digitally typeset PDFs rendered to monochrome; the Valgrind row is dominated by a dot pattern in grey boxes ([−4.2% with the dots erased](../context-mixer/README.md#the-dot-pattern)), and on a synthetic noisy scan this coder falls back to JBIG, 25% larger than DjVu. [Individual archives, timing and hashes](../large-scale/results/by-dataset.md#manual-graphs)
 
 ## Run it
 

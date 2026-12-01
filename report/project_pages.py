@@ -182,7 +182,7 @@ EXTRA = {
     "checkerboard-orbits": "The Valgrind pages have a dot pattern that DjVu packs badly; on the three other manuals the tiles are 3.1× to 3.8× "
                            "larger than DjVu ([dots](../context-mixer/README.md#the-dot-pattern)).",
     "glyph-residuals": "**Correction, December 1, 2026:** the −52.4% on Valgrind is mostly a dot pattern in grey boxes, which DjVu packs badly. "
-                       "Without the dots the same pages give −6.5%, 40 Ghostscript pages +3.3%, and a synthetic noisy scan +25% "
+                       "With the dots erased the same pages give −4.2% and 40 Ghostscript pages −6.9% (rendered in grey: −6.5% and +3.3%); a synthetic noisy scan gives +25% "
                        "([measurements](../context-mixer/README.md#the-dot-pattern)).",
     "shape-context": "On the complete Canterbury fax file `ptt5` (513,216 B): **28,037 B**, better than CCITT "
                      "Group 4 (32,344) and xz -9e (39,868) but worse than JBIG (25,917) and lossless DjVu (22,490); "

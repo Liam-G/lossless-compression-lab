@@ -183,8 +183,8 @@ half a point. All arms are archives now.
 <picture><source media="(prefers-color-scheme: dark)" srcset="../../report/figures/how-pixels-dark.svg"><img alt="The same page bytes cut at the right width (text readable) and at a wrong width (sheared); three pixel neighbourhoods around the pixel to predict; and an earlier letter predicting the rest of a half-decoded one." src="../../report/figures/how-pixels-light.svg"></picture>
 
 > **Result.** Pixel contexts cut CM3 by 77–84% on rendered pages (to about a third of 8×8 tiles + CM3), by half on the fax
-> page and by 42% on a synthetic scan. They beat JBIG everywhere, and DjVu by 2% on the one real scan. On clean
-> rendered pages they stay 10–21% larger than DjVu. The huge wins on two documents come from a dot pattern (below).
+> page and by 42% on a synthetic scan. They beat JBIG everywhere, and DjVu by 2% on the one real scan. On the
+> rendered manuals they are 10–21% larger than DjVu, or level with it (−5% to 0%) on two documents whose dots were erased. The huge wins on two documents come from a dot pattern (below).
 
 `CM3_PIX=1` gives the model the pixels around each bit of a 1-bit page image ([`pixel_state.hpp`](pixel_state.hpp)): 11
 neighbourhoods, a match model that follows the last place with the same surroundings, and the row width, found from past
@@ -218,19 +218,24 @@ archive, decoded and compared; so are JBIG and DjVu.
 `pdftoppm -mono` draws a light grey box as a regular pattern of isolated black dots. The Valgrind and Ghostscript pages have
 such boxes (about 976,000 and 1,675,000 isolated dots); the Graphviz guides have 76,000, and NASM, the Graphviz library and the
 fax page fewer than 30 each: [counts](results/pixels-dots.jsonl).
-DjVu's letter dictionary is not made for dots. We rendered both documents again in grey and thresholded at one half, which
-removes the dots. Letter edges change a little too, so the two renderings are not the same letters exactly ([script](pixels_dither.py), [data](results/pixels-dither.jsonl)):
+DjVu's letter dictionary is not made for dots. Two controls ([script](pixels_dither.py), [data](results/pixels-dither.jsonl)):
 
-| Pages | JBIG | DjVu | Glyph coder | Glyph coder against DjVu | CM3 + pixels |
-|---|---:|---:|---:|---:|---:|
-| Valgrind, with dots (the benchmark file) | 1,980,581 | 828,616 | 394,104 | −52.4% | 297,323 |
-| Valgrind, without dots | 1,512,143 | 331,025 | 309,456 | **−6.5%** | *running* |
-| Ghostscript, with dots | 1,210,768 | 955,517 | 375,852 | −60.7% | 306,237 |
-| Ghostscript, without dots | 1,020,003 | 235,128 | 242,798 | **+3.3%** | *running* |
+- **Erased:** the same bitmap with every isolated black pixel made white. Letters are untouched (dots that touch a letter stay); this is the fairer one.
+- **Grey:** the pages rendered again in grey and thresholded at one half. No dots, but the letter edges change as well. That
+  turned out to matter: CM3 packs the Valgrind pages 29% worse this way than with their dots merely erased.
 
-So most of the −52% this report claimed against DjVu on Valgrind was the dots, and DjVu wins on the Ghostscript pages without them.
-The sizes were right; the conclusion about letters was not. Found on December 1, 2026. (DjVu sizes are 6 to 8 bytes
-below the benchmark's, which stored longer file names.)
+| Pages | JBIG | DjVu | Glyph coder | CM3 + pixels | Glyph coder against DjVu | Pixels against DjVu |
+|---|---:|---:|---:|---:|---:|---:|
+| Valgrind, with dots (the benchmark file) | 1,980,581 | 828,616 | 394,104 | 297,323 | −52.4% | −64.1% |
+| Valgrind, dots erased | 1,501,099 | 280,707 | 269,023 | 280,377 | **−4.2%** | **−0.1%** |
+| Valgrind, grey | 1,512,143 | 331,025 | 309,456 | 360,302 | −6.5% | +8.8% |
+| Ghostscript, with dots | 1,210,768 | 955,517 | 375,852 | 306,237 | −60.7% | −68.0% |
+| Ghostscript, dots erased | 1,140,258 | 295,814 | 275,385 | 282,247 | **−6.9%** | **−4.6%** |
+| Ghostscript, grey | 1,020,003 | 235,128 | 242,798 | 280,281 | +3.3% | +19.2% |
+
+So most of the −52% this report claimed against DjVu on Valgrind was the dots. What is left is a few percent, and which way it goes
+depends on how the letters are drawn. The sizes were right; the conclusion about letters was not. Found on December 1, 2026.
+(DjVu sizes are 6 to 8 bytes below the benchmark's, which stored longer file names.)
 
 ## Run it
 
