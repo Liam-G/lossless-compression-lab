@@ -502,15 +502,16 @@ def tiles(b):
     b.note(504, yb + 20, "Empty squares are skipped; rows are XORed with the one above.", 9.5)
     lad = [json.loads(v) for v in (ROOT / "report/data/ladder.jsonl").read_text().splitlines()]
     b.text(20, 336, f"Rendered manual pages, same compressor before and after: {tile_range(lad)}", 11, bold=True, color=b.t["ours"])
-    b.note(20, 358, f"Still {djvu_range()} larger than DjVu, a format made for pages. This helps general compressors only.", 9.5)
+    b.note(20, 358, f"Still {djvu_range()} larger than DjVu, a format made for pages (+10% on Valgrind, whose dots DjVu packs badly).", 9.5)
 
 
 def djvu_range():
     t = (ROOT / "research/checkerboard-orbits/README.md").read_text()
     v = re.findall(r"^\| Rendered manual:.*\| ([\d.+%]+)(× larger)? \|$", t, flags=re.M)
     assert len(v) == 4
-    small = min(float(a.strip("+%")) for a, b in v if not b)
-    return f"{small:.0f}% to {max(float(a) for a, b in v if b)} times"
+    times = sorted(float(a) for a, b in v if b)
+    assert len(times) == 3                    # the fourth, Valgrind, has a dot pattern DjVu packs badly
+    return f"{times[0]} to {times[-1]} times"
 
 
 def tile_range(lad):

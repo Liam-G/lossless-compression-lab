@@ -155,6 +155,7 @@ def diff(r):
 def verdict(rows):
     def best(kinds):
         c = [r for r in rows if r["kind"] in kinds and r["best_bytes"]]
+        c = [r for r in c if r["dataset"] != "manual-valgrind"] or c    # its dot pattern flatters every comparison with DjVu
         return min(c, key=lambda r: r["ours"] / r["best_bytes"]) if c else None
 
     real, planted = best({"real", "derived"}), best({"planted"})
@@ -178,7 +179,9 @@ def verdict(rows):
 
 # Results that live outside the 20 MiB benchmark (smaller standard files or the full enwik8 runs).
 EXTRA = {
-    "glyph-residuals": "**Correction, December 1, 2026:** that −52.4% is mostly a dot pattern in grey boxes, which DjVu handles badly. "
+    "checkerboard-orbits": "The Valgrind pages have a dot pattern that DjVu packs badly; on the three other manuals the tiles are 3.1× to 3.8× "
+                           "larger than DjVu ([dots](../context-mixer/README.md#the-dot-pattern)).",
+    "glyph-residuals": "**Correction, December 1, 2026:** the −52.4% on Valgrind is mostly a dot pattern in grey boxes, which DjVu packs badly. "
                        "Without the dots the same pages give −6.5%, 40 Ghostscript pages +3.3%, and a synthetic noisy scan +25% "
                        "([measurements](../context-mixer/README.md#the-dot-pattern)).",
     "shape-context": "On the complete Canterbury fax file `ptt5` (513,216 B): **28,037 B**, better than CCITT "

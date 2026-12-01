@@ -42,7 +42,7 @@ Every method in this repository, grouped by the [report](../report/README.md) ch
 
 | Project | Verdict | Evidence |
 |---|---|---|
-| [A shared clock for 8 × 8 checkerboard automata](checkerboard-orbits/README.md) | detector only | Best real input: Rendered manual: Valgrind, +9.9% vs DjVu. Planted control: Stamps evolved by an automaton, −92.2% vs PPMd. |
+| [A shared clock for 8 × 8 checkerboard automata](checkerboard-orbits/README.md) | detector only | Best real input: Silesia numerical files (mr + x-ray + sao), +38.3% vs PPMd. Planted control: Stamps evolved by an automaton, −92.2% vs PPMd. |
 | [Automata, factors and residual coding](../studies/automaton-factor-residual/README.md) | loses on real data | Best real input: Rendered manual: Graphviz guides, 76.7× larger vs DjVu. Planted control: 4-D noisy field from a hidden automaton, +26.3% vs brotli -11. |
 | [Byte-valued cellular automata and Kronecker factors](modular-kronecker/README.md) | detector only | Best real input: Silesia numerical files (mr + x-ray + sao), +35.3% vs PPMd. Planted control: Byte orbit hiding a Kronecker product, −82.8% vs brotli -11. |
 | [Experiment 06 · Reversible automata and step counts](../experiments/06-reversible-automata/README.md) | planted data only | Planted control: Matrices 1,000 automaton steps from simple, +15.0% vs PPMd. |
@@ -81,7 +81,7 @@ Every method in this repository, grouped by the [report](../report/README.md) ch
 | [Motion and spatial residuals on grayscale frame sequences](motion-residuals/README.md) | loses on real data | Best real input: Video clip 3 (grayscale frames), +45.6% vs H.264 lossless. |
 | [Raster shape search with an actual range-coded archive](shape-context/README.md) | loses on real data | Best real input: Silesia numerical files (mr + x-ray + sao), +46.4% vs PPMd. |
 | [Reference copies, local formulas and interval selection](../studies/reference-formula-intervals/README.md) | loses on real data | Best real input: NumPy release given the previous one, 8.7× larger vs xz -9e. |
-| [Repeated glyphs and an exact bitmap residual](glyph-residuals/README.md) | wins on real data | Best: Rendered manual: Valgrind, −52.4% vs DjVu. |
+| [Repeated glyphs and an exact bitmap residual](glyph-residuals/README.md) | wins on real data | Best: Rendered manual: Graphviz library, −8.5% vs DjVu. |
 
 ## 6 · Text compressors
 

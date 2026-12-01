@@ -1,0 +1,5 @@
+{"file": "manual-library", "sha256": "8b4b99dd7404de9e", "isolated_dots": 29, "black": 7224714}
+{"file": "manual-transfer", "sha256": "4b03a02d59321247", "isolated_dots": 11, "black": 10325961}
+{"file": "manual-graphs", "sha256": "ff0a6039e0d70318", "isolated_dots": 75939, "black": 4700851}
+{"file": "manual-valgrind", "sha256": "ea83e3cceaa224bb", "isolated_dots": 975776, "black": 11314317}
+{"file": "ptt5", "sha256": "0ec3a75089bb5234", "isolated_dots": 5, "black": 317707, "glyphs": 25938}

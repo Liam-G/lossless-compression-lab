@@ -1,8 +1,8 @@
 # Repeated glyphs and an exact bitmap residual
 
-> **Verdict: wins on real data.** Best: Rendered manual: Valgrind, −52.4% vs DjVu.
+> **Verdict: wins on real data.** Best: Rendered manual: Graphviz library, −8.5% vs DjVu.
 >
-> **Correction, December 1, 2026:** that −52.4% is mostly a dot pattern in grey boxes, which DjVu handles badly. Without the dots the same pages give −6.5%, 40 Ghostscript pages +3.3%, and a synthetic noisy scan +25% ([measurements](../context-mixer/README.md#the-dot-pattern)).
+> **Correction, December 1, 2026:** the −52.4% on Valgrind is mostly a dot pattern in grey boxes, which DjVu packs badly. Without the dots the same pages give −6.5%, 40 Ghostscript pages +3.3%, and a synthetic noisy scan +25% ([measurements](../context-mixer/README.md#the-dot-pattern)).
 >
 > Part of [chapter 5](../../report/5-specialised.md) of the [report](../../report/README.md). Terms: [glossary](../../report/glossary.md).
 
@@ -68,7 +68,7 @@ Every archive below decoded byte-exact. *Our archive* is this project's own form
 | Rendered manual: Graphviz guides | real | 24,642,792 | 189,603 (`glyph-position`) | — | 191,132 (DjVu) | **−0.8%** |
 | Rendered manual: Graphviz library | real | 24,283,584 | 160,297 (`glyph-position`) | — | 175,164 (DjVu) | **−8.5%** |
 | Rendered manual: NASM | real | 31,809,024 | 195,223 (`glyph-position`) | — | 189,610 (DjVu) | +3.0% |
-| Rendered manual: Valgrind | real | 30,924,288 | 394,104 (`glyph-position`) | — | 828,622 (DjVu) | **−52.4%** |
+| Rendered manual: Valgrind (dots in grey boxes) | real | 30,924,288 | 394,104 (`glyph-position`) | — | 828,622 (DjVu) | **−52.4%** |
 
 ### Charts
 
