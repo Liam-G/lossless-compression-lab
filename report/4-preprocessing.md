@@ -28,6 +28,11 @@ Some columns are not just similar, they were *computed* from others. Then a form
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="figures/how-hillshade-dark.svg"><img alt="A hillside lit by the sun and the illumination formula. Six rows of the forest table: real brightness values, what the formula predicts, and the small ranks stored instead, mostly 0. Bars: the whole table shrinks with xz, with the columns together, and on pieces never seen before with CM3." src="figures/how-hillshade-light.svg"></picture>
 
+A program can also *look for* such formulas by itself, in any table ([formula search](../research/formula-search/README.md)). On 191 tables it had never seen it kept
+formulas in 133 and the set got 10.1% smaller (control without a formula: 2.7%); 9 tables keep one when all columns are shuffled:
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="figures/how-search-dark.svg"><img alt="Leaf measurements: the program found diameter = 1.128379 times the root of the area, compactness = perimeter squared over area and circularity = 12.56637 over compactness, so most cells become 0. Four steps: read every cell exactly, try formulas, shorten the numbers, keep only what pays. On 191 tables never seen before formulas were kept in 133 and the total is 10.1 percent smaller; controls without formulas: 2.7 percent smaller and 1.0 percent larger." src="figures/how-search-light.svg"></picture>
+
 ## The ladder: the same transform, weak to strong compressors
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="figures/ladder-dark.svg"><img alt="Dot chart. For each transform and input, the change in compressed size for gzip, bzip2, xz, PPMd and our context mixer CM3. For field splitting and word codes the gain shrinks to zero toward CM3; for the rendered pages stored as tiles it stays near −45% for every compressor." src="figures/ladder-light.svg"></picture>

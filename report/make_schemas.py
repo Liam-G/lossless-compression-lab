@@ -802,7 +802,7 @@ def search_results(part):
 def search(b):
     d = D["formula_search"]
     b.text(20, 26, "Let the computer find the formulas", 13, bold=True)
-    b.note(20, 50, "A real table: measurements of 1,907 leaves. Nobody told the program any geometry." if d["rows"] == 1907 else "", 9.8)
+    b.note(20, 50, "A real table: measurements of 1,907 leaves. Nobody told the program any geometry. (A table used in development.)" if d["rows"] == 1907 else "", 9.8)
     cols = [("equivalent_diameter", "diameter = 1.128379 √area", "2/√π"), ("compactness", "compact. = perimeter² / area", ""),
             ("circularity", "circularity = 12.56637 / compact.", "4π")]
     b.text(20, 92, "area", 9.5, bold=True)
@@ -863,13 +863,16 @@ def search(b):
         y = 384 + 42 * i
         b.text(x, y + 8, lab, 9.2, ls=1.1)
         v = -tot[a]["change_percent"]
-        b.rect(x + 200, y - 2, max(1, 150 * abs(v) / -tot["formula"]["change_percent"]), 20, fc=b.t["ours" if a == "formula" else "published"])
+        b.rect(x + 200, y - 2, max(1, 150 * abs(v) / -tot["formula"]["change_percent"]), 20, fc=b.t["loss" if v < 0 else "ours" if a == "formula" else "published"])
         b.text(x + 208 + 150 * abs(v) / -tot["formula"]["change_percent"], y + 8, f"{-v:+.1f}%".replace("-", "−"), 11, bold=True)
     sh = s["shuffled"]
     b.text(x, 524, f"Every column shuffled on its own: {sh['found']} of {sh['tables']} tables", 9.6, bold=True)
-    b.note(x, 546, "still gave a formula, so almost nothing is found by luck.", 9)
+    b.note(x, 546, f"still kept a formula; their size changed by {min(sh['change_percent'].values()):+.1f}% to {max(sh['change_percent'].values()):+.1f}%.".replace("-", "−"), 9)
+    exact = [r for r in rows if any(f["rank0"] >= .95 for f in r["info"]["formulas"])]
+    save = lambda q: sum(summary.size(r["original"]) - summary.size(r["formula"]) for r in q if r["packed"])  # noqa: E731
+    assert round(100 * save(exact) / save(rows)) == 84
     b.note(20, 584, f"Every file was decoded and compared byte for byte. {len(rows)} held-out tables, {len(dev)} development tables, "
-           "all from a public collection,\nat most 2 MiB of each. Formulas only save what was really computed from other columns.", 9.2)
+           "all from a public collection,\nat most 2 MiB of each. Tables with an exact formula give 84% of the saved bytes.", 9.2)
 
 
 def main():
