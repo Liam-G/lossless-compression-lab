@@ -80,7 +80,8 @@ Symbols: ✅ beats the best standard tool on real data · ➖ ties or wins only 
 
 | Idea | Where | Tested on | Result | Verdict |
 |---|---|---|---|---|
-| Glyph dictionary + exact page residual | [glyph-residuals](../research/glyph-residuals/README.md) | 4 rendered manuals | beats DjVu on 3 of 4 | ✅ |
+| Glyph dictionary + exact page residual | [glyph-residuals](../research/glyph-residuals/README.md) | 5 rendered manuals | −8.5% to +3.3% against DjVu on clean pages (the −52% on Valgrind was a dot pattern); +25% on a noisy scan | ➖ level with DjVu |
+| Pixel contexts in CM3 | [context-mixer](../research/context-mixer/README.md#pixels-in-the-model-instead-of-tiles) | fax page, 5 manuals, noisy scan | a third of tiles + CM3; −2% vs DjVu on the fax page; +10% to +21% on clean rendered pages | ✅ on the real scan |
 | Raster shape context (fax) | [shape-context](../research/shape-context/README.md) | Canterbury ptt5 | 28,037 B: beats Group 4 (32,344) and xz, loses to JBIG (25,917) and DjVu (22,490) | ❌ vs the right tool |
 | Distances from landmark columns | [distance-geometry](../research/distance-geometry/README.md) | distances between 4,600 real places | −77% vs xz | ✅ derived data |
 | Reversible colour transform + wavelets | [reversible-wavelets](../research/reversible-wavelets/README.md) | 3 photos | +53% to +62% vs JPEG XL | ❌ |

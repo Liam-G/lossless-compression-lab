@@ -570,7 +570,7 @@ def glyphs(b):
     b.text(20, 384, "4. Plus every pixel that still differs, so the page comes back exactly", 12, bold=True)
     b.box(20, 406, 920, 58)
     b.text(36, 426, "Against DjVu: " + glyph_numbers(), 10.5, bold=True)
-    b.note(36, 448, "These are PDF pages rendered to pixels. A paper scan almost never repeats a letter exactly, so this says nothing about scans.", 9.3)
+    b.note(36, 448, f"Valgrind's gain is mostly a dot pattern in grey boxes: {without_dots()} without the dots. Rendered pages; on a noisy scan the coder loses.", 9.3)
 
 
 def glyph_numbers():
@@ -581,6 +581,11 @@ def glyph_numbers():
         a, d = (int(v.replace(",", "")) for v in m.groups())
         out.append(f"{name.replace(' manual', '')} {pct(a, d)}")
     return ", ".join(out)
+
+
+def without_dots():
+    rows = [json.loads(v) for v in (ROOT / "research/context-mixer/results/pixels-dither.jsonl").read_text().splitlines()]
+    return next(pct(r["glyphs"], r["djvu"]) for r in rows if (r["file"], r["kind"]) == ("valgrind", "no-dots"))
 
 
 # ------------------------------------------------------------------------------------------------ pipeline A

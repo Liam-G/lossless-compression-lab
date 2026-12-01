@@ -178,9 +178,13 @@ def verdict(rows):
 
 # Results that live outside the 20 MiB benchmark (smaller standard files or the full enwik8 runs).
 EXTRA = {
+    "glyph-residuals": "**Correction, December 1, 2026:** that −52.4% is mostly a dot pattern in grey boxes, which DjVu handles badly. "
+                       "Without the dots the same pages give −6.5%, 40 Ghostscript pages +3.3%, and a synthetic noisy scan +25% "
+                       "([measurements](../context-mixer/README.md#the-dot-pattern)).",
     "shape-context": "On the complete Canterbury fax file `ptt5` (513,216 B): **28,037 B**, better than CCITT "
                      "Group 4 (32,344) and xz -9e (39,868) but worse than JBIG (25,917) and lossless DjVu (22,490); "
-                     "cmix, published: 21,883.",
+                     "cmix, published: 21,883. Our context mixer told the pixels: "
+                     "[22,001](../context-mixer/README.md#pixels-in-the-model-instead-of-tiles).",
     "context-mixer": "On the full enwik8 (100 MB): **17,752,803 B** with column contexts (17,811,463 without), better "
                      "than paq8l -8 (17,916,450, published) and xz (24,703,772); see [chapter 6](../../report/6-text.md).",
     "statico": "On the full enwik8: 26,346,968 B; with GLZA-style rule choice 23,774,125 B "
