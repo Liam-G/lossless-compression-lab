@@ -790,6 +790,88 @@ def hillshade(b):
     b.note(20, 516, "Every formula file was decoded and compared. With the hillsides shuffled between rows the formula only makes things worse, so it is not luck.", 9.3)
     b.note(20, 538, "Only 3 of the 55 columns change.", 9.3)
 
+# ------------------------------------------------------------------------------------------------ search for formulas
+def search_results(part):
+    sys.path.insert(0, str(ROOT / "research/formula-search"))
+    import summary
+    rows = [json.loads(v) for v in (ROOT / f"research/formula-search/results/{part}.jsonl").read_text().splitlines()]
+    return summary, rows
+
+
+@schema(960, 612)
+def search(b):
+    d = D["formula_search"]
+    b.text(20, 26, "Let the computer find the formulas", 13, bold=True)
+    b.note(20, 50, "A real table: measurements of 1,907 leaves. Nobody told the program any geometry." if d["rows"] == 1907 else "", 9.8)
+    cols = [("equivalent_diameter", "diameter = 1.128379 √area", "2/√π"), ("compactness", "compact. = perimeter² / area", ""),
+            ("circularity", "circularity = 12.56637 / compact.", "4π")]
+    b.text(20, 92, "area", 9.5, bold=True)
+    b.text(112, 92, "perimeter", 9.5, bold=True)
+    for i, r in enumerate(d["inputs"][:4]):
+        b.text(20, 118 + 22 * i, r["area"], 9.2, mono=True)
+        b.text(112, 118 + 22 * i, r["perimeter"], 9.2, mono=True)
+    for k, (n, f, why) in enumerate(cols):
+        x = 222 + 246 * k
+        c = d["columns"][n]
+        b.box(x - 8, 76, 238, 134, "ours")
+        b.text(x, 92, f, 8.6, bold=True)
+        for i in range(4):
+            real, pred, q = c["rows"][i]
+            y = 118 + 22 * i
+            b.text(x, y, real, 9.2, mono=True)
+            b.arrow(x + 102, y, x + 168, y, color=b.t["muted"], lw=1)
+            b.rect(x + 180, y - 9, 20, 18, fc=b.soft["win"] if q == "0" else b.soft["standard"])
+            b.text(x + 190, y, q, 9.8, mono=True, ha="center")
+        note = f"0 in {100 * c['rank0']:.0f}% of the leaves"
+        b.note(x, 224, note + (f"; it found {why}" if why else ""), 9)
+    b.note(20, 224, "stored as they are", 9)
+    # steps
+    steps = [("1 · Read every cell exactly", "digits, not a rounded number,\nso they can be printed again"),
+             ("2 · Try formulas", "for each column, from the others:\nx, x², 1/x, √x, log, sin, dates …"),
+             ("3 · Shorten the numbers", "12.566370614 → 12.56637\nwhile the errors stay as small"),
+             ("4 · Keep it only if it pays", "the archive, formula included,\nmust shrink (and beat controls)")]
+    for k, (h, t) in enumerate(steps):
+        x = 20 + 236 * k
+        b.box(x, 252, 212, 76, "standard" if k < 3 else "win")
+        b.text(x + 10, 272, h, 9.6, bold=True)
+        b.note(x + 10, 302, t, 8.6)
+        if k < 3:
+            b.arrow(x + 213, 290, x + 235, 290)
+    summary, rows = search_results("held-out")
+    dev = search_results("development")[1]
+    s = summary.summary(rows)
+    b.text(20, 356, f"{s['tables']} tables it had never seen (code frozen first)", 11.5, bold=True)
+    b.note(20, 376, "change in size with xz, best layout of columns", 9)
+    g = [summary.change(r, "formula") for r in rows if "error" not in r]
+    found = [bool(r.get("packed")) for r in rows if "error" not in r]
+    bins = [("no formula kept", sum(not f for f in found), "neutral"),
+            ("less than 2%", sum(f and v > -2 for v, f in zip(g, found)), "ours"), ("2% to 5%", sum(f and -5 < v <= -2 for v, f in zip(g, found)), "ours"),
+            ("5% to 10%", sum(f and -10 < v <= -5 for v, f in zip(g, found)), "ours"), ("10% to 20%", sum(f and -20 < v <= -10 for v, f in zip(g, found)), "ours"),
+            ("20% to 40%", sum(f and -40 < v <= -20 for v, f in zip(g, found)), "ours"), ("over 40%", sum(f and v <= -40 for v, f in zip(g, found)), "ours")]
+    assert sum(v for _, v, _ in bins) == s["tables"]
+    top = max(v for _, v, _ in bins)
+    for i, (lab, v, c) in enumerate(bins):
+        y = 398 + 22 * i
+        b.text(20, y + 7, lab, 9.4)
+        b.rect(130, y, 250 * v / top, 15, fc=b.t[c])
+        b.text(136 + 250 * v / top, y + 7, str(v), 9.2)
+    x = 500
+    b.text(x, 356, "Is it real? Same tables, total size", 11.5, bold=True)
+    tot = s["total"]
+    for i, (a, lab) in enumerate((("formula", "with the formulas"), ("lookup", "control: last value seen with\nthe same inputs, no formula"),
+                                  ("constant", "control: the same re-coding,\nno formula"))):
+        y = 384 + 42 * i
+        b.text(x, y + 8, lab, 9.2, ls=1.1)
+        v = -tot[a]["change_percent"]
+        b.rect(x + 200, y - 2, max(1, 150 * abs(v) / -tot["formula"]["change_percent"]), 20, fc=b.t["ours" if a == "formula" else "published"])
+        b.text(x + 208 + 150 * abs(v) / -tot["formula"]["change_percent"], y + 8, f"{-v:+.1f}%".replace("-", "−"), 11, bold=True)
+    sh = s["shuffled"]
+    b.text(x, 524, f"Every column shuffled on its own: {sh['found']} of {sh['tables']} tables", 9.6, bold=True)
+    b.note(x, 546, "still gave a formula, so almost nothing is found by luck.", 9)
+    b.note(20, 584, f"Every file was decoded and compared byte for byte. {len(rows)} held-out tables, {len(dev)} development tables, "
+           "all from a public collection,\nat most 2 MiB of each. Formulas only save what was really computed from other columns.", 9.2)
+
+
 def main():
     for name in sys.argv[1:] or FIGS:
         FIGS[name]()

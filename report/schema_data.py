@@ -369,14 +369,42 @@ def hillshade(a):
             "rank0": round(float((r == 0).mean()), 3), "rank01": round(float((r <= 1).mean()), 3)}
 
 
+def formula_search(a):
+    for d in ("context-mixer", "lattice-prediction", "formula-search"):
+        sys.path.insert(0, str(ROOT / "research" / d))
+    import evaluate as E
+    import formula_search as S
+    row = next(r for r in map(json.loads, (ROOT / "research/formula-search/results/development.jsonl").open()) if r["table"] == "modeldata/leaf_id_flavia")
+    data, _ = E.prepare((a.tables / "modeldata__leaf_id_flavia.csv").read_bytes())
+    _, rows, k = S.load(data)
+    body, columns = S.columns_of(rows, k)
+    names = [c.decode() for c in body[0]]
+    show = {}
+    for h in row["packed"]:
+        f = S.unpack(bytes.fromhex(h), 0)[0]
+        n = names[f.target]
+        if n in ("equivalent_diameter", "compactness", "circularity"):
+            p = f.predictions(columns, len(body))
+            q = S.replace(body, columns, f)
+            show[n] = {"formula": f.show(names), "rows": [[body[i][f.target].decode(), round(p[i] / 256 / 10 ** columns[f.target].d, 10), q[i].decode()] for i in range(1, 7)],
+                       "rank0": S.rank0(q)}
+    at = {n: names.index(n) for n in ("area", "perimeter")}
+    return {"inputs": [{n: body[i][c].decode() for n, c in at.items()} for i in range(1, 7)], "columns": show,
+            "sizes": {a: min(row[a]["xz -9e"], row[a]["layout, xz -9e"]) for a in ("original", "formula", "constant")}, "rows": len(body) - 1}
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--raw", type=Path, default=ROOT / "runs/large/raw")
     p.add_argument("--corpus", type=Path, default=ROOT.parent / "corpus")
+    p.add_argument("--tables", type=Path, default=ROOT.parent / "formula-search/csv")
+    p.add_argument("--only", help="replace only this part of the published data")
     a = p.parse_args()
     parts = dict(central=central, deflate=deflate, table=table_rows, mixer=mixer, pixels=pixels, glyphs=glyphs,
-                 chain=chain_steps, gf2=gf2, tiles=tiles, automaton=automaton, landmarks=landmarks, hillshade=hillshade)
-    out = {k: f(a) for k, f in parts.items()}
+                 chain=chain_steps, gf2=gf2, tiles=tiles, automaton=automaton, landmarks=landmarks, hillshade=hillshade,
+                 formula_search=formula_search)
+    out = json.loads((ROOT / "report/data/schemas.json").read_text()) if a.only else {}
+    out.update({k: f(a) for k, f in parts.items() if a.only in (None, k)})
     (ROOT / "report/data/schemas.json").write_text(json.dumps(out, indent=0) + "\n")
 
 

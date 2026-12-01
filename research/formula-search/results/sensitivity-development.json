@@ -1,0 +1,403 @@
+[
+ {
+  "group": "all",
+  "tables": 198,
+  "found": 118,
+  "median": -1.01,
+  "mean": -7.69,
+  "total": {
+   "formula": -9.95,
+   "constant": -0.2,
+   "lookup": -2.36
+  }
+ },
+ {
+  "group": "no column-name twin (half of the names shared) in either part",
+  "tables": 160,
+  "found": 94,
+  "median": -0.96,
+  "mean": -7.22,
+  "total": {
+   "formula": -9.48,
+   "constant": -0.35,
+   "lookup": -2.45
+  }
+ },
+ {
+  "group": "without wooldridge",
+  "tables": 181,
+  "found": 102,
+  "median": -0.66,
+  "mean": -5.84,
+  "total": {
+   "formula": -7.81,
+   "constant": 0.27,
+   "lookup": -1.39
+  }
+ },
+ {
+  "group": "wooldridge only",
+  "tables": 17,
+  "found": 16,
+  "median": -28.13,
+  "mean": -27.37,
+  "total": {
+   "formula": -25.13,
+   "constant": -3.56,
+   "lookup": -9.29
+  }
+ },
+ {
+  "group": "without twins and without wooldridge",
+  "tables": 143,
+  "found": 78,
+  "median": -0.44,
+  "mean": -4.83,
+  "total": {
+   "formula": -6.82,
+   "constant": 0.2,
+   "lookup": -1.28
+  }
+ },
+ {
+  "group": "at least one exact formula",
+  "tables": 65,
+  "found": 65,
+  "median": -10.62,
+  "mean": -16.34,
+  "total": {
+   "formula": -18.31,
+   "constant": -0.2,
+   "lookup": -5.59
+  }
+ },
+ {
+  "share of the saved bytes in tables with an exact formula": 59.7
+ },
+ {
+  "twins": [
+   [
+    "pharmaverseadam/adpp",
+    [
+     "pharmaverseadam/adrs_onco",
+     "pharmaverseadam/advfq_ophtha",
+     "pharmaverseadam/adcoeq_metabolic"
+    ],
+    []
+   ],
+   [
+    "pharmaverseadam/adex",
+    [
+     "pharmaverseadam/adrs_onco",
+     "pharmaverseadam/advfq_ophtha",
+     "pharmaverseadam/adcoeq_metabolic"
+    ],
+    [
+     "pharmaverseadam/adpp"
+    ]
+   ],
+   [
+    "pharmaverseadam/adcm",
+    [
+     "pharmaverseadam/adrs_onco"
+    ],
+    [
+     "pharmaverseadam/adpp",
+     "pharmaverseadam/adex"
+    ]
+   ],
+   [
+    "pharmaverseadam/adeg",
+    [
+     "pharmaverseadam/adrs_onco",
+     "pharmaverseadam/advfq_ophtha",
+     "pharmaverseadam/adcoeq_metabolic"
+    ],
+    [
+     "pharmaverseadam/adpp"
+    ]
+   ],
+   [
+    "pharmaverseadam/advs",
+    [
+     "pharmaverseadam/adrs_onco",
+     "pharmaverseadam/advfq_ophtha",
+     "pharmaverseadam/adcoeq_metabolic"
+    ],
+    [
+     "pharmaverseadam/adpp",
+     "pharmaverseadam/adeg"
+    ]
+   ],
+   [
+    "pharmaverseadam/adoe_ophtha",
+    [
+     "pharmaverseadam/adrs_onco",
+     "pharmaverseadam/advfq_ophtha",
+     "pharmaverseadam/adcoeq_metabolic"
+    ],
+    [
+     "pharmaverseadam/adpp",
+     "pharmaverseadam/adeg",
+     "pharmaverseadam/advs"
+    ]
+   ],
+   [
+    "pharmaverseadam/adlb",
+    [
+     "pharmaverseadam/adrs_onco",
+     "pharmaverseadam/advfq_ophtha",
+     "pharmaverseadam/adcoeq_metabolic"
+    ],
+    [
+     "pharmaverseadam/adpp",
+     "pharmaverseadam/adeg",
+     "pharmaverseadam/advs"
+    ]
+   ],
+   [
+    "modeldata/hotel_rates",
+    [
+     "bayesrules/hotel_bookings"
+    ],
+    []
+   ],
+   [
+    "pharmaverseadam/advs_metabolic",
+    [
+     "pharmaverseadam/adrs_onco",
+     "pharmaverseadam/advfq_ophtha",
+     "pharmaverseadam/adcoeq_metabolic"
+    ],
+    [
+     "pharmaverseadam/adpp",
+     "pharmaverseadam/adex",
+     "pharmaverseadam/adeg"
+    ]
+   ],
+   [
+    "sampleSelection/RandHIE",
+    [],
+    [
+     "camerondata/randhealth"
+    ]
+   ],
+   [
+    "Lahman/FieldingOFsplit",
+    [
+     "Lahman/Fielding",
+     "Lahman/FieldingPost"
+    ],
+    []
+   ],
+   [
+    "Ecdat/DoctorContacts",
+    [
+     "Ecdat/MedExp"
+    ],
+    []
+   ],
+   [
+    "pharmaverseadam/advs_peds",
+    [],
+    [
+     "pharmaverseadam/advs",
+     "pharmaverseadam/advs_metabolic"
+    ]
+   ],
+   [
+    "Lahman/BattingPost",
+    [],
+    [
+     "Lahman/Batting"
+    ]
+   ],
+   [
+    "plyr/baseball",
+    [],
+    [
+     "Lahman/Batting",
+     "Lahman/BattingPost"
+    ]
+   ],
+   [
+    "mosaicData/Birthdays",
+    [
+     "mosaicData/Births",
+     "mosaicData/BirthsSSA"
+    ],
+    []
+   ],
+   [
+    "pharmaversesdtm/ae",
+    [],
+    [
+     "pharmaversesdtm/ae_ophtha"
+    ]
+   ],
+   [
+    "ratdat/complete_old",
+    [
+     "ratdat/complete",
+     "ratdat/surveys"
+    ],
+    []
+   ],
+   [
+    "plm/Crime",
+    [
+     "wooldridge/crime4"
+    ],
+    []
+   ],
+   [
+    "causaldata/cps_mixtape",
+    [
+     "DAAG/cps1",
+     "DAAG/nswpsid1",
+     "DAAG/psid1"
+    ],
+    []
+   ],
+   [
+    "stevedata/wvs_immig",
+    [],
+    [
+     "stevedata/wvs_justifbribe"
+    ]
+   ],
+   [
+    "usdatasets/us_temp_tbl_df",
+    [],
+    [
+     "openintro/us_temperature"
+    ]
+   ],
+   [
+    "generalCorr/da2Lag",
+    [],
+    [
+     "generalCorr/da"
+    ]
+   ],
+   [
+    "openintro/email",
+    [
+     "openintro/email_test"
+    ],
+    []
+   ],
+   [
+    "Ecdat/Males",
+    [
+     "plm/Males"
+    ],
+    []
+   ],
+   [
+    "gt/sp500",
+    [
+     "openintro/sp500_1950_2018",
+     "tsibbledata/gafa_stock"
+    ],
+    []
+   ],
+   [
+    "camerondata/nswproject",
+    [],
+    [
+     "causaldata/cps_mixtape"
+    ]
+   ],
+   [
+    "camerondata/laborpanel",
+    [
+     "camerondata/laborpanelprec"
+    ],
+    []
+   ],
+   [
+    "generalCorr/rhs1",
+    [
+     "generalCorr/mtx0"
+    ],
+    []
+   ],
+   [
+    "fivethirtyeight/US_births_2000_2014",
+    [
+     "mosaicData/Births",
+     "mosaicData/BirthsSSA"
+    ],
+    []
+   ],
+   [
+    "mosaicData/BirthsCDC",
+    [
+     "mosaicData/Births",
+     "mosaicData/BirthsSSA"
+    ],
+    [
+     "mosaicData/Birthdays",
+     "fivethirtyeight/US_births_2000_2014"
+    ]
+   ],
+   [
+    "Ecdat/LaborSupply",
+    [
+     "camerondata/laborpanelprec"
+    ],
+    [
+     "camerondata/laborpanel"
+    ]
+   ],
+   [
+    "agridat/edwards.oats",
+    [
+     "agridat/george.wheat"
+    ],
+    []
+   ],
+   [
+    "fivethirtyeight/US_births_1994_2003",
+    [
+     "mosaicData/Births",
+     "mosaicData/BirthsSSA"
+    ],
+    [
+     "fivethirtyeight/US_births_2000_2014",
+     "mosaicData/BirthsCDC"
+    ]
+   ],
+   [
+    "generalCorr/mtx2",
+    [],
+    [
+     "generalCorr/mtx"
+    ]
+   ],
+   [
+    "agridat/nass.corn",
+    [],
+    [
+     "agridat/nass.wheat"
+    ]
+   ],
+   [
+    "COUNT/azprocedure",
+    [
+     "COUNT/azpro"
+    ],
+    []
+   ],
+   [
+    "agridat/nass.hay",
+    [],
+    [
+     "agridat/nass.wheat",
+     "agridat/nass.corn"
+    ]
+   ]
+  ]
+ }
+]
