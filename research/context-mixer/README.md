@@ -178,11 +178,58 @@ A first version of the 2 MiB table compared estimated sizes (baseline) with real
 at least 0.00035 bits per bit, so it was 0.1–0.5% high on the compressible samples and overstated those gains by up to
 half a point. All arms are archives now.
 
-## Pixel contexts (evaluation running)
+## Pixels in the model instead of tiles
 
-`CM3_PIX=1` gives the model the pixels around each bit of a 1-bit page image ([`pixel_state.hpp`](pixel_state.hpp)). The code and
-settings were frozen on November 30, 2026, before the evaluation ([script](pixels_eval.py)); the results, good or bad, will be
-published here. It is off by default and no number in this report uses it yet.
+<picture><source media="(prefers-color-scheme: dark)" srcset="../../report/figures/how-pixels-dark.svg"><img alt="The same page bytes cut at the right width (text readable) and at a wrong width (sheared); three pixel neighbourhoods around the pixel to predict; and an earlier letter predicting the rest of a half-decoded one." src="../../report/figures/how-pixels-light.svg"></picture>
+
+> **Result.** Pixel contexts cut CM3 by 77–84% on rendered pages (to about a third of 8×8 tiles + CM3), by half on the fax
+> page and by 42% on a synthetic scan. They beat JBIG everywhere, and DjVu by 2% on the one real scan. On clean
+> rendered pages they stay 10–21% larger than DjVu. The huge wins on two documents come from a dot pattern (below).
+
+`CM3_PIX=1` gives the model the pixels around each bit of a 1-bit page image ([`pixel_state.hpp`](pixel_state.hpp)): 11
+neighbourhoods, a match model that follows the last place with the same surroundings, and the row width, found from past
+bytes only. Nothing extra is stored. It is off by default. Settings were tuned on the first 4 MiB of the Graphviz guides and frozen on
+November 30, 2026, before the evaluation ([script](pixels_eval.py), [data](results/pixels.jsonl)). Every CM3 size is a real
+archive, decoded and compared; so are JBIG and DjVu.
+
+| Page images | CM3 | CM3 + 8×8 tiles | **CM3 + pixels** | Wrong width | Glyph coder | DjVu | JBIG | Pixels against DjVu |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Fax page ptt5 (a real scan) | 43,557 | — | **22,001** | 27,499 | 25,938 | 22,490 | 25,917 | −2.2% |
+| Ghostscript manual, synthetic noisy scan | 2,039,064 | — | 1,174,880 | 1,346,055 | 1,466,332 | **1,171,948** | 1,467,167 | +0.3% |
+| Graphviz library | 1,303,595 | 651,901 | 204,484 | 389,051 | **160,297** | 175,156 | 1,049,864 | +16.7% |
+| NASM | 1,345,397 | 707,070 | 228,632 | 425,560 | 195,223 | **189,602** | 1,108,897 | +20.6% |
+| Graphviz guides (first 4 MiB used for tuning) | 984,113 | 570,241 | 209,530 | 405,368 | **189,603** | 191,126 | 707,797 | +9.6% |
+| Valgrind, **dots in grey boxes** | 1,719,272 | 885,747 | **297,323** | 545,694 | 394,104 | 828,616 | 1,980,581 | −64.1% |
+| Ghostscript manual, **dots in grey boxes** | 1,312,308 | — | **306,237** | 460,074 | 375,852 | 955,517 | 1,210,768 | −68.0% |
+| Control: Graphviz guides, rows shuffled | 1,181,767 | — | **1,164,655** | 1,171,225 | — | 1,895,241 | 1,797,451 | −38.5% |
+
+- **Control.** With a width wrong by one byte the archive is 15% to 93% larger; with the rows shuffled it gains 1.4% over plain
+  CM3 (and the wrong width 0.9%), so the gain is the geometry of the page.
+- **The fax page** is the only real scan. 22,001 bytes against DjVu 22,490, JBIG 25,917 and our older fax coder 28,037. The
+  published cmix size is 21,883, 0.5% smaller. paq8px also has a model for 1-bit images; neither was run here.
+- **The synthetic scan** (grey rendering, rotated, blurred, noise, thresholded; seeded) ties with DjVu (+0.3%).
+  The glyph coder falls back to JBIG there (1,466,332 bytes, +25% against DjVu).
+- **Clean rendered pages:** the glyph dictionary beats the pixel model on all three, by 10% to 22%. It stores each letter
+  shape once; the pixel model has to find it again every time.
+- No JBIG2 encoder was available, so JBIG2 is missing. CM3 is far slower than all of them.
+
+### The dot pattern
+
+`pdftoppm -mono` draws a light grey box as a regular pattern of isolated black dots. The Valgrind and Ghostscript pages have
+such boxes (about 976,000 and 1,675,000 isolated dots); the NASM and Graphviz library pages have none, the Graphviz guides few.
+DjVu's letter dictionary is not made for dots. We rendered both documents again in grey and thresholded at one half, which
+removes the dots and leaves the letters ([script](pixels_dither.py), [data](results/pixels-dither.jsonl)):
+
+| Pages | JBIG | DjVu | Glyph coder | Glyph coder against DjVu | CM3 + pixels |
+|---|---:|---:|---:|---:|---:|
+| Valgrind, with dots (the benchmark file) | 1,980,581 | 828,616 | 394,104 | −52.4% | 297,323 |
+| Valgrind, without dots | 1,512,143 | 331,025 | 309,456 | **−6.5%** | *running* |
+| Ghostscript, with dots | 1,210,768 | 955,517 | 375,852 | −60.7% | 306,237 |
+| Ghostscript, without dots | 1,020,003 | 235,128 | 242,798 | **+3.3%** | *running* |
+
+So most of the −52% this report claimed against DjVu on Valgrind was the dots, and DjVu wins on the Ghostscript pages without them.
+The sizes were right; the conclusion about letters was not. Found on December 1, 2026. (DjVu sizes differ by 8 bytes
+from the benchmark, which used longer file names.)
 
 ## Run it
 

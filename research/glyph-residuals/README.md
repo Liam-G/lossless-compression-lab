@@ -2,6 +2,8 @@
 
 > **Verdict: wins on real data.** Best: Rendered manual: Valgrind, −52.4% vs DjVu.
 >
+> **Correction, December 1, 2026:** that −52.4% is mostly a dot pattern in grey boxes, which DjVu handles badly. Without the dots the same pages give −6.5%, 40 Ghostscript pages +3.3%, and a synthetic noisy scan +25% ([measurements](../context-mixer/README.md#the-dot-pattern)).
+>
 > Part of [chapter 5](../../report/5-specialised.md) of the [report](../../report/README.md). Terms: [glossary](../../report/glossary.md).
 
 ## Question
@@ -169,7 +171,7 @@ python3 research/large-scale/primary.py runs/replay-glyph-residuals --project gl
 
 ## Why it won or lost (theory)
 
-A printed page is literally generated this way (a font and positions), so the model matches how the data was made: real structure, real gain.
+A printed page is literally generated this way (a font and positions), so the model matches how the data was made. But DjVu uses the same idea, so the gain over it is small (−8.5% to +3.3% on clean pages); letters that never repeat exactly, as on a noisy scan, leave nothing to store once.
 
 ## Small-scale results
 
@@ -182,7 +184,7 @@ Two complete Graphviz manual sets supplied the first comparison. Two different b
 | NASM | 31,809,024 | 225,552 | 195,223 | 189,610 |
 | Valgrind | 30,924,288 | 435,746 | 394,104 | 828,622 |
 
-Learning positions saved bytes on all four inputs. The wider-strip DjVu archive remained 5,613 bytes smaller on NASM. These are digitally typeset PDFs rendered to monochrome. Performance on scanned or degraded paper is a separate question. [Individual archives, timing and hashes](../large-scale/results/by-dataset.md#manual-graphs)
+Learning positions saved bytes on all four inputs. The wider-strip DjVu archive remained 5,613 bytes smaller on NASM. These are digitally typeset PDFs rendered to monochrome; the Valgrind row is dominated by a dot pattern in grey boxes ([−6.5% without it](../context-mixer/README.md#the-dot-pattern)), and on a synthetic noisy scan this coder falls back to JBIG, 25% larger than DjVu. [Individual archives, timing and hashes](../large-scale/results/by-dataset.md#manual-graphs)
 
 ## Run it
 

@@ -338,8 +338,11 @@ def specialised():
             rows.append((r["label"], r["ours_bytes"], r["best_standard_bytes"], r["best_standard"]))
     fax = load("fax.json")
     best = min(fax["standard"].items(), key=lambda kv: kv[1])
-    rows.append(("Fax test page (Canterbury ptt5, 0.5 MB)", list(fax["ours"].values())[0], best[1],
+    rows.append(("Fax test page (ptt5), CM3 pixel contexts", min(fax["ours"].values()), best[1],
                  best[0].split(" (")[0]))
+    for r in map(json.loads, (ROOT / "research/context-mixer/results/pixels-dither.jsonl").read_text().splitlines()):
+        if r["kind"] == "no-dots":
+            rows.append((f"{r['file'].capitalize()} manual without its grey-box dots", r["glyphs"], r["djvu"], "DjVu"))
     ratio_chart("specialised", rows)
 
 

@@ -5,16 +5,17 @@
 | **Target** | Rendered manuals, a fax page, distance tables, photos, video, software updates. |
 | **Hypothesis** | A model written for one kind of data beats both general compressors and the domain standards (DjVu, JBIG, JPEG XL, H.264). |
 | **Prediction from theory** | It wins when the model matches how the data was made (a page is fonts placed at positions; a distance table is computed from coordinates), not otherwise. |
-| **Result** | Glyph coding beats DjVu on 3 of 4 manuals (−0.8% to −52%); distance tables −77% vs xz. The NASM manual (+3%), updates (+16% to +23%), fax (+25%), photos (+53% to +62%) and video (+46% to 2.1×) lose. |
+| **Result** | Distance tables −77% vs xz. Glyph coding is level with DjVu on clean rendered pages (−8.5% to +3.3% on five documents); its −52% on Valgrind was mostly a [dot pattern](#correction-the-dots). The fax page is now −2% vs DjVu with [pixel contexts](#predicting-pixels-instead). Updates (+16% to +23%), photos (+53% to +87%) and video (+46% to 2.1×) lose. |
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="figures/specialised-dark.svg"><img alt="Diverging bar chart. Wins: distances between real places, 77 and 74 percent smaller than xz; Valgrind manual 52 percent smaller than DjVu; Graphviz library 8.5 percent; Graphviz guides 0.8 percent. Losses: NASM manual plus 3 percent vs DjVu; Mesa and NumPy updates plus 16 and 23 percent vs xz; fax page plus 25 percent vs DjVu; video clips plus 46 percent to 2.1 times H.264 lossless; photos plus 53 to 62 percent vs JPEG XL." src="figures/specialised-light.svg"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="figures/specialised-dark.svg"><img alt="Diverging bar chart. Smaller: distances between real places, 77 and 74 percent smaller than xz; Valgrind manual 52 percent smaller than DjVu, but only 6.5 percent without its grey-box dots; Graphviz library 8.5 percent; fax page with pixel contexts 2.2 percent; Graphviz guides 0.8 percent. Larger: NASM manual plus 3.0 and Ghostscript manual plus 3.3 percent vs DjVu; Mesa and NumPy updates plus 16 and 23 percent vs xz; video clips plus 46 percent to 2.1 times H.264 lossless; photos plus 53 to 87 percent vs the best tool." src="figures/specialised-light.svg"></picture>
 
 > **Correction, November 30, 2026.** Until this date the report called the four manuals *scanned*. They are PDF pages
 > rendered to black and white with `pdftoppm` ([how](../research/large-scale/document_data.py)): no scanner noise, and the
 > same letter is drawn with exactly the same pixels far more often than on paper. The sizes are unchanged, but the glyph
-> results say nothing about real scans. The one real scan here is the fax page `ptt5`, where we lose to DjVu and JBIG.
+> results say nothing about real scans. The one real scan here is the fax page `ptt5`. On a synthetic noisy scan the glyph
+> coder falls back to JBIG and is 25% larger than DjVu.
 
-*Our best archive for each input, relative to the best tool on the same bytes, including the domain standards.
+*Our specialised archive for each input (for the fax page, CM3 with pixel contexts), relative to the best tool on the same bytes, including the domain standards.
 Every archive decoded byte-exact; re-verified November 2026 except the per-file tools marked in the tables.*
 
 ## The two models that win, in pictures
@@ -31,15 +32,18 @@ video through motion vectors and a spatial predictor, and both code the exact le
 
 | Input | Kind | Ours | Best other tool | Difference |
 |---|---|---:|---:|---:|
-| Valgrind manual, 64 pages | real | 394,104 | DjVu 828,622 | **−52.4%** |
+| Valgrind manual, 64 pages ([dots in grey boxes](#correction-the-dots)) | real | 394,104 | DjVu 828,622 | **−52.4%** |
 | Graphviz library manual | real | 160,297 | DjVu 175,164 | **−8.5%** |
 | Graphviz guides | real | 189,603 | DjVu 191,132 | **−0.8%** |
 | NASM manual, 64 pages | real | 195,223 | DjVu 189,610 | +3.0% |
-| Fax test page (ptt5) | real | 28,037 | DjVu 22,490 · JBIG 25,917 · Group 4 32,344 · xz 39,868 | +24.7% |
+| Valgrind, the same pages without the dots | real | 309,456 | DjVu 331,025 | **−6.5%** |
+| Ghostscript manual, 40 pages without dots | real | 242,798 | DjVu 235,128 | +3.3% |
+| Fax test page (ptt5), fax coder | real | 28,037 | DjVu 22,490 · JBIG 25,917 · Group 4 32,344 · xz 39,868 | +24.7% |
+| Fax test page (ptt5), CM3 with pixel contexts | real | 22,001 | DjVu 22,490 (cmix, published: 21,883) | **−2.2%** |
 | Distances between 4,600 real places | derived | 3,850,014 | xz -9e 16,711,344 | **−77.0%** |
 | Great-circle angles between the same places | derived | 4,242,861 | xz -9e 16,371,240 | **−74.1%** |
 | Random triangle of distances | control | 21,155,413 | zstd -19 21,155,900 | 0% (literal fallback) |
-| Three photos | real | 0.64–32.4 MB | JPEG XL 0.41–21.1 MB | +53% to +62% |
+| Three photos | real | 0.64–32.4 MB | 0.38–21.1 MB (JPEG XL, PPMd or bzip2; JPEG XL alone 0.41–21.1) | +53% to +87% (+53% to +62% vs JPEG XL) |
 | Three video clips | real | 1.10–3.88 MB | H.264 lossless 0.54–2.67 MB | +46% to +106% |
 | NumPy release given the previous one | real | 10,201,056 | xz -9e 8,272,288 | +23.3% |
 | Mesa release given the previous one | real | 18,718,222 | xz -9e 16,198,184 | +15.6% |
@@ -50,12 +54,41 @@ Per-input details: [glyph residuals](../research/glyph-residuals/README.md) ·
 [reference patches](../research/arithmetic-references/README.md). Fax tools measured for this report:
 [data/fax.json](data/fax.json).
 
+### Correction: the dots
+
+> **December 1, 2026.** The Valgrind pages have light grey boxes, which the renderer draws as a regular pattern of isolated
+> dots (976,000 of them). DjVu's letter dictionary is not made for dots. Rendered again without them, the same pages take
+> 331,025 bytes with DjVu and 309,456 with our glyph coder: **−6.5%, not −52%**. The 40 Ghostscript pages behave the
+> same way: −60.7% with dots, +3.3% without. All sizes published before are right; the conclusion that the glyph model halves
+> a manual was wrong. [Measurements](../research/context-mixer/README.md#the-dot-pattern).
+
+## Predicting pixels instead
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="figures/how-pixels-dark.svg"><img alt="The same page bytes cut at the right width (text readable) and at a wrong width (sheared); three pixel neighbourhoods around the pixel to predict; and an earlier letter predicting the rest of a half-decoded one." src="figures/how-pixels-light.svg"></picture>
+
+Our context mixer can also be told the geometry of the page: each bit is predicted from the pixels around it, and the row
+width is found from the bytes already decoded ([details and controls](../research/context-mixer/README.md#pixels-in-the-model-instead-of-tiles)).
+Settings were frozen before the evaluation.
+
+| Page images | CM3 told the pixels | Glyph coder | DjVu | JBIG | Pixels against DjVu |
+|---|---:|---:|---:|---:|---:|
+| Fax page ptt5 (a real scan) | **22,001** | 25,938 | 22,490 | 25,917 | **−2.2%** |
+| Ghostscript manual, synthetic noisy scan | 1,174,880 | 1,466,332 | **1,171,948** | 1,467,167 | +0.3% |
+| Graphviz library | 204,484 | **160,297** | 175,156 | 1,049,864 | +16.7% |
+| NASM | 228,632 | 195,223 | **189,602** | 1,108,897 | +20.6% |
+| Graphviz guides (partly tuned on) | 209,530 | **189,603** | 191,126 | 707,797 | +9.6% |
+| Valgrind, with dots | **297,323** | 394,104 | 828,616 | 1,980,581 | −64.1% (dots) |
+| Ghostscript manual, with dots | **306,237** | 375,852 | 955,517 | 1,210,768 | −68.0% (dots) |
+
+In short: where the same letter repeats exactly, a dictionary of letters wins; where it does not (the real scan), predicting
+pixels wins or ties; dots belong to the pixel model. The obvious next step is both together.
+
 ## Why (interpretation)
 
 - **Glyphs** work because a manual is printed from a few hundred letter shapes, so storing each shape once and
   then only positions is a genuinely better model of the page. DjVu's JB2 coder uses the same idea with one
   dictionary per band of about 14 pages (the largest DjVu allows); ours keeps one dictionary for the whole
-  manual, which is our guess for why it wins. A JBIG2 encoder with a whole-document dictionary was not available
+  manual, which is our guess for why it wins where it does. A JBIG2 encoder with a whole-document dictionary was not available
   to test ([check](data/djvu-check.json)). The NASM manual has more varied shapes and DjVu wins.
 - **Distance tables** win by a large margin because 21 MB of distances are really 4,600 points on a sphere.
   That is a property of how the table was *made* (computed from coordinates), not a general method: on a random

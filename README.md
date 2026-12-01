@@ -99,6 +99,10 @@ Each picture is drawn from real data by [a script](report/make_schemas.py).
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="report/figures/how-tiles-dark.svg"><img alt="A piece of a page read row by row, where the pixel above is 216 bytes back, and the same piece read in 8 by 8 tiles, where inside a tile the pixel above is 1 byte back." src="report/figures/how-tiles-light.svg"></picture>
 
+**Telling it the pixels.** [Pixel contexts](research/context-mixer/README.md#pixels-in-the-model-instead-of-tiles)
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="report/figures/how-pixels-dark.svg"><img alt="The same page bytes cut at the right width (text readable) and at a wrong width (sheared); three pixel neighbourhoods around the pixel to predict; and an earlier letter predicting the rest of a half-decoded one." src="report/figures/how-pixels-light.svg"></picture>
+
 **Pages as a dictionary of letters.** [Chapter 5](report/5-specialised.md)
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="report/figures/how-glyphs-dark.svg"><img alt="A strip of a page with repeated letters outlined, the dictionary of shapes with how often each occurs, and the list of positions. 4,127 shapes on the page, 251 different ones." src="report/figures/how-glyphs-light.svg"></picture>
@@ -141,7 +145,7 @@ and [chapter 0](report/0-mission-and-theory.md) for the theory. Unknown words ar
 | [2 · Formulas](report/2-formulas.md) | Can a formula, digit sequence or seed regenerate a whole file or its best block? | **No.** Planted controls are found; on real data the best formula saved 0–0.004%. A search finds as many bits by luck as it costs to name what it found. Formulas do win in tables that were computed ([distances](research/distance-geometry/README.md), [hillshades](research/formula-columns/README.md)). |
 | [3 · Automata and factors](report/3-dynamics.md) | Does running a reversible automaton backwards expose low rank? | **Only in data built that way:** 2.6–15× smaller on planted fields, 25% to 65× *larger* on real inputs. |
 | [4 · Preprocessing](report/4-preprocessing.md) | Can a reversible transform make data more compressible? | **Yes for tables and rasters** (weather records, forest-cover table, numerical grids); not for prose. Field splits mostly fade against our context mixer, which does better still when told the columns; page images re-laid as 8×8 tiles keep −42% to −50% even against it, but stay 10% to 3.8× larger than DjVu. |
-| [5 · Specialised models](report/5-specialised.md) | Do models for one kind of data beat the usual tools? | **Sometimes:** glyph coding beats DjVu on 3 of 4 manuals; photo, video and fax models lose to JPEG XL, H.264, JBIG and DjVu. |
+| [5 · Specialised models](report/5-specialised.md) | Do models for one kind of data beat the usual tools? | **Sometimes:** distance tables −77%; pages are about level with DjVu (letters −8.5% to +3.3%, the real fax scan −2% with pixel contexts); photo and video models lose to JPEG XL and H.264. |
 | [6 · Text](report/6-text.md) | How small can our own compressor make enwik8? | **17,752,803 bytes** with our context mixer CM3: better than xz, PPMd, GLZA and paq8l; 12% behind paq8px and 21% behind cmix. |
 
 **Why searching cannot win on real data, in one picture.** Each search below tries many candidates (division
@@ -166,7 +170,7 @@ Here each compressor is compared **with itself**, before and after the transform
 | Forest cover, fixed layout | fields re-laid by position | +0.2% | xz −30%, CM3 −26% (−37% without the 8-field cap) |
 | Forest cover, [hillshade columns replaced by the formula's small errors](research/formula-columns/README.md) | −4.6% | xz −18%; after the automatic layout xz −26%, PPMd −26%; CM3 told the columns −19% to −22% on unseen pieces |
 | Weather, fixed layout | each field to its own stream | +0.01% | xz −45% to −49%, PPMd −18% to −20%, CM3 between +1% and −7% depending on its settings |
-| Four rendered manuals | 8×8 tiles | | xz −34% to −45%, CM3 −42% to −50%, but still 10% to 3.8× larger than DjVu |
+| Four rendered manuals | 8×8 tiles | | xz −34% to −45%, CM3 −42% to −50%, but still 10% to 3.8× larger than DjVu; [telling CM3 the pixels](research/context-mixer/README.md#pixels-in-the-model-instead-of-tiles) is three times smaller than the tiles |
 | Wikipedia text | capital-letter flags, then BWT | +3.4% | xz −3.2% |
 | Wikipedia text | bytes written in base 2, 3 or 4 | +300% to +700% | xz +3% to +12%, zstd +14% to +27% |
 | Random bytes and xz output | 89 reversible transforms | | best: the one that changes nothing, +2 bytes |

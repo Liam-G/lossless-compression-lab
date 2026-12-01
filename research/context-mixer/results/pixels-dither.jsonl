@@ -1,0 +1,5 @@
+{"file": "valgrind", "kind": "dots", "bytes": 30924288, "sha256": "ea83e3cceaa224bb", "pdf_sha256": "14a4d14f0f47b74d", "isolated_dots": 975776, "black": 11314317, "jbig": 1980581, "djvu": 828616, "glyphs": 394104}
+{"file": "valgrind", "kind": "no-dots", "bytes": 30924288, "sha256": "b389fa640e1b1226", "pdf_sha256": "14a4d14f0f47b74d", "isolated_dots": 88, "black": 10235100, "jbig": 1512143, "djvu": 331025, "glyphs": 309456}
+{"file": "ghostscript", "kind": "dots", "bytes": 31328000, "sha256": "276bfad6cdbb0cf7", "pdf_sha256": "d21153a0a044ed8c", "isolated_dots": 1675066, "black": 11381988, "jbig": 1210768, "djvu": 955517, "glyphs": 375852}
+{"file": "ghostscript", "kind": "no-dots", "bytes": 31328000, "sha256": "0b083b816ee18b55", "pdf_sha256": "d21153a0a044ed8c", "isolated_dots": 557, "black": 9598261, "jbig": 1020003, "djvu": 235128, "glyphs": 242798}
+{"file": "ghostscript", "kind": "noise", "bytes": 31328000, "sha256": "0bd4b8ffa8a1f853", "pdf_sha256": "d21153a0a044ed8c", "isolated_dots": 27729, "black": 9105409, "jbig": 1467167, "djvu": 1171948, "glyphs": 1466332}

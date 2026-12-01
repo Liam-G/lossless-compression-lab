@@ -11,7 +11,7 @@ that way.
 | 2 | [Can a file be regenerated from a short formula?](2-formulas.md) | No: a search finds as many bits by luck as it costs to name what it found. |
 | 3 | [Do automata and matrix factors expose hidden structure?](3-dynamics.md) | Only in data built that way. |
 | 4 | [Preprocessing: making data more compressible](4-preprocessing.md) | Yes for tables and rasters. Against our context mixer, field splits mostly fade (and telling it the columns is better); page images as 8×8 tiles keep −42% to −50%, though DjVu stays smaller. |
-| 5 | [Do specialised models beat the usual tools?](5-specialised.md) | Rendered manuals and distance tables yes; photos, video and fax no. |
+| 5 | [Do specialised models beat the usual tools?](5-specialised.md) | Distance tables yes; page images are level with DjVu (a little ahead on the fax scan); photos and video no. |
 | 6 | [Back to the source: compressing Wikipedia text](6-text.md) | 17.8 MB with our context mixer: better than paq8l, behind paq8px and cmix. |
 
 Reference pages: [methods](methods.md) · [glossary](glossary.md) · [every idea tried](ideas.md) ·

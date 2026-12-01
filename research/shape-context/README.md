@@ -2,7 +2,7 @@
 
 > **Verdict: loses on real data.** Best real input: Silesia numerical files (mr + x-ray + sao), +46.4% vs PPMd.
 >
-> On the complete Canterbury fax file `ptt5` (513,216 B): **28,037 B**, better than CCITT Group 4 (32,344) and xz -9e (39,868) but worse than JBIG (25,917) and lossless DjVu (22,490); cmix, published: 21,883.
+> On the complete Canterbury fax file `ptt5` (513,216 B): **28,037 B**, better than CCITT Group 4 (32,344) and xz -9e (39,868) but worse than JBIG (25,917) and lossless DjVu (22,490); cmix, published: 21,883. Our context mixer told the pixels: [22,001](../context-mixer/README.md#pixels-in-the-model-instead-of-tiles).
 >
 > Part of [chapter 5](../../report/5-specialised.md) of the [report](../../report/README.md). Terms: [glossary](../../report/glossary.md).
 

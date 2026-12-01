@@ -197,7 +197,7 @@
   "glyph-residuals": {
     "formula": "$$\\text{page} = \\bigoplus_k \\text{shape}_{s_k} @ (x_k, y_k) \\;\\oplus\\; R,\\qquad L = L(\\text{shapes}) + \\sum_k L(s_k, x_k, y_k) + L(R)$$",
     "toy": "The letter 'e' appears 2,000 times on a page: one 12×14 bitmap (168 bits) plus 2,000 positions (≈ 20 bits each) instead of 2,000 bitmaps.",
-    "why": "A printed page is literally generated this way (a font and positions), so the model matches how the data was made: real structure, real gain."
+    "why": "A printed page is literally generated this way (a font and positions), so the model matches how the data was made. But DjVu uses the same idea, so the gain over it is small (−8.5% to +3.3% on clean pages); letters that never repeat exactly, as on a noisy scan, leave nothing to store once."
   },
   "text-views": {
     "formula": "$$T = \\mathrm{BWT}\\circ\\text{normalise},\\qquad \\text{gain} = |C(x)| - |C(T(x))|$$",
