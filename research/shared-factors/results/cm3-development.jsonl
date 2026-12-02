@@ -7,3 +7,4 @@
 {"table": "CardioDataSets/mriCardioVars_tbl_df", "part": "development", "bytes": 86039, "original": 15411, "ten": 15411, "factors": 15282}
 {"table": "agridat/barrero.maize", "part": "development", "bytes": 1202146, "original": 128075, "ten": 128549, "factors": 122218}
 {"table": "mosaicData/Birthdays", "part": "development", "bytes": 1844337, "original": 44532, "ten": 43512, "factors": 42205}
+{"table": "modeldata/Chicago", "part": "development", "bytes": 1555433, "original": 225783, "ten": 225783, "factors": 225803}

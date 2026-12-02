@@ -58,8 +58,8 @@ The 389 tables of the [formula search](../formula-search/README.md#the-data-chos
 | Smeared copies with a factor kept | **0** | 2 |
 | xz, all tables: powers of ten and differences / with factors | −2.05% / −2.10% | −1.73% / −1.89% |
 | xz, the tables with a factor: control / factors | −6.2% / **−7.3%** | −2.3% / −4.8% |
-| CM3 told the columns, the same tables: control / factors | −0.2% / **−3.2%** | −2.3% / −4.7% |
-| ... tables where the factor beats the control with CM3 | 9 of 9 | 8 of 9 |
+| CM3 told the columns, the same tables: control / factors | −0.2% / **−3.2%** | −1.6% / −3.1% |
+| ... tables where the factor beats the control with CM3 | 9 of 9 | 8 of 10 |
 
 **What it found, held-out** (decimals as in the table; m in units of the last decimal):
 
