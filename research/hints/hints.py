@@ -31,6 +31,7 @@ CLEAN = {k: v for k, v in os.environ.items() if not k.startswith("CM3_")}
 MODEL = dict(CM3_SLOT="4", CM3_LSTM="0", CM3_MCAND="32", CM3_M2="1", CM3_L2="6", CM3_L2LR="0.00015", CM3_COLMIX="1")
 COLUMNS = "w1o2,s24,st1,cf,cfp,cfa,cfl,cfn,cra"         # the settings of ../context-mixer/columns_eval.py, arm "columns"
 CONTEXTS = ("", ",h,hf,ho", ",h,hf,ho,hb,hbf,hbo")      # by hints per cell
+KINDS = ("", "f", "l", "fl")                             # which hints: f the formula's guess, l the last value seen with the same parent cells
 SEARCH = 2 << 20                                         # the formulas are searched in the first 2 MiB
 FIELD = re.compile(rb"[,\t;]")                           # what the mixer takes for the end of a field
 
@@ -66,7 +67,7 @@ def arrange(formulas, k):
 class Hinter:
     """The hints of every cell, from the cells before it. Encoder and decoder run the same code on the same bytes."""
 
-    def __init__(self, head, slots):
+    def __init__(self, head, kinds):
         self.delim, self.k, formulas, formats, _ = read_head(head)
         k = self.k
         formulas = R.order(formulas, k)
@@ -83,8 +84,8 @@ class Hinter:
         self.targets = {self.pos[f.target]: (f, R.Row(f, every), col[f.target], {}) for f in formulas}
         for f in formulas:
             assert all(self.pos[p] < self.pos[f.target] for p in f.parents() if p < k)
-        self.slots = slots
-        self.spec = ",".join(f"{i}:{slots}" for i in sorted(self.targets))
+        self.kinds, self.slots = kinds, len(kinds)
+        self.spec = ",".join(f"{i}:{self.slots}" for i in sorted(self.targets))
         self.last = dict.fromkeys(self.needed)           # exact values of the last regular row, and its cells
         self.above = None
         self.now = {}
@@ -102,9 +103,11 @@ class Hinter:
         f, predict, col, seen = self.targets[len(cells)]
         if any(c.count(b'"') & 1 for c in cells):        # a quoted delimiter has shifted the fields: no hints in this row
             return [b""] * self.slots
-        q = predict(lambda p: self.last[p - self.k] if p >= self.k else self.value(cells, p))
-        out = [b"" if q is None or col.kind != "number" else col.text(S.unrank(0, col.place(q)))]
-        if self.slots > 1:
+        out = []
+        if "f" in self.kinds:
+            q = predict(lambda p: self.last[p - self.k] if p >= self.k else self.value(cells, p))
+            out.append(b"" if q is None or col.kind != "number" else col.text(S.unrank(0, col.place(q))))
+        if "l" in self.kinds:
             out.append(seen.get(self.key(f, cells), b""))
         return out
 
@@ -113,7 +116,7 @@ class Hinter:
         self.now = {}
         if len(cells) != self.k or any(c.count(b'"') & 1 for c in cells):
             return
-        if self.slots > 1:
+        if "l" in self.kinds:
             for i, (f, _, _, seen) in self.targets.items():
                 seen[self.key(f, cells)] = cells[i]
         self.last = {c: self.read[c](cells[self.pos[c]]) for c in self.needed}
@@ -206,25 +209,25 @@ def formulas_of(data, above=False, log=None):
     return out[3:read_head(out, 3)[4]]
 
 
-def pack(data, head, slots, work, lines=None):
-    """Archive with these formulas as hints (head None: the table as it is)."""
+def pack(data, head, kinds, work, lines=None):
+    """Archive with these formulas as hints (head None: the table as it is; kinds "": only the columns moved)."""
     bits = size_class(len(data))
     if head is None:
         return MAGIC + bytes([0, bits]) + squeeze(data, bits, work)
-    h = Hinter(head, slots)
+    h = Hinter(head, kinds)
     text = layout(data, h.delim, h.k, h.order)
     if unlayout(text, h.delim, h.k, h.order) != data:    # a lone quote can glue cells together differently after the move
-        return pack(data, None, 0, work)
-    return MAGIC + bytes([1, bits, slots]) + S.varint(len(head)) + head + squeeze(text, bits, work, h, lines)
+        return pack(data, None, "", work)
+    return MAGIC + bytes([1, bits, KINDS.index(kinds)]) + S.varint(len(head)) + head + squeeze(text, bits, work, h, lines)
 
 
-def encode(data, work, above=False, slots=2, log=None):
+def encode(data, work, above=False, kinds="fl", log=None):
     """The smaller of the table as it is and the table with hints."""
-    plain = pack(data, None, 0, work)
+    plain = pack(data, None, "", work)
     head = formulas_of(data, above, log)
     if head is None:
         return plain
-    hinted = pack(data, head, slots, work)
+    hinted = pack(data, head, kinds, work)
     return hinted if len(hinted) < len(plain) else plain
 
 
@@ -233,9 +236,8 @@ def decode(t, work):
     mode, bits = t[3], t[4]
     if mode == 0:
         return unsqueeze(t[5:], bits, work)
-    slots = t[5]
     n, at = S.read_varint(t, 6)
-    h = Hinter(t[at:at + n], slots)
+    h = Hinter(t[at:at + n], KINDS[t[5]])
     return unlayout(unsqueeze(t[at + n:], bits, work, h), h.delim, h.k, h.order)
 
 

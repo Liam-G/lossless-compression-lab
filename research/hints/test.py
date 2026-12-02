@@ -12,9 +12,9 @@ import hints as H  # noqa: E402
 S, R = H.S, H.R
 
 
-def trip(data, work, head, slots):
-    a = H.pack(data, head, slots, work)
-    assert H.decode(a, work) == data, (len(data), slots)
+def trip(data, work, head, kinds):
+    a = H.pack(data, head, kinds, work)
+    assert H.decode(a, work) == data, (len(data), kinds)
     return len(a)
 
 
@@ -29,24 +29,25 @@ def main():
             rows.append(f"{p / 100:.2f},{q},{p * q / 100:.2f},{p * q // 100 + r.choice((0, 0, 0, 1, -1, 2))},{r.randint(0, 999)}")
         data = ("\n".join(rows) + "\n").encode()
         head = H.formulas_of(data)
-        h = H.Hinter(head, 2)
+        h = H.Hinter(head, "fl")
         assert len(h.targets) >= 2, h.spec
-        plain, one, two = trip(data, work, None, 0), trip(data, work, head, 1), trip(data, work, head, 2)
+        plain, moved, one, two = trip(data, work, None, ""), trip(data, work, head, ""), trip(data, work, head, "f"), trip(data, work, head, "fl")
+        assert trip(data, work, head, "l") < plain and abs(moved - plain) < 0.02 * plain
         text = H.layout(data, h.delim, h.k, h.order)
         lines = h.lines(text).split(b"\n")[:-1]
         mixed = lines[:]
         r.shuffle(mixed)
-        wrong = len(H.pack(data, head, 2, work, b"".join(x + b"\n" for x in mixed)))
+        wrong = len(H.pack(data, head, "fl", work, b"".join(x + b"\n" for x in mixed)))
         assert one < 0.8 * plain and two < 0.8 * plain and wrong > 0.97 * plain, (plain, one, two, wrong)
         assert len(H.encode(data, work)) == min(two, plain)
         # the same hints whether a row is answered at once or cell by cell (encoder and decoder paths)
-        again = H.Hinter(head, 2)
+        again = H.Hinter(head, "fl")
         assert again.lines(text) == b"".join(x + b"\n" for x in lines)
         # a column that needs one to its right has to move, and comes back
         swapped = b"\n".join(b",".join(c.split(b",")[i] for i in (2, 4, 0, 1, 3)) for c in data.split(b"\n")[:-1]) + b"\n"
         head2 = H.formulas_of(swapped)
-        assert H.Hinter(head2, 1).order != list(range(5))
-        assert trip(swapped, work, head2, 2) < 0.8 * trip(swapped, work, None, 0)
+        assert H.Hinter(head2, "f").order != list(range(5))
+        assert trip(swapped, work, head2, "fl") < 0.8 * trip(swapped, work, None, "")
         # missing values, quoted text with the delimiter inside, a broken line, a 32-bit float column; also \r\n and no last newline
         rows = ["name,when,price,qty,total,log"]
         for i in range(900):
@@ -58,8 +59,8 @@ def main():
         for d in ("\n".join(rows).encode(), "\r\n".join(rows).encode(), "\n".join(rows).encode() + b"\n1,2,", "\n".join(rows).encode() + b'\n"x'):
             hd = H.formulas_of(d)
             assert hd is not None
-            for slots in (1, 2):
-                trip(d, work, hd, slots)
+            for kinds in ("f", "l", "fl"):
+                trip(d, work, hd, kinds)
         # the row above: a running total
         rows, balance = [], 1000.0
         for i in range(700):
@@ -69,7 +70,7 @@ def main():
         data = ("id,paid,balance,s\n" + "\n".join(rows) + "\n").encode()
         head = H.formulas_of(data, above=True)
         assert any(p >= 4 for f in H.read_head(head)[2] for p in f.parents())
-        assert trip(data, work, head, 2) < 0.9 * trip(data, work, None, 0)
+        assert trip(data, work, head, "fl") < 0.9 * trip(data, work, None, "")
         for d in (b"", b"\n", b"one line", b"a,b\n" * 30, bytes(range(256)) * 20):
             assert H.decode(H.encode(d, work), work) == d
     print("hints: planted formulas, shuffled control, moved columns, the row above, round trips through the mixer OK")
