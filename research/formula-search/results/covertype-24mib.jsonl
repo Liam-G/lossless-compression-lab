@@ -1,0 +1,4 @@
+{"table": "covertype-prefix", "mib": 24, "bytes": 25165792, "sha256": "9557e35198792b29", "arm": "original", "xz -9e": 2421164, "PPMd o10": 2538197, "layout, xz -9e": 1419976, "cm3 columns": 1126893}
+{"table": "covertype-prefix", "mib": 24, "bytes": 25165792, "sha256": "9557e35198792b29", "arm": "ten", "xz -9e": 2473852, "PPMd o10": 2513742, "layout, xz -9e": 1420316, "cm3 columns": 1129929}
+{"table": "covertype-prefix", "mib": 24, "bytes": 25165792, "sha256": "9557e35198792b29", "arm": "factors", "xz -9e": 2473852, "PPMd o10": 2513742, "layout, xz -9e": 1420316, "cm3 columns": 1129929}
+{"table": "covertype-prefix", "mib": 24, "bytes": 25165792, "sha256": "9557e35198792b29", "arm": "formula", "xz -9e": 2147876, "PPMd o10": 2258909, "layout, xz -9e": 1177544, "cm3 columns": 1048640}

@@ -102,7 +102,10 @@ Some of what the search finds is a *coincidence of the sample* (`married = 0.156
 
 - **Not independent.** The held-out tables come from the same public collection, and a few share columns with a development table (see sensitivity). The collection is made for teaching
   and textbooks, where authors add computed columns on purpose; a database from industry may have fewer or more.
-- **2 MiB of each table.** On long tables the lookup control catches up with the formula (24 MiB of forest cover: −18.2% against −15.7%); the search was not run on them.
+- **2 MiB of each table, and approximate formulas fade on long ones.** The formulas found on the first 2 MiB of forest cover, applied to the whole 24 MiB
+  ([data](results/covertype-24mib.jsonl), decoded and compared): xz −17.1%, but CM3 told the columns only **−6.9%** (1,048,640 bytes). The hand-written
+  formula, which is exact up to the rounding of the table, keeps −18.2% (921,268), and even predicting from past values without a formula gives −15.7%. A formula right in half of the
+  rows helps on a short table, where the compressor has little to learn from; on a long one the compressor learns more than that by itself.
 - **Same row only.** Formulas that use the previous row (running totals, counters) are in [recurrences](../recurrences/README.md): a further −2.7 points with xz on 122 held-out tables.
 - **Cost.** The search takes 41 seconds for the median table and up to 20 minutes for a wide one (2 MiB, Python). Decoding is exact but slow.
 - **Real formulas can be lost.** The wrong-rows check also dropped formulas in seven development tables, and one of them was exact (`lminwage = log(minwage)`).
