@@ -6,6 +6,10 @@
 // CM3_SKELETON folds decimal values (1), ASCII case (2), and allows different digit run lengths (4 with 1).
 // CM3_LSTM_UPDATE_EVERY sets the training stride in windows. CM3_LSTM_SKIP_MATCH skips windows with that many match hits.
 // CM3_ADD names extra contexts. Table layouts (column_state.hpp): cf, cfp, cfa, cfl, cra, cfn. CM3_COLMIX=1 adds a mixer chosen by field.
+// CM3_HINT="field:count,..." gives those fields 1 or 2 hints each (contexts h, hf, ho and hb, hbf, hbo): guesses of the field that cost nothing
+// because the decoder can compute them too. One hint per line, in the order of the fields: c and cost modes read CM3_HINT_PATH; d mode
+// writes to stdout, before such a field, the bytes decoded since it last asked (after their count, 4 bytes) and reads the lines from stdin
+// (its report goes to stderr).
 // CM3_PRIME_PATH supplies a shared byte prefix for model training. Archive lengths describe the payload alone.
 #include <algorithm>
 #include <chrono>
@@ -88,11 +92,20 @@ int main(int argc, char** argv) {
     std::vector<std::string> ctx = {"o1", "o2", "o3", "o4", "o5", "o6", "o7", "o8", "h12", "w", "w2", "w3", "ws", "wc", "brk", "fmt", "num", "ind", "ind1", "indw"};
     { std::string extra = env("CM3_ADD", ""); size_t a = 0; while (a < extra.size()) { size_t b = extra.find(',', a); if (b == std::string::npos) b = extra.size(); ctx.push_back(extra.substr(a, b - a)); a = b + 1; } }
     for (size_t j = 20; j < ctx.size(); j++) {
-        static const char* known_extra[] = {"st1", "st2", "w1o2", "o3w", "s24", "o10", "h20", "cf", "cfp", "cfa", "cfl", "cra", "cfn"};
+        static const char* known_extra[] = {"st1", "st2", "w1o2", "o3w", "s24", "o10", "h20", "cf", "cfp", "cfa", "cfl", "cra", "cfn", "h", "hf", "ho", "hb", "hbf", "hbo"};
         bool ok = false; for (auto k : known_extra) ok |= ctx[j] == k;
         if (!ok) { std::fprintf(stderr, "unknown context in CM3_ADD: %s\n", ctx[j].c_str()); return 1; }
     }
     ColumnState col;
+    std::vector<uint8_t> hints_of;                       // per field: how many hints it gets
+    { std::string S = env("CM3_HINT", ""); size_t a = 0; while (a < S.size()) { size_t e = S.find(',', a); if (e == std::string::npos) e = S.size();
+        std::string it = S.substr(a, e - a); size_t c = it.find(':'); size_t f = (size_t)std::atoll(it.c_str()); int k = c == std::string::npos ? 1 : std::atoi(it.c_str() + c + 1);
+        if (k < 1 || k > 2) { std::fprintf(stderr, "CM3_HINT: 1 or 2 hints per field\n"); return 1; }
+        if (hints_of.size() <= f) hints_of.resize(f + 1, 0); hints_of[f] = (uint8_t)k; a = e + 1; } }
+    FILE* hint_in = nullptr; size_t hint_sent = 0;
+    if (!hints_of.empty()) { if (mode == 2) hint_in = stdin; else if (!(hint_in = std::fopen(env("CM3_HINT_PATH", "").c_str(), "rb"))) { std::fprintf(stderr, "CM3_HINT needs CM3_HINT_PATH\n"); return 1; } }
+    auto hint_line = [&](std::vector<uint8_t>& to) { to.clear(); int ch; while ((ch = std::fgetc(hint_in)) != EOF && ch != '\n') to.push_back((uint8_t)ch);
+        if (ch == EOF) { std::fprintf(stderr, "hints ran out\n"); std::exit(1); } };
     const int NC = (int)ctx.size(); if (NC > 48) { std::fprintf(stderr, "too many contexts\n"); return 1; } int BITS = std::atoi(env("CM3_BITS", n > 20000000 ? "22" : "20").c_str());
     const int SLOT = std::atoi(env("CM3_SLOT", "4").c_str());
     for (int q = 0; q < 256; q++) Q2P[q] = sq(q / 16.0f - 8.0f);
@@ -142,6 +155,11 @@ int main(int argc, char** argv) {
     double bits = 0, t0 = now();
     for (size_t i = 0; i < n; i++) {
         const bool warming = i < prime_size;
+        if (hint_in && col.offset == 0) {                 // a field starts: fetch its hints, or forget the last ones
+            int k = col.field < hints_of.size() ? hints_of[col.field] : 0;
+            if (k && mode == 2) { uint32_t m = (uint32_t)(i - hint_sent); std::fwrite(&m, 4, 1, stdout); std::fwrite(x.data() + hint_sent, 1, m, stdout); std::fflush(stdout); hint_sent = i; }
+            for (int h = 0; h < 2; h++) { col.side[h] = 0; if (h < k) hint_line(col.hint[h]); else col.hint[h].clear(); }
+        }
         uint64_t hist = 0; for (int k = 1; k <= 8; k++) hist |= (uint64_t)(i >= (size_t)k ? x[i - k] : 0) << (8 * (k - 1));
         auto B = [&](int k) -> uint64_t { return hist >> (8 * (k - 1)) & 255; };
         for (int j = 0; j < NC; j++) { const std::string& c = ctx[j]; uint64_t v = 0;
@@ -160,7 +178,7 @@ int main(int argc, char** argv) {
             else if (c == "s24") v = (hist >> 8 & 0xFF) | (hist >> 16 & 0xFF00);
             else if (c == "o10") { uint64_t hh = 0; for (int q = 1; q <= 10; q++) hh = (hh + (i >= (size_t)q ? x[i - q] : 0) + 1) * 0x100000001B3ull; v = hh; }
             else if (c == "h20") { uint64_t hh = 0; for (int q = 1; q <= 20; q++) hh = (hh + (i >= (size_t)q ? x[i - q] : 0) + 1) * 0x100000001B3ull; v = hh; }
-            else if (c[0] == 'c') v = col.context(c, x.data());
+            else if (c[0] == 'c' || c[0] == 'h') v = col.context(c, x.data());
             hc[j] = H((uint64_t)(j + 1) << 58 ^ v); }
         if (i >= (size_t)MINLEN) { uint64_t key = H(hist & ((1ull << (8 * MINLEN)) - 1)) & (MH - 1);
             if ((mlen == 0 || (M2MODE && mlen2 == 0)) && mtab[key]) {   // follow the candidate whose preceding text agrees longest with ours
@@ -278,7 +296,8 @@ int main(int argc, char** argv) {
     if (prime_size) x.erase(x.begin(), x.begin() + prime_size);
     if (mode == 2) write_all(outp.c_str(), x);
     auto hsh = sha256(x.data(), x.size());
-    std::printf("%12.0f bytes  %.4f bits/byte  [%.0fs]  cm3 BITS=%d (%.1f GB tables) LSTM=%d%s sha256 %02x%02x%02x%02x\n", mode == 1 ? (double)out.size() : bits / 8, bits / payload_size, now() - t0, BITS,
+    if (hint_in && mode != 2 && std::fgetc(hint_in) != EOF) { std::fprintf(stderr, "hints left over\n"); return 1; }
+    std::fprintf(hint_in && mode == 2 ? stderr : stdout, "%12.0f bytes  %.4f bits/byte  [%.0fs]  cm3 BITS=%d (%.1f GB tables) LSTM=%d%s sha256 %02x%02x%02x%02x\n", mode == 1 ? (double)out.size() : bits / 8, bits / payload_size, now() - t0, BITS,
                 tabgb, LN, mode == 1 ? " (real archive)" : mode == 2 ? " (decoded)" : "", hsh[0], hsh[1], hsh[2], hsh[3]);
     if (lstm && env("CM3_LSTM_STATS", "0") == "1") {
         std::fprintf(stderr, "LSTM updates: %ld/%zu windows\n", lstm->adam_t, n / lstm->T);

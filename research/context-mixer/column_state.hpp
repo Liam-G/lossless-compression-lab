@@ -13,6 +13,9 @@ struct ColumnState {
     std::vector<size_t> fields{0}, above;             // field starts in this row and in the previous row
     std::vector<uint64_t> values, above_values;       // hashes of the finished fields
     size_t pos = 0, above_end = 0;                    // next byte's position; end of the previous row
+    // Hints: up to two guesses of the field that is being read, given from outside (cm3.cpp, CM3_HINT). They are not in the bytes.
+    std::vector<uint8_t> hint[2];
+    int side[2] = {0, 0};                             // the field against each hint: 0 equal so far, 1 below, 2 above, 3 longer
 
     static uint64_t mixin(uint64_t h, uint64_t v) { h = (h ^ (v + 1)) * 0x9E3779B97F4A7C15ull; return h ^ (h >> 29); }
 
@@ -39,10 +42,15 @@ struct ColumnState {
             }
             fields.push_back(pos);
         } else {
+            for (int h = 0; h < 2; h++)
+                if (!side[h] && !hint[h].empty()) side[h] = offset >= hint[h].size() ? 3 : byte == hint[h][offset] ? 0 : byte < hint[h][offset] ? 1 : 2;
             prefix = mixin(prefix, byte);
             offset++;
         }
     }
+
+    // byte of a hint at distance k after the aligned place (0: past its end, or no hint)
+    uint64_t hint_byte(int h, size_t k) const { return offset + k < hint[h].size() ? hint[h][offset + k] + 1u : 0; }
 
     // byte at distance k after the aligned place in the previous row's same field (0: past its end)
     uint64_t above_byte(const uint8_t* x, size_t k) const {
@@ -59,6 +67,14 @@ struct ColumnState {
         if (c == "cfa") return mixin(f, above_byte(x, 0) << 9 | above_byte(x, 1));         // + the field above, aligned
         if (c == "cfl") return mixin(f, field < above_values.size() ? above_values[field] : 0);   // + whole field above
         if (c == "cfn") return mixin(mixin(f, left), field < above_values.size() ? above_values[field] : 0);
+        if (c[0] == 'h') {                                                                 // hints: h.. the first, hb.. the second
+            int h = c.size() > 1 && c[1] == 'b';
+            std::string kind = c.substr(1 + h);
+            uint64_t two = hint_byte(h, 0) << 9 | hint_byte(h, 1), got = hint[h].empty() ? 0 : side[h] + 1;
+            if (kind == "") return mixin(mixin(field + 1, got), two);                      // followed so far or not + the next two hint bytes
+            if (kind == "f") return mixin(mixin(f, got), two);                             // + the bytes of the field so far
+            return mixin(mixin(field + 1, got * 64 + (offset < 63 ? offset : 63)), two << 9 | hint_byte(h, 2));   // "o": + the offset, three bytes
+        }
         size_t p = above_row + (pos - row);                                                // cra: raw column, byte above
         uint64_t up = p < above_end ? x[p] + 1u : 0, up1 = p + 1 < above_end ? x[p + 1] + 1u : 0;
         return mixin(up << 9 | up1, pos > row ? x[pos - 1] : 0);
