@@ -1,0 +1,12 @@
+{"table": "household_power_consumption.txt", "mib": 2, "bytes": 2097107, "sha256": "9f995ebdb7094262", "arm": "original", "xz -9e": 208112, "PPMd o10": 202727, "layout, xz -9e": 125028, "cm3 columns": 99981}
+{"table": "household_power_consumption.txt", "mib": 2, "bytes": 2097107, "sha256": "9f995ebdb7094262", "arm": "ten", "xz -9e": 216348, "PPMd o10": 186346, "layout, xz -9e": 121580, "cm3 columns": 99261}
+{"table": "household_power_consumption.txt", "mib": 2, "bytes": 2097107, "sha256": "9f995ebdb7094262", "arm": "factors", "xz -9e": 215276, "PPMd o10": 184047, "layout, xz -9e": 121568, "cm3 columns": 99560}
+{"table": "household_power_consumption.txt", "mib": 2, "bytes": 2097107, "sha256": "9f995ebdb7094262", "arm": "formula", "xz -9e": 204204, "PPMd o10": 187105, "layout, xz -9e": 121036, "cm3 columns": 98474}
+{"table": "household_power_consumption.txt", "mib": 8, "bytes": 8388589, "sha256": "2a0ad7b0039bb590", "arm": "original", "xz -9e": 805480, "PPMd o10": 764784, "layout, xz -9e": 469844, "cm3 columns": 372865}
+{"table": "household_power_consumption.txt", "mib": 8, "bytes": 8388589, "sha256": "2a0ad7b0039bb590", "arm": "ten", "xz -9e": 841868, "PPMd o10": 700082, "layout, xz -9e": 456876, "cm3 columns": 370331}
+{"table": "household_power_consumption.txt", "mib": 8, "bytes": 8388589, "sha256": "2a0ad7b0039bb590", "arm": "factors", "xz -9e": 838036, "PPMd o10": 691713, "layout, xz -9e": 454216, "cm3 columns": 371303}
+{"table": "household_power_consumption.txt", "mib": 8, "bytes": 8388589, "sha256": "2a0ad7b0039bb590", "arm": "formula", "xz -9e": 796768, "PPMd o10": 715491, "layout, xz -9e": 456672, "cm3 columns": 371367}
+{"table": "household_power_consumption.txt", "mib": 24, "bytes": 25165761, "sha256": "b8516d0fb93f8eae", "arm": "original", "xz -9e": 2230072, "PPMd o10": 2212895, "layout, xz -9e": 1296552, "cm3 columns": 1016787}
+{"table": "household_power_consumption.txt", "mib": 24, "bytes": 25165761, "sha256": "b8516d0fb93f8eae", "arm": "ten", "xz -9e": 2357936, "PPMd o10": 2012021, "layout, xz -9e": 1250144, "cm3 columns": 1010045}
+{"table": "household_power_consumption.txt", "mib": 24, "bytes": 25165761, "sha256": "b8516d0fb93f8eae", "arm": "factors", "xz -9e": 2346380, "PPMd o10": 1989903, "layout, xz -9e": 1259864, "cm3 columns": 1013018}
+{"table": "household_power_consumption.txt", "mib": 24, "bytes": 25165761, "sha256": "b8516d0fb93f8eae", "arm": "formula", "xz -9e": 2238328, "PPMd o10": 2102767, "layout, xz -9e": 1282900, "cm3 columns": 1036102}
