@@ -1,6 +1,6 @@
 # Recurrences: formulas that may use the row above
 
-> **Verdict: wins on real tables, and keeps its gain with our strongest compressor.** The [formula search](../formula-search/README.md), allowed
+> **Verdict: wins on real tables, and keeps its gain with our strongest compressor.** The formula search, allowed
 > to use the previous row as well, was run on 122 real tables never seen before (the ones under 900 kB and 30 columns). The total got **13.1% smaller** with
 > xz, against 10.4% for formulas inside the row. On the 57 tables where the row above was used, CM3 told the columns gets **14.6% smaller**, against 7.2% for formulas inside the row.
 > Most of these formulas are plain differences from the row above (67 of 86); some are true recurrences, such as a running total
