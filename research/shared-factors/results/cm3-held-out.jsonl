@@ -1,0 +1,9 @@
+{"table": "causaldata/nhefs", "part": "held-out", "bytes": 418329, "original": 35942, "ten": 33837, "factors": 33227}
+{"table": "openintro/yrbss", "part": "held-out", "bytes": 852143, "original": 51976, "ten": 51976, "factors": 51554}
+{"table": "Ecdat/VietNamI", "part": "held-out", "bytes": 1353680, "original": 80467, "ten": 75389, "factors": 75372}
+{"table": "dplyr/storms", "part": "held-out", "bytes": 1172681, "original": 56918, "ten": 48344, "factors": 48263}
+{"table": "Stat2Data/Kershaw", "part": "held-out", "bytes": 437601, "original": 43810, "ten": 43810, "factors": 43017}
+{"table": "causaldata/nhefs_complete", "part": "held-out", "bytes": 404004, "original": 34929, "ten": 32829, "factors": 32302}
+{"table": "Stat2Data/NCbirths", "part": "held-out", "bytes": 67816, "original": 6005, "ten": 5367, "factors": 5078}
+{"table": "nycflights13/weather", "part": "held-out", "bytes": 1970651, "original": 70980, "ten": 88545, "factors": 77611}
+{"table": "modeldata/mlc_churn", "part": "held-out", "bytes": 451318, "original": 75870, "ten": 75884, "factors": 75682}

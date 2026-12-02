@@ -393,6 +393,27 @@ def formula_search(a):
             "sizes": {a: min(row[a]["xz -9e"], row[a]["layout, xz -9e"]) for a in ("original", "formula", "constant")}, "rows": len(body) - 1}
 
 
+def shared_factors(a):
+    sys.path.insert(0, str(ROOT / "research/shared-factors"))
+    import shared_factors as T
+    data = (a.tables / "Stat2Data__NCbirths.csv").read_bytes()
+    _, rows, k = T.S.load(data)
+    body, columns = T.S.columns_of(rows, k)
+    c = [x.decode() for x in body[0]].index("BirthWeightGm")
+    v = np.array([x for x in columns[c].v if x is not None], np.int64)
+    u = np.unique(v)
+    span = int(u[-1] - u[0])
+    h = np.zeros(span + 1)
+    h[u - u[0]] = 1
+    n = 1 << int(math.ceil(math.log2(span + 1))) + 1
+    f = np.abs(np.fft.rfft(h - h.mean(), n))
+    period = n / np.maximum(np.arange(len(f)), 1) / 100        # in grams
+    keep = (period >= 4) & (period <= 60)
+    q, r = T.split(v, T.Fraction(2835), 0)
+    return {"rows": [[body[i][c].decode(), int(q[i - 1]), int(r[i - 1])] for i in range(1, 7)], "n": len(v), "distinct": len(u),
+            "exact": float((r == 0).mean()), "spectrum": [[round(float(x), 3), round(float(y), 2)] for x, y in zip(period[keep][::-1], f[keep][::-1])]}
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--raw", type=Path, default=ROOT / "runs/large/raw")
@@ -402,7 +423,7 @@ def main():
     a = p.parse_args()
     parts = dict(central=central, deflate=deflate, table=table_rows, mixer=mixer, pixels=pixels, glyphs=glyphs,
                  chain=chain_steps, gf2=gf2, tiles=tiles, automaton=automaton, landmarks=landmarks, hillshade=hillshade,
-                 formula_search=formula_search)
+                 formula_search=formula_search, shared_factors=shared_factors)
     out = json.loads((ROOT / "report/data/schemas.json").read_text()) if a.only else {}
     out.update({k: f(a) for k, f in parts.items() if a.only in (None, k)})
     (ROOT / "report/data/schemas.json").write_text(json.dumps(out, indent=0) + "\n")
