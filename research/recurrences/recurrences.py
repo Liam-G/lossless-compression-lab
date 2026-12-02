@@ -168,51 +168,57 @@ def encode(data, log=None, lag=True):
             if top is None or gain > top[0]:
                 top = (gain, f, q)
         return top
-    for t in numeric:
-        p = propose(t, numeric + lagged)
-        if lag and t + k in s.x and not (p and p[0] > 0):
-            f = S.Formula(t, 0, [(S.Fraction(1), (("x", t + k),))])
-            q = S.replace(body, columns, f)
-            p = (plain_cost.setdefault(t, S.cell_cost([r[t] for r in body])) - S.cell_cost(q), f, q)
-        if p and p[0] > 0:
-            pending.append(p)
     tried = 0
-    while pending:
-        pending.sort(key=lambda q: -q[0])
-        gain, f, q = pending.pop(0)
-        if any(descends(p, f.target) for p in f.parents() if p < k):
-            if blocked.get(f.target, 0) >= 2:
-                continue
-            blocked[f.target] = blocked.get(f.target, 0) + 1
-            p = propose(f.target, [c for c in numeric if not descends(c, f.target)] + lagged)
+    for use in ([], lagged) if lag else ([],):            # first the same row, then the row above for the other columns
+        pending, blocked = [], {}
+        for t in [c for c in numeric if c not in {f.target for f in formulas}]:
+            p = propose(t, numeric + use)
+            if use and t + k in s.x and columns[t].kind == "number" and not (p and p[0] > 0):
+                f = S.Formula(t, 0, [(S.Fraction(1), (("x", t + k),))])
+                q = S.replace(body, columns, f)
+                p = (plain_cost.setdefault(t, S.cell_cost([r[t] for r in body])) - S.cell_cost(q), f, q)
             if p and p[0] > 0:
                 pending.append(p)
-            continue
-        tried += 1
-        margin = max(16, S.MARGIN * best)
+        while pending:
+            pending.sort(key=lambda q: -q[0])
+            gain, f, q = pending.pop(0)
+            if any(descends(p, f.target) for p in f.parents() if p < k):
+                if blocked.get(f.target, 0) >= 2:
+                    continue
+                blocked[f.target] = blocked.get(f.target, 0) + 1
+                p = propose(f.target, [c for c in numeric if not descends(c, f.target)] + use)
+                if p and p[0] > 0:
+                    pending.append(p)
+                continue
+            tried += 1
+            margin = max(16, S.MARGIN * best)
 
-        def total(g, new):
-            return size(stream(delim, k, formulas + [g], columns, rows, {**cells, f.target: new}))
-        b, bar = total(f, q), best
-        diff = S.Formula(f.target, 0, [(S.Fraction(1), (("x", f.target + k),))])
-        options = [(b, f, q)]
-        if f.target + k in s.x and f.key() != diff.key():  # the plain difference from the row above
-            qd = S.replace(body, columns, diff)
-            options.append((total(diff, qd), diff, qd))
-        g = S.constant(columns, f.target)
-        fake = total(g, S.replace(body, columns, g))
-        if len(options) == 2 and not b < min(best, fake, options[1][0]) - margin:
-            b, f, q = options[1]                         # the searched formula is not worth more than the difference
-        if b < best - margin:
-            bar = min(bar, fake)
-            if len(options) == 2 and f is options[0][1]:
-                bar = min(bar, options[1][0])
+            def total(g, new):
+                return size(stream(delim, k, formulas + [g], columns, rows, {**cells, f.target: new}))
+            b, bar = total(f, q), best
+            diff = S.Formula(f.target, 0, [(S.Fraction(1), (("x", f.target + k),))])
+            options = [(b, f, q)]
+            if use and f.target + k in s.x and f.key() != diff.key():  # the plain difference from the row above
+                qd = S.replace(body, columns, diff)
+                options.append((total(diff, qd), diff, qd))
+            g = S.constant(columns, f.target)
+            fake = total(g, S.replace(body, columns, g))
+            if len(options) == 2 and not b < min(best, fake, options[1][0]) - margin:
+                b, f, q = options[1]                         # the searched formula is not worth more than the difference
+            if b < best - margin:
+                bar = min(bar, fake)
+                if len(options) == 2 and f is options[0][1]:
+                    bar = min(bar, options[1][0])
+                if b < bar - margin:
+                    bar = min(bar, total(f, S.replace(body, columns, f, S.mixed(f.predictions(columns, n)))))
+                if b < bar - margin and any(p >= k for p in f.parents()) and len(options) == 2 and f is options[0][1]:
+                    same = propose(f.target, [c for c in numeric if not descends(c, f.target)])
+                    if same:                                 # the row above must add something to the best formula without it
+                        bar = min(bar, total(same[1], same[2]))
+            if log:
+                log(f"{best} -> {b} (bar {bar})  {f.show(names)}")
             if b < bar - margin:
-                bar = min(bar, total(f, S.replace(body, columns, f, S.mixed(f.predictions(columns, n)))))
-        if log:
-            log(f"{best} -> {b} (bar {bar})  {f.show(names)}")
-        if b < bar - margin:
-            best, cells, formulas = b, {**cells, f.target: q}, formulas + [f]
+                best, cells, formulas = b, {**cells, f.target: q}, formulas + [f]
     info = {"columns": k, "rows": n, "tried": tried, "gate_before": start, "gate_after": best,
             "formulas": [{"text": f.show(names), "target": f.target, "lag": sorted(p - k for p in f.parents() if p >= k), "parents": f.parents(),
                           "rank0": S.rank0(cells[f.target])} for f in formulas]}
