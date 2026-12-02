@@ -55,6 +55,10 @@ def main():
     check("\n".join(["a,b,c"] + [",".join(str(r.randint(0, 999)) for _ in range(3)) for _ in range(900)]).encode(), False)
     for d in (b"", b"\n", b"one line", b"a,b\n" * 30, bytes(range(256)) * 20):
         check(d, False)
+    # found in review: a column with one date, and a time of 24:00 on the last possible day
+    check(b"".join(b"2020-01-01,%d\n" % (i * 37 % 101) for i in range(100)), False)
+    check(b"".join(b"2020-01-01,%d,%d\n" % (v, 2 * v) for v in (i * 37 % 101 for i in range(200))))
+    check(b"2020-01-01,1\n" * 99 + b"9999-12-31 24:00:00,1\n", False)
     print("formula search: number lines, exact sine, planted formulas, round trips OK")
 
 

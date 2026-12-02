@@ -47,7 +47,7 @@ byte for byte with the original, except the controls, which are sizes only.
 | | Held-out (191 tables) | Development (198) |
 |---|---:|---:|
 | Formulas kept in | **133 tables** (469 formulas) | 118 tables (417) |
-| ... of which at least one is exact (right in ≥ 95% of the rows) | 63 tables | 65 tables |
+| ... of which at least one is exact (right in ≥ 95% of the rows; a row where the formula has no value counts as not right) | 63 tables | 65 tables |
 | Total size, with the formulas | **−10.1%** | −9.9% |
 | Control: last value seen with the same inputs, no formula | −2.7% | −2.4% |
 | Control: the same cells re-coded, no formula | +1.0% | −0.2% |
@@ -58,6 +58,9 @@ byte for byte with the original, except the controls, which are sizes only.
 | Tables slightly larger (by 0.1% to 1%) with the formula | 3 | 3 |
 | Control: a formula on the shuffled table | 9 of 191 | 3 of 198 |
 
+- **Controls that may give up** (added after an independent review of the code): the two controls are applied to every column the search kept, while
+  the formulas keep a column only where it pays. When every arm may fall back to the table as it is, table by table, held-out, xz: formulas −10.1%,
+  lookup −3.6%, constant −0.9%; CM3 on the 133 tables: −11.1%, −2.4%, −1.0%. The formulas still win by far.
 - **Other compressors, held-out, all 191 tables:** PPMd −8.1%; plain xz without the layout −7.6%.
 - **CM3 told the columns** (2¹⁸ buckets, real archives, decoded and compared, held-out, only the 133 tables with formulas; xz is −13.6% on the same 133):
   total **−10.9%**, median −2.5%; the lookup control +0.7%, the constant control +2.2%. Where a formula is exact the gain **hardly fades** with the stronger compressor (xz −19.6%, CM3 −17.0%); the median of all 133 fades from −6.8% to −2.5%. And
@@ -106,6 +109,7 @@ Some of what the search finds is a *coincidence of the sample* (`married = 0.156
   ([data](results/covertype-24mib.jsonl), decoded and compared): xz −17.1%, but CM3 told the columns only **−6.9%** (1,048,640 bytes). The hand-written
   formula, which is exact up to the rounding of the table, keeps −18.2% (921,268), and even predicting from past values without a formula gives −15.7%. A formula right in half of the
   rows helps on a short table, where the compressor has little to learn from; on a long one the compressor learns more than that by itself.
+  Giving the same seven formulas to the compressor as free [hints](../hints/README.md) beside the cells, instead of replacing the cells, gives −20.7%.
 - **Same row only.** Formulas that use the previous row (running totals, counters) are in [recurrences](../recurrences/README.md): a further −2.7 points with xz on 122 held-out tables.
 - **Cost.** The search takes 41 seconds for the median table and up to 20 minutes for a wide one (2 MiB, Python). Decoding is exact but slow.
 - **Real formulas can be lost.** The wrong-rows check also dropped formulas in seven development tables, and one of them was exact (`lminwage = log(minwage)`).

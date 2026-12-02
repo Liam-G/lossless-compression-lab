@@ -9,7 +9,9 @@ Nothing is told about the table. The encoder
  3. shortens the coefficients, and keeps a formula only if the xz archive of the whole table, formula included, gets smaller.
 
 A cell of a predicted column becomes its rank among the possible values sorted by distance to the prediction (0 = nearest).
-The search uses floating point; everything the decoder needs is exact integer and correctly rounded decimal arithmetic.
+The search uses floating point; the formulas in the decoder use only exact integer and correctly rounded decimal arithmetic. Columns
+printed as 32- or 64-bit floats are read and re-printed through Python's IEEE-754 floats (struct, repr), which is the same on every
+machine where Python's floats are IEEE-754 doubles.
 
     python3 formula_search.py encode IN OUT | decode IN OUT | show IN
 """
@@ -220,8 +222,14 @@ def isin(num, den):
 
 
 def part(days, k):
+    """Year, month, day, day of the year or weekday, times 2^F; None past 9999-12-31 (a time of 24:00 or more on the last day)."""
+    if days > MAXDAY:
+        return None
     d = date.fromordinal(days)
-    return (d.year, d.month, d.day, d.timetuple().tm_yday, d.weekday())[k]
+    return (d.year, d.month, d.day, d.timetuple().tm_yday, d.weekday())[k] * ONE
+
+
+MAXDAY = date.max.toordinal()
 
 
 def hhmm(v):
@@ -245,11 +253,11 @@ EXACT = {                                                # (integer v, decimals 
     "mod100": lambda v, d: whole(v, d) % 100 * ONE,
     "days": lambda v, d: v // 86400 * ONE,
     "seconds": lambda v, d: v * ONE,
-    "year": lambda v, d: part(v // 86400, 0) * ONE,
-    "month": lambda v, d: part(v // 86400, 1) * ONE,
-    "day": lambda v, d: part(v // 86400, 2) * ONE,
-    "yearday": lambda v, d: part(v // 86400, 3) * ONE,
-    "weekday": lambda v, d: part(v // 86400, 4) * ONE,
+    "year": lambda v, d: part(v // 86400, 0),
+    "month": lambda v, d: part(v // 86400, 1),
+    "day": lambda v, d: part(v // 86400, 2),
+    "yearday": lambda v, d: part(v // 86400, 3),
+    "weekday": lambda v, d: part(v // 86400, 4),
     "hour": lambda v, d: v % 86400 // 3600 * ONE,
     "minute": lambda v, d: v % 3600 // 60 * ONE,
 }
@@ -655,6 +663,8 @@ class Search:
             for b in atoms[i + 1:]:
                 if a[1] != b[1] or (a[0], b[0]) in (("sin", "cos"), ("cos", "sin")):
                     names.append((a, b))
+        if not names:                                    # e.g. a date column with one date: functions, but none that varies
+            return []
         M = np.column_stack([self.col(n) for n in names]).astype(np.float32)
         with np.errstate(all="ignore"):
             bad = ~np.isfinite(M)

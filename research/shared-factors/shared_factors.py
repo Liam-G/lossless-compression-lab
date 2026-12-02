@@ -350,7 +350,8 @@ def encode(data, kinds="all", log=None):
     if not trees:
         return b"\0" + data, info
     out = stream(delim, k, trees, columns, rows)
-    assert decode(out) == data
+    if decode(out) != data:                              # a quote left open swallows the new cells of its row: keep the table as it is
+        return b"\0" + data, dict(info, trees=[], dropped="a quote left open")
     return out, info
 
 
