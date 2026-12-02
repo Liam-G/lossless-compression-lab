@@ -82,7 +82,7 @@ pieces ([data](results/power.jsonl)):
 |---|---|---:|---:|
 | 2 MiB | table as it is | 125,028 | 99,981 |
 | | powers of ten and differences | −2.8% | −0.7% |
-| | factors (current in steps of 0.2 A; reactive power in steps of 2) | −2.8% | −0.4% |
+| | factors (current in steps of 0.2 A) | −2.8% | −0.4% |
 | | formula (`active = 0.00100447·voltage·current − 2·reactive²/current`) | −3.2% | −1.5% |
 | 8 MiB | table as it is | 469,844 | 372,865 |
 | | powers of ten and differences / factors / formula | −2.8% / −3.3% / −2.8% | −0.7% / −0.4% / −0.4% |
