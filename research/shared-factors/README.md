@@ -78,7 +78,20 @@ from tenths of a metre (0.328), π/6 in a heart volume (5.23599), and US births 
 **Big data.** The electricity table of a household (2 million rows of meter readings, UCI), the trees found on its first 2 MiB and used unchanged on longer
 pieces ([data](results/power.jsonl)):
 
-@POWER@
+| Piece | Arm | xz (best layout) | CM3 told the columns |
+|---|---|---:|---:|
+| 2 MiB | table as it is | 125,028 | 99,981 |
+| | powers of ten and differences | −2.8% | −0.7% |
+| | factors (current in steps of 0.2 A; reactive power in steps of 2) | −2.8% | −0.4% |
+| | formula (`active = 0.00100447·voltage·current − 2·reactive²/current`) | −3.2% | −1.5% |
+| 8 MiB | table as it is | 469,844 | 372,865 |
+| | powers of ten and differences / factors / formula | −2.8% / −3.3% / −2.8% | −0.7% / −0.4% / −0.4% |
+| 24 MiB | table as it is | 1,296,552 | 1,016,787 |
+| | powers of ten and differences / factors / formula | −3.6% / −2.8% / −1.1% | −0.7% / −0.4% / **+1.9%** |
+
+On big data the factor and the formula do **not** grow in value: with CM3 the factor stays at −0.4% and the formula, found on the first 2 MiB,
+turns into a loss on 24 MiB (the electricity of a house is not exactly V·I, and the error columns cost more than the model learns
+by itself). After the formula, no factor was worth keeping.
 
 ## Why so little
 
