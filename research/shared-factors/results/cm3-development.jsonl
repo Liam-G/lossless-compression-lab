@@ -1,0 +1,9 @@
+{"table": "wooldridge/prison", "part": "development", "bytes": 408777, "original": 113769, "ten": 113769, "factors": 113001}
+{"table": "wooldridge/driving", "part": "development", "bytes": 343536, "original": 37780, "ten": 37365, "factors": 36045}
+{"table": "camerondata/nswproject", "part": "development", "bytes": 235164, "original": 23784, "ten": 23784, "factors": 23825}
+{"table": "camerondata/schooling", "part": "development", "bytes": 1308523, "original": 64552, "ten": 62335, "factors": 62330}
+{"table": "agridat/gartner.corn", "part": "development", "bytes": 250801, "original": 25595, "ten": 18065, "factors": 17616}
+{"table": "agridat/edwards.oats", "part": "development", "bytes": 130128, "original": 12947, "ten": 12940, "factors": 12160}
+{"table": "CardioDataSets/mriCardioVars_tbl_df", "part": "development", "bytes": 86039, "original": 15411, "ten": 15411, "factors": 15282}
+{"table": "agridat/barrero.maize", "part": "development", "bytes": 1202146, "original": 128075, "ten": 128549, "factors": 122218}
+{"table": "mosaicData/Birthdays", "part": "development", "bytes": 1844337, "original": 44532, "ten": 43512, "factors": 42205}

@@ -875,6 +875,62 @@ def search(b):
            "all from a public collection,\nat most 2 MiB of each. Tables with an exact formula give 84% of the saved bytes.", 9.2)
 
 
+# ------------------------------------------------------------------------------------------------ shared factors
+@schema(960, 490)
+def units(b):
+    d = D["shared_factors"]
+    res = ROOT / "research/shared-factors/results"
+    held = [json.loads(x) for x in (res / "held-out.jsonl").read_text().splitlines()]
+    cm3 = [json.loads(x) for x in (res / "cm3-held-out.jsonl").read_text().splitlines()]
+    kept = [r for r in held if "error" not in r and any(q["kind"] == "factor" for q in r["factors info"]["trees"])]
+    smeared = sum(bool(r["smeared"]["trees"]) for r in held if "error" not in r)
+    b.text(20, 26, "One factor for a whole column: hidden units", 13, bold=True)
+    b.note(20, 50, f"Birth weights of {d['n']:,} babies, written in grams. Nobody told the program what an ounce is.", 9.8)
+    b.text(20, 84, "grams", 9.5, bold=True)
+    b.text(118, 84, "= 28.35 ×", 9.5, bold=True, color=b.t["ours"])
+    b.text(206, 84, "q", 9.5, bold=True)
+    b.text(250, 84, "+ r", 9.5, bold=True)
+    for i, (g, q, r) in enumerate(d["rows"]):
+        y = 108 + 22 * i
+        b.text(20, y, g, 9.8, mono=True)
+        b.arrow(84, y, 112, y, color=b.t["muted"], lw=1)
+        b.rect(196, y - 9, 40, 18, fc=b.soft["ours"])
+        b.text(216, y, str(q), 9.8, mono=True, ha="center")
+        b.rect(252, y - 9, 22, 18, fc=b.soft["win"])
+        b.text(263, y, str(r), 9.8, mono=True, ha="center")
+    b.note(20, 254, f"r = 0 for {100 * d['exact']:.0f}% of the babies: they were\nweighed in ounces, and q is the ounces.", 9.2)
+    b.note(20, 296, "Stored: q and r, two short columns\n(the table gets wider, not shorter).", 9.2)
+    # spectrum
+    x0, y0, w, h = 330, 100, 600, 180
+    pts = [(p, m) for p, m in d["spectrum"] if 10 <= p <= 60]
+    top = max(m for _, m in pts)
+    xs = [x0 + w * (p - 10) / 50 for p, _ in pts]
+    ys = [y0 + h - h * m / top for _, m in pts]
+    b.ax.plot(xs, ys, color=b.t["text"], lw=0.8)
+    b.ax.plot([x0, x0 + w], [y0 + h, y0 + h], color=b.t["muted"], lw=0.8)
+    for g in (10, 20, 30, 40, 50, 60):
+        b.note(x0 + w * (g - 10) / 50, y0 + h + 14, f"{g} g", 8.6, ha="center")
+    b.text(x0, 84, "How it finds 28.35: the spectrum of the weights that occur", 10, bold=True)
+    pk = max((q for q in pts if 25 < q[0] < 32), key=lambda q: q[1])
+    b.text(x0 + w * (pk[0] - 10) / 50 + 8, y0 + 12, "step 28.35 g = one ounce", 9.2, color=b.t["ours"], bold=True)
+    hk = max((q for q in pts if 12 < q[0] < 16), key=lambda q: q[1])
+    b.note(x0 + w * (hk[0] - 10) / 50 + 6, y0 + 28, "half of it", 8.8)
+    b.note(x0, y0 + h + 36, "A column whose values sit on a lattice of step m shows a peak at m (and at m/2, m/3 …).", 9)
+    # results
+    b.text(20, 350, f"On {len(held)} tables it had never seen", 11.5, bold=True)
+    b.note(20, 372, "found in", 9.2)
+    b.text(84, 372, f"{len(kept)} tables", 11, bold=True, color=b.t["ours"])
+    b.note(20, 396, "with noise added (no lattice left):", 9.2)
+    b.text(236, 396, f"{smeared} tables", 11, bold=True)
+    t = lambda a: 100 * (sum(r[a] for r in cm3) / sum(r["original"] for r in cm3) - 1)  # noqa: E731
+    b.note(20, 428, f"CM3 on those {len(cm3)} tables: {t('factors'):+.1f}% with the factors,\n{t('ten'):+.1f}% with powers of ten and differences only".replace("-", "−"), 9.2)
+    b.text(540, 350, "Also found", 11.5, bold=True)
+    for i, s in enumerate(("kilograms that were half pounds (0.2268)", "inches as centimetres (2.54), acres per hectare (2.47105)",
+                           "Fahrenheit from tenths of a degree Celsius (1.8)", "prices stored as binary floating point (1/4096)")):
+        b.note(540, 374 + 22 * i, "· " + s, 9.2)
+    b.note(20, 474, "Rare: 9 of 191 tables. A unit is a relabelling, so a strong compressor that has seen every value pays the same for both.", 9.2)
+
+
 def main():
     for name in sys.argv[1:] or FIGS:
         FIGS[name]()
