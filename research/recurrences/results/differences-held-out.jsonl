@@ -1,0 +1,57 @@
+{"table": "mosaicData/Weather", "differences": 3, "on_row_numbers": [], "xz -9e": 54232, "PPMd o10": 45269, "layout, xz -9e": 38408, "cm3 columns": 29257}
+{"table": "wooldridge/airfare", "differences": 4, "on_row_numbers": ["id = prev(id)"], "xz -9e": 42324, "PPMd o10": 39315, "layout, xz -9e": 28996, "cm3 columns": 25582}
+{"table": "stevedata/ESS10NO", "differences": 1, "on_row_numbers": [], "xz -9e": 34052, "PPMd o10": 27786, "layout, xz -9e": 33464, "cm3 columns": 21287}
+{"table": "causaldata/black_politicians", "differences": 2, "on_row_numbers": [], "xz -9e": 103504, "PPMd o10": 98611, "layout, xz -9e": 82728, "cm3 columns": 73050}
+{"table": "wooldridge/benefits", "differences": 1, "on_row_numbers": [], "xz -9e": 55136, "PPMd o10": 49410, "layout, xz -9e": 49348, "cm3 columns": 38529}
+{"table": "bayesrules/coffee_ratings", "differences": 1, "on_row_numbers": [], "xz -9e": 33300, "PPMd o10": 25382, "layout, xz -9e": 33308, "cm3 columns": 21779}
+{"table": "wooldridge/jtrain3", "differences": 1, "on_row_numbers": [], "xz -9e": 28816, "PPMd o10": 25093, "layout, xz -9e": 25736, "cm3 columns": 18971}
+{"table": "Stat2Data/Kershaw", "differences": 1, "on_row_numbers": [], "xz -9e": 78368, "PPMd o10": 57404, "layout, xz -9e": 71196, "cm3 columns": 43121}
+{"table": "pharmaversesdtm/rs_onco", "differences": 1, "on_row_numbers": [], "xz -9e": 19956, "PPMd o10": 16876, "layout, xz -9e": 7032, "cm3 columns": 4647}
+{"table": "wooldridge/twoyear", "differences": 1, "on_row_numbers": ["id = prev(id)"], "xz -9e": 104128, "PPMd o10": 86748, "layout, xz -9e": 88776, "cm3 columns": 68131}
+{"table": "pharmaversesdtm/pp", "differences": 1, "on_row_numbers": [], "xz -9e": 23564, "PPMd o10": 26213, "layout, xz -9e": 12984, "cm3 columns": 11479}
+{"table": "mediation/student", "differences": 1, "on_row_numbers": [], "xz -9e": 33816, "PPMd o10": 27577, "layout, xz -9e": 23468, "cm3 columns": 19735}
+{"table": "wooldridge/catholic", "differences": 1, "on_row_numbers": ["id = prev(id)"], "xz -9e": 61728, "PPMd o10": 44385, "layout, xz -9e": 52164, "cm3 columns": 39211}
+{"table": "AER/PSID7682", "differences": 2, "on_row_numbers": ["id = prev(id)"], "xz -9e": 18964, "PPMd o10": 15703, "layout, xz -9e": 12348, "cm3 columns": 9097}
+{"table": "plm/Males", "differences": 1, "on_row_numbers": [], "xz -9e": 39164, "PPMd o10": 33410, "layout, xz -9e": 39160, "cm3 columns": 23486}
+{"table": "wooldridge/big9salary", "differences": 1, "on_row_numbers": [], "xz -9e": 17356, "PPMd o10": 16336, "layout, xz -9e": 14420, "cm3 columns": 12442}
+{"table": "AER/GSS7402", "differences": 1, "on_row_numbers": [], "xz -9e": 37548, "PPMd o10": 26772, "layout, xz -9e": 30800, "cm3 columns": 23369}
+{"table": "DAAG/dengue", "differences": 1, "on_row_numbers": [], "xz -9e": 73952, "PPMd o10": 68167, "layout, xz -9e": 67608, "cm3 columns": 54967}
+{"table": "mlmRev/Exam", "differences": 1, "on_row_numbers": [], "xz -9e": 26648, "PPMd o10": 18695, "layout, xz -9e": 17488, "cm3 columns": 11153}
+{"table": "Ecdat/Tuna", "differences": 1, "on_row_numbers": [], "xz -9e": 30744, "PPMd o10": 23211, "layout, xz -9e": 30756, "cm3 columns": 14795}
+{"table": "Ecdat/PatentsHGH", "differences": 4, "on_row_numbers": [], "xz -9e": 32272, "PPMd o10": 36661, "layout, xz -9e": 23652, "cm3 columns": 23238}
+{"table": "CardioDataSets/scottish_CVD_df", "differences": 1, "on_row_numbers": [], "xz -9e": 43600, "PPMd o10": 33188, "layout, xz -9e": 21528, "cm3 columns": 16563}
+{"table": "usdatasets/county_tbl_df", "differences": 1, "on_row_numbers": [], "xz -9e": 87316, "PPMd o10": 75603, "layout, xz -9e": 74252, "cm3 columns": 58757}
+{"table": "psych/bfi", "differences": 1, "on_row_numbers": ["rownames = prev(rownames) + 2"], "xz -9e": 33500, "PPMd o10": 29300, "layout, xz -9e": 29492, "cm3 columns": 23769}
+{"table": "mstate/ebmt4", "differences": 2, "on_row_numbers": ["id = prev(id)", "rownames = prev(rownames)"], "xz -9e": 15180, "PPMd o10": 11666, "layout, xz -9e": 13376, "cm3 columns": 9536}
+{"table": "CardioDataSets/muscatine_coronary_risk_df", "differences": 1, "on_row_numbers": ["id = prev(id)"], "xz -9e": 1700, "PPMd o10": 5894, "layout, xz -9e": 1040, "cm3 columns": 546}
+{"table": "tsibbledata/gafa_stock", "differences": 1, "on_row_numbers": [], "xz -9e": 100028, "PPMd o10": 94709, "layout, xz -9e": 81400, "cm3 columns": 60513}
+{"table": "camerondata/laborpanelprec", "differences": 2, "on_row_numbers": ["id = prev(id)"], "xz -9e": 49752, "PPMd o10": 41432, "layout, xz -9e": 42244, "cm3 columns": 32478}
+{"table": "Stat2Data/MathPlacement", "differences": 1, "on_row_numbers": [], "xz -9e": 24296, "PPMd o10": 19445, "layout, xz -9e": 18688, "cm3 columns": 14434}
+{"table": "stevedata/fakeTSCS", "differences": 2, "on_row_numbers": [], "xz -9e": 44092, "PPMd o10": 44769, "layout, xz -9e": 35196, "cm3 columns": 33300}
+{"table": "COUNT/rwm", "differences": 1, "on_row_numbers": [], "xz -9e": 92944, "PPMd o10": 75627, "layout, xz -9e": 76088, "cm3 columns": 58036}
+{"table": "Ecdat/Treatment", "differences": 1, "on_row_numbers": [], "xz -9e": 20608, "PPMd o10": 15512, "layout, xz -9e": 17236, "cm3 columns": 12162}
+{"table": "openintro/mlb_players_18", "differences": 1, "on_row_numbers": [], "xz -9e": 20344, "PPMd o10": 16864, "layout, xz -9e": 17144, "cm3 columns": 13062}
+{"table": "Ecdat/Yogurt", "differences": 1, "on_row_numbers": ["id = prev(id)"], "xz -9e": 5584, "PPMd o10": 5028, "layout, xz -9e": 5584, "cm3 columns": 3097}
+{"table": "mosaicData/Births", "differences": 2, "on_row_numbers": [], "xz -9e": 24684, "PPMd o10": 26328, "layout, xz -9e": 12360, "cm3 columns": 11684}
+{"table": "agridat/george.wheat", "differences": 1, "on_row_numbers": [], "xz -9e": 44600, "PPMd o10": 51814, "layout, xz -9e": 27096, "cm3 columns": 25381}
+{"table": "Ecdat/PSID", "differences": 1, "on_row_numbers": [], "xz -9e": 32448, "PPMd o10": 24631, "layout, xz -9e": 28576, "cm3 columns": 20898}
+{"table": "nlme/Remifentanil", "differences": 1, "on_row_numbers": [], "xz -9e": 12160, "PPMd o10": 13508, "layout, xz -9e": 9308, "cm3 columns": 7245}
+{"table": "modeldata/hpc_data", "differences": 2, "on_row_numbers": [], "xz -9e": 30720, "PPMd o10": 26611, "layout, xz -9e": 24936, "cm3 columns": 18918}
+{"table": "camerondata/incpanel", "differences": 1, "on_row_numbers": [], "xz -9e": 31104, "PPMd o10": 24630, "layout, xz -9e": 28124, "cm3 columns": 20763}
+{"table": "Ecdat/Train", "differences": 3, "on_row_numbers": ["id = 0.08 \u2212 0.077\u00b7choiceid + prev(id) + 0.077\u00b7prev(choiceid)"], "xz -9e": 17584, "PPMd o10": 14530, "layout, xz -9e": 11072, "cm3 columns": 8138}
+{"table": "OncoDataSets/ColonCancerChemo_df", "differences": 1, "on_row_numbers": ["id = prev(id)"], "xz -9e": 9464, "PPMd o10": 8428, "layout, xz -9e": 7196, "cm3 columns": 5507}
+{"table": "nlme/Quinidine", "differences": 1, "on_row_numbers": [], "xz -9e": 7108, "PPMd o10": 7965, "layout, xz -9e": 5996, "cm3 columns": 4292}
+{"table": "fishdata/adult_growth", "differences": 3, "on_row_numbers": [], "xz -9e": 64700, "PPMd o10": 68147, "layout, xz -9e": 50396, "cm3 columns": 45698}
+{"table": "DAAG/psid1", "differences": 1, "on_row_numbers": [], "xz -9e": 18620, "PPMd o10": 15249, "layout, xz -9e": 16416, "cm3 columns": 12009}
+{"table": "DAAG/nsw74psid1", "differences": 1, "on_row_numbers": [], "xz -9e": 20380, "PPMd o10": 17041, "layout, xz -9e": 17924, "cm3 columns": 13281}
+{"table": "DAAG/nswpsid1", "differences": 2, "on_row_numbers": ["rownames = prev(rownames)"], "xz -9e": 21796, "PPMd o10": 18368, "layout, xz -9e": 19044, "cm3 columns": 14184}
+{"table": "Ecdat/Ketchup", "differences": 1, "on_row_numbers": [], "xz -9e": 11840, "PPMd o10": 7906, "layout, xz -9e": 11832, "cm3 columns": 5847}
+{"table": "plm/Snmesp", "differences": 3, "on_row_numbers": [], "xz -9e": 124488, "PPMd o10": 118855, "layout, xz -9e": 102936, "cm3 columns": 90224}
+{"table": "Stat2Data/NCbirths", "differences": 1, "on_row_numbers": ["ID = prev(ID)"], "xz -9e": 8336, "PPMd o10": 6492, "layout, xz -9e": 6820, "cm3 columns": 4898}
+{"table": "agridat/kayad.alfalfa", "differences": 2, "on_row_numbers": [], "xz -9e": 55408, "PPMd o10": 52443, "layout, xz -9e": 48900, "cm3 columns": 39010}
+{"table": "DAAG/cps2", "differences": 1, "on_row_numbers": [], "xz -9e": 23064, "PPMd o10": 20458, "layout, xz -9e": 21336, "cm3 columns": 16276}
+{"table": "mlmRev/ScotsSec", "differences": 1, "on_row_numbers": [], "xz -9e": 9452, "PPMd o10": 7813, "layout, xz -9e": 7576, "cm3 columns": 5620}
+{"table": "agridat/cleveland.soil", "differences": 3, "on_row_numbers": [], "xz -9e": 22564, "PPMd o10": 26548, "layout, xz -9e": 17540, "cm3 columns": 15327}
+{"table": "folio/intcal13", "differences": 3, "on_row_numbers": [], "xz -9e": 11332, "PPMd o10": 12082, "layout, xz -9e": 8712, "cm3 columns": 7090}
+{"table": "mosaicData/TenMileRace", "differences": 1, "on_row_numbers": [], "xz -9e": 32936, "PPMd o10": 32883, "layout, xz -9e": 26304, "cm3 columns": 21201}
+{"table": "folio/intcal20", "differences": 3, "on_row_numbers": [], "xz -9e": 17188, "PPMd o10": 17131, "layout, xz -9e": 13408, "cm3 columns": 10983}

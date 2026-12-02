@@ -1,7 +1,7 @@
 # Shared-factor trees: hidden units in table columns
 
 > **Verdict: finds real hidden units, but they are rare.** One number m, shared by a whole column, splits every value as
-> v = o + m·q + r, and the parts are split again. On 191 real tables never seen before, 9 kept such a factor and none of 191 copies with
+> v = o + m·q + r, and the parts are split again. On 191 held-out tables (code frozen first; their formulas had been read before), 9 kept such a factor and none of 191 copies with
 > noise added did. Found unaided: grams that were ounces (×28.35), kilograms that were half pounds, a phone tariff, prices that were binary
 > floating point. On those 9 tables CM3 gets 3.2% smaller (powers of ten and differences alone: 0.2%); over all 191 tables xz gains 0.05 points.
 >
@@ -17,7 +17,7 @@ millions of numbers, so that it is paid once? Then the data becomes longer (each
 
 ## How it works
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="../../report/figures/how-units-dark.svg"><img alt="Birth weights in grams are split as 28.35 times q plus r; r is 0 for every baby, because they were weighed in ounces. The spectrum of the weights that occur has a peak at 28.35 grams. On 191 unseen tables such a hidden unit was found in 9, and in none of the same tables with noise added." src="../../report/figures/how-units-light.svg"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="../../report/figures/how-units-dark.svg"><img alt="Birth weights in grams are split as 28.35 times q plus r; r is 0 for every baby, because they were weighed in ounces. The spectrum of the weights that occur has a peak at 28.35 grams. On 191 held-out tables such a hidden unit was found in 9, and in none of the same tables with noise added." src="../../report/figures/how-units-light.svg"></picture>
 
 A column of exact numbers (in units of its last decimal) is split by a factor m and an offset o into a quotient q and a remainder r:
 
@@ -33,7 +33,7 @@ BirthWeightGm      tree (2835: •, •)            stored
 3146.85      →     q = 111, r = 0         →     111,
 3288.60      →     q = 116, r = 0         →     116,
 3912.30      →     q = 138, r = 0         →     138,
-(1,000 births: r = 0 in all of them; 28.35 grams is one ounce)
+(1,450 births: r = 0 in all of them; 28.35 grams is one ounce)
 ```
 
 - **Guessing m:** peaks of the spectrum of the set of values (a lattice of step m shows up as a peak at 1/m), the
@@ -60,6 +60,7 @@ The 389 tables of the [formula search](../formula-search/README.md#the-data-chos
 | xz, the tables with a factor: control / factors | −6.2% / **−7.3%** | −2.3% / −4.8% |
 | CM3 told the columns, the same tables: control / factors | −0.2% / **−3.2%** | −1.6% / −3.1% |
 | ... tables where the factor beats the control with CM3 | 9 of 9 | 8 of 10 |
+| ... tables smaller than as they are with CM3 | 8 of 9 | 8 of 10 |
 
 **What it found, held-out** (decimals as in the table; m in units of the last decimal):
 
@@ -101,11 +102,13 @@ by itself). After the formula, no factor was worth keeping.
 - **The formula search already gets some of them.** In the birth table the ounces are a column of their own, and the
   [formula search](../formula-search/README.md) found `BirthWeightGm = 28.35·BirthWeightOz`. A shared factor helps when the original unit is no longer in the table.
 - **Digits change too.** Splitting a number changes how a text compressor sees its digits. That is why the exact-remainder rule and the
-  smeared control are needed; the 0 of 191 smeared hits says the rule works.
+  smeared control are needed. The 0 of 191 smeared hits shows that the rule removes the digit effect, but it passes almost by construction: noise leaves no exact remainder.
 
 ## Limits
 
 - Same population and limits as the [formula search](../formula-search/README.md#limits): public teaching tables, at most 2 MiB each.
+- **Second use of the held-out tables.** The formula search had been run on them and its formulas read (it found `BirthWeightGm = 28.35·BirthWeightOz`) before this code was written. The code was frozen before it saw them.
+- The Fahrenheit factor (New York weather) is kept by the xz gate but makes the table larger than as it is with CM3 (+9%).
 - Only integers up to 2⁵² (numbers printed with more digits are left alone) and columns with at least 300 numbers and 24 different values.
 - The "ten" control also gains on its own: about 2% from differences, mostly on sorted columns. Both arms are counted against the table as it is.
 - With CM3, differences can hurt a lot (New York weather: +25% with the control, +9% with the factor, against the table as it is). A real compressor would choose per column with CM3, not with xz.

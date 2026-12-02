@@ -107,7 +107,7 @@ Some of what the search finds is a *coincidence of the sample* (`married = 0.156
 - **Cost.** The search takes 41 seconds for the median table and up to 20 minutes for a wide one (2 MiB, Python). Decoding is exact but slow.
 - **Real formulas can be lost.** The wrong-rows check also dropped formulas in seven development tables, and one of them was exact (`lminwage = log(minwage)`).
 - **The lookup control is a size only**; it is not decoded.
-- The held-out tables were searched once; a rerun with changed code would be post hoc.
+- The held-out tables were searched once by this code. Later projects ([recurrences](../recurrences/README.md), [shared factors](../shared-factors/README.md)) used them again, with their own code frozen first.
 
 ## Run it
 
