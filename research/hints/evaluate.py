@@ -3,8 +3,8 @@
 The formulas are the stored ones: nothing is searched again. Every size is a real archive of our context mixer told the columns
 (2^18 buckets), decoded and compared with the table, except the control with the hints of other rows, which cannot be decoded.
 
-Arms: as it is; moved (the columns in the order the hints need, no hints); formula hint; two hints (formula, and the last value
-seen with the same parent cells); wrong rows (the two hints of each column dealt to other rows).
+Arms: as it is; moved (the columns in the order the hints need, no hints); formula hint; lookup hint (the last value seen with the
+same parent cells, no arithmetic); two hints (both); wrong rows (the two hints of each column dealt to other rows).
 
     python3 evaluate.py CSVDIR FOUND.jsonl OUT.jsonl WORKERS [above]
 """
@@ -49,12 +49,12 @@ def run(task):
     try:
         data, _ = E.prepare((where / (name.replace("/", "__") + ".csv")).read_bytes())
         head = head_of(data, packed, above)
-        h = H.Hinter(head, 2)
+        h = H.Hinter(head, "fl")
         row = {"table": name, "bytes": len(data), "formulas": len(packed), "moved_columns": sum(a != b for a, b in enumerate(h.order))}
         with TemporaryDirectory(dir=where.parent) as td:
             td = Path(td)
-            for arm, hd, slots in (("as it is", None, 0), ("moved", head, 0), ("formula hint", head, 1), ("two hints", head, 2)):
-                a = H.pack(data, hd, slots, td)
+            for arm, hd, kinds in (("as it is", None, ""), ("moved", head, ""), ("formula hint", head, "f"), ("lookup hint", head, "l"), ("two hints", head, "fl")):
+                a = H.pack(data, hd, kinds, td)
                 assert H.decode(a, td) == data
                 row[arm] = len(a)
             text = H.layout(data, h.delim, h.k, h.order)
@@ -72,7 +72,7 @@ def run(task):
             for i, _ in asked:
                 wrong += by[i][at[i]]
                 at[i] += 1
-            row["wrong rows"] = len(H.pack(data, head, 2, td, b"".join(x + b"\n" for x in wrong)))
+            row["wrong rows"] = len(H.pack(data, head, "fl", td, b"".join(x + b"\n" for x in wrong)))
         row["seconds"] = round(time.time() - t0)
         return row
     except Exception:
