@@ -103,8 +103,7 @@ Some of what the search finds is a *coincidence of the sample* (`married = 0.156
 - **Not independent.** The held-out tables come from the same public collection, and a few share columns with a development table (see sensitivity). The collection is made for teaching
   and textbooks, where authors add computed columns on purpose; a database from industry may have fewer or more.
 - **2 MiB of each table.** On long tables the lookup control catches up with the formula (24 MiB of forest cover: −18.2% against −15.7%); the search was not run on them.
-- **Same row only.** Formulas cannot use the previous row (running totals, counters). A first test on 109 development tables gained a further 2.1% with xz, sizes only, no
-  decoder: not counted here.
+- **Same row only.** Formulas that use the previous row (running totals, counters) are in [recurrences](../recurrences/README.md): a further −2.7 points with xz on 122 held-out tables.
 - **Cost.** The search takes 41 seconds for the median table and up to 20 minutes for a wide one (2 MiB, Python). Decoding is exact but slow.
 - **Real formulas can be lost.** The wrong-rows check also dropped formulas in seven development tables, and one of them was exact (`lminwage = log(minwage)`).
 - **The lookup control is a size only**; it is not decoded.
