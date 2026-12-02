@@ -96,7 +96,7 @@ Each picture is drawn from real data by [a script](report/make_schemas.py).
 
 **Factors shared by a whole column.** One number for the whole column finds hidden units (grams that were ounces), but only in 9 of 191 tables. [Shared factors](research/shared-factors/README.md)
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="report/figures/how-units-dark.svg"><img alt="Birth weights in grams are split as 28.35 times q plus r; r is 0 for every baby, because they were weighed in ounces. The spectrum of the weights that occur has a peak at 28.35 grams. On 191 unseen tables such a hidden unit was found in 9, and in none of the same tables with noise added." src="report/figures/how-units-light.svg"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="report/figures/how-units-dark.svg"><img alt="Birth weights in grams are split as 28.35 times q plus r; r is 0 for every baby, because they were weighed in ounces. The spectrum of the weights that occur has a peak at 28.35 grams. On 191 held-out tables such a hidden unit was found in 9, and in none of the same tables with noise added." src="report/figures/how-units-light.svg"></picture>
 
 **Telling it the columns.** [Column contexts](research/context-mixer/README.md#columns-in-the-model-instead-of-a-table-transform)
 
@@ -209,6 +209,8 @@ Linux, Python 3.10+, NumPy, a C/C++20 compiler, GMP, and the zstd/xz/bzip2/brotl
 python3 suite.py test                         # 16 codecs: round trips, empty and tiny inputs (about 1 minute)
 make -C research -j4 && make -C research lab  # native code
 python3 research/test.py                      # research codecs
+python3 research/formula-search/test.py       # formula search, recurrences, shared factors (a few minutes)
+python3 research/recurrences/test.py && python3 research/shared-factors/test.py
 ```
 
 Reproduce the measurements (each writes into a fresh folder under `runs/`):

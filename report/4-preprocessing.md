@@ -33,11 +33,11 @@ formulas in 133 and the set got 10.1% smaller (control without a formula: 2.7%);
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="figures/how-search-dark.svg"><img alt="Leaf measurements: the program found diameter = 1.128379 times the root of the area, compactness = perimeter squared over area and circularity = 12.56637 over compactness, so most cells become 0. Four steps: read every cell exactly, try formulas, shorten the numbers, keep only what pays. On 191 tables never seen before formulas were kept in 133 and the total is 10.1 percent smaller; controls without formulas: 2.7 percent smaller and 1.0 percent larger." src="figures/how-search-light.svg"></picture>
 
-Two more steps in the same direction. The search may also use **the row above** ([recurrences](../research/recurrences/README.md)): on 122 unseen tables
-xz −13.1% instead of −10.4%, and on the 57 tables that use it CM3 −14.6% instead of −7.2%, mostly from plain differences that a context model cannot subtract by itself.
+Two more steps in the same direction. The search may also use **the row above** ([recurrences](../research/recurrences/README.md)): on 122 held-out tables
+xz −13.1% instead of −10.4%, and on the 57 tables that use it CM3 −14.6% instead of −7.2%; plain differences, which a context model cannot subtract by itself, give two thirds of that.
 And one factor can be **shared by a whole column** ([shared factors](../research/shared-factors/README.md)): it finds hidden units, such as grams that were ounces, but only in 9 of 191 tables.
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="figures/how-units-dark.svg"><img alt="Birth weights in grams are split as 28.35 times q plus r; r is 0 for every baby, because they were weighed in ounces. The spectrum of the weights that occur has a peak at 28.35 grams. On 191 unseen tables such a hidden unit was found in 9, and in none of the same tables with noise added." src="figures/how-units-light.svg"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="figures/how-units-dark.svg"><img alt="Birth weights in grams are split as 28.35 times q plus r; r is 0 for every baby, because they were weighed in ounces. The spectrum of the weights that occur has a peak at 28.35 grams. On 191 held-out tables such a hidden unit was found in 9, and in none of the same tables with noise added." src="figures/how-units-light.svg"></picture>
 
 ## The ladder: the same transform, weak to strong compressors
 

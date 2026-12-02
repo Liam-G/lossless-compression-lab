@@ -917,16 +917,16 @@ def units(b):
     b.note(x0 + w * (hk[0] - 10) / 50 + 6, y0 + 28, "half of it", 8.8)
     b.note(x0, y0 + h + 36, "A column whose values sit on a lattice of step m shows a peak at m (and at m/2, m/3 …).", 9)
     # results
-    b.text(20, 350, f"On {len(held)} tables it had never seen", 11.5, bold=True)
+    b.text(20, 350, f"On {len(held)} held-out tables", 11.5, bold=True)
     b.note(20, 372, "found in", 9.2)
     b.text(84, 372, f"{len(kept)} tables", 11, bold=True, color=b.t["ours"])
     b.note(20, 396, "with noise added (no lattice left):", 9.2)
     b.text(236, 396, f"{smeared} tables", 11, bold=True)
     t = lambda a: 100 * (sum(r[a] for r in cm3) / sum(r["original"] for r in cm3) - 1)  # noqa: E731
     b.note(20, 428, f"CM3 on those {len(cm3)} tables: {t('factors'):+.1f}% with the factors,\n{t('ten'):+.1f}% with powers of ten and differences only".replace("-", "−"), 9.2)
-    b.text(540, 350, "Also found", 11.5, bold=True)
-    for i, s in enumerate(("kilograms that were half pounds (0.2268)", "inches as centimetres (2.54), acres per hectare (2.47105)",
-                           "Fahrenheit from tenths of a degree Celsius (1.8)", "prices stored as binary floating point (1/4096)")):
+    b.text(540, 350, "Also found there", 11.5, bold=True)
+    for i, s in enumerate(("kilograms that were half pounds (0.2268)", "weights in steps of two ounces (0.0567 kg)",
+                           "a phone tariff: 27 cents a minute (0.027)", "prices stored as binary floating point (1/4096)")):
         b.note(540, 374 + 22 * i, "· " + s, 9.2)
     b.note(20, 474, "Rare: 9 of 191 tables. A unit is a relabelling, so a strong compressor that has seen every value pays the same for both.", 9.2)
 

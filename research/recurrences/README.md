@@ -1,10 +1,10 @@
 # Recurrences: formulas that may use the row above
 
-> **Verdict: wins on real tables, and keeps its gain with our strongest compressor.** The formula search, allowed
-> to use the previous row as well, was run on 122 real tables never seen before (the ones under 900 kB and 30 columns). The total got **13.1% smaller** with
-> xz, against 10.4% for formulas inside the row. On the 57 tables where the row above was used, CM3 told the columns gets **14.6% smaller**, against 7.2% for formulas inside the row.
-> Most of these formulas are plain differences from the row above (67 of 86); some are true recurrences, such as a running total
-> `position = distance + prev(position)`.
+> **Verdict: wins on real tables, and keeps its gain with our strongest compressor; most of it is plain differences.** The formula search, allowed
+> to use the previous row as well, was run on 122 held-out tables (under 900 kB and 30 columns; code frozen first, but these tables had been used once before by the formula search).
+> The total got **13.1% smaller** with xz, against 10.4% for formulas inside the row. On the 57 tables where the row above was used, CM3 told the columns gets
+> **14.6% smaller**, against 7.2% inside the row. Plain differences from the row above give about two thirds of the extra gain (CM3 −12.0%), searched
+> recurrences such as the running total `position = distance + prev(position)` the rest.
 >
 > Part of [chapter 4](../../report/4-preprocessing.md) of the [report](../../report/README.md). Terms: [glossary](../../report/glossary.md).
 
@@ -48,6 +48,17 @@ The code and the [summary](summary.py) were committed before the held-out tables
 | Larger with the row above than without (xz) | 1 | 2 |
 | Shuffled rows that still keep a formula with the row above | **2** | 2 |
 
+**How much is plain differences** (added after the held-out run, no new search: each formula with the row above replaced by the plain difference of its column,
+formulas inside the row kept; [data](results/differences-held-out.jsonl), every stream decoded):
+
+| The 57 held-out tables that use the row above | xz | CM3 told the columns |
+|---|---:|---:|
+| formulas inside the row | −8.6% | −7.2% |
+| ... and plain differences | −12.9% | −12.0% |
+| ... and the searched recurrences | **−15.1%** | **−14.6%** |
+
+Over all 122 tables (xz): −10.4%, −12.1%, −13.1%. 14 of the 86 differences are on row numbers or ids, which partly come from how the table was exported.
+
 - **Differences survive the strongest compressor.** CM3 told the columns already sees the cell above as context, but a context is a lookup, not a
   subtraction: a sorted id or a running total is a new string every row. Storing the difference turns it into a few values that repeat.
 - **Where it loses.** With CM3, 11 of 57 tables get a little larger (up to +11%). The gate decides with xz, not with CM3.
@@ -58,8 +69,11 @@ The code and the [summary](summary.py) were committed before the held-out tables
 ## Limits
 
 - Only the row directly above, and only one way through the table (its order). Panels sorted by person then by time work; a table sorted otherwise does not.
-- The development set was used to fix two faults before freezing: a date column could become a target (it decoded wrongly; caught by the round-trip check), and
-  the order "row first". Both runs on development are listed in the commit history; only the third was kept.
+- The development set was used three times before freezing. The first run had two faults: a date column could become a target (it decoded wrongly; caught by
+  the round-trip check), and 14 of 106 shuffled tables kept a formula with the row above, so the gate gained "must beat the best formula without the row above". The
+  second made 18 tables worse than formulas inside the row, so the order became "row first". Only the third run and its code are committed.
+- **The held-out tables were not new to the project.** The formula search had been run on them and its formulas read before this code was written; the
+  code was frozen before it saw them, but this is their second use.
 - Tables at most 900 kB and 30 columns, because the search is twice as wide (45 seconds for the median table, up to 7 minutes).
 - Formulas found on 2 MiB can fade on long tables, as an electricity table of 24 MiB shows for formulas inside the row ([shared factors](../shared-factors/README.md#results)).
 
