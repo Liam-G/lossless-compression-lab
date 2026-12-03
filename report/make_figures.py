@@ -354,23 +354,21 @@ def hints():
     def rows(path, key="arm"):
         return {r[key]: r for r in map(json.loads, (ROOT / path).read_text().splitlines())}
     h = rows("research/hints/results/covertype-24mib.jsonl")
-    old = rows("research/formula-search/results/covertype-24mib.jsonl")
     hand = {r["stream"]: r for r in map(json.loads, (ROOT / "research/formula-columns/results.jsonl").read_text().splitlines()) if r["kind"] == "large"}
     panels = [("Forest cover, 24 MiB (development)", h["as it is"]["archive"],
-               [("Formulas found, old way", old["formula"]["cm3 columns"], "old"),
+               [("Formulas found, old way", h["ranks"]["archive"], "old"),
+                ("... old way, columns moved", h["ranks, moved"]["archive"], "old"),
                 ("Hand-written formula, old way", hand["formula"]["cm3 columns"], "old"),
                 ("Columns moved only, no hint", h["moved"]["archive"], "control"),
                 ("Formulas found, as hints", h["two hints"]["archive"], "ours"),
                 ("Hints given to the wrong rows", h["wrong rows"]["archive"], "control")])]
-    power = ROOT / "research/hints/results/power-24mib.jsonl"
-    if power.exists():
-        e = rows("research/hints/results/power-24mib.jsonl")
-        o = {r["arm"]: r for r in map(json.loads, (ROOT / "research/shared-factors/results/power.jsonl").read_text().splitlines()) if r.get("mib") == 24}
-        panels.append(("Household electricity, 24 MiB (not used before)", e["as it is"]["archive"],
-                       [("Formula found, old way", o["formula"]["cm3 columns"], "old"),
-                        ("Column moved only, no hint", e["moved"]["archive"], "control"),
-                        ("Formula found, as hints", e["two hints"]["archive"], "ours"),
-                        ("Hints given to the wrong rows", e["wrong rows"]["archive"], "control")]))
+    e = rows("research/hints/results/power-24mib.jsonl")
+    panels.append(("Household electricity, 24 MiB (not used to design hints)", e["as it is"]["archive"],
+                   [("Formula found, old way", e["ranks"]["archive"], "old"),
+                    ("... old way, column moved", e["ranks, moved"]["archive"], "old"),
+                    ("Column moved only, no hint", e["moved"]["archive"], "control"),
+                    ("Formula found, as hints", e["two hints"]["archive"], "ours"),
+                    ("Hints given to the wrong rows", e["wrong rows"]["archive"], "control")]))
 
     H = [0.45 * len(b) + 0.75 for _, _, b in panels]     # inches per panel
     total = sum(H) + 0.55

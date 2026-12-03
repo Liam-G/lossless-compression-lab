@@ -39,9 +39,9 @@ def main():
         r.shuffle(mixed)
         wrong = len(H.pack(data, head, "fl", work, b"".join(x + b"\n" for x in mixed)))
         assert one < 0.8 * plain and two < 0.8 * plain and wrong > 0.97 * plain, (plain, one, two, wrong)
-        old = H.pack_ranks(data, head, work)
-        assert H.decode(old, work) == data
-        assert len(H.encode(data, work)) == min(two, plain, len(old))
+        old, oldm = H.pack_ranks(data, head, work), H.pack_ranks(data, head, work, moved=True)
+        assert H.decode(old, work) == data and H.decode(oldm, work) == data and oldm[3] == 3
+        assert len(H.encode(data, work)) == min(two, plain, len(old), len(oldm))
         # the same hints whether a row is answered at once or cell by cell (encoder and decoder paths)
         again = H.Hinter(head, "fl")
         assert again.lines(text) == b"".join(x + b"\n" for x in lines)
@@ -49,6 +49,7 @@ def main():
         swapped = b"\n".join(b",".join(c.split(b",")[i] for i in (2, 4, 0, 1, 3)) for c in data.split(b"\n")[:-1]) + b"\n"
         head2 = H.formulas_of(swapped)
         assert H.Hinter(head2, "f").order != list(range(5))
+        assert H.decode(H.pack_ranks(swapped, head2, work, moved=True), work) == swapped
         assert trip(swapped, work, head2, "fl") < 0.8 * trip(swapped, work, None, "")
         # missing values, quoted text with the delimiter inside, a broken line, a 32-bit float column; also \r\n and no last newline
         rows = ["name,when,price,qty,total,log"]
