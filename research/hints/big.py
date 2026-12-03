@@ -2,7 +2,7 @@
 
 Every size is a real archive of our context mixer told the columns (2^20 buckets), decoded and compared, except "wrong rows".
 
-    python3 big.py TABLE MIB OUT.jsonl [ARM ...]       arms: "as it is", "moved", "formula hint", "lookup hint", "two hints", "wrong rows"
+    python3 big.py TABLE MIB OUT.jsonl [ARM ...]       arms: "as it is", "moved", "formula hint", "lookup hint", "two hints", "wrong rows", "ranks", "ranks, moved" (the old way; added later)
 """
 import hashlib
 import json
@@ -18,7 +18,7 @@ for q in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS"):
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import hints as H  # noqa: E402
 
-ARMS = {"as it is": "", "moved": "", "formula hint": "f", "lookup hint": "l", "two hints": "fl", "wrong rows": "fl"}
+ARMS = {"as it is": "", "moved": "", "formula hint": "f", "lookup hint": "l", "two hints": "fl", "wrong rows": "fl", "ranks": None, "ranks, moved": None}
 
 
 def main():
@@ -36,7 +36,7 @@ def main():
         td = Path(td)
         for arm in arms:
             t0, kinds = time.time(), ARMS[arm]
-            h = H.Hinter(head, kinds)
+            h = H.Hinter(head, kinds or "")
             lines = None
             if arm == "wrong rows":
                 asked, by, rng = h.asked(H.layout(data, h.delim, h.k, h.order)), {}, random.Random(7)
@@ -50,7 +50,10 @@ def main():
                     lines += by[i][at[i]]
                     at[i] += 1
                 lines = b"".join(x + b"\n" for x in lines)
-            a = H.pack(data, None if arm == "as it is" else head, kinds, td, lines)
+            if kinds is None:
+                a = H.pack_ranks(data, head, td, moved=arm == "ranks, moved")
+            else:
+                a = H.pack(data, None if arm == "as it is" else head, kinds, td, lines)
             packed = round(time.time() - t0)
             if lines is None:
                 assert H.decode(a, td) == data

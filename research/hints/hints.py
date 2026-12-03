@@ -8,8 +8,9 @@ the cell. A second hint is the value the column had the last time the cells the 
 
 A guessed column moves to the right only when it stands left of a column its formula needs; rows that are not regular stay as they are.
 
-The encoder makes three archives and keeps the smallest: the table as it is (mode 0), with hints (mode 1), or the old way (mode 2: the cells
-replaced by their ranks around the guess, as in ../formula-search).
+The encoder makes four archives and keeps the smallest: the table as it is (mode 0), with hints (mode 1), the old way (mode 2: the cells
+replaced by their ranks around the guess, as in ../formula-search), and the old way with the columns in the order of the hints (mode 3).
+Modes 2 and 3 were added after the held-out run.
 
 Archive: HN1, mode, table size class of the mixer; mode 1: which hints, the formulas; then the mixer's archive.
 
@@ -239,12 +240,20 @@ def ranks(data, head):
     return out if (R.decode if above else S.decode)(out) == data else None
 
 
-def pack_ranks(data, head, work):
+def pack_ranks(data, head, work, moved=False):
+    """The old way (mode 2), or the old way with the columns moved as for the hints (mode 3)."""
     s = ranks(data, head)
     if s is None:
         return None
+    if moved:
+        h = Hinter(head, "")
+        at = read_head(s, 3)[4]
+        t = s[:at] + layout(s[at:], h.delim, h.k, h.order)
+        if s[:at] + unlayout(t[at:], h.delim, h.k, h.order) != s:
+            return None
+        s = t
     bits = size_class(len(data))
-    return MAGIC + bytes([2, bits]) + squeeze(s, bits, work)
+    return MAGIC + bytes([3 if moved else 2, bits]) + squeeze(s, bits, work)
 
 
 def encode(data, work, above=False, kinds="fl", log=None):
@@ -253,7 +262,7 @@ def encode(data, work, above=False, kinds="fl", log=None):
     head = formulas_of(data, above, log)
     if head is None:
         return plain
-    tries = [plain, pack(data, head, kinds, work), pack_ranks(data, head, work)]
+    tries = [plain, pack(data, head, kinds, work), pack_ranks(data, head, work), pack_ranks(data, head, work, moved=True)]
     return min((a for a in tries if a is not None), key=len)
 
 
@@ -262,8 +271,12 @@ def decode(t, work):
     mode, bits = t[3], t[4]
     if mode == 0:
         return unsqueeze(t[5:], bits, work)
-    if mode == 2:
+    if mode in (2, 3):
         s = unsqueeze(t[5:], bits, work)
+        if mode == 3:
+            at = read_head(s, 3)[4]
+            h = Hinter(s[3:at], "")
+            s = s[:at] + unlayout(s[at:], h.delim, h.k, h.order)
         return (R.decode if s[:3] == R.MAGIC else S.decode)(s)
     n, at = S.read_varint(t, 6)
     h = Hinter(t[at:at + n], KINDS[t[5]])

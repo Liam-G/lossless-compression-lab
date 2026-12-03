@@ -46,7 +46,7 @@ control, which is not meant to be decoded):
 - xz after both steps (1,053,740 bytes) is smaller than CM3 told the columns on the original table (1,126,892).
 
 **24 MiB, CM3 told the columns** (2²⁰ buckets, real archives, decoded and compared): original 1,126,892, **formula 921,268
-(−18.2%)**, past values 950,051 (−15.7%). This is the smallest size we have for this table: 62% below xz on the table as it is.
+(−18.2%)**, past values 950,051 (−15.7%), 62% below xz on the table as it is. Smaller still: the formulas found automatically, given to the mixer as free [hints](../hints/README.md) beside the cells instead of replacing them, 894,037 (−20.7%).
 The formula itself is worth only 3.0% over the control here; the rest is knowing that the brightness depends on
 aspect and slope, which a long table lets the control learn. The shuffled control was not run at this size.
 
