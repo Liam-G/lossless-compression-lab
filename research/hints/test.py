@@ -39,7 +39,9 @@ def main():
         r.shuffle(mixed)
         wrong = len(H.pack(data, head, "fl", work, b"".join(x + b"\n" for x in mixed)))
         assert one < 0.8 * plain and two < 0.8 * plain and wrong > 0.97 * plain, (plain, one, two, wrong)
-        assert len(H.encode(data, work)) == min(two, plain)
+        old = H.pack_ranks(data, head, work)
+        assert H.decode(old, work) == data
+        assert len(H.encode(data, work)) == min(two, plain, len(old))
         # the same hints whether a row is answered at once or cell by cell (encoder and decoder paths)
         again = H.Hinter(head, "fl")
         assert again.lines(text) == b"".join(x + b"\n" for x in lines)
@@ -71,6 +73,8 @@ def main():
         head = H.formulas_of(data, above=True)
         assert any(p >= 4 for f in H.read_head(head)[2] for p in f.parents())
         assert trip(data, work, head, "fl") < 0.9 * trip(data, work, None, "")
+        old = H.pack_ranks(data, head, work)
+        assert old[3] == 2 and H.decode(old, work) == data
         for d in (b"", b"\n", b"one line", b"a,b\n" * 30, bytes(range(256)) * 20):
             assert H.decode(H.encode(d, work), work) == d
     print("hints: planted formulas, shuffled control, moved columns, the row above, round trips through the mixer OK")

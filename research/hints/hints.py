@@ -8,7 +8,10 @@ the cell. A second hint is the value the column had the last time the cells the 
 
 A guessed column moves to the right only when it stands left of a column its formula needs; rows that are not regular stay as they are.
 
-Archive: HN1, mode (0: no formulas, the table as it is), table size class of the mixer, hints per cell, the formulas, the mixer's archive.
+The encoder makes three archives and keeps the smallest: the table as it is (mode 0), with hints (mode 1), or the old way (mode 2: the cells
+replaced by their ranks around the guess, as in ../formula-search).
+
+Archive: HN1, mode, table size class of the mixer; mode 1: which hints, the formulas; then the mixer's archive.
 
     python3 hints.py encode IN OUT | decode IN OUT
 """
@@ -221,14 +224,37 @@ def pack(data, head, kinds, work, lines=None):
     return MAGIC + bytes([1, bits, KINDS.index(kinds)]) + S.varint(len(head)) + head + squeeze(text, bits, work, h, lines)
 
 
+def ranks(data, head):
+    """The old way: the stream of ../formula-search (or ../recurrences) with these formulas on the whole table, or None."""
+    delim, k, formulas, _, _ = read_head(head)
+    got = S.load(data)
+    if not got or got[0] != delim or got[2] != k:
+        return None
+    rows = got[1]
+    body, plain = S.columns_of(rows, k)
+    above = any(p >= k for f in formulas for p in f.parents())
+    columns = plain + ([S.Column([b""] + [r[c] for r in body[:-1]], plain[c].format()) for c in range(k)] if above else [])
+    cells = {f.target: S.replace(body, columns, f) for f in formulas}
+    out = (R.stream if above else S.stream)(delim, k, formulas, columns, rows, cells)
+    return out if (R.decode if above else S.decode)(out) == data else None
+
+
+def pack_ranks(data, head, work):
+    s = ranks(data, head)
+    if s is None:
+        return None
+    bits = size_class(len(data))
+    return MAGIC + bytes([2, bits]) + squeeze(s, bits, work)
+
+
 def encode(data, work, above=False, kinds="fl", log=None):
-    """The smaller of the table as it is and the table with hints."""
+    """The smallest of the table as it is, with hints, and the old way."""
     plain = pack(data, None, "", work)
     head = formulas_of(data, above, log)
     if head is None:
         return plain
-    hinted = pack(data, head, kinds, work)
-    return hinted if len(hinted) < len(plain) else plain
+    tries = [plain, pack(data, head, kinds, work), pack_ranks(data, head, work)]
+    return min((a for a in tries if a is not None), key=len)
 
 
 def decode(t, work):
@@ -236,6 +262,9 @@ def decode(t, work):
     mode, bits = t[3], t[4]
     if mode == 0:
         return unsqueeze(t[5:], bits, work)
+    if mode == 2:
+        s = unsqueeze(t[5:], bits, work)
+        return (R.decode if s[:3] == R.MAGIC else S.decode)(s)
     n, at = S.read_varint(t, 6)
     h = Hinter(t[at:at + n], KINDS[t[5]])
     return unlayout(unsqueeze(t[at + n:], bits, work, h), h.delim, h.k, h.order)

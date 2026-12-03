@@ -346,6 +346,59 @@ def specialised():
     ratio_chart("specialised", rows)
 
 
+@figure
+def hints():
+    """Hints (research/hints): the same automatic formulas used the old way (cells replaced by ranks) or as free hints, on 24 MiB tables."""
+    from charts import style
+
+    def rows(path, key="arm"):
+        return {r[key]: r for r in map(json.loads, (ROOT / path).read_text().splitlines())}
+    h = rows("research/hints/results/covertype-24mib.jsonl")
+    old = rows("research/formula-search/results/covertype-24mib.jsonl")
+    hand = {r["stream"]: r for r in map(json.loads, (ROOT / "research/formula-columns/results.jsonl").read_text().splitlines()) if r["kind"] == "large"}
+    panels = [("Forest cover, 24 MiB (development)", h["as it is"]["archive"],
+               [("Formulas found, old way", old["formula"]["cm3 columns"], "old"),
+                ("Hand-written formula, old way", hand["formula"]["cm3 columns"], "old"),
+                ("Columns moved only, no hint", h["moved"]["archive"], "control"),
+                ("Formulas found, as hints", h["two hints"]["archive"], "ours"),
+                ("Hints given to the wrong rows", h["wrong rows"]["archive"], "control")])]
+    power = ROOT / "research/hints/results/power-24mib.jsonl"
+    if power.exists():
+        e = rows("research/hints/results/power-24mib.jsonl")
+        o = {r["arm"]: r for r in map(json.loads, (ROOT / "research/shared-factors/results/power.jsonl").read_text().splitlines()) if r.get("mib") == 24}
+        panels.append(("Household electricity, 24 MiB (not used before)", e["as it is"]["archive"],
+                       [("Formula found, old way", o["formula"]["cm3 columns"], "old"),
+                        ("Column moved only, no hint", e["moved"]["archive"], "control"),
+                        ("Formula found, as hints", e["two hints"]["archive"], "ours"),
+                        ("Hints given to the wrong rows", e["wrong rows"]["archive"], "control")]))
+
+    H = [0.45 * len(b) + 0.75 for _, _, b in panels]     # inches per panel
+    total = sum(H) + 0.55
+
+    def draw(fig, ax, t):
+        ax.axis("off")
+        top = total
+        for k, (title, base, bars) in enumerate(panels):
+            top -= H[k]
+            a = fig.add_axes([0.31, (top + 0.1) / total, 0.6, (H[k] - 0.75) / total])
+            y = np.arange(len(bars))[::-1]
+            vals = [100 * (b[1] / base - 1) for b in bars]
+            colors = [t["ours"] if b[2] == "ours" else t["ramp"][1] if b[2] == "old" else t["neutral"] for b in bars]
+            a.barh(y, vals, color=colors, height=0.62)
+            a.axvline(0, color=t["muted"], linewidth=1)
+            a.set_yticks(y, [b[0] for b in bars])
+            for yy, v, b in zip(y, vals, bars):
+                a.text(max(v, 0) + 0.6, yy, f"{v:+.1f}%".replace("-", "−") + f"   {b[1]:,} bytes", va="center", ha="left", fontsize=8, color=t["text"])
+            a.set_xlim(-25, 16)
+            a.set_xticks([-20, -15, -10, -5, 0], ["−20%", "−15%", "−10%", "−5%", "0"])
+            a.set_title(f"{title}; as it is: {base:,} bytes", loc="left", fontsize=9.5, color=t["text"])
+            style(a, t)
+            if k == len(panels) - 1:
+                a.set_xlabel("Change in size, our context mixer told the columns, decoded archives (left = smaller)", fontsize=9)
+
+    render("hints", draw, size=(9, total), tight=False)
+
+
 from build_scoreboard import CM_STEPS  # noqa: E402  (one list for the table and the chart)
 
 

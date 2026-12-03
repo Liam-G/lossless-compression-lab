@@ -24,7 +24,7 @@ costs as much as it saves. That is why the 97 MB record archive, the first targe
 | Data | Best standard tool | Ours | Change | How it works |
 |---|---:|---:|---:|---|
 | `enwik8.zip`, the official download (36.4 MB) | 36,445,475 (as it is) | 17,753,097 | **−51%** | [opened up](research/recompression/README.md#inside-real-files), then our context mixer; 288 bytes rebuild the ZIP exactly (with PPMd, a standard tool: 21,413,529, −41%) |
-| Forest-cover table (24 MiB) | 2,420,012 (xz) | 921,268 | **−62%** | the [sunlight formula](research/formula-columns/README.md), then our context mixer told the columns (without the formula: 1,126,892; predicting from past values instead of the formula: 950,051; formula with plain xz: 1,053,740) |
+| Forest-cover table (24 MiB) | 2,420,012 (xz) | 894,037 | **−63%** | formulas [found automatically](research/formula-search/README.md) in its first 2 MiB, given to our context mixer as [free hints](research/hints/README.md) beside the cells (this table was used to design the method). Our hand-written [sunlight formula](research/formula-columns/README.md), cells replaced by their errors: 921,268; without a formula: 1,126,892 |
 | Weather records 2020 (24 MiB, never used for tuning) | 1,706,267 (PPMd) | 662,391 | **−61%** | our context mixer, [told the columns](research/context-mixer/README.md#columns-in-the-model-instead-of-a-table-transform) |
 | Table of distances computed between 4,600 real places (21 MB) | 16,711,344 (xz) | 3,850,014 | **−77%** | [positions recovered from 4 columns](research/distance-geometry/README.md) |
 | Wikipedia text, *enwik8* (100 MB) | 21,197,559 (PPMd, published) | 17,752,803 | **−16%** | [our context mixer](report/6-text.md); the research compressors paq8px (15.8 MB) and cmix (14.6 MB, published) are still ahead |
@@ -97,6 +97,10 @@ Each picture is drawn from real data by [a script](report/make_schemas.py).
 **Factors shared by a whole column.** One number for the whole column finds hidden units (grams that were ounces), but only in 9 of 191 tables. [Shared factors](research/shared-factors/README.md)
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="report/figures/how-units-dark.svg"><img alt="Birth weights in grams are split as 28.35 times q plus r; r is 0 for every baby, because they were weighed in ounces. The spectrum of the weights that occur has a peak at 28.35 grams. On 191 held-out tables such a hidden unit was found in 9, and in none of the same tables with noise added." src="report/figures/how-units-light.svg"></picture>
+
+**Giving the guess instead of replacing the value.** The decoder can compute a formula's guess by itself, so the compressor may read it beside the real cell for free. On long tables this beats replacing cells by their errors: 24 MiB of forest cover −20.7% instead of −6.9%. [Hints](research/hints/README.md)
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="report/figures/hints-dark.svg"><img alt="Bars, change in size with our context mixer. Forest cover, 24 MiB: formulas found, old way, minus 6.9 percent; hand-written formula, old way, minus 18.2; columns moved only, minus 7.2; formulas found, as hints, minus 20.7; hints given to the wrong rows, minus 7.4. Household electricity, 24 MiB, not used before: formula found, old way, plus 1.9 percent; column moved only, minus 4.9; as hints, minus 6.5; hints given to the wrong rows, minus 4.9." src="report/figures/hints-light.svg"></picture>
 
 **Telling it the columns.** [Column contexts](research/context-mixer/README.md#columns-in-the-model-instead-of-a-table-transform)
 
@@ -211,6 +215,7 @@ make -C research -j4 && make -C research lab  # native code
 python3 research/test.py                      # research codecs
 python3 research/formula-search/test.py       # formula search, recurrences, shared factors (a few minutes)
 python3 research/recurrences/test.py && python3 research/shared-factors/test.py
+python3 research/hints/test.py                # hints, through our context mixer (a few minutes)
 ```
 
 Reproduce the measurements (each writes into a fresh folder under `runs/`):
