@@ -15,7 +15,7 @@
 > results say nothing about real scans. The one real scan here is the fax page `ptt5`. On a synthetic noisy scan the glyph
 > coder falls back to JBIG and is 25% larger than DjVu.
 
-*Our specialised archive for each input (for the fax page, CM3 with pixel contexts), relative to the best tool on the same bytes, including the domain standards.
+*Our specialised archive for each input (for the fax page, CM3 with pixel contexts; for photos and video, our transform followed by a standard tool, which is smaller than our own coder), relative to the best tool on the same bytes, including the domain standards.
 Every archive decoded byte-exact; re-verified November 2026 except the per-file tools marked in the tables.*
 
 ## The two models that win, in pictures
@@ -46,7 +46,7 @@ PPMd on Photo 1 (the best tool on that photo; lossless JPEG XL is larger there),
 | Distances between 4,600 real places | derived | 3,850,014 | xz -9e 16,711,344 | **−77.0%** |
 | Great-circle angles between the same places | derived | 4,242,861 | xz -9e 16,371,240 | **−74.1%** |
 | Random triangle of distances | control | 21,155,413 | zstd -19 21,155,900 | 0% (literal fallback) |
-| Three photos, wavelet transform then xz or brotli | real | 0.40–25.2 MB | 0.38–21.1 MB (PPMd, bzip2 or JPEG XL; JPEG XL alone 0.41–21.1) | +2.3% to +19% (−11% to +19% vs JPEG XL; own coder +53% to +87%) |
+| Three photos, wavelet transform then xz or brotli | real | 0.40–25.2 MB | 0.38–21.1 MB (PPMd, bzip2 or JPEG XL; JPEG XL alone 0.41–21.1) | +2.3% to +19% (−11% to +19% vs lossless JPEG XL at its default effort 7; own coder +53% to +87%) |
 | Three video clips, motion residuals then xz or PPMd | real | 0.68–3.02 MB | H.264 lossless 0.54–2.67 MB | +13% to +28% (own coder +46% to +106%) |
 | NumPy release given the previous one | real | 10,201,056 | xz -9e 8,272,288 | +23.3% |
 | Mesa release given the previous one | real | 18,718,222 | xz -9e 16,198,184 | +15.6% |
@@ -102,7 +102,7 @@ pixels wins or ties; dots belong to the pixel model. The obvious next step is bo
   triangle of the same size the codec stores the bytes literally.
 - **Photos and video** lose because H.264 and JPEG XL are the product of decades of tuning on exactly this data,
   and our models are a few hundred lines each. On two photos even PPMd and bzip2 on the raw bytes beat both
-  JPEG XL (as run here) and our transform.
+  JPEG XL (lossless, default effort 7) and our transform.
 - **Software updates** lose because xz with a large window already finds the long copies between versions, and
   our patch format pays for its own headers.
 

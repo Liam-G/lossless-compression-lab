@@ -165,7 +165,7 @@ and [chapter 0](report/0-mission-and-theory.md) for the theory. Unknown words ar
 | [2 · Formulas](report/2-formulas.md) | Can a formula, digit sequence or seed regenerate a whole file or its best block? | **No.** Planted controls are found; on real data the best formula saved 0–0.004%. A search finds as many bits by luck as it costs to name what it found. Formulas do win in tables that were computed ([distances](research/distance-geometry/README.md), [hillshades](research/formula-columns/README.md)). |
 | [3 · Automata and factors](report/3-dynamics.md) | Does running a reversible automaton backwards expose low rank? | **Only in data built that way:** 2.6–15× smaller on planted fields, 25% to 65× *larger* on real inputs. |
 | [4 · Preprocessing](report/4-preprocessing.md) | Can a reversible transform make data more compressible? | **Yes for tables and rasters** (weather records, forest-cover table, numerical grids); not for prose. Field splits mostly fade against our context mixer, which does better still when told the columns; page images re-laid as 8×8 tiles keep −42% to −50% even against it, but stay 3.1× to 3.8× larger than DjVu (+10% on one manual with a dot pattern). |
-| [5 · Specialised models](report/5-specialised.md) | Do models for one kind of data beat the usual tools? | **Sometimes:** distance tables −77%; pages are about level with DjVu (letters −8.5% to +3.3%, the real fax scan −2% with pixel contexts); photo and video models lose to JPEG XL and H.264. |
+| [5 · Specialised models](report/5-specialised.md) | Do models for one kind of data beat the usual tools? | **Sometimes:** distance tables −77%; pages are about level with DjVu (letters −8.5% to +3.3%, the real fax scan −2% with pixel contexts); photo and video models lose (+2% to +28% even with a standard compressor after the transform). |
 | [6 · Text](report/6-text.md) | How small can our own compressor make enwik8? | **17,752,803 bytes** with our context mixer CM3: better than xz, PPMd, GLZA and paq8l; 12% behind paq8px and 21% behind cmix. |
 
 **Why searching cannot win on real data, in one picture.** Each search below tries many candidates (division
@@ -261,7 +261,8 @@ to the published ones ([rerun summary](report/data/rerun-summary.md)).
   - small excerpts of the Canterbury and Silesia corpora and two Debian logos, each listed with its origin in
     [fixtures](fixtures/README.md), and three time-zone files from the tz database (public domain) in experiment 01;
   - a Project Gutenberg text used as a test input (`research/statico/tests/data/sample.txt`);
-  - quoted Wikipedia text (CC BY-SA 4.0) and pieces of rendered software manuals shown in the examples and figures.
+  - quoted Wikipedia text (CC BY-SA 4.0), a few rows of public data tables, and pieces of rendered software
+    manuals shown in the examples and figures.
 
 Corrections and new methods are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md), the
 [code of conduct](CODE_OF_CONDUCT.md), the [security policy](SECURITY.md) and the
