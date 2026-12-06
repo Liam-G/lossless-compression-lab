@@ -1,0 +1,27 @@
+name: A script fails or a round trip breaks
+description: A test, script or decoder that crashes, or an archive that does not decode back to its input.
+title: "[bug] "
+labels: ["bug"]
+body:
+  - type: input
+    id: script
+    attributes:
+      label: Script or command
+      description: For example `python3 suite.py test` or `python3 research/test.py`.
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: Output
+      description: The error message or the end of the output.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: Operating system, Python version, compiler, and the commit you are on (`git rev-parse --short HEAD`).
+    validations:
+      required: false

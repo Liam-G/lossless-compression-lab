@@ -1,0 +1,27 @@
+name: A number does not reproduce
+description: A size, percentage or claim in the report that you could not reproduce or that looks wrong.
+title: "[number] "
+labels: ["bug"]
+body:
+  - type: input
+    id: where
+    attributes:
+      label: Where
+      description: Link to the page and quote the number or sentence.
+    validations:
+      required: true
+  - type: textarea
+    id: ran
+    attributes:
+      label: What you ran
+      description: The exact commands, and the SHA-256 of the input if you have it.
+      render: sh
+    validations:
+      required: true
+  - type: textarea
+    id: got
+    attributes:
+      label: What you got
+      description: Your numbers, and the tool versions (for example `xz --version`, `zstd --version`).
+    validations:
+      required: true

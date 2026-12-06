@@ -84,7 +84,7 @@ planted M = U·V     U found    V found             E
 | [3-D automata + matrix panels](../research/tensor-orbits/README.md) | volumes instead of planes | 25.2 → 9.6 MB | numerical +24.5%, samba +83% |
 | [4-D automata + factors](../research/four-dimensional-factors/README.md) | noisy space-time, equivalent bases | 25.2 → 9.4 MB | numerical +37%, samba +56% |
 | [Byte orbits + Kronecker factors](../research/modular-kronecker/README.md) | full byte cells, arithmetic mod 256 | 25.2 → 4.5 MB | numerical +28% |
-| [Learned cellular rules](../research/learned-cellular-rules/README.md) | learn the rule and the residual basis together | 29.5 → 11.1 MB (sequential fitting: 25.1 MB) | video: +55% to 2.1× H.264 lossless |
+| [Learned cellular rules](../research/learned-cellular-rules/README.md) | learn the rule and the residual basis together | 29.5 → 11.1 MB (sequential fitting: 25.1 MB) | video: +34% to 2.5× H.264 lossless |
 | [Shared automaton clock](../research/checkerboard-orbits/README.md) | one step count per page instead of per matrix | 13.6 → 12.4 MB | numerical +31% |
 | Checkerboard automaton on the Neif archive (carried over) | 11.2 million 8-byte matrices, best of 128–256 steps each | — | bit entropy 0.989 → 0.894 per cell, yet the archive **grew** from 89.3 MB to 93.2 MB because each step index costs ~8 bits |
 

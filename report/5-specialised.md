@@ -5,9 +5,9 @@
 | **Target** | Rendered manuals, a fax page, distance tables, photos, video, software updates. |
 | **Hypothesis** | A model written for one kind of data beats both general compressors and the domain standards (DjVu, JBIG, JPEG XL, H.264). |
 | **Prediction from theory** | It wins when the model matches how the data was made (a page is fonts placed at positions; a distance table is computed from coordinates), not otherwise. |
-| **Result** | Distance tables −77% vs xz. Glyph coding is about level with DjVu on rendered pages (−8.5% to +3.3% on five documents without dots, depending on how the pages are drawn); its −52% on Valgrind was mostly a [dot pattern](#correction-the-dots). The fax page is now −2% vs DjVu with [pixel contexts](#predicting-pixels-instead). Updates (+16% to +23%), photos (+53% to +87%) and video (+46% to 2.1×) lose. |
+| **Result** | Distance tables −77% vs xz. Glyph coding is about level with DjVu on rendered pages (−8.5% to +3.3% on five documents without dots, depending on how the pages are drawn); its −52% on Valgrind was mostly a [dot pattern](#correction-the-dots). The fax page is now −2% vs DjVu with [pixel contexts](#predicting-pixels-instead). Updates (+16% to +23%), photos (+2.3% to +19%) and video (+13% to +28%) lose, even with our transforms handed to a standard compressor (with our own coders: +53% to +87% and +46% to 2.1×). |
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="figures/specialised-dark.svg"><img alt="Diverging bar chart. Smaller: distances between real places, 77 and 74 percent smaller than xz; Valgrind manual 52 percent smaller than DjVu, but only 4.2 percent with its dots erased; Ghostscript manual with its dots erased 6.9 percent; Graphviz library 8.5 percent; fax page with pixel contexts 2.2 percent; Graphviz guides 0.8 percent. Larger: NASM manual plus 3.0 percent vs DjVu; Mesa and NumPy updates plus 16 and 23 percent vs xz; video clips plus 46 percent to 2.1 times H.264 lossless; photos plus 53 to 87 percent vs the best tool." src="figures/specialised-light.svg"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="figures/specialised-dark.svg"><img alt="Diverging bar chart. Smaller: distances between real places, 77 and 74 percent smaller than xz; Valgrind manual 52 percent smaller than DjVu, but only 4.2 percent with its dots erased; Ghostscript manual with its dots erased 6.9 percent; Graphviz library 8.5 percent; fax page with pixel contexts 2.2 percent; Graphviz guides 0.8 percent. Larger: NASM manual plus 3.0 percent vs DjVu; Mesa and NumPy updates plus 16 and 23 percent vs xz; video clips plus 13 to 28 percent vs H.264 lossless; photos plus 2.3 to 19 percent vs the best tool." src="figures/specialised-light.svg"></picture>
 
 > **Correction, November 30, 2026.** Until this date the report called the four manuals *scanned*. They are PDF pages
 > rendered to black and white with `pdftoppm` ([how](../research/large-scale/document_data.py)): no scanner noise, and the
@@ -46,8 +46,8 @@ PPMd on Photo 1 (the best tool on that photo; lossless JPEG XL is larger there),
 | Distances between 4,600 real places | derived | 3,850,014 | xz -9e 16,711,344 | **−77.0%** |
 | Great-circle angles between the same places | derived | 4,242,861 | xz -9e 16,371,240 | **−74.1%** |
 | Random triangle of distances | control | 21,155,413 | zstd -19 21,155,900 | 0% (literal fallback) |
-| Three photos | real | 0.64–32.4 MB | 0.38–21.1 MB (JPEG XL, PPMd or bzip2; JPEG XL alone 0.41–21.1) | +53% to +87% (+53% to +62% vs JPEG XL) |
-| Three video clips | real | 1.10–3.88 MB | H.264 lossless 0.54–2.67 MB | +46% to +106% |
+| Three photos, wavelet transform then xz or brotli | real | 0.40–25.2 MB | 0.38–21.1 MB (PPMd, bzip2 or JPEG XL; JPEG XL alone 0.41–21.1) | +2.3% to +19% (−11% to +19% vs JPEG XL; own coder +53% to +87%) |
+| Three video clips, motion residuals then xz or PPMd | real | 0.68–3.02 MB | H.264 lossless 0.54–2.67 MB | +13% to +28% (own coder +46% to +106%) |
 | NumPy release given the previous one | real | 10,201,056 | xz -9e 8,272,288 | +23.3% |
 | Mesa release given the previous one | real | 18,718,222 | xz -9e 16,198,184 | +15.6% |
 
@@ -100,8 +100,9 @@ pixels wins or ties; dots belong to the pixel model. The obvious next step is bo
 - **Distance tables** win by a large margin because 21 MB of distances are really 4,600 points on a sphere.
   That is a property of how the table was *made* (computed from coordinates), not a general method: on a random
   triangle of the same size the codec stores the bytes literally.
-- **Photos and video** lose because JPEG XL and H.264 are the product of decades of tuning on exactly this data,
-  and our models are a few hundred lines each.
+- **Photos and video** lose because H.264 and JPEG XL are the product of decades of tuning on exactly this data,
+  and our models are a few hundred lines each. On two photos even PPMd and bzip2 on the raw bytes beat both
+  JPEG XL (as run here) and our transform.
 - **Software updates** lose because xz with a large window already finds the long copies between versions, and
   our patch format pays for its own headers.
 
