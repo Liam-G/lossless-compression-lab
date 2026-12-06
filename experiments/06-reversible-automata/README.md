@@ -75,11 +75,11 @@ planted seed    after 9 steps    found by the
 
 ## Results on 20 MiB inputs
 
-Every archive below decoded byte-exact. *Our archive* is this project's own format. *Our transform → standard tool* reshapes the bytes reversibly and hands the result to gzip, zstd or xz; it is listed only where it beats that same tool on the raw bytes. *Best standard tool* is the smallest of gzip, bzip2, xz, Zstandard, Brotli and PPMd (plus domain codecs for images, page rasters and video) on the raw bytes. *Difference* compares the better of our two columns with it; negative = ours is smaller.
+Every archive below decoded byte-exact. *Our archive* is this project's own format. *Same standard tool* compresses the raw bytes with gzip, zstd or xz, then this project's transform output (its archive without any compressor at its end) with the same tool and settings; shown is the smallest result where the transform helps (bold), or else the smallest result. *Best standard tool* is the smallest of gzip, bzip2, xz, Zstandard, Brotli and PPMd (plus domain codecs for images, page rasters and video) on the raw bytes. *Difference* compares it with our archive, or with the transform followed by a tool where that beats the same tool alone; negative = ours is smaller.
 
-| Input | Kind | Raw bytes | Our archive | Our transform → standard tool | Best standard tool | Difference |
+| Input | Kind | Raw bytes | Our archive | Same standard tool: raw → our transform first | Best standard tool | Difference |
 |---|---|---:|---:|---:|---:|---:|
-| Matrices 1,000 automaton steps from simple | planted | 25,165,824 | 22,274,238 (`pilot06-checker-3-fixed`) | 21,470,554 (`pilot06-checker-3-fixed → gzip-6`) | 18,676,609 (PPMd) | +15.0% |
+| Matrices 1,000 automaton steps from simple | planted | 25,165,824 | 22,274,238 (`pilot06-checker-3-fixed`) | 22,067,549 → 21,470,554 (**2.7% smaller**; gzip -6, `pilot06-checker-3-fixed`) | 18,676,609 (PPMd) | +15.0% |
 
 ### Charts
 

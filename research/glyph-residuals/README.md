@@ -61,9 +61,9 @@ The letter 'e' appears 2,000 times on a page: one 12×14 bitmap (168 bits) plus 
 
 ## Results on 20 MiB inputs
 
-Every archive below decoded byte-exact. *Our archive* is this project's own format. *Our transform → standard tool* reshapes the bytes reversibly and hands the result to gzip, zstd or xz; it is listed only where it beats that same tool on the raw bytes. *Best standard tool* is the smallest of gzip, bzip2, xz, Zstandard, Brotli and PPMd (plus domain codecs for images, page rasters and video) on the raw bytes. *Difference* compares the better of our two columns with it; negative = ours is smaller.
+Every archive below decoded byte-exact. *Our archive* is this project's own format. *Same standard tool* compresses the raw bytes with gzip, zstd or xz, then this project's transform output (its archive without any compressor at its end) with the same tool and settings; shown is the smallest result where the transform helps (bold), or else the smallest result. *Best standard tool* is the smallest of gzip, bzip2, xz, Zstandard, Brotli and PPMd (plus domain codecs for images, page rasters and video) on the raw bytes. *Difference* compares it with our archive, or with the transform followed by a tool where that beats the same tool alone; negative = ours is smaller.
 
-| Input | Kind | Raw bytes | Our archive | Our transform → standard tool | Best standard tool | Difference |
+| Input | Kind | Raw bytes | Our archive | Same standard tool: raw → our transform first | Best standard tool | Difference |
 |---|---|---:|---:|---:|---:|---:|
 | Rendered manual: Graphviz guides | real | 24,642,792 | 189,603 (`glyph-position`) | — | 191,132 (DjVu) | **−0.8%** |
 | Rendered manual: Graphviz library | real | 24,283,584 | 160,297 (`glyph-position`) | — | 175,164 (DjVu) | **−8.5%** |

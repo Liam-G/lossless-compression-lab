@@ -25,7 +25,10 @@ Every archive decoded byte-exact; re-verified November 2026 except the per-file 
 <picture><source media="(prefers-color-scheme: dark)" srcset="figures/how-landmarks-dark.svg"><img alt="A globe of 4,600 places with four landmarks. The distances to the landmarks fix every position, every other distance is predicted from the positions, and 77 percent of the errors are minus one, zero or one." src="figures/how-landmarks-light.svg"></picture>
 
 The models that lose follow the usual recipes: photos go through a reversible colour transform and an integer wavelet,
-video through motion vectors and a spatial predictor, and both code the exact leftover.
+video through motion vectors and a spatial predictor, and both code the exact leftover. Their transforms are
+better than their own coders. Handed to a standard tool instead, the wavelet output then xz comes within 2.3% of
+PPMd on Photo 1 (the best tool on that photo; lossless JPEG XL is larger there), and the motion residuals then PPMd within 13% of lossless H.264 on the best clip
+([losing methods as preprocessors](4-preprocessing.md#every-losing-method-used-as-a-preprocessor)).
 
 
 ## Results

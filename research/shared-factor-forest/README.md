@@ -59,14 +59,14 @@ first 8 bytes of Q:  0a 9b 1b b0 80 2a c0 15  = 764235006647910421
 
 ## Results on 20 MiB inputs
 
-Every archive below decoded byte-exact. *Our archive* is this project's own format. *Our transform → standard tool* reshapes the bytes reversibly and hands the result to gzip, zstd or xz; it is listed only where it beats that same tool on the raw bytes. *Best standard tool* is the smallest of gzip, bzip2, xz, Zstandard, Brotli and PPMd (plus domain codecs for images, page rasters and video) on the raw bytes. *Difference* compares the better of our two columns with it; negative = ours is smaller.
+Every archive below decoded byte-exact. *Our archive* is this project's own format. *Same standard tool* compresses the raw bytes with gzip, zstd or xz, then this project's transform output (its archive without any compressor at its end) with the same tool and settings; shown is the smallest result where the transform helps (bold), or else the smallest result. *Best standard tool* is the smallest of gzip, bzip2, xz, Zstandard, Brotli and PPMd (plus domain codecs for images, page rasters and video) on the raw bytes. *Difference* compares it with our archive, or with the transform followed by a tool where that beats the same tool alone; negative = ours is smaller.
 
-| Input | Kind | Raw bytes | Our archive | Our transform → standard tool | Best standard tool | Difference |
+| Input | Kind | Raw bytes | Our archive | Same standard tool: raw → our transform first | Best standard tool | Difference |
 |---|---|---:|---:|---:|---:|---:|
-| Silesia numerical files (mr + x-ray + sao) | real | 25,696,748 | 15,271,526 (`shared-factor`) | — | 11,045,191 (PPMd) | +38.3% |
-| Our archived formula instructions | derived from real | 25,165,824 | 9,445,541 (`shared-factor`) | — | 6,265,260 (bzip2 -9) | +50.8% |
+| Silesia numerical files (mr + x-ray + sao) | real | 25,696,748 | 15,271,526 (`shared-factor`) | 11,665,916 → 11,865,456 (1.7% larger; xz -6, `shared-factor`) | 11,045,191 (PPMd) | +38.3% |
+| Our archived formula instructions | derived from real | 25,165,824 | 9,445,541 (`shared-factor`) | 6,866,512 → 6,895,584 (0.4% larger; xz -6, `shared-factor`) | 6,265,260 (bzip2 -9) | +50.8% |
 | Witness records printed by our enumerator | self-generated | 22,630,320 | 4,460,659 (`shared-factor`) | — | 2,679,352 (xz -9e) | +66.5% |
-| Products hiding a repdigit factor | planted | 25,165,824 | 13,097,327 (`shared-shared`) | 13,011,616 (`shared-shared → xz-6`) | 13,226,527 (brotli -11) | **−1.6%** |
+| Products hiding a repdigit factor | planted | 25,165,824 | 13,097,327 (`shared-shared`) | 13,314,968 → 13,011,616 (**2.3% smaller**; xz -6, `shared-shared`) | 13,226,527 (brotli -11) | **−1.6%** |
 | Uniform random bytes | control | 25,165,824 | 25,166,508 (`shared-direct`) | — | 25,165,869 (brotli -11) | +0.0025% |
 
 ### Charts
@@ -76,6 +76,10 @@ Every archive below decoded byte-exact. *Our archive* is this project's own form
 ![Delivered size by profile and input, expressed as a percentage of the original. Exact bytes follow in the tables.](figures/archives.svg)
 
 ![Normalized H0 and H1 before and after and compressed savings for each measured profile on hidden-products.](figures/paired-hidden-products.svg)
+
+![Normalized H0 and H1 before and after and compressed savings for each measured profile on affine-pairs.](figures/paired-affine-pairs.svg)
+
+![Normalized H0 and H1 before and after and compressed savings for each measured profile on numerical.](figures/paired-numerical.svg)
 
 <details><summary>All profiles, timings and entropy tables</summary>
 
@@ -127,6 +131,22 @@ Same-input baseline archives (bytes) · XZ 9 extreme 13,309,788 · Zstandard 19 
 
 ### affine-pairs · 25,165,824 raw bytes
 
+![Normalized H0 and H1 before and after and compressed savings for each measured profile on affine-pairs.](figures/paired-affine-pairs.svg)
+
+Of 1 measured profiles on this input, 0 reduced gzip size, 0 reduced Zstandard size and 0 reduced XZ size. Exact ties count separately from improvements.
+
+**Entropy before and after preprocessing**
+
+| Profile | Prepared bytes | H0 before → after | H1 before → after | Post H0 per raw byte |
+|---|---:|---:|---:|---:|
+| `shared-factor` | 26,223,468 | 3.7941 → 3.6917 | 2.3861 → 2.4718 | 3.8469 |
+
+**Same compressor on original → prepared bytes**
+
+| Profile | gzip 6 | Zstandard 3 | XZ 6 |
+|---|---:|---:|---:|
+| `shared-factor` | 9,973,948 → 9,994,212 (-0.20%) | 9,297,291 → 9,315,321 (-0.19%) | 6,866,512 → 6,895,584 (-0.42%) |
+
 **Standalone archives**
 
 | Profile | Archive bytes | Bytes saved vs raw | Encode (s) | Decode (s) |
@@ -142,6 +162,22 @@ Same-input baseline archives (bytes) · XZ 9 extreme 6,867,572 · Zstandard 19 7
 [Input hash and all measured codecs](../large-scale/results/by-dataset.md#affine-pairs)
 
 ### numerical · 25,696,748 raw bytes
+
+![Normalized H0 and H1 before and after and compressed savings for each measured profile on numerical.](figures/paired-numerical.svg)
+
+Of 1 measured profiles on this input, 0 reduced gzip size, 0 reduced Zstandard size and 0 reduced XZ size. Exact ties count separately from improvements.
+
+**Entropy before and after preprocessing**
+
+| Profile | Prepared bytes | H0 before → after | H1 before → after | Post H0 per raw byte |
+|---|---:|---:|---:|---:|
+| `shared-factor` | 25,701,551 | 6.3494 → 6.3486 | 5.5271 → 5.5263 | 6.3498 |
+
+**Same compressor on original → prepared bytes**
+
+| Profile | gzip 6 | Zstandard 3 | XZ 6 |
+|---|---:|---:|---:|
+| `shared-factor` | 15,063,439 → 15,066,887 (-0.02%) | 15,163,679 → 15,166,764 (-0.02%) | 11,665,916 → 11,865,456 (-1.71%) |
 
 **Standalone archives**
 

@@ -88,20 +88,20 @@ planted seed    after 9 steps    found by the
 
 ## Results on 20 MiB inputs
 
-Every archive below decoded byte-exact. *Our archive* is this project's own format. *Our transform → standard tool* reshapes the bytes reversibly and hands the result to gzip, zstd or xz; it is listed only where it beats that same tool on the raw bytes. *Best standard tool* is the smallest of gzip, bzip2, xz, Zstandard, Brotli and PPMd (plus domain codecs for images, page rasters and video) on the raw bytes. *Difference* compares the better of our two columns with it; negative = ours is smaller.
+Every archive below decoded byte-exact. *Our archive* is this project's own format. *Same standard tool* compresses the raw bytes with gzip, zstd or xz, then this project's transform output (its archive without any compressor at its end) with the same tool and settings; shown is the smallest result where the transform helps (bold), or else the smallest result. *Best standard tool* is the smallest of gzip, bzip2, xz, Zstandard, Brotli and PPMd (plus domain codecs for images, page rasters and video) on the raw bytes. *Difference* compares it with our archive, or with the transform followed by a tool where that beats the same tool alone; negative = ours is smaller.
 
-| Input | Kind | Raw bytes | Our archive | Our transform → standard tool | Best standard tool | Difference |
+| Input | Kind | Raw bytes | Our archive | Same standard tool: raw → our transform first | Best standard tool | Difference |
 |---|---|---:|---:|---:|---:|---:|
-| Rendered manual: Graphviz guides | real | 24,642,792 | 883,584 (`checker-bitmap-xor-tree`) | 591,977 (`checker-bitmap-xor-tree → PPMd`) | 191,132 (DjVu) | 3.1× larger |
-| Rendered manual: Graphviz library | real | 24,283,584 | 1,162,890 (`checker-bitmap-xor-tree`) | 669,031 (`checker-bitmap-xor-tree → PPMd`) | 175,164 (DjVu) | 3.8× larger |
-| Rendered manual: NASM | real | 31,809,024 | 1,307,015 (`checker-bitmap-xor-tree`) | 727,104 (`checker-bitmap-xor-tree → PPMd`) | 189,610 (DjVu) | 3.8× larger |
-| Rendered manual: Valgrind (dots in grey boxes) | real | 30,924,288 | 1,738,368 (`checker-bitmap-xor-tree`) | 910,571 (`checker-bitmap-xor-tree → PPMd`) | 828,622 (DjVu) | +9.9% |
-| Silesia numerical files (mr + x-ray + sao) | real | 25,696,748 | 15,272,238 (`checker-direct`) | — | 11,045,191 (PPMd) | +38.3% |
-| Stamps evolved by an automaton | planted | 28,311,552 | 622,703 (`checker-bitmap-orbit-book`) | 560,916 (`checker-bitmap-orbit-book → xz-6`) | 7,183,888 (PPMd) | **−92.2%** |
+| Rendered manual: Graphviz guides | real | 24,642,792 | 883,584 (`checker-bitmap-xor-tree`) | 1,143,179 → 591,977 (**48.2% smaller**; PPMd, `checker-bitmap-xor-tree`) | 191,132 (DjVu) | 3.1× larger |
+| Rendered manual: Graphviz library | real | 24,283,584 | 1,162,890 (`checker-bitmap-xor-tree`) | 1,465,390 → 669,031 (**54.3% smaller**; PPMd, `checker-bitmap-xor-tree`) | 175,164 (DjVu) | 3.8× larger |
+| Rendered manual: NASM | real | 31,809,024 | 1,307,015 (`checker-bitmap-xor-tree`) | 1,548,118 → 727,104 (**53.0% smaller**; PPMd, `checker-bitmap-xor-tree`) | 189,610 (DjVu) | 3.8× larger |
+| Rendered manual: Valgrind (dots in grey boxes) | real | 30,924,288 | 1,738,368 (`checker-bitmap-xor-tree`) | 1,911,707 → 910,571 (**52.4% smaller**; PPMd, `checker-bitmap-xor-tree`) | 828,622 (DjVu) | +9.9% |
+| Silesia numerical files (mr + x-ray + sao) | real | 25,696,748 | 15,272,238 (`checker-direct`) | 11,665,916 → 11,863,868 (1.7% larger; xz -6, `checker-direct`) | 11,045,191 (PPMd) | +38.3% |
+| Stamps evolved by an automaton | planted | 28,311,552 | 622,703 (`checker-bitmap-orbit-book`) | 7,530,660 → 560,916 (**92.6% smaller**; xz -6, `checker-bitmap-orbit-book`) | 7,183,888 (PPMd) | **−92.2%** |
 | Matrices 1,000 automaton steps from simple | planted | 25,165,824 | 12,415,836 (`checker-joint`) | — | 18,676,609 (PPMd) | **−33.5%** |
-| Graphviz pages with scanlines shuffled | control | 24,642,792 | 1,846,387 (`checker-bitmap-direct-flat`) | — | 1,202,180 (PPMd) | +53.6% |
-| Uniform random bytes | control | 25,165,824 | 25,166,508 (`checker-direct`) | — | 25,165,869 (brotli -11) | +0.0025% |
-| rotated-stamps | other | 28,311,552 | 622,587 (`checker-bitmap-rotated-book`) | 560,832 (`checker-bitmap-rotated-book → xz-6`) | 5,354,720 (PPMd) | **−89.5%** |
+| Graphviz pages with scanlines shuffled | control | 24,642,792 | 1,846,387 (`checker-bitmap-direct-flat`) | 1,202,180 → 1,203,231 (0.1% larger; PPMd, `checker-bitmap-direct-flat`) | 1,202,180 (PPMd) | +53.6% |
+| Uniform random bytes | control | 25,165,824 | 25,166,508 (`checker-direct`) | 25,166,413 → 25,168,724 (2,311 bytes larger; zstd -3, `checker-bitmap-select`) | 25,165,869 (brotli -11) | +0.0025% |
+| rotated-stamps | other | 28,311,552 | 622,587 (`checker-bitmap-rotated-book`) | 5,962,732 → 560,832 (**90.6% smaller**; xz -6, `checker-bitmap-rotated-book`) | 5,354,720 (PPMd) | **−89.5%** |
 
 ### Charts
 
@@ -120,6 +120,8 @@ Every archive below decoded byte-exact. *Our archive* is this project's own form
 ![Normalized H0 and H1 before and after and compressed savings for each measured profile on manual-transfer.](figures/paired-manual-transfer.svg)
 
 ![Normalized H0 and H1 before and after and compressed savings for each measured profile on manual-valgrind.](figures/paired-manual-valgrind.svg)
+
+![Normalized H0 and H1 before and after and compressed savings for each measured profile on numerical.](figures/paired-numerical.svg)
 
 ![Normalized H0 and H1 before and after and compressed savings for each measured profile on rotated-stamps.](figures/paired-rotated-stamps.svg)
 
@@ -528,6 +530,22 @@ Same-input baseline archives (bytes) · DjVu 868,904 · DjVu (separated foregrou
 
 <details>
 <summary>numerical · 25,696,748 raw bytes</summary>
+
+![Normalized H0 and H1 before and after and compressed savings for each measured profile on numerical.](figures/paired-numerical.svg)
+
+Of 1 measured profiles on this input, 0 reduced gzip size, 0 reduced Zstandard size and 0 reduced XZ size. Exact ties count separately from improvements.
+
+**Entropy before and after preprocessing**
+
+| Profile | Prepared bytes | H0 before → after | H1 before → after | Post H0 per raw byte |
+|---|---:|---:|---:|---:|
+| `checker-direct` | 25,697,453 | 6.3494 → 6.3493 | 5.5271 → 5.5270 | 6.3495 |
+
+**Same compressor on original → prepared bytes**
+
+| Profile | gzip 6 | Zstandard 3 | XZ 6 |
+|---|---:|---:|---:|
+| `checker-direct` | 15,063,439 → 15,063,935 (-0.00%) | 15,163,679 → 15,164,383 (-0.00%) | 11,665,916 → 11,863,868 (-1.70%) |
 
 **Standalone archives**
 
