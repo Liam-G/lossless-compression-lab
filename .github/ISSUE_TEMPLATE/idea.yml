@@ -1,0 +1,33 @@
+name: A method or input to test
+description: Suggest a transform, model or real input for the lab to measure.
+title: "[idea] "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: The idea
+      description: What the method does, in a few sentences. A small worked example helps.
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: What structure it should expose
+      description: Why it might compress better than gzip, xz or PPMd on the same bytes, and on what kind of data.
+    validations:
+      required: true
+  - type: textarea
+    id: cost
+    attributes:
+      label: What it costs to decode
+      description: What the decoder needs besides the archive (tables, parameters, a reference file), so it can be counted.
+    validations:
+      required: false
+  - type: input
+    id: data
+    attributes:
+      label: Real data to try it on
+      description: A public file or corpus, ideally at least 20 MiB.
+    validations:
+      required: false

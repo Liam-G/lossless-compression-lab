@@ -35,7 +35,7 @@ costs as much as it saves. That is why the 97 MB record archive, the first targe
 the same text: 21.41 MB is order 8 measured here, 21.20 MB the published order 10.*
 
 **What did not work:** the record archive itself (nothing beyond 0.075%), formulas, primes and automata on data no formula made (text, programs, archives), photos and
-video (46% to 106% larger than JPEG XL and H.264), software updates (16% to 23% larger than xz).
+video (2% to 28% larger than the best tool even with our transforms handed to a standard compressor; 46% to 2.1× with our own coders), software updates (16% to 23% larger than xz).
 **[Every idea, with its verdict →](report/ideas.md)**
 
 ## The central idea: make data bigger to make it more compressible
@@ -251,3 +251,18 @@ byte-for-byte round trip), **carried over** (verified earlier in the project; or
 **published** (third-party, with a link). See [methods](report/methods.md#labels-on-every-number).
 All 769 published benchmark archives (every input except enwik9) were rebuilt from scratch and are byte-identical
 to the published ones ([rerun summary](report/data/rerun-summary.md)).
+
+## License and contributing
+
+- **Code** (every file that is run or compiled) is under the [MIT License](LICENSE).
+- **Text, figures and measured results** are under [CC BY 4.0](licenses/CC-BY-4.0.txt): reuse them with credit.
+- **Third-party material keeps its own terms**, and the two licenses above cover only this project's own work:
+  - libsais in `research/statico/third_party/libsais` (Apache-2.0, [its license](research/statico/third_party/libsais/LICENSE));
+  - small excerpts of the Canterbury and Silesia corpora and two Debian logos, each listed with its origin in
+    [fixtures](fixtures/README.md), and three time-zone files from the tz database (public domain) in experiment 01;
+  - a Project Gutenberg text used as a test input (`research/statico/tests/data/sample.txt`);
+  - quoted Wikipedia text (CC BY-SA 4.0) and pieces of rendered software manuals shown in the examples and figures.
+
+Corrections and new methods are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md), the
+[code of conduct](CODE_OF_CONDUCT.md), the [security policy](SECURITY.md) and the
+[accessibility statement](ACCESSIBILITY.md).

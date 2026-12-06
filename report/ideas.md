@@ -50,7 +50,7 @@ Symbols: ✅ beats the best standard tool on real data · ➖ ties or wins only 
 | 3-D automata + matrix panels | [tensor-orbits](../research/tensor-orbits/README.md) | planted volume; numerical, samba, MR | planted −61%; real +24% to +83% | ➖ |
 | 4-D automata + bit factors | [four-dimensional-factors](../research/four-dimensional-factors/README.md) | planted field; numerical, samba | real +37% to +56% | ➖ |
 | Byte-valued orbits + Kronecker factors | [modular-kronecker](../research/modular-kronecker/README.md) | planted panels; numerical | planted −82%; real +28% | ➖ |
-| Learning the cellular rule and residual basis jointly | [learned-cellular-rules](../research/learned-cellular-rules/README.md) | planted field; 3 video clips | planted −62%; video +55% to 2.1× H.264 | ➖ |
+| Learning the cellular rule and residual basis jointly | [learned-cellular-rules](../research/learned-cellular-rules/README.md) | planted field; 3 video clips | planted −62%; video +34% to 2.5× H.264 | ➖ |
 | One shared automaton clock per page | [checkerboard-orbits](../research/checkerboard-orbits/README.md) | planted; numerical | real +31% | ➖ |
 | Checkerboard automaton on 11 million 8-byte matrices of Neif | notes only (reports 004–005) | Neif | lower bit entropy, archive 4% larger | ❌ |
 | GF(2) grids, all 65,536 cellular rules | [matrix-cellular](../research/matrix-cellular/README.md); notes (reports 028–031) | Neif, samples | no gain | ❌ |
@@ -88,8 +88,8 @@ Symbols: ✅ beats the best standard tool on real data · ➖ ties or wins only 
 | Pixel contexts in CM3 | [context-mixer](../research/context-mixer/README.md#pixels-in-the-model-instead-of-tiles) | fax page, 5 manuals, noisy scan | a third of tiles + CM3; −2% vs DjVu on the fax page; +10% to +21% on clean rendered pages | ✅ on the real scan |
 | Raster shape context (fax) | [shape-context](../research/shape-context/README.md) | Canterbury ptt5 | 28,037 B: beats Group 4 (32,344) and xz, loses to JBIG (25,917) and DjVu (22,490) | ❌ vs the right tool |
 | Distances from landmark columns | [distance-geometry](../research/distance-geometry/README.md) | distances between 4,600 real places | −77% vs xz | ✅ derived data |
-| Reversible colour transform + wavelets | [reversible-wavelets](../research/reversible-wavelets/README.md) | 3 photos | +53% to +62% vs JPEG XL | ❌ |
-| Motion vectors + spatial prediction | [motion-residuals](../research/motion-residuals/README.md) | 3 video clips | +46% to 2.1× H.264 lossless | ❌ |
+| Reversible colour transform + wavelets | [reversible-wavelets](../research/reversible-wavelets/README.md) | 3 photos | +2.3% to +19% vs the best tool with xz or brotli after the transform (own coder +53% to +87%) | ❌ |
+| Motion vectors + spatial prediction | [motion-residuals](../research/motion-residuals/README.md) | 3 video clips | +13% to +28% vs H.264 lossless with xz or PPMd after the transform (own coder +46% to 2.1×) | ❌ |
 | Patches against the previous software release | [arithmetic-references](../research/arithmetic-references/README.md) | NumPy, Mesa updates | +16% to +23% vs xz | ❌ |
 | Regenerate ELF headers, local formulas (exp. 15) | [experiments/15](../experiments/15-binary-regions/README.md) | Firefox binaries | 2.6× xz | ❌ |
 | Per-interval method selection (exp. 16) | [experiments/16](../experiments/16-joint-selection/README.md) | rendered manual | 1.7× xz | ❌ |
