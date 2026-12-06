@@ -91,14 +91,14 @@ planted M = U·V     U found    V found             E
 
 ## Results on 20 MiB inputs
 
-Every archive below decoded byte-exact. *Our archive* is this project's own format. *Our transform → standard tool* reshapes the bytes reversibly and hands the result to gzip, zstd or xz; it is listed only where it beats that same tool on the raw bytes. *Best standard tool* is the smallest of gzip, bzip2, xz, Zstandard, Brotli and PPMd (plus domain codecs for images, page rasters and video) on the raw bytes. *Difference* compares the better of our two columns with it; negative = ours is smaller.
+Every archive below decoded byte-exact. *Our archive* is this project's own format. *Same standard tool* compresses the raw bytes with gzip, zstd or xz, then this project's transform output (its archive without any compressor at its end) with the same tool and settings; shown is the smallest result where the transform helps (bold), or else the smallest result. *Best standard tool* is the smallest of gzip, bzip2, xz, Zstandard, Brotli and PPMd (plus domain codecs for images, page rasters and video) on the raw bytes. *Difference* compares it with our archive, or with the transform followed by a tool where that beats the same tool alone; negative = ours is smaller.
 
-| Input | Kind | Raw bytes | Our archive | Our transform → standard tool | Best standard tool | Difference |
+| Input | Kind | Raw bytes | Our archive | Same standard tool: raw → our transform first | Best standard tool | Difference |
 |---|---|---:|---:|---:|---:|---:|
-| Silesia numerical files (mr + x-ray + sao) | real | 25,696,748 | 16,013,206 (`four-joint`) | — | 11,045,191 (PPMd) | +45.0% |
-| Silesia samba (source tarball) | real | 21,606,400 | 5,843,228 (`four-direct`) | 3,763,311 (`four-direct → brotli -11`) | 3,739,524 (xz -9e) | +0.6% |
-| 4-D noisy field from a hidden automaton | planted | 25,165,824 | 9,414,787 (`four-joint`) | 8,109,204 (`four-joint → xz-6`) | 24,900,193 (brotli -11) | **−67.4%** |
-| Uniform random bytes | control | 25,165,824 | 25,168,140 (`four-direct`) | — | 25,165,869 (brotli -11) | +0.0090% |
+| Silesia numerical files (mr + x-ray + sao) | real | 25,696,748 | 16,013,206 (`four-joint`) | 11,665,916 → 11,761,332 (0.8% larger; xz -6, `four-direct`) | 11,045,191 (PPMd) | +45.0% |
+| Silesia samba (source tarball) | real | 21,606,400 | 5,843,228 (`four-direct`) | 3,766,340 → 3,763,311 (**0.1% smaller**; brotli -11, `four-direct`) | 3,739,524 (xz -9e) | +0.6% |
+| 4-D noisy field from a hidden automaton | planted | 25,165,824 | 9,414,787 (`four-joint`) | 25,063,412 → 8,109,204 (**67.6% smaller**; xz -6, `four-joint`) | 24,900,193 (brotli -11) | **−67.4%** |
+| Uniform random bytes | control | 25,165,824 | 25,168,140 (`four-direct`) | 25,166,413 → 25,168,729 (2,316 bytes larger; zstd -3, `four-direct`) | 25,165,869 (brotli -11) | +0.0090% |
 
 ### Charts
 

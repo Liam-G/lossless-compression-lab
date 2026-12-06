@@ -38,9 +38,9 @@ Given the exact record archive, Q is the archive divided by 3,072: a 46-byte des
 
 ## Results on 20 MiB inputs
 
-Every archive below decoded byte-exact. *Our archive* is this project's own format. *Our transform → standard tool* reshapes the bytes reversibly and hands the result to gzip, zstd or xz; it is listed only where it beats that same tool on the raw bytes. *Best standard tool* is the smallest of gzip, bzip2, xz, Zstandard, Brotli and PPMd (plus domain codecs for images, page rasters and video) on the raw bytes. *Difference* compares the better of our two columns with it; negative = ours is smaller.
+Every archive below decoded byte-exact. *Our archive* is this project's own format. *Same standard tool* compresses the raw bytes with gzip, zstd or xz, then this project's transform output (its archive without any compressor at its end) with the same tool and settings; shown is the smallest result where the transform helps (bold), or else the smallest result. *Best standard tool* is the smallest of gzip, bzip2, xz, Zstandard, Brotli and PPMd (plus domain codecs for images, page rasters and video) on the raw bytes. *Difference* compares it with our archive, or with the transform followed by a tool where that beats the same tool alone; negative = ours is smaller.
 
-| Input | Kind | Raw bytes | Our archive | Our transform → standard tool | Best standard tool | Difference |
+| Input | Kind | Raw bytes | Our archive | Same standard tool: raw → our transform first | Best standard tool | Difference |
 |---|---|---:|---:|---:|---:|---:|
 | Mesa release given the previous one | real | 67,133,440 | 19,832,536 (`relative-direct`) | — | 16,198,184 (xz -9e) | +22.4% |
 | NumPy release given the previous one | real | 53,800,960 | 10,201,056 (`relative-direct`) | — | 8,272,288 (xz -9e) | +23.3% |

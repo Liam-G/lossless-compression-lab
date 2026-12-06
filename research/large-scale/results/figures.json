@@ -11,17 +11,41 @@
     "f63bee0e98ee2190300818f07fb0b2a0c13e25248bd4267c92ecededcb6dca02",
     "36f2c6e7ee2fb798d91bc2dcf73d8188471b1d3d46ede7cbb4686f696c5ecb7a"
   ],
+  "experiments/02-near-factorization/figures/paired-wiki-transfer.svg": [
+    "02c1591f1d56a3a52d699d21647507175f13c0866709c5a346af253ade1f665b",
+    "583323af22654dd51196b681632ddc9acd98869085924c968b3affcdfb3717ec"
+  ],
   "experiments/03-generator-residuals/figures/archives.svg": [
     "38b16c9098a82b17bac2aab5475257721f6322d494441a2f81449ab30a960b39",
     "b5ba228e695548ad8d9cf86ec48a5c23173a1eb51675dffa9a6da9022c98f078"
+  ],
+  "experiments/03-generator-residuals/figures/paired-wiki-transfer.svg": [
+    "d377ae496b6f7a0dba88175b64a694800d00494589521f4c6bb05e7d5612f297",
+    "f351e161a66d4d3e6465a0f93a5c090035c463d152e1140d76142c79bb8fb5d9"
   ],
   "experiments/04-irrational-checkpoints/figures/archives.svg": [
     "45cc09ab5aa4f8fe8f98426a7a113122d8794875f5d84d403d156b726f363375",
     "32c4e5925de3fb09cebd18341d1855c3c04bf10b29e324fc82bd2a7be55cbf10"
   ],
+  "experiments/04-irrational-checkpoints/figures/paired-wiki-transfer.svg": [
+    "bef089b6bdce3e92b53c299c1ac04638c610b13ec4c3b7fabfaa4d3720b93d6a",
+    "73962e66a5727b920a666fc3f084783769d4061c0d280a44ba0e30fcd10e8918"
+  ],
   "experiments/05-local-bases/figures/archives.svg": [
     "7b7b512c9ba71c225105aa0c5883c82c090500cbbac1f29738a047a2f79faeaa",
     "4d738fcf8d56c2cae2fa05d462a2761310c10d2adb935192da4fbd9f072a09e6"
+  ],
+  "experiments/05-local-bases/figures/paired-manual-graphs.svg": [
+    "682d85ee7d86889f3f315b64d0521e95c0c81fd255620340a6935b46e83c2471",
+    "bc73bac23ed09f54dc1fa6f02d9dcb0d14539359a59081cd3fedb254ed9923eb"
+  ],
+  "experiments/05-local-bases/figures/paired-wiki-dev.svg": [
+    "8dc7df210e1bb3f98eaaeb9d79d9ed510184fd1177fa6d114e26e0454c8f67aa",
+    "ca2a58bb760762447d43af9b44c56cb836e777e230268485854a9659b7822a52"
+  ],
+  "experiments/05-local-bases/figures/paired-wiki-transfer.svg": [
+    "7e3adf221b17fc0f74bd3363609af57da1a5e54394d56396a01a71a1962cfbef",
+    "282d681ef3391f216cb00e8a3005cbd45fc533b44a6fd11a5b600430a864d417"
   ],
   "experiments/06-reversible-automata/figures/archives.svg": [
     "89b81668b44198a8afbb36dbca75dbfb949a849b5b8a7185ba6e5b31d13c73c1",
@@ -43,9 +67,21 @@
     "5ff58448790fad6e6800984a0cf271408983804358e0fb7b7cb206950b90c527",
     "358a8bca0e07c1d8d66740a291fbe4747ba9529f0a580117688b80d2b9fad52e"
   ],
+  "experiments/08-equivalent-factors/figures/paired-numerical.svg": [
+    "958bc58c8b22e05aeda9b9cb7f906b30086c890b985e9fda788ae38036638d17",
+    "d811e0689b7ea5e630bdc436a2fe90a219af9809342ea1d9e63178422725837c"
+  ],
   "experiments/09-walsh-bitplanes/figures/archives.svg": [
     "975eb6dc59c5854966024a50a0e2cf0f76b870f57f0f19eebc2dd98f3605928a",
     "b477e8ba526f42e4b0921c991ebf787ec02ea8ed777fc509fb159c87c7ce5e1e"
+  ],
+  "experiments/09-walsh-bitplanes/figures/paired-manual-graphs.svg": [
+    "bbde5fe4bdb8ac070a555d96a6c4192db77efeb5d0c3075bf47dd8708f26bf79",
+    "8ae774b0041c01b2a0c71487cfb9ab9873359281234fcebfc20f26cc60ac4066"
+  ],
+  "experiments/09-walsh-bitplanes/figures/paired-manual-library.svg": [
+    "11e91aee1bf0fc6916d0c0856ae0c637236a16ff1bb87bfbab3e6d12176dfee1",
+    "e59b65bcbdb027fb856f6bf91e3d115b6eff058def29b9147a91b14c9f7e4c39"
   ],
   "experiments/10-affine-chains/figures/archives.svg": [
     "22bdb20e24b89613d745607e1282dde35c576d6b4d69b5d38b5aca293d8a3d10",
@@ -71,6 +107,14 @@
     "0ec4f89c8cefb6c286bb8b989667de1a7542a45649d56d52fa219cb159f4940e",
     "01f7ccc368a29324a6e2bf15de899b099aec154feb21b81724352b4777560dc6"
   ],
+  "experiments/13-bwt-prediction/figures/paired-wiki-dev.svg": [
+    "84029daf8b2f589a615f2276460cd07e9a12705c7aeddffd7f669d4779fdefe7",
+    "1ee0237d744671317be370398f701fb88aa53586585bcb3efd86c27447488212"
+  ],
+  "experiments/13-bwt-prediction/figures/paired-wiki-transfer.svg": [
+    "62cce6bdd7c18b5296cc19fa74be1ea19ed0a1ba32345329f5bde6208b77632a",
+    "8686ca624f5dad1a68b01e0f2a6f74868046ee6e544f2eaae711c4a840fcfe25"
+  ],
   "experiments/14-sparse-residuals/figures/archives.svg": [
     "11b70f708917ea92c183bdcd01aa8c75aa67067bda840e25db7e00d22472e26d",
     "62e0aabb31b08b4ac3eac44814b6799412b89cec13f278e750fee2334d528c99"
@@ -79,9 +123,21 @@
     "4678de0283bd7fff1f50359dff6a5cf24217c8a24e5c06e3a434740e95b7580a",
     "45435f82d9e9180d58d0cb7a5c3d4a2760406345128b64daf3de08fd3cc87fde"
   ],
+  "experiments/15-binary-regions/figures/paired-mozilla.svg": [
+    "08a160de3722ee4e973a5812d9f2f3d4b7335e3f2cb9d34f67af9ac948eab792",
+    "43f29c2d2ce228eeaeee6320ff4938c07e67f014183aab1c3b54a2d3bcdbbc1c"
+  ],
   "experiments/16-joint-selection/figures/archives.svg": [
     "b5fcaafbd80726ee3fa4b86b8808b0facedf23124b204eedd29eacce4efc024a",
     "8069878e2c04f58ee4b194ce15649a0e35ddbc8ddb3a71abbbcb0d30619a9906"
+  ],
+  "experiments/16-joint-selection/figures/paired-manual-library.svg": [
+    "226b99963cfca08ce50365e652411f3bac2175ac74b720440b651118d249091f",
+    "53910fc5bfceffd3dc866a6733d601c68af7d96f372d4c77783c0d45844e1447"
+  ],
+  "experiments/16-joint-selection/figures/paired-wiki-transfer.svg": [
+    "af2e575807d70b6a7e6cd9c4906fc72aa85f8ad8bfa02aeeb2a01791c8086479",
+    "36282feee0206d4fd4c721f8b7577d32ad8569730fc8eba86641981ff81fb9e8"
   ],
   "research/arithmetic-references/figures/archives.svg": [
     "d92b88c2dce2c55a2506881ecae0509612634a077b9577d273fa2a72a5435aea",
@@ -90,6 +146,10 @@
   "research/carry-trees/figures/archives.svg": [
     "d991e41e1e84e4786227d94f439441cdeec30fcf993ed49b151d2d240b39b218",
     "b2e4bbb5d6ab2368cc73e79263b27375cf5cc3df416d5457c2e9ba1d9893f45d"
+  ],
+  "research/carry-trees/figures/paired-numerical.svg": [
+    "032f32cb29dabba830cff12985a6fd3779738f2d2faccf60b38bb1fe5c11a9a9",
+    "473a51b5e6947ad60dc9bbe1b8c50535d10d6c7cf425c420c2e281db3a233c2e"
   ],
   "research/checkerboard-orbits/figures/archives.svg": [
     "24325dfa4c610e3a657078ae966acc78de756d7da08f09666b05a3b5d9d644a3",
@@ -118,6 +178,10 @@
   "research/checkerboard-orbits/figures/paired-manual-valgrind.svg": [
     "695326a8b5be8f9f9f8f2e70e16af6e617d428ee163bf2dd5f744b1cc5bb4f4f",
     "8d3fb0ed03bb9d36a4e253d7aae81861f91c03a664430a72a12547b5077140df"
+  ],
+  "research/checkerboard-orbits/figures/paired-numerical.svg": [
+    "d8a279683c4c29e3f2573595a67aec14a6f421010c1634923081e534b10e5969",
+    "1171cd3d5f9abd9ccf25e214cbb22cbd18baceefd025d8dec23e3a124f665458"
   ],
   "research/checkerboard-orbits/figures/paired-rotated-stamps.svg": [
     "17bb66a538ec81ef79360b2e0a422d4b4be844638114fbc3747d332ee376980a",
@@ -163,6 +227,14 @@
     "92e1df22075c18054922c40760d719e5434324a1b7a5fda78d731fc27a15a89c",
     "bc754eadc7efd6de7f62a9ce876f541c4fffec5a0b1cad8be88661183f4b813f"
   ],
+  "research/generator-sums/figures/paired-cofattore-Q.base256.svg": [
+    "84a0844297867afb630c896329ca5d8a1f7b7a167e427c9da44c9a7c3f628c6e",
+    "435ebfcc1474b11d3ffa9bb480abc3fbccf20f5e4e8a9977ca6e4fd3701bf359"
+  ],
+  "research/generator-sums/figures/paired-numerical.svg": [
+    "8f983df53c237a0f2c37ca8020ab5e1fb97eec1edf1843fb7bfb44af1980b316",
+    "f8ff13814714a6f200fa6cbf8371bb7df514afdb5d43cd62261c0af4fd90c980"
+  ],
   "research/glyph-residuals/figures/archives.svg": [
     "fa55440b03fa9d153c6f8bf6fc9c102abf407bf9094a94abb3929c85e7582264",
     "0e1d7344fadc5837e09d8fa1a8cbb05568f0764c4e1827eca5ee7bba4fd692e9"
@@ -171,13 +243,25 @@
     "1de2674c59c5558b8748c8c8eea89b29b0cfb39bdc6e1633ae9d6552dee98725",
     "fd462766022ca152786035579d5d13f20763363480a1d92eca008b4ee273e886"
   ],
+  "research/hierarchical-gf2/figures/paired-manual-graphs.svg": [
+    "921f5e0915e3e9911a0c3e4e7e05b1deebed3c59776006039e35fbdfc9ac6634",
+    "34deea2e7a928751c288a0044646156ffa208b437108adde8de684089050e95e"
+  ],
   "research/integer-formulas/figures/archives.svg": [
     "53794c397ef61a08ed05381fbb1de30a4a7bd9615e52d401849dd81330750ad4",
     "7bb7ab9d74724b4bde5c4d5664476b286ce5151de71c6512c055f709d4ca4a20"
   ],
+  "research/integer-formulas/figures/paired-cofattore-Q.base256.svg": [
+    "67d4d6fc15ba68e4177fb414c7da78da8672ca5bec4fcd6e241338cfd6fc64b2",
+    "6dbd301381b492d9f247c485e2efd3e75414d3273a380cd83d74a6096858615a"
+  ],
+  "research/integer-formulas/figures/paired-manual-library.svg": [
+    "5aee58bebd0c1ef636d1ab82fccc36dc8f18b0d64f2a74690fefc592eebd53ba",
+    "e403d217b3a1dffb6fff26c2d1c71febcd28aa1e4d38aa032fe497980869f0d4"
+  ],
   "research/large-scale/results/entropy-agreement.svg": [
-    "3b8a8375474c43a3c638e16376bab290bd222aaf45389406d44eb9098d93f297",
-    "2012af1e40012f1c35b23ebe14a31e0eece28ffdbb715b7911383f21d85611e2"
+    "03ecd627f806ccf4ae3a36bf22bd8252e942180150e08b4eb18aa38a54864c22",
+    "78c912fdb0e8d752a9b591f1c3a7c492f1f9bdda16d465e68890fc33e2140923"
   ],
   "research/lattice-prediction/figures/archives.svg": [
     "e82e3865703d7ba399f759f63d32a51b7d954f013aa04122d1b96b6c49a90cb5",
@@ -231,17 +315,29 @@
     "5deccd1462c60f9eeab512e69c702b4ac3363395502f1750ee0c57fbc92ba346",
     "cfd4ec540e549e50a58a4ec959c18a7a90a6f172bd41ac51623a47a5c0660e41"
   ],
+  "research/learned-cellular-rules/figures/paired-luma-kath.svg": [
+    "00d8abaa198f2570e2ebf64bcb47069764ffa3d9894b1155756ea2b1f9d15421",
+    "88499cdd6fb1c2f5e901a6c056a5439954a396e6d102ecb148b72d12a6591631"
+  ],
+  "research/learned-cellular-rules/figures/paired-luma-rei.svg": [
+    "76ae4bdb6caff24392d6817a7816d74b1ff73ebc140e1850e0d9342907ff42b4",
+    "21198bb9c7912ab8c297f018a3611becb7996b6fdbe535706d33f4dff0aadf9d"
+  ],
   "research/modular-kronecker/figures/archives.svg": [
     "bc8b24c784d08402457a3acbae925f57ce2d63489218982e9192e1d598b2eaa2",
     "f012d309b9e9b08e574134de5663df9b2a9e85d45729734ec46dd985c18a0d70"
+  ],
+  "research/modular-kronecker/figures/paired-manual-library.svg": [
+    "20cef359d35d567c3b0ec7e47066abd352eb16001d0a286eb2763da9c756159a",
+    "51c633e083246e14131c6b624738b2058a5234f8ed66cf9c56f37000cdce7aa9"
   ],
   "research/modular-kronecker/figures/paired-modular-panels.svg": [
     "f2863ebe9e38487a5e4a386a7833118b9b7cf3ade2b0bfacbd197bc3ce649db3",
     "3de3334a6aeb2ef605df90934405a7445065573d84d1f3e00890ea00723f57fa"
   ],
   "research/modular-kronecker/figures/paired-numerical.svg": [
-    "70b56df8bef0f37d1647113a1ecd5bd764ca7aeeeb2b626883ffd65b8ece3611",
-    "fafc34907c9431934450f9db743c417658e2ba326feee6a1c53cce68e7cefc94"
+    "9e26bef6b948e2ac514be4277fcaf63ccefba365a7269238c4a168044e0208b9",
+    "cce5ac58ad55fa5eb8d8c06f59284508e09081f3f12037be771f7f6fbc8c9632"
   ],
   "research/modular-kronecker/figures/paired-uniform.svg": [
     "9159c9270764bde7d013cf04d4bc132421cea88a218685057870970622b43152",
@@ -250,6 +346,18 @@
   "research/motion-residuals/figures/archives.svg": [
     "620681972ee1cc2e5a8ceb4f6350d182d5aebbc5edd7f94f6ed710fe30d052f5",
     "71e3ad0d50392ea5959c694b925d6f11843a30d323f85bc0c47065c6081c7524"
+  ],
+  "research/motion-residuals/figures/paired-luma-jake.svg": [
+    "4017a12218f13a3d659f239e1a9cc6f6ce9836632be205dc3bfc544d997fac3c",
+    "5e3a4d51b5c6d7c0d18d5383522f69902a844b9ec948c2837031fa3b1bc2f344"
+  ],
+  "research/motion-residuals/figures/paired-luma-kath.svg": [
+    "abff4cd5e03c214a986b49045f601cafd8bfc50dabde748da10239c066ee144a",
+    "cf4d4c794a4a9129eda57f297859fd47d4e0415d5be66a43166262b160b27840"
+  ],
+  "research/motion-residuals/figures/paired-luma-rei.svg": [
+    "e79642ec542237a6d8eed2a464688841f14ae21104f089960ca863b5d6285fc1",
+    "91fd6a14e1b3776240af1bc6c264e2be9558456b49b39510a0be3e4b4bcc132f"
   ],
   "research/portable-arithmetic/figures/archives.svg": [
     "e74e4b768314e5e8af41f7c68cb30d555c86871492a415d206d77320aeeca918",
@@ -262,6 +370,14 @@
   "research/quartic-trees/figures/archives.svg": [
     "94159df6e2285a1698b475fc49fabb5d77f843d8329b67abf36af505c2f9aee7",
     "0df6b48b8adacfa56e9556eb685845da14c42bf83b9975464a68e73665b61a85"
+  ],
+  "research/quartic-trees/figures/paired-cofattore-Q.base256.svg": [
+    "58ca55d608bcacbcbe28f466d9dee6d9d67034ff0e7a4f1fa8cfa5d5aeca26a4",
+    "838b20d5dbf28cb86309aeb0e9051514924fb66be5df925da9ee2a6ec496634a"
+  ],
+  "research/quartic-trees/figures/paired-wiki-transfer.svg": [
+    "f02116bde077408b5b7930313da8346c2c805ca38b5cb7544cbe6cae67ec4d33",
+    "721a8d92989a27b4654f9dd24b39175696cd2b4f0e23574b64ff2ed7a7d3a6ec"
   ],
   "research/repdigit-census/figures/archives.svg": [
     "f0f85ca1dc6fcab280510ffbaa357fa8b971feb97e8349209a0134eb0f502c7f",
@@ -279,13 +395,41 @@
     "88c7ed7f284f530041b1bfd14f6e57aa8d5ec3a8d43910df66a1506d93a1cadf",
     "3c53094486b8c09674c745dff85eda3df6d474446301c1e97c1b37875bc4e68a"
   ],
+  "research/repdigit-intervals/figures/paired-cofattore-Q.base256.svg": [
+    "edcd89d74ee0f6935abd5180ba8818a5028f2b3d29777591c58144919bcd567f",
+    "ce48a73494fa864556f36d42d02c815dfc88709874c2915ffca5ab02e628732a"
+  ],
+  "research/repdigit-intervals/figures/paired-neif-archive9.svg": [
+    "a1f0e8140b9c27f453495fd0501c86d4770f86fbd467cc8357accd3a8ab4d7d9",
+    "a88ed296015406cfc73b8b14f4db097b1348f5453147909edcdfdbfb85541b02"
+  ],
   "research/repdigit-trees/figures/archives.svg": [
     "223ab40cc9040f49ce579bda9194d47feae2c472f3e46057b5392ad40390c557",
     "ea720e558b1fda704baf9d8dbae73017ab3aa388d1830e94b9ce290554ac2d76"
   ],
+  "research/repdigit-trees/figures/paired-cofattore-Q.base256.svg": [
+    "fc66ca0a3e16c331b991a2d0a7aee8d05b85d131fb63288b9bf40f30ce8c8417",
+    "611f7b2a548510b9f04f523438c9b1f1723685aafee06c800a101391360d6e24"
+  ],
+  "research/repdigit-trees/figures/paired-wiki-transfer.svg": [
+    "508ee6234bd5855f5d36fa113d49dcfc5417b72c382dfb79be63426cb4fa84f8",
+    "0a273218c830ea4f96a3c67810374e8d29dd0e8291973a83892d772c6d859a0b"
+  ],
   "research/reversible-wavelets/figures/archives.svg": [
     "a62bac14d975f2009c05733bdb2459dc15c339b8553fe86eb3280fe0e7291634",
     "61731cc997f7879ffe8be792683c29ee1d11edc2a2f6ad9d62d3f5fa706de7fa"
+  ],
+  "research/reversible-wavelets/figures/paired-wall0.ppm.svg": [
+    "d31644e130378ced93f0d22925c8216e71f0d0b981f5c3a32fec06732bdcb723",
+    "854523c9454c054c3cfd5503f508fdef31019b4ad56839bfc078d5c4f4a2f5b7"
+  ],
+  "research/reversible-wavelets/figures/paired-wall1.ppm.svg": [
+    "52df048ff02347c81b1895018e6ee2c3fe4d692694042f53c13f1f286e892487",
+    "04fe6abe366e7b6ad2d32014531074684a00447daf3d7ae302c2359e3a12b6c3"
+  ],
+  "research/reversible-wavelets/figures/paired-wall2.ppm.svg": [
+    "7de663b921420aa1a10c37ab020dc85e7f8909c57ace7a2df13b8bf5e2b0fd7e",
+    "3a05919a9212d1d256f5796ef4ba12a0294cfb61679d9adfda4fb5a86612df39"
   ],
   "research/shape-context/figures/archives.svg": [
     "9bf7e4871c2005de564d7215b4fb2a170ac32fb086dd7288dc820a28083ada79",
@@ -295,9 +439,17 @@
     "1498f667e9110c496f4cbec79700108e46788535ddb21aab39da81a39069b595",
     "b72b8801efebc1f0fba748d87718ebc1ef22ea03f20d86e6a5f9e717f2cc165a"
   ],
+  "research/shared-factor-forest/figures/paired-affine-pairs.svg": [
+    "940f27f98a009bf4d5e8c656a8c8cc60da9d164671383937cfd8935e04c8475c",
+    "efbfd2c57f08bc8d6da9457cacb6b30b3ead1342c2a7145e7789082915c42e7d"
+  ],
   "research/shared-factor-forest/figures/paired-hidden-products.svg": [
     "280d77cc161d37d3cbb417f669aae04a12045d0c65e97ec38777877a44234946",
     "59800c5e9f07ee6423d3323319b46e4d1960edfbbea20ba5ee67ef44f335e90a"
+  ],
+  "research/shared-factor-forest/figures/paired-numerical.svg": [
+    "8c690991a9591a55c9001f8f14abe8f05d4044ff58635cab5362a85fa1b23e50",
+    "8ff07cb67d842e3b5f58c9c046eab1caa4b1489fe6f3075836bf073817c865a0"
   ],
   "research/statico/figures/archives.svg": [
     "f7ce1c08377841788635ae9facd8feb3dbf51f3a75602b70444006cd204ec72f",
@@ -307,13 +459,33 @@
     "ff29b7eabf16d1518085181020a1044f2b795c11cc77de63cc84c37ced098b15",
     "1e25037024f7079460406cb340649debaca382c2d8f4d7aa23ce9f98a4053109"
   ],
+  "research/tensor-orbits/figures/paired-nci.svg": [
+    "d28dcdf2d2871cfce3bdefd1ecdfdf350b2dcf83b7d1033c87ab29aeea33393a",
+    "b85e2de53dc4ad5098e01c19be3ec398d67562c42200a63388f59084f032d600"
+  ],
+  "research/tensor-orbits/figures/paired-numerical.svg": [
+    "8b301ee1b456cf51cb367208d069dad554867f3840014a5739aba32d7ba43b30",
+    "a0ea98c6aed82afbef14ad764b2d9f6fce666f692dcef985b56282791c2deddd"
+  ],
+  "research/tensor-orbits/figures/paired-samba.svg": [
+    "46f4418de76a7502cbda0b5e4fb42203d7e623652f655ccc1c683bd60f12dcc1",
+    "cf97bda3915828921dde9980870549afb374d739a8c6c9856c5927c5c896b565"
+  ],
   "research/text-views/figures/archives.svg": [
     "2a3ec98e41a42e833eaf62e55a78c4be440bab1832d609f88ce946e78f16aa95",
     "e2427968cc2c8d4384b5c01e717064212dbb93d3144637cbab7506d91bedb7d5"
   ],
+  "research/text-views/figures/paired-nci.svg": [
+    "33b52e1a1fd78ec1b7f28b6d9eaef6bfa07cdfc21f4e702ac51152288663d492",
+    "d15f67e55fe343c8f8373fc4ac76bbf2023fa9b84c66560a193d0c23b27f8bf3"
+  ],
+  "research/text-views/figures/paired-wiki-dev.svg": [
+    "7721a3fd7c8e72a8da1460a1e423558058271db38787d5e443f069202bee0543",
+    "c8f316f6005f60044bafc359050fc529b76cfb2dd7fc4b9fbee2446a8a08cba6"
+  ],
   "research/text-views/figures/paired-wiki-transfer.svg": [
-    "34369471eda296e8026c31b4b6ea50224a8f38a83d4ba469bab3f3649c2c50d3",
-    "25ad63aad387c1ac5e850ece336d5a276df308fd58f6102ba4c793d0f8116749"
+    "65c7251ff6a6464cc27f4be9e7b99affb2611c3be587dd953462782c51f5f157",
+    "e7d72313bde501008471474d31543f5568e382b9278adcb6731593e38630493c"
   ],
   "research/wiki-structures/figures/archives.svg": [
     "6e754fe2a4b695157145a5efa8448b54135c94767edce8c12bede54c9e09e84c",
@@ -322,6 +494,10 @@
   "studies/automaton-factor-residual/figures/archives.svg": [
     "6f11b793849fd0a08e02726cbea85a4ae436d5096e9be913bf7636540aaf4b6b",
     "9ab5d430f26613d82492172ca39a7be07a5254a50d1a0a6d08fab8335b2fb149"
+  ],
+  "studies/automaton-factor-residual/figures/paired-manual-graphs.svg": [
+    "7b41c2407be74ac2946583bef698f8ff582f75e625e1f78aece8d96950baaef2",
+    "66b4b3515ce321aed79386f93b906862ed5abfcb16851d6d5848b6b3c21853f3"
   ],
   "studies/formula-factor-grammar/figures/archives.svg": [
     "51df54586fa4fff07f65e01dafe48e384917be8578e46f0bc5646cbeac367dd2",

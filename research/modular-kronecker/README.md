@@ -42,15 +42,15 @@ A 16×16 byte panel equal to A ⊗ B is fixed by 32 bytes instead of 256; the au
 
 ## Results on 20 MiB inputs
 
-Every archive below decoded byte-exact. *Our archive* is this project's own format. *Our transform → standard tool* reshapes the bytes reversibly and hands the result to gzip, zstd or xz; it is listed only where it beats that same tool on the raw bytes. *Best standard tool* is the smallest of gzip, bzip2, xz, Zstandard, Brotli and PPMd (plus domain codecs for images, page rasters and video) on the raw bytes. *Difference* compares the better of our two columns with it; negative = ours is smaller.
+Every archive below decoded byte-exact. *Our archive* is this project's own format. *Same standard tool* compresses the raw bytes with gzip, zstd or xz, then this project's transform output (its archive without any compressor at its end) with the same tool and settings; shown is the smallest result where the transform helps (bold), or else the smallest result. *Best standard tool* is the smallest of gzip, bzip2, xz, Zstandard, Brotli and PPMd (plus domain codecs for images, page rasters and video) on the raw bytes. *Difference* compares it with our archive, or with the transform followed by a tool where that beats the same tool alone; negative = ours is smaller.
 
-| Input | Kind | Raw bytes | Our archive | Our transform → standard tool | Best standard tool | Difference |
+| Input | Kind | Raw bytes | Our archive | Same standard tool: raw → our transform first | Best standard tool | Difference |
 |---|---|---:|---:|---:|---:|---:|
-| Rendered manual: Graphviz library | real | 24,283,584 | 1,910,515 (`modular-adaptive`) | — | 175,164 (DjVu) | 10.9× larger |
-| Silesia numerical files (mr + x-ray + sao) | real | 25,696,748 | 14,949,292 (`modular-direct`) | 15,063,384 (`modular-joint → gzip-6`) | 11,045,191 (PPMd) | +35.3% |
+| Rendered manual: Graphviz library | real | 24,283,584 | 1,910,515 (`modular-adaptive`) | 1,375,968 → 1,377,444 (0.1% larger; xz -6, `modular-adaptive`) | 175,164 (DjVu) | 10.9× larger |
+| Silesia numerical files (mr + x-ray + sao) | real | 25,696,748 | 14,949,292 (`modular-direct`) | 15,063,439 → 15,063,384 (55 bytes smaller; gzip -6, `modular-direct`) | 11,045,191 (PPMd) | +35.3% |
 | Census tables printed by our enumerator | self-generated | 33,554,432 | 3,192,497 (`modular-adaptive`) | — | 2,076,250 (PPMd) | +53.8% |
-| Byte orbit hiding a Kronecker product | planted | 25,165,824 | 4,471,016 (`modular-joint`) | 4,327,872 (`modular-joint → xz-6`) | 25,165,869 (brotli -11) | **−82.8%** |
-| Uniform random bytes | control | 25,165,824 | 25,166,796 (`modular-direct`) | — | 25,165,869 (brotli -11) | +0.0037% |
+| Byte orbit hiding a Kronecker product | planted | 25,165,824 | 4,471,016 (`modular-joint`) | 25,167,132 → 4,327,872 (**82.8% smaller**; xz -6, `modular-joint`) | 25,165,869 (brotli -11) | **−82.8%** |
+| Uniform random bytes | control | 25,165,824 | 25,166,796 (`modular-direct`) | 25,166,413 → 25,167,385 (972 bytes larger; zstd -3, `modular-joint`) | 25,165,869 (brotli -11) | +0.0037% |
 | modular-even | other | 25,165,824 | 5,067,269 (`modular-valuation-joint`) | — | 18,869,420 (zstd -3) | **−73.1%** |
 | modular-free | other | 25,165,824 | 5,813,021 (`modular-adaptive-joint`) | — | 25,163,036 (gzip -9) | **−76.9%** |
 | modular-transfer | other | 25,165,824 | 4,480,896 (`modular-joint`) | — | 25,165,869 (brotli -11) | **−82.2%** |
@@ -62,6 +62,8 @@ Every archive below decoded byte-exact. *Our archive* is this project's own form
 ![Delivered size by profile and input, expressed as a percentage of the original. Exact bytes follow in the tables.](figures/archives.svg)
 
 ![Normalized H0 and H1 before and after and compressed savings for each measured profile on modular-panels.](figures/paired-modular-panels.svg)
+
+![Normalized H0 and H1 before and after and compressed savings for each measured profile on manual-library.](figures/paired-manual-library.svg)
 
 ![Normalized H0 and H1 before and after and compressed savings for each measured profile on numerical.](figures/paired-numerical.svg)
 
@@ -116,6 +118,22 @@ Same-input baseline archives (bytes) · XZ 9 extreme 25,167,132 · Zstandard 19 
 
 <details>
 <summary>manual-library · 24,283,584 raw bytes</summary>
+
+![Normalized H0 and H1 before and after and compressed savings for each measured profile on manual-library.](figures/paired-manual-library.svg)
+
+Of 1 measured profiles on this input, 0 reduced gzip size, 0 reduced Zstandard size and 0 reduced XZ size. Exact ties count separately from improvements.
+
+**Entropy before and after preprocessing**
+
+| Profile | Prepared bytes | H0 before → after | H1 before → after | Post H0 per raw byte |
+|---|---:|---:|---:|---:|
+| `modular-adaptive` | 24,284,526 | 1.0898 → 1.0899 | 0.7688 → 0.7689 | 1.0899 |
+
+**Same compressor on original → prepared bytes**
+
+| Profile | gzip 6 | Zstandard 3 | XZ 6 |
+|---|---:|---:|---:|
+| `modular-adaptive` | 2,189,641 → 2,190,415 (-0.04%) | 1,903,362 → 1,904,682 (-0.07%) | 1,375,968 → 1,377,444 (-0.11%) |
 
 **Standalone archives**
 
@@ -194,18 +212,20 @@ Same-input baseline archives (bytes) · Zstandard 3 25,166,414
 
 ![Normalized H0 and H1 before and after and compressed savings for each measured profile on numerical.](figures/paired-numerical.svg)
 
-Of 1 measured profiles on this input, 1 reduced gzip size, 0 reduced Zstandard size and 0 reduced XZ size. Exact ties count separately from improvements.
+Of 2 measured profiles on this input, 2 reduced gzip size, 0 reduced Zstandard size and 0 reduced XZ size. Exact ties count separately from improvements.
 
 **Entropy before and after preprocessing**
 
 | Profile | Prepared bytes | H0 before → after | H1 before → after | Post H0 per raw byte |
 |---|---:|---:|---:|---:|
+| `modular-direct` | 25,697,750 | 6.3494 → 6.3493 | 5.5271 → 5.5270 | 6.3495 |
 | `modular-joint` | 25,697,750 | 6.3494 → 6.3493 | 5.5271 → 5.5270 | 6.3495 |
 
 **Same compressor on original → prepared bytes**
 
 | Profile | gzip 6 | Zstandard 3 | XZ 6 |
 |---|---:|---:|---:|
+| `modular-direct` | 15,063,439 → 15,063,384 (+0.00%) | 15,163,679 → 15,164,986 (-0.01%) | 11,665,916 → 11,730,228 (-0.55%) |
 | `modular-joint` | 15,063,439 → 15,063,384 (+0.00%) | 15,163,679 → 15,164,986 (-0.01%) | 11,665,916 → 11,730,228 (-0.55%) |
 
 **Standalone archives**

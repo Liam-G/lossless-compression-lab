@@ -42,18 +42,22 @@ If bytes 0–99 compress best with method A and 100–199 with B, switching once
 
 ## Results on 20 MiB inputs
 
-Every archive below decoded byte-exact. *Our archive* is this project's own format. *Our transform → standard tool* reshapes the bytes reversibly and hands the result to gzip, zstd or xz; it is listed only where it beats that same tool on the raw bytes. *Best standard tool* is the smallest of gzip, bzip2, xz, Zstandard, Brotli and PPMd (plus domain codecs for images, page rasters and video) on the raw bytes. *Difference* compares the better of our two columns with it; negative = ours is smaller.
+Every archive below decoded byte-exact. *Our archive* is this project's own format. *Same standard tool* compresses the raw bytes with gzip, zstd or xz, then this project's transform output (its archive without any compressor at its end) with the same tool and settings; shown is the smallest result where the transform helps (bold), or else the smallest result. *Best standard tool* is the smallest of gzip, bzip2, xz, Zstandard, Brotli and PPMd (plus domain codecs for images, page rasters and video) on the raw bytes. *Difference* compares it with our archive, or with the transform followed by a tool where that beats the same tool alone; negative = ours is smaller.
 
-| Input | Kind | Raw bytes | Our archive | Our transform → standard tool | Best standard tool | Difference |
+| Input | Kind | Raw bytes | Our archive | Same standard tool: raw → our transform first | Best standard tool | Difference |
 |---|---|---:|---:|---:|---:|---:|
-| Rendered manual: Graphviz library | real | 24,283,584 | 2,157,752 (`pilot16-intervals-regions`) | — | 175,164 (DjVu) | 12.3× larger |
-| Wikipedia text, another 24 MiB | real | 25,165,824 | 33,206,752 (`pilot16-fixed`) | — | 5,635,275 (PPMd) | 5.9× larger |
+| Rendered manual: Graphviz library | real | 24,283,584 | 2,157,752 (`pilot16-intervals-regions`) | 1,375,968 → 1,384,644 (0.6% larger; xz -6, `pilot16-intervals-regions`) | 175,164 (DjVu) | 12.3× larger |
+| Wikipedia text, another 24 MiB | real | 25,165,824 | 33,206,752 (`pilot16-fixed`) | 6,743,812 → 7,024,196 (4.2% larger; xz -6, `pilot16-fixed`) | 5,635,275 (PPMd) | 5.9× larger |
 
 ### Charts
 
 *Left chart: every measured profile on every input, as a percentage of the raw size (lower is better; standard tools below the line). Other charts: entropy before and after the transform and the change in size with gzip, Zstandard and xz.*
 
 ![Delivered size by profile and input, expressed as a percentage of the original. Exact bytes follow in the tables.](figures/archives.svg)
+
+![Normalized H0 and H1 before and after and compressed savings for each measured profile on manual-library.](figures/paired-manual-library.svg)
+
+![Normalized H0 and H1 before and after and compressed savings for each measured profile on wiki-transfer.](figures/paired-wiki-transfer.svg)
 
 <details><summary>All profiles, timings and entropy tables</summary>
 
@@ -69,9 +73,25 @@ These tables list every measured profile. The comparison with the best standard 
 
 Read down a column to compare methods on identical input. Lower is better. 100% is the raw file size. Where available, standard codecs appear below the dividing line. Near 100%, cells give the exact byte difference from raw (+ means larger). Below 0.1%, they give the exact delivered total. A dash means the combination was unmeasured.
 
-This project's published large-file trials measure complete archives. The effect on gzip, Zstandard or XZ after an isolated preprocessing step is unmeasured here.
+The paired figures below measure preprocessing separately. H0 measures byte frequencies. H1 conditions on the previous byte. The tables give both in bits per byte of their own stream. The figures express model costs per original byte. H0 counts every byte. H1 counts each adjacent pair, omitting the first byte’s marginal cost. Positive compressor savings mean a smaller compressed file.
 
 ### manual-library · 24,283,584 raw bytes
+
+![Normalized H0 and H1 before and after and compressed savings for each measured profile on manual-library.](figures/paired-manual-library.svg)
+
+Of 1 measured profiles on this input, 0 reduced gzip size, 0 reduced Zstandard size and 0 reduced XZ size. Exact ties count separately from improvements.
+
+**Entropy before and after preprocessing**
+
+| Profile | Prepared bytes | H0 before → after | H1 before → after | Post H0 per raw byte |
+|---|---:|---:|---:|---:|
+| `pilot16-intervals-regions` | 24,304,207 | 1.0898 → 1.0957 | 0.7688 → 0.7723 | 1.0966 |
+
+**Same compressor on original → prepared bytes**
+
+| Profile | gzip 6 | Zstandard 3 | XZ 6 |
+|---|---:|---:|---:|
+| `pilot16-intervals-regions` | 2,189,641 → 2,208,663 (-0.87%) | 1,903,362 → 1,911,573 (-0.43%) | 1,375,968 → 1,384,644 (-0.63%) |
 
 **Standalone archives**
 
@@ -86,6 +106,22 @@ Same-input baseline archives (bytes) · DjVu 202,780 · DjVu (separated foregrou
 [Input hash and all measured codecs](../../research/large-scale/results/by-dataset.md#manual-library)
 
 ### wiki-transfer · 25,165,824 raw bytes
+
+![Normalized H0 and H1 before and after and compressed savings for each measured profile on wiki-transfer.](figures/paired-wiki-transfer.svg)
+
+Of 1 measured profiles on this input, 0 reduced gzip size, 0 reduced Zstandard size and 0 reduced XZ size. Exact ties count separately from improvements.
+
+**Entropy before and after preprocessing**
+
+| Profile | Prepared bytes | H0 before → after | H1 before → after | Post H0 per raw byte |
+|---|---:|---:|---:|---:|
+| `pilot16-fixed` | 29,112,457 | 5.0850 → 5.0410 | 3.8807 → 3.6032 | 5.8315 |
+
+**Same compressor on original → prepared bytes**
+
+| Profile | gzip 6 | Zstandard 3 | XZ 6 |
+|---|---:|---:|---:|
+| `pilot16-fixed` | 9,232,082 → 9,699,889 (-5.07%) | 8,968,455 → 9,427,634 (-5.12%) | 6,743,812 → 7,024,196 (-4.16%) |
 
 **Standalone archives**
 
@@ -106,6 +142,15 @@ python3 research/large-scale/primary.py runs/replay-16-joint-selection --project
 ```
 
 [Dataset preparation](../../research/large-scale/README.md#inputs) · [Archive hashes and settings](../../research/large-scale/results/archives.jsonl)
+
+A separate paired run also records entropy, stream hashes and the three backend sizes.
+
+```sh
+mkdir -p runs/paired
+python3 research/large-scale/entropy_bench.py pilot16-intervals-regions runs/large/raw/manual-library runs/paired/16-joint-selection.json
+```
+
+[All paired stream hashes and compressor versions](../../research/large-scale/results/preprocessing.jsonl)
 
 <!-- END generated project measurements -->
 

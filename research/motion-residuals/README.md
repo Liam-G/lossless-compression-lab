@@ -1,6 +1,6 @@
 # Motion and spatial residuals on grayscale frame sequences
 
-> **Verdict: loses on real data.** Best real input: Video clip 3 (grayscale frames), +45.6% vs H.264 lossless.
+> **Verdict: loses on real data.** Best real input: Video clip 3 (grayscale frames), +13.1% vs H.264 lossless.
 >
 > Part of [chapter 5](../../report/5-specialised.md) of the [report](../../report/README.md). Terms: [glossary](../../report/glossary.md).
 
@@ -38,19 +38,25 @@ If a block moved 3 pixels right, predicting from 3 pixels left in the previous f
 
 ## Results on 20 MiB inputs
 
-Every archive below decoded byte-exact. *Our archive* is this project's own format. *Our transform → standard tool* reshapes the bytes reversibly and hands the result to gzip, zstd or xz; it is listed only where it beats that same tool on the raw bytes. *Best standard tool* is the smallest of gzip, bzip2, xz, Zstandard, Brotli and PPMd (plus domain codecs for images, page rasters and video) on the raw bytes. *Difference* compares the better of our two columns with it; negative = ours is smaller.
+Every archive below decoded byte-exact. *Our archive* is this project's own format. *Same standard tool* compresses the raw bytes with gzip, zstd or xz, then this project's transform output (its archive without any compressor at its end) with the same tool and settings; shown is the smallest result where the transform helps (bold), or else the smallest result. *Best standard tool* is the smallest of gzip, bzip2, xz, Zstandard, Brotli and PPMd (plus domain codecs for images, page rasters and video) on the raw bytes. *Difference* compares it with our archive, or with the transform followed by a tool where that beats the same tool alone; negative = ours is smaller.
 
-| Input | Kind | Raw bytes | Our archive | Our transform → standard tool | Best standard tool | Difference |
+| Input | Kind | Raw bytes | Our archive | Same standard tool: raw → our transform first | Best standard tool | Difference |
 |---|---|---:|---:|---:|---:|---:|
-| Video clip 1 (grayscale frames) | real | 29,491,200 | 1,188,089 (`motion-joint`) | — | 803,426 (H.264 lossless) | +47.9% |
-| Video clip 2 (grayscale frames) | real | 29,491,200 | 1,102,656 (`motion-joint`) | — | 535,126 (H.264 lossless) | 2.1× larger |
-| Video clip 3 (grayscale frames) | real | 29,491,200 | 3,882,245 (`motion-joint`) | — | 2,666,233 (H.264 lossless) | +45.6% |
+| Video clip 1 (grayscale frames) | real | 29,491,200 | 1,188,089 (`motion-joint`) | 990,504 → 921,956 (**6.9% smaller**; xz -6, `motion-joint`) | 803,426 (H.264 lossless) | +14.8% |
+| Video clip 2 (grayscale frames) | real | 29,491,200 | 1,102,656 (`motion-joint`) | 1,548,043 → 683,267 (**55.9% smaller**; PPMd, `motion-joint`) | 535,126 (H.264 lossless) | +27.7% |
+| Video clip 3 (grayscale frames) | real | 29,491,200 | 3,882,245 (`motion-joint`) | 4,521,809 → 3,015,915 (**33.3% smaller**; PPMd, `motion-joint`) | 2,666,233 (H.264 lossless) | +13.1% |
 
 ### Charts
 
 *Left chart: every measured profile on every input, as a percentage of the raw size (lower is better; standard tools below the line). Other charts: entropy before and after the transform and the change in size with gzip, Zstandard and xz.*
 
 ![Delivered size by profile and input, expressed as a percentage of the original. Exact bytes follow in the tables.](figures/archives.svg)
+
+![Normalized H0 and H1 before and after and compressed savings for each measured profile on luma-rei.](figures/paired-luma-rei.svg)
+
+![Normalized H0 and H1 before and after and compressed savings for each measured profile on luma-jake.](figures/paired-luma-jake.svg)
+
+![Normalized H0 and H1 before and after and compressed savings for each measured profile on luma-kath.](figures/paired-luma-kath.svg)
 
 <details><summary>All profiles, timings and entropy tables</summary>
 
@@ -66,9 +72,25 @@ These tables list every measured profile. The comparison with the best standard 
 
 Read down a column to compare methods on identical input. Lower is better. 100% is the raw file size. Where available, standard codecs appear below the dividing line. Near 100%, cells give the exact byte difference from raw (+ means larger). Below 0.1%, they give the exact delivered total. A dash means the combination was unmeasured.
 
-This project's published large-file trials measure complete archives. The effect on gzip, Zstandard or XZ after an isolated preprocessing step is unmeasured here.
+The paired figures below measure preprocessing separately. H0 measures byte frequencies. H1 conditions on the previous byte. The tables give both in bits per byte of their own stream. The figures express model costs per original byte. H0 counts every byte. H1 counts each adjacent pair, omitting the first byte’s marginal cost. Positive compressor savings mean a smaller compressed file.
 
 ### luma-rei · 29,491,200 raw bytes
+
+![Normalized H0 and H1 before and after and compressed savings for each measured profile on luma-rei.](figures/paired-luma-rei.svg)
+
+Of 1 measured profiles on this input, 1 reduced gzip size, 1 reduced Zstandard size and 1 reduced XZ size. Exact ties count separately from improvements.
+
+**Entropy before and after preprocessing**
+
+| Profile | Prepared bytes | H0 before → after | H1 before → after | Post H0 per raw byte |
+|---|---:|---:|---:|---:|
+| `motion-joint` | 29,496,176 | 4.3989 → 1.2020 | 1.5528 → 0.8417 | 1.2022 |
+
+**Same compressor on original → prepared bytes**
+
+| Profile | gzip 6 | Zstandard 3 | XZ 6 |
+|---|---:|---:|---:|
+| `motion-joint` | 7,150,702 → 3,730,931 (+47.82%) | 5,307,282 → 3,856,858 (+27.33%) | 3,597,496 → 3,151,808 (+12.39%) |
 
 **Standalone archives**
 
@@ -86,6 +108,22 @@ Same-input baseline archives (bytes) · FFV1 4,208,993 · Lossless H.264 2,666,2
 
 ### luma-jake · 29,491,200 raw bytes
 
+![Normalized H0 and H1 before and after and compressed savings for each measured profile on luma-jake.](figures/paired-luma-jake.svg)
+
+Of 1 measured profiles on this input, 1 reduced gzip size, 1 reduced Zstandard size and 1 reduced XZ size. Exact ties count separately from improvements.
+
+**Entropy before and after preprocessing**
+
+| Profile | Prepared bytes | H0 before → after | H1 before → after | Post H0 per raw byte |
+|---|---:|---:|---:|---:|
+| `motion-joint` | 29,500,016 | 6.0905 → 0.3956 | 2.2173 → 0.2329 | 0.3957 |
+
+**Same compressor on original → prepared bytes**
+
+| Profile | gzip 6 | Zstandard 3 | XZ 6 |
+|---|---:|---:|---:|
+| `motion-joint` | 8,869,318 → 1,121,922 (+87.35%) | 1,716,540 → 1,204,708 (+29.82%) | 990,504 → 921,956 (+6.92%) |
+
 **Standalone archives**
 
 | Profile | Archive bytes | Bytes saved vs raw | Encode (s) | Decode (s) | Peak KiB (encode / decode) |
@@ -101,6 +139,22 @@ Same-input baseline archives (bytes) · FFV1 4,229,103 · Lossless H.264 803,426
 [Input hash and all measured codecs](../large-scale/results/by-dataset.md#luma-jake)
 
 ### luma-kath · 29,491,200 raw bytes
+
+![Normalized H0 and H1 before and after and compressed savings for each measured profile on luma-kath.](figures/paired-luma-kath.svg)
+
+Of 1 measured profiles on this input, 1 reduced gzip size, 1 reduced Zstandard size and 0 reduced XZ size. Exact ties count separately from improvements.
+
+**Entropy before and after preprocessing**
+
+| Profile | Prepared bytes | H0 before → after | H1 before → after | Post H0 per raw byte |
+|---|---:|---:|---:|---:|
+| `motion-joint` | 29,497,136 | 6.2613 → 0.4187 | 2.1793 → 0.2270 | 0.4188 |
+
+**Same compressor on original → prepared bytes**
+
+| Profile | gzip 6 | Zstandard 3 | XZ 6 |
+|---|---:|---:|---:|
+| `motion-joint` | 8,966,123 → 1,061,294 (+88.16%) | 1,077,168 → 990,734 (+8.02%) | 577,596 → 740,708 (-28.24%) |
 
 **Standalone archives**
 
@@ -125,6 +179,15 @@ python3 research/large-scale/primary.py runs/replay-motion-residuals --project m
 ```
 
 [Dataset preparation](../large-scale/README.md#inputs) · [Archive hashes and settings](../large-scale/results/archives.jsonl)
+
+A separate paired run also records entropy, stream hashes and the three backend sizes.
+
+```sh
+mkdir -p runs/paired
+python3 research/large-scale/entropy_bench.py motion-joint runs/large/raw/luma-rei runs/paired/motion-residuals.json
+```
+
+[All paired stream hashes and compressor versions](../large-scale/results/preprocessing.jsonl)
 
 <!-- END generated project measurements -->
 

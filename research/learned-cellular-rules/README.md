@@ -1,6 +1,6 @@
 # Jointly learning a cellular rule and the matrix of its prediction errors
 
-> **Verdict: detector only.** Best real input: Video clip 3 (grayscale frames), +55.2% vs H.264 lossless. Planted control: Field from a hidden cellular rule, −64.2% vs gzip -9.
+> **Verdict: detector only.** Best real input: Video clip 3 (grayscale frames), +33.8% vs H.264 lossless. Planted control: Field from a hidden cellular rule, −64.2% vs gzip -9.
 >
 > Part of [chapter 3](../../report/3-dynamics.md) of the [report](../../report/README.md). Terms: [glossary](../../report/glossary.md).
 
@@ -49,14 +49,14 @@ A 32-entry rule table (32 bits) can describe a whole field if the field follows 
 
 ## Results on 20 MiB inputs
 
-Every archive below decoded byte-exact. *Our archive* is this project's own format. *Our transform → standard tool* reshapes the bytes reversibly and hands the result to gzip, zstd or xz; it is listed only where it beats that same tool on the raw bytes. *Best standard tool* is the smallest of gzip, bzip2, xz, Zstandard, Brotli and PPMd (plus domain codecs for images, page rasters and video) on the raw bytes. *Difference* compares the better of our two columns with it; negative = ours is smaller.
+Every archive below decoded byte-exact. *Our archive* is this project's own format. *Same standard tool* compresses the raw bytes with gzip, zstd or xz, then this project's transform output (its archive without any compressor at its end) with the same tool and settings; shown is the smallest result where the transform helps (bold), or else the smallest result. *Best standard tool* is the smallest of gzip, bzip2, xz, Zstandard, Brotli and PPMd (plus domain codecs for images, page rasters and video) on the raw bytes. *Difference* compares it with our archive, or with the transform followed by a tool where that beats the same tool alone; negative = ours is smaller.
 
-| Input | Kind | Raw bytes | Our archive | Our transform → standard tool | Best standard tool | Difference |
+| Input | Kind | Raw bytes | Our archive | Same standard tool: raw → our transform first | Best standard tool | Difference |
 |---|---|---:|---:|---:|---:|---:|
-| Video clip 1 (grayscale frames) | real | 29,491,200 | 1,647,841 (`learned-coupled`) | 1,384,004 (`learned-coupled → PPMd`) | 803,426 (H.264 lossless) | +72.3% |
-| Video clip 2 (grayscale frames) | real | 29,491,200 | 1,350,637 (`learned-coupled`) | — | 535,126 (H.264 lossless) | 2.5× larger |
-| Video clip 3 (grayscale frames) | real | 29,491,200 | 4,139,127 (`learned-coupled`) | — | 2,666,233 (H.264 lossless) | +55.2% |
-| Field from a hidden cellular rule | planted | 29,491,200 | 11,051,733 (`learned-coupled`) | 10,497,028 (`learned-coupled → xz-6`) | 29,358,227 (gzip -9) | **−64.2%** |
+| Video clip 1 (grayscale frames) | real | 29,491,200 | 1,647,841 (`learned-coupled`) | 2,577,757 → 1,384,004 (**46.3% smaller**; PPMd, `learned-coupled`) | 803,426 (H.264 lossless) | +72.3% |
+| Video clip 2 (grayscale frames) | real | 29,491,200 | 1,350,637 (`learned-coupled`) | 8,966,123 → 3,390,683 (**62.2% smaller**; gzip -6, `learned-coupled`) | 535,126 (H.264 lossless) | 2.5× larger |
+| Video clip 3 (grayscale frames) | real | 29,491,200 | 4,139,127 (`learned-coupled`) | 3,597,496 → 3,566,460 (**0.9% smaller**; xz -6, `learned-coupled`) | 2,666,233 (H.264 lossless) | +33.8% |
+| Field from a hidden cellular rule | planted | 29,491,200 | 11,051,733 (`learned-coupled`) | 29,419,328 → 10,497,028 (**64.3% smaller**; xz -6, `learned-coupled`) | 29,358,227 (gzip -9) | **−64.2%** |
 | field-independent | other | 29,491,200 | 25,262,111 (`learned-coupled`) | — | 29,491,253 (brotli -11) | **−14.3%** |
 | field-transfer | other | 29,491,200 | 11,045,164 (`learned-coupled`) | — | 29,232,144 (zstd -19) | **−62.2%** |
 | field-uniform | other | 29,491,200 | 29,491,268 (`learned-coupled`) | — | 29,491,253 (brotli -11) | +0.0001% |
@@ -70,6 +70,10 @@ Every archive below decoded byte-exact. *Our archive* is this project's own form
 ![Normalized H0 and H1 before and after and compressed savings for each measured profile on learned-field.](figures/paired-learned-field.svg)
 
 ![Normalized H0 and H1 before and after and compressed savings for each measured profile on luma-jake.](figures/paired-luma-jake.svg)
+
+![Normalized H0 and H1 before and after and compressed savings for each measured profile on luma-kath.](figures/paired-luma-kath.svg)
+
+![Normalized H0 and H1 before and after and compressed savings for each measured profile on luma-rei.](figures/paired-luma-rei.svg)
 
 <details><summary>All profiles, timings and entropy tables</summary>
 
@@ -211,6 +215,22 @@ Same-input baseline archives (bytes) · FFV1 4,229,103 · Lossless H.264 803,426
 <details>
 <summary>luma-kath · 29,491,200 raw bytes</summary>
 
+![Normalized H0 and H1 before and after and compressed savings for each measured profile on luma-kath.](figures/paired-luma-kath.svg)
+
+Of 1 measured profiles on this input, 1 reduced gzip size, 0 reduced Zstandard size and 0 reduced XZ size. Exact ties count separately from improvements.
+
+**Entropy before and after preprocessing**
+
+| Profile | Prepared bytes | H0 before → after | H1 before → after | Post H0 per raw byte |
+|---|---:|---:|---:|---:|
+| `learned-coupled` | 29,491,308 | 6.2613 → 3.0268 | 2.1793 → 0.9002 | 3.0268 |
+
+**Same compressor on original → prepared bytes**
+
+| Profile | gzip 6 | Zstandard 3 | XZ 6 |
+|---|---:|---:|---:|
+| `learned-coupled` | 8,966,123 → 3,390,683 (+62.18%) | 1,077,168 → 1,451,321 (-34.73%) | 577,596 → 988,056 (-71.06%) |
+
 **Standalone archives**
 
 | Profile | Archive bytes | Bytes saved vs raw | Encode (s) | Decode (s) | Peak KiB (encode / decode) |
@@ -231,6 +251,22 @@ Same-input baseline archives (bytes) · FFV1 3,538,225 · Lossless H.264 535,126
 
 <details>
 <summary>luma-rei · 29,491,200 raw bytes</summary>
+
+![Normalized H0 and H1 before and after and compressed savings for each measured profile on luma-rei.](figures/paired-luma-rei.svg)
+
+Of 1 measured profiles on this input, 1 reduced gzip size, 1 reduced Zstandard size and 1 reduced XZ size. Exact ties count separately from improvements.
+
+**Entropy before and after preprocessing**
+
+| Profile | Prepared bytes | H0 before → after | H1 before → after | Post H0 per raw byte |
+|---|---:|---:|---:|---:|
+| `learned-coupled` | 29,491,276 | 4.3989 → 1.6647 | 1.5528 → 1.0550 | 1.6647 |
+
+**Same compressor on original → prepared bytes**
+
+| Profile | gzip 6 | Zstandard 3 | XZ 6 |
+|---|---:|---:|---:|
+| `learned-coupled` | 7,150,702 → 4,282,904 (+40.11%) | 5,307,282 → 4,346,600 (+18.10%) | 3,597,496 → 3,566,460 (+0.86%) |
 
 **Standalone archives**
 

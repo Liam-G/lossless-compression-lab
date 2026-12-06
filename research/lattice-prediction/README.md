@@ -82,25 +82,25 @@ field 1 and 2 are now runs of one value; field 3 cycles through 6 codes; only fi
 
 ## Results on 20 MiB inputs
 
-Every archive below decoded byte-exact. *Our archive* is this project's own format. *Our transform → standard tool* reshapes the bytes reversibly and hands the result to gzip, zstd or xz; it is listed only where it beats that same tool on the raw bytes. *Best standard tool* is the smallest of gzip, bzip2, xz, Zstandard, Brotli and PPMd (plus domain codecs for images, page rasters and video) on the raw bytes. *Difference* compares the better of our two columns with it; negative = ours is smaller.
+Every archive below decoded byte-exact. *Our archive* is this project's own format. *Same standard tool* compresses the raw bytes with gzip, zstd or xz, then this project's transform output (its archive without any compressor at its end) with the same tool and settings; shown is the smallest result where the transform helps (bold), or else the smallest result. *Best standard tool* is the smallest of gzip, bzip2, xz, Zstandard, Brotli and PPMd (plus domain codecs for images, page rasters and video) on the raw bytes. *Difference* compares it with our archive, or with the transform followed by a tool where that beats the same tool alone; negative = ours is smaller.
 
-| Input | Kind | Raw bytes | Our archive | Our transform → standard tool | Best standard tool | Difference |
+| Input | Kind | Raw bytes | Our archive | Same standard tool: raw → our transform first | Best standard tool | Difference |
 |---|---|---:|---:|---:|---:|---:|
-| UCI forest-cover table | real | 25,165,824 | 2,499,177 (`lattice-rows-field-positions`) | 1,686,701 (`lattice-rows-field-positions → brotli -11`) | 2,420,012 (xz -9e) | **−30.3%** |
+| UCI forest-cover table | real | 25,165,824 | 2,499,177 (`lattice-rows-field-positions`) | 2,504,093 → 1,686,701 (**32.6% smaller**; brotli -11, `lattice-rows-field-positions`) | 2,420,012 (xz -9e) | **−30.3%** |
 | Mesa release given the previous one | real | 67,133,440 | 18,718,222 (`lattice-joint19`) | — | 16,198,184 (xz -9e) | +15.6% |
 | Silesia mozilla (Firefox binaries) | real | 51,220,480 | 14,328,741 (`lattice-joint-xz`) | — | 13,376,240 (xz -9e) | +7.1% |
-| Silesia nci (chemical database) | real | 33,553,445 | 2,493,007 (`lattice-rows-route-select`) | 1,770,432 (`lattice-rows-prefix → xz-6`) | 1,449,272 (xz -9e) | +22.2% |
-| NOAA weather records 1990 | real | 25,165,824 | 1,851,287 (`lattice-rows-field-prefix`) | 891,190 (`lattice-rows-fields → brotli -11`) | 1,662,613 (PPMd) | **−46.4%** |
-| NOAA weather records 2020 | real | 25,165,824 | 2,002,982 (`lattice-rows-field-prefix`) | 982,611 (`lattice-rows-fields → brotli -11`) | 1,706,267 (PPMd) | **−42.4%** |
-| Silesia numerical files (mr + x-ray + sao) | real | 25,696,748 | 10,421,725 (`lattice-joint-xz`) | 10,446,104 (`lattice-joint → xz -9e`) | 11,045,191 (PPMd) | **−5.6%** |
+| Silesia nci (chemical database) | real | 33,553,445 | 2,493,007 (`lattice-rows-route-select`) | 1,779,272 → 1,770,432 (**0.5% smaller**; xz -6, `lattice-rows-prefix`) | 1,449,272 (xz -9e) | +22.2% |
+| NOAA weather records 1990 | real | 25,165,824 | 1,851,287 (`lattice-rows-field-prefix`) | 1,776,596 → 891,190 (**49.8% smaller**; brotli -11, `lattice-rows-fields`) | 1,662,613 (PPMd) | **−46.4%** |
+| NOAA weather records 2020 | real | 25,165,824 | 2,002,982 (`lattice-rows-field-prefix`) | 1,894,412 → 982,611 (**48.1% smaller**; brotli -11, `lattice-rows-fields`) | 1,706,267 (PPMd) | **−42.4%** |
+| Silesia numerical files (mr + x-ray + sao) | real | 25,696,748 | 10,421,725 (`lattice-joint-xz`) | 11,662,476 → 10,446,104 (**10.4% smaller**; xz -9e, `lattice-joint`) | 11,045,191 (PPMd) | **−5.6%** |
 | NumPy release given the previous one | real | 53,800,960 | 10,519,150 (`lattice-joint19`) | — | 8,272,288 (xz -9e) | +27.2% |
 | Silesia samba (source tarball) | real | 21,606,400 | 4,239,761 (`lattice-direct-xz`) | — | 3,739,524 (xz -9e) | +13.4% |
-| Silesia webster (dictionary) | real | 41,458,703 | 12,097,762 (`lattice-rows-select`) | 8,591,445 (`lattice-rows-select → zstd -19`) | 6,361,957 (PPMd) | +35.0% |
-| Wikipedia text, another 24 MiB | real | 25,165,824 | 7,602,472 (`lattice-direct-xz`) | — | 5,635,275 (PPMd) | +34.9% |
+| Silesia webster (dictionary) | real | 41,458,703 | 12,097,762 (`lattice-rows-select`) | 8,592,984 → 8,591,445 (1,539 bytes smaller; zstd -19, `lattice-rows-select`) | 6,361,957 (PPMd) | +35.0% |
+| Wikipedia text, another 24 MiB | real | 25,165,824 | 7,602,472 (`lattice-direct-xz`) | 5,635,275 → 5,635,779 (504 bytes larger; PPMd, `lattice-rows-select`) | 5,635,275 (PPMd) | +34.9% |
 | Distances between 4,600 real places | derived from real | 21,155,400 | 13,100,968 (`lattice-joint19`) | — | 16,711,344 (xz -9e) | **−21.6%** |
 | Distances along a random planar walk | planted | 21,155,400 | 8,773,798 (`lattice-joint19`) | — | 16,175,579 (brotli -11) | **−45.8%** |
-| nci with characters shuffled inside rows | control | 33,553,445 | 11,837,029 (`lattice-rows-columns`) | 8,868,620 (`lattice-rows-columns → brotli -11`) | 9,512,633 (brotli -11) | **−6.8%** |
-| Uniform random bytes | control | 25,165,824 | 25,166,052 (`lattice-direct`) | — | 25,165,869 (brotli -11) | +0.0007% |
+| nci with characters shuffled inside rows | control | 33,553,445 | 11,837,029 (`lattice-rows-columns`) | 9,512,633 → 8,868,620 (**6.8% smaller**; brotli -11, `lattice-rows-columns`) | 9,512,633 (brotli -11) | **−6.8%** |
+| Uniform random bytes | control | 25,165,824 | 25,166,052 (`lattice-direct`) | 25,166,413 → 25,166,905 (492 bytes larger; zstd -3, `lattice-rows-route-select`) | 25,165,869 (brotli -11) | +0.0007% |
 
 ### Charts
 

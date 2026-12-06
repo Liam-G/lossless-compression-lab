@@ -31,7 +31,7 @@ For a raw input of length *N* and prepared stream of length *M*, the normalized 
 
 <!-- BEGIN paired analysis -->
 
-The paired set contains **178 input/profile comparisons on 27 distinct input hashes**. Each raw file is at least 20 MiB. Each point represents one verified pair. The 178 pairs yield 158 distinct raw/prepared hash pairs. Profiles that produce identical streams occupy the same point.
+The paired set contains **224 input/profile comparisons on 36 distinct input hashes**. Each raw file is at least 20 MiB. Each point represents one verified pair. The 224 pairs yield 203 distinct raw/prepared hash pairs. Profiles that produce identical streams occupy the same point.
 
 ![Three scatterplots of normalized H0 reduction against compressed size reduction, one panel per compressor.](results/entropy-agreement.svg)
 
@@ -39,9 +39,9 @@ Moving right means a lower estimated zero-order cost per original byte. Moving u
 
 | Backend | Smaller / tied / larger | Smaller, with higher H0 cost | Larger, with lower H0 cost | Smaller among distinct streams | Mean share smaller within each input |
 |---|---:|---:|---:|---:|---:|
-| gzip 6 | 99 / 0 / 79 | 30 | 15 | 94/158 | 66.4% |
-| Zstd 3 | 89 / 0 / 89 | 25 | 20 | 84/158 | 59.3% |
-| XZ 6 | 66 / 0 / 112 | 20 | 38 | 63/158 | 47.2% |
+| gzip 6 | 114 / 0 / 110 | 34 | 18 | 108/203 | 65.4% |
+| Zstd 3 | 105 / 0 / 119 | 29 | 22 | 100/203 | 61.6% |
+| XZ 6 | 75 / 0 / 149 | 23 | 46 | 72/203 | 49.7% |
 
 Counts use exact integer byte comparisons. The last column first computes the fraction of measured profiles that save bytes on each input, then averages those fractions with equal weight per input hash. The selection of methods varies by input. Neither count estimates a success probability on new files.
 

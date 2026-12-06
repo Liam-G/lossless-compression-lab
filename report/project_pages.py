@@ -102,37 +102,42 @@ def result_rows(folder, groups, receipts, std):
         if d not in rows or size < rows[d][0]:
             rows[d] = (size, r["codec"], r["input_bytes"])
     n_of = {r["dataset"]: r["input_bytes"] for r in receipts}
-    piped = {}
+    piped, pair, helps = {}, {}, {}
+
+    def offer(d, size, raw, profile, tool):
+        """Keep one 'transform, then tool' result per input (the smallest that beats its tool alone, else the smallest),
+        and credit it only if it beats the tool alone."""
+        if d not in pair or (size >= raw, size) < (pair[d][0] >= pair[d][1], pair[d][0]):
+            pair[d] = (size, raw, profile, tool)
+        if size < raw and (d not in piped or size < piped[d][0]):
+            piped[d] = (size, f"{profile} → {tool}")
+
     for r in jsonl(ROOT / "research/large-scale/results/preprocessing.jsonl"):
         if groups.get(r["profile"].partition("-")[0]) != folder or not r.get("verified", True):
             continue
         for backend, b in r["backends"].items():
-            size, d = b["prepared"]["bytes"], r["dataset"]
-            if size >= b["raw"]["bytes"]:
-                continue  # the transform did not help this back end, so it gets no credit
-            cur = piped.get(d)
-            if cur is None or size < cur[0]:
-                piped[d] = (size, f"{r['profile']} → {backend}")
+            offer(r["dataset"], b["prepared"]["bytes"], b["raw"]["bytes"], r["profile"], backend.replace("-", " -"))
+            mark = helps.setdefault(r["dataset"], {})
+            mark[backend] = mark.get(backend, False) or b["prepared"]["bytes"] < 0.999 * b["raw"]["bytes"]
     panel_raw = {(r["dataset"], r["tool"]): r["archive_bytes"]
                  for r in jsonl(ROOT / "report/data/baseline-panel.jsonl") if r["verified"]}
     for r in jsonl(ROOT / "report/data/paired-panel.jsonl"):
         if groups.get(r["profile"].partition("-")[0]) != folder or not r["verified"]:
             continue
         base = panel_raw.get((r["dataset"], r["tool"]))
-        if base and r["archive_bytes"] < base:
-            cur = piped.get(r["dataset"])
-            if cur is None or r["archive_bytes"] < cur[0]:
-                piped[r["dataset"]] = (r["archive_bytes"], f"{r['profile']} → {NICE[r['tool']]}")
+        if base:
+            offer(r["dataset"], r["archive_bytes"], base, r["profile"], NICE[r["tool"]])
     out = []
     for d in set(rows) | set(piped):
         size, codec, n = rows.get(d, (None, None, n_of.get(d)))
         psize, pcodec = piped.get(d, (None, None))
+        same = pair.get(d)
         kind = INPUTS.get(d, ("other", d, 0))[0]
         label = INPUTS.get(d, (None, d, 0))[1]
         best = min(std.get(d, {}).items(), key=lambda kv: kv[1]) if std.get(d) else (None, None)
         top = min(x for x in (size, psize) if x)
         out.append(dict(dataset=d, label=label, kind=kind, n=n, standalone=size, standalone_codec=codec,
-                        piped=psize, piped_codec=pcodec, ours=top, codec=codec if top == size else pcodec,
+                        piped=psize, piped_codec=pcodec, pair=same, helps=helps.get(d, {}), ours=top, codec=codec if top == size else pcodec,
                         best=best[0], best_bytes=best[1]))
     order = {"real": 0, "derived": 1, "self": 2, "planted": 3, "control": 4, "other": 5}
     out.sort(key=lambda r: (order[r["kind"]], r["dataset"]))
@@ -197,13 +202,27 @@ EXTRA = {
 }
 
 
+def same_tool(pair):
+    """'raw → transformed (change)' for one standard tool, or a dash if the transform was never piped into one."""
+    if not pair:
+        return "—"
+    size, raw, profile, tool = pair
+    p = (size / raw - 1) * 100
+    change = f"**{-p:.1f}% smaller**" if size < raw else f"{p:.1f}% larger"
+    if abs(p) < 0.05:
+        change = f"{abs(size - raw):,} bytes {'smaller' if size < raw else 'larger'}" if size != raw else "same size"
+    if size >= 2 * raw:
+        change = f"{size / raw:.1f}× larger"
+    return f"{raw:,} → {size:,} ({change}; {tool}, `{profile}`)"
+
+
 def results_table(rows):
-    lines = ["| Input | Kind | Raw bytes | Our archive | Our transform → standard tool | Best standard tool | Difference |",
+    lines = ["| Input | Kind | Raw bytes | Our archive | Same standard tool: raw → our transform first | Best standard tool | Difference |",
              "|---|---|---:|---:|---:|---:|---:|"]
     for r in rows:
         best = f"{r['best_bytes']:,} ({r['best']})" if r["best_bytes"] else "—"
         alone = f"{r['standalone']:,} (`{r['standalone_codec']}`)" if r["standalone"] else "—"
-        piped = f"{r['piped']:,} (`{r['piped_codec']}`)" if r["piped"] else "—"
+        piped = same_tool(r.get("pair"))
         lines.append(f"| {r['label']} | {KIND.get(r['kind'], r['kind'])} | {r['n']:,} | {alone} | {piped} | "
                      f"{best} | {diff(r)} |")
     return "\n".join(lines)
@@ -302,11 +321,13 @@ def build(folder, groups, receipts, std):
     parts += [
              *(["## Entropy before and after", "", entropy, ""] if not entropy.startswith("*Not applicable") else []),
              "## Results on 20 MiB inputs", "",
-             "Every archive below decoded byte-exact. *Our archive* is this project's own format. *Our transform → "
-             "standard tool* reshapes the bytes reversibly and hands the result to gzip, zstd or xz; it is listed only "
-             "where it beats that same tool on the raw bytes. *Best standard tool* is the smallest of gzip, bzip2, "
+             "Every archive below decoded byte-exact. *Our archive* is this project's own format. *Same standard tool* "
+             "compresses the raw bytes with gzip, zstd or xz, then this project's transform output (its archive without "
+             "any compressor at its end) with the same tool and settings; shown is the smallest result where the "
+             "transform helps (bold), or else the smallest result. *Best standard tool* is the smallest of gzip, bzip2, "
              "xz, Zstandard, Brotli and PPMd (plus domain codecs for images, page rasters and video) on the raw bytes. "
-             "*Difference* compares the better of our two columns with it; negative = ours is smaller.", "", results_table(rows), ""]
+             "*Difference* compares it with our archive, or with the transform followed by a tool where that beats the "
+             "same tool alone; negative = ours is smaller.", "", results_table(rows), ""]
     if block:
         figs = re.findall(r"^!\[[^\]]*\]\(figures/[^)]+\.svg\)$", block, flags=re.M)
         if figs:
@@ -340,6 +361,60 @@ TITLES = {1: "1 · The record archive", 2: "2 · Formulas, numbers and coinciden
           4: "4 · Preprocessing: making data more compressible", 5: "5 · Specialised models", 6: "6 · Text compressors"}
 
 
+# Why a losing method has no "transform, then standard tool" pair (folder -> reason).
+NO_PAIR = {
+    "statico": "its range coder is the method; there is no other output to hand to a tool",
+    "shape-context": "it range-codes every input bit; its only other output is the input",
+    "prime-index-trees": "everything it writes is range-coded",
+    "factor-trees": "its factor descriptions are range-coded inside the archive",
+    "14-sparse-residuals": "its best profile range-codes some blocks itself",
+    "arithmetic-references": "it codes a file against a reference file the tool alone never sees",
+    "12-relative-patches": "it codes a file against a reference file the tool alone never sees",
+    "reference-formula-intervals": "it codes a file against a reference file the tool alone never sees",
+    "portable-arithmetic": "a self-extracting zip around an already-compressed archive; not adapted",
+    "formula-factor-grammar": "planted inputs only",
+    "06-reversible-automata": "planted inputs only",
+    "repdigit-census": "self-generated inputs only",
+}
+
+
+def preprocessor_table():
+    """Every method whose verdict is not a win: the same standard tool on the raw input and on the method's output."""
+    groups = experiment_pages()
+    receipts, std = tables()
+    lines = ["## Losing methods used as a preprocessor", "",
+             "Could a method that loses on its own still help an everyday compressor? Each row compresses the raw "
+             "input with a standard tool (gzip -6, zstd -3 and xz -6 always; gzip -9, bzip2, xz -9e, zstd -19, brotli and "
+             "PPMd for some inputs), and then this method's output (its archive with any compressor at its end removed) "
+             "with the same tool and settings. Shown is the smallest result where the method helps (bold), or else the "
+             "smallest result; *Helps* says whether any measured profile of the method made gzip -6, zstd -3 or xz -6 "
+             "at least 0.1% smaller on that input. Both paths were decoded and compared byte for byte. Real inputs only; "
+             "[all pairs](large-scale/results/preprocessing.md).", "",
+             "| Project | Input | Same tool: raw → method first | Helps gzip / zstd / xz | Best standard tool on raw |",
+             "|---|---|---:|:---:|---:|"]
+    missing = []
+    for folder in sorted(set(groups.values())):
+        page = folder / "README.md"
+        head = re.search(r"^> \*\*Verdict: ([^*]*)\*\*", page.read_text(), flags=re.M) if page.exists() else None
+        if not head or head.group(1).startswith("wins"):
+            continue
+        title = page.read_text().split("\n", 1)[0].lstrip("# ").strip()
+        rel = folder.relative_to(ROOT / "research") if folder.parent.name == "research" else Path("..") / folder.relative_to(ROOT)
+        rows = [r for r in result_rows(folder, groups, receipts, std) if r["kind"] in ("real", "derived") and r["pair"]]
+        if not rows:
+            missing.append(f"[{title}]({rel}/README.md)" + (f" ({NO_PAIR[folder.name]})" if folder.name in NO_PAIR else ""))
+            continue
+        for r in rows:
+            best = f"{r['best_bytes']:,} ({r['best']})" if r["best_bytes"] else "—"
+            marks = " / ".join({True: "yes", False: "no"}.get(r["helps"].get(k), "—") for k in ("gzip-6", "zstd-3", "xz-6"))
+            lines.append(f"| [{title}]({rel}/README.md) | {r['label']} | {same_tool(r['pair'])} | {marks} | {best} |")
+    if missing:
+        lines += ["", "Not measured this way: " + "; ".join(missing) + "."]
+    lines += ["", "The hand-written pages [matrices and cellular automata](matrix-cellular/README.md) and "
+              "[division chain](division-chain/README.md) make the same comparison on their own samples."]
+    return lines + [""]
+
+
 def index_text():
     """research/README.md: every project, grouped by report chapter, with its verdict line."""
     groups = experiment_pages()
@@ -366,6 +441,7 @@ def index_text():
            "studies in [`studies/`](../studies).", ""]
     for c, title in TITLES.items():
         out += [f"## {title}", "", "| Project | Verdict | Evidence |", "|---|---|---|", *sorted(entries[c]), ""]
+    out += preprocessor_table()
     out += ["## Build", "", "```sh", "make -C research -j4        # native code used by the benchmark",
             "make -C research lab         # tools of the recovered lab experiments",
             "python3 research/test.py     # tests", "```", "",

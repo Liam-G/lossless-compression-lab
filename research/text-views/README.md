@@ -48,14 +48,14 @@ runs of equal characters: input 57, BWT 50
 
 ## Results on 20 MiB inputs
 
-Every archive below decoded byte-exact. *Our archive* is this project's own format. *Our transform → standard tool* reshapes the bytes reversibly and hands the result to gzip, zstd or xz; it is listed only where it beats that same tool on the raw bytes. *Best standard tool* is the smallest of gzip, bzip2, xz, Zstandard, Brotli and PPMd (plus domain codecs for images, page rasters and video) on the raw bytes. *Difference* compares the better of our two columns with it; negative = ours is smaller.
+Every archive below decoded byte-exact. *Our archive* is this project's own format. *Same standard tool* compresses the raw bytes with gzip, zstd or xz, then this project's transform output (its archive without any compressor at its end) with the same tool and settings; shown is the smallest result where the transform helps (bold), or else the smallest result. *Best standard tool* is the smallest of gzip, bzip2, xz, Zstandard, Brotli and PPMd (plus domain codecs for images, page rasters and video) on the raw bytes. *Difference* compares it with our archive, or with the transform followed by a tool where that beats the same tool alone; negative = ours is smaller.
 
-| Input | Kind | Raw bytes | Our archive | Our transform → standard tool | Best standard tool | Difference |
+| Input | Kind | Raw bytes | Our archive | Same standard tool: raw → our transform first | Best standard tool | Difference |
 |---|---|---:|---:|---:|---:|---:|
 | Wikipedia text, enwik8 (100 MB) | real | 100,000,000 | 32,539,733 (`views-joint`) | — | 21,242,972 (PPMd) | +53.2% |
-| Silesia nci (chemical database) | real | 33,553,445 | 2,280,295 (`views-joint`) | — | 1,449,272 (xz -9e) | +57.3% |
-| Wikipedia text, 24 MiB | real | 25,165,824 | 8,214,112 (`views-joint`) | — | 5,604,383 (PPMd) | +46.6% |
-| Wikipedia text, another 24 MiB | real | 25,165,824 | 8,231,816 (`views-joint`) | 8,513,896 (`views-bwt → gzip-6`) | 5,635,275 (PPMd) | +46.1% |
+| Silesia nci (chemical database) | real | 33,553,445 | 2,280,295 (`views-joint`) | 3,199,449 → 2,208,857 (**31.0% smaller**; gzip -6, `views-joint`) | 1,449,272 (xz -9e) | +52.4% |
+| Wikipedia text, 24 MiB | real | 25,165,824 | 8,214,112 (`views-joint`) | 8,951,573 → 8,241,186 (**7.9% smaller**; zstd -3, `views-joint`) | 5,604,383 (PPMd) | +46.6% |
+| Wikipedia text, another 24 MiB | real | 25,165,824 | 8,231,816 (`views-joint`) | 8,968,455 → 8,252,559 (**8.0% smaller**; zstd -3, `views-joint`) | 5,635,275 (PPMd) | +46.1% |
 | enwik9 | other | 1,000,000,000 | 299,270,871 (`views-mtf`) | — | 235,328,939 (zstd -19) | +27.2% |
 
 ### Charts
@@ -65,6 +65,10 @@ Every archive below decoded byte-exact. *Our archive* is this project's own form
 ![Delivered size by profile and input, expressed as a percentage of the original. Exact bytes follow in the tables.](figures/archives.svg)
 
 ![Normalized H0 and H1 before and after and compressed savings for each measured profile on wiki-transfer.](figures/paired-wiki-transfer.svg)
+
+![Normalized H0 and H1 before and after and compressed savings for each measured profile on nci.](figures/paired-nci.svg)
+
+![Normalized H0 and H1 before and after and compressed savings for each measured profile on wiki-dev.](figures/paired-wiki-dev.svg)
 
 <details><summary>All profiles, timings and entropy tables</summary>
 
@@ -86,13 +90,14 @@ The paired figures below measure preprocessing separately. H0 measures byte freq
 
 ![Normalized H0 and H1 before and after and compressed savings for each measured profile on wiki-transfer.](figures/paired-wiki-transfer.svg)
 
-Of 2 measured profiles on this input, 2 reduced gzip size, 2 reduced Zstandard size and 0 reduced XZ size. Exact ties count separately from improvements.
+Of 3 measured profiles on this input, 3 reduced gzip size, 3 reduced Zstandard size and 0 reduced XZ size. Exact ties count separately from improvements.
 
 **Entropy before and after preprocessing**
 
 | Profile | Prepared bytes | H0 before → after | H1 before → after | Post H0 per raw byte |
 |---|---:|---:|---:|---:|
 | `views-bwt` | 25,165,956 | 5.0850 → 5.0851 | 3.8807 → 2.8011 | 5.0851 |
+| `views-joint` | 17,808,877 | 5.0850 → 3.7579 | 3.8807 → 3.4489 | 2.6593 |
 | `views-mtf` | 25,165,956 | 5.0850 → 2.6119 | 3.8807 → 2.3702 | 2.6119 |
 
 **Same compressor on original → prepared bytes**
@@ -100,6 +105,7 @@ Of 2 measured profiles on this input, 2 reduced gzip size, 2 reduced Zstandard s
 | Profile | gzip 6 | Zstandard 3 | XZ 6 |
 |---|---:|---:|---:|
 | `views-bwt` | 9,232,082 → 8,513,896 (+7.78%) | 8,968,455 → 8,800,771 (+1.87%) | 6,743,812 → 7,360,740 (-9.15%) |
+| `views-joint` | 9,232,082 → 8,373,981 (+9.29%) | 8,968,455 → 8,252,559 (+7.98%) | 6,743,812 → 7,517,156 (-11.47%) |
 | `views-mtf` | 9,232,082 → 8,627,926 (+6.54%) | 8,968,455 → 8,662,902 (+3.41%) | 6,743,812 → 7,409,368 (-9.87%) |
 
 **Standalone archives**
@@ -146,6 +152,22 @@ Same-input baseline archives (bytes) · Zstandard 19 235,328,939 · Zstandard 3 
 
 ### nci · 33,553,445 raw bytes
 
+![Normalized H0 and H1 before and after and compressed savings for each measured profile on nci.](figures/paired-nci.svg)
+
+Of 1 measured profiles on this input, 1 reduced gzip size, 1 reduced Zstandard size and 0 reduced XZ size. Exact ties count separately from improvements.
+
+**Entropy before and after preprocessing**
+
+| Profile | Prepared bytes | H0 before → after | H1 before → after | Post H0 per raw byte |
+|---|---:|---:|---:|---:|
+| `views-joint` | 33,625,706 | 2.4293 → 2.4568 | 1.9466 → 0.5072 | 2.4621 |
+
+**Same compressor on original → prepared bytes**
+
+| Profile | gzip 6 | Zstandard 3 | XZ 6 |
+|---|---:|---:|---:|
+| `views-joint` | 3,199,449 → 2,208,857 (+30.96%) | 2,835,396 → 2,310,677 (+18.51%) | 1,779,272 → 1,812,564 (-1.87%) |
+
 **Standalone archives**
 
 | Profile | Archive bytes | Bytes saved vs raw | Encode (s) | Decode (s) |
@@ -161,6 +183,22 @@ Same-input baseline archives (bytes) · XZ 9 extreme 1,449,272 · Zstandard 19 1
 [Input hash and all measured codecs](../large-scale/results/by-dataset.md#nci)
 
 ### wiki-dev · 25,165,824 raw bytes
+
+![Normalized H0 and H1 before and after and compressed savings for each measured profile on wiki-dev.](figures/paired-wiki-dev.svg)
+
+Of 1 measured profiles on this input, 1 reduced gzip size, 1 reduced Zstandard size and 0 reduced XZ size. Exact ties count separately from improvements.
+
+**Entropy before and after preprocessing**
+
+| Profile | Prepared bytes | H0 before → after | H1 before → after | Post H0 per raw byte |
+|---|---:|---:|---:|---:|
+| `views-joint` | 17,880,963 | 5.0885 → 3.7338 | 3.8804 → 3.4243 | 2.6530 |
+
+**Same compressor on original → prepared bytes**
+
+| Profile | gzip 6 | Zstandard 3 | XZ 6 |
+|---|---:|---:|---:|
+| `views-joint` | 9,242,495 → 8,358,577 (+9.56%) | 8,951,573 → 8,241,186 (+7.94%) | 6,718,272 → 7,494,324 (-11.55%) |
 
 **Standalone archives**
 

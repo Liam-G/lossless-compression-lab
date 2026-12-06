@@ -863,6 +863,40 @@ class ReversibleModels(unittest.TestCase):
         with self.assertRaises(ValueError):
             transcode(b"unknown")
 
+    def test_adapters_rebuild_real_archives(self):
+        """Each adapter removes the compressor at the end of a real archive and puts it back byte for byte."""
+        from bench import commands
+        from preprocess import restore, transcode
+
+        rng = Random(7)
+        words = [bytes(rng.choice(b"abcdefgh ") for _ in range(rng.randint(2, 9))) for _ in range(300)]
+        text = b" ".join(rng.choice(words) for _ in range(12000))[: 3 << 16]
+        image = b"P6\n64 64\n255\n" + bytes((x * 3 + y) % 256 for y in range(64) for x in range(64 * 3))
+        cases = [
+            ("carry-joint", text, b"CRTP"),
+            ("pilot09-direct", text[: 1 << 16], b"LCZP"),
+            ("pilot16-fixed", text[: 1 << 16], b"LCZP"),
+            ("checker-direct", text, b"CBOP"),
+            ("tensor-combined", text[: 1 << 15], b"TGFP"),
+            ("wavelet-joint", image, b"RWLP"),
+            ("gfh-3-1", text[:4096], b"GFH1"),
+        ]
+        with TemporaryDirectory() as tmp:
+            tmp = Path(tmp)
+            for profile, data, tag in cases:
+                with self.subTest(profile=profile):
+                    src, arc, back = tmp / "src", tmp / (profile + ".arc"), tmp / (profile + ".out")
+                    src.write_bytes(data)
+                    enc, _, env, _ = commands(profile, src, arc, back, tmp)
+                    subprocess.run(enc, env=env, check=True, capture_output=True)
+                    native = arc.read_bytes()
+                    prepared, _ = transcode(native)
+                    self.assertEqual(prepared[:4], tag)
+                    self.assertEqual(transcode(prepared, restore=True)[0], native)
+                    restore(prepared, back, tmp)
+                    self.assertEqual(back.read_bytes(), data)
+                    back.unlink()
+
     def test_receipts_and_minimum(self):
         import report
 

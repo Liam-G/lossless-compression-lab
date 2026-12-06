@@ -64,6 +64,13 @@ What the experiments taught us about it:
 3. **That is why the record archive resists.** It was made by the strongest Wikipedia model there is. On enwik8 our best model
    is 21% behind cmix, so opening the archive and packing it again would make it larger.
 4. **Telling a strong model where things are can replace the transform**, and did better on tables and on page images.
+5. **A method that loses on its own does not win as a front end either.** Every losing method's output was also
+   handed to gzip, zstd and xz.
+   - In 37 of 56 cases it helps none of them: in 17 every tool gets clearly larger; in 20 the change is under 2%,
+     often because the method left most of the file as it was.
+   - In 12 cases, mostly predictions (wavelets, motion residuals, tile trees), it helps all three. Even then it
+     never beats the best tool on the raw file by more than 0.5%
+     ([table](research/README.md#losing-methods-used-as-a-preprocessor)).
 
 The method is known as reversible preprocessing (the Burrows–Wheeler transform, PNG filters and column stores are classic
 examples). The open question here is whether *other* mathematical representations (numbers, factors, matrices, automata)

@@ -58,14 +58,14 @@ first 8 bytes of Q:  0a 9b 1b b0 80 2a c0 15  = 764235006647910421
 
 ## Results on 20 MiB inputs
 
-Every archive below decoded byte-exact. *Our archive* is this project's own format. *Our transform → standard tool* reshapes the bytes reversibly and hands the result to gzip, zstd or xz; it is listed only where it beats that same tool on the raw bytes. *Best standard tool* is the smallest of gzip, bzip2, xz, Zstandard, Brotli and PPMd (plus domain codecs for images, page rasters and video) on the raw bytes. *Difference* compares the better of our two columns with it; negative = ours is smaller.
+Every archive below decoded byte-exact. *Our archive* is this project's own format. *Same standard tool* compresses the raw bytes with gzip, zstd or xz, then this project's transform output (its archive without any compressor at its end) with the same tool and settings; shown is the smallest result where the transform helps (bold), or else the smallest result. *Best standard tool* is the smallest of gzip, bzip2, xz, Zstandard, Brotli and PPMd (plus domain codecs for images, page rasters and video) on the raw bytes. *Difference* compares it with our archive, or with the transform followed by a tool where that beats the same tool alone; negative = ours is smaller.
 
-| Input | Kind | Raw bytes | Our archive | Our transform → standard tool | Best standard tool | Difference |
+| Input | Kind | Raw bytes | Our archive | Same standard tool: raw → our transform first | Best standard tool | Difference |
 |---|---|---:|---:|---:|---:|---:|
 | New witness records printed by our enumerator | self-generated | 32,870,784 | 48 (`regenerate-generic`) | — | 4,844,832 (xz -9e) | **100,934× smaller** |
 | Census tables printed by our enumerator | self-generated | 33,554,432 | 15 (`census-exact`) | — | 2,076,250 (PPMd) | **138,417× smaller** |
-| Witness records printed by our enumerator | self-generated | 22,630,320 | 48 (`regenerate-native`) | 961,108 (`witness-joint → xz-6`) | 2,679,352 (xz -9e) | **55,820× smaller** |
-| Witness records with values shuffled | control | 22,630,320 | 3,589,802 (`regenerate-generic`) | 3,550,292 (`witness-joint → xz-6`) | 4,237,984 (xz -9e) | **−16.2%** |
+| Witness records printed by our enumerator | self-generated | 22,630,320 | 48 (`regenerate-native`) | 2,968,412 → 961,108 (**67.6% smaller**; xz -6, `witness-joint`) | 2,679,352 (xz -9e) | **55,820× smaller** |
+| Witness records with values shuffled | control | 22,630,320 | 3,589,802 (`regenerate-generic`) | 4,322,840 → 3,550,292 (**17.9% smaller**; xz -6, `witness-joint`) | 4,237,984 (xz -9e) | **−16.2%** |
 
 ### Charts
 
