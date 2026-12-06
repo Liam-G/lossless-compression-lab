@@ -47,11 +47,11 @@ Symbols: ✅ beats the best standard tool on real data · ➖ ties or wins only 
 | Automaton + recursive GF(2) factorization (exp. 07) | [hierarchical-gf2](../research/hierarchical-gf2/README.md) | plants; rendered manual | 16× DjVu on the manual | ❌ |
 | Equivalent factor bases (exp. 08) | [experiments/08](../experiments/08-equivalent-factors/README.md) | plants; numerical | 2.1× xz | ❌ |
 | Walsh–Hadamard bit planes (exp. 09) | [experiments/09](../experiments/09-walsh-bitplanes/README.md) | plants; manuals | 65× DjVu | ❌ |
-| 3-D automata + matrix panels | [tensor-orbits](../research/tensor-orbits/README.md) | planted volume; numerical, samba, MR | planted −61%; real +24% to +83% | ➖ |
+| 3-D automata + matrix panels | [tensor-orbits](../research/tensor-orbits/README.md) | planted volume; numerical, samba, MR | planted −61%; real +26% to 3.2× | ➖ |
 | 4-D automata + bit factors | [four-dimensional-factors](../research/four-dimensional-factors/README.md) | planted field; numerical, samba | real +37% to +56% | ➖ |
 | Byte-valued orbits + Kronecker factors | [modular-kronecker](../research/modular-kronecker/README.md) | planted panels; numerical | planted −82%; real +28% | ➖ |
-| Learning the cellular rule and residual basis jointly | [learned-cellular-rules](../research/learned-cellular-rules/README.md) | planted field; 3 video clips | planted −62%; video +34% to 2.5× H.264 | ➖ |
-| One shared automaton clock per page | [checkerboard-orbits](../research/checkerboard-orbits/README.md) | planted; numerical | real +31% | ➖ |
+| Learning the cellular rule and residual basis jointly | [learned-cellular-rules](../research/learned-cellular-rules/README.md) | planted field; 3 video clips | planted −62%; video +34% (transform then xz) to 2.5× (own coder) H.264 | ➖ |
+| One shared automaton clock per page | [checkerboard-orbits](../research/checkerboard-orbits/README.md) | planted; numerical | real +38% vs PPMd | ➖ |
 | Checkerboard automaton on 11 million 8-byte matrices of Neif | notes only (reports 004–005) | Neif | lower bit entropy, archive 4% larger | ❌ |
 | GF(2) grids, all 65,536 cellular rules | [matrix-cellular](../research/matrix-cellular/README.md); notes (reports 028–031) | Neif, samples | no gain | ❌ |
 

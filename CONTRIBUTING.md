@@ -35,6 +35,7 @@ Linux, Python 3.10+, NumPy, a C/C++20 compiler, GMP, and the zstd/xz/bzip2/brotl
 
 ```sh
 python3 suite.py test                                   # numbered experiments: round trips
+make -C research -j4 && make -C research lab            # native code
 python3 research/test.py                                # research codecs
 (cd research/large-scale && python3 -m unittest test)   # benchmark harness and preprocessing adapters
 python3 report/project_pages.py --check                 # generated project pages are up to date
