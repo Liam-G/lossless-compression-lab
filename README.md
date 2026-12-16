@@ -13,15 +13,16 @@ All sizes are real archives, decoded and compared with the input. The baseline i
 
 1. **Formulas can be found automatically.** On 191 held-out tables the search keeps at least one formula in 133. Most of the gain comes from
    columns that are exact functions of others.
-2. **How a formula is used matters on longer tables.** The usual way replaces a cell by its distance from the prediction (a *rank*). We keep the cell and
+2. **How a formula is used matters on the larger tables.** The usual way replaces a cell by its distance from the prediction (a *rank*). We keep the cell and
    give the prediction to the compressor as a *hint*, which the decoder can compute too.
 
    | Held-out tables with a formula | Ranks | Hints | Hints smaller in | Wilcoxon |
    |---|---:|---:|---:|---:|
    | all 133, first 2 MiB | −10.9% | −12.1% | 76 | p = 0.15 |
    | the 20 longer than 2 MiB, up to 24 MiB | −10.3% | −14.7% | 16 | p = 0.001 |
+   | the same 20, first 2 MiB (added afterwards) | −10.6% | −12.7% | 16 | p = 0.005 |
 
-   The second comparison was fixed before the run. One table (`flights`) weighs a lot in its total: without it, −7.8% and −9.9%.
+   The second comparison was fixed before the run. The third shows that length itself explains only part of the advantage: these tables favour hints already when cut. One table (`flights`) weighs a lot in its total: without it, −7.8% and −9.9%.
 3. **Where no formula made the data, searching returns coincidences.** They save about as many bits as it takes to name them.
 
 What failed, including every attempt to find formulas in text or in already compressed files, is in [NEGATIVE-RESULTS.md](NEGATIVE-RESULTS.md).
@@ -72,6 +73,6 @@ The held-out tables were used five times. Finding relations between columns for 
 
 ## History and licence
 
-This branch replaces a much larger research notebook, which stays at commit
-[`b540cff`](https://github.com/Liam-G/lossless-compression-lab/tree/b540cff). Code is under the [MIT licence](LICENSE); text, figures and records under
+The earlier research notebook is kept under the tag
+[`notebook`](https://github.com/Liam-G/lossless-compression-lab/tree/notebook). Code is under the [MIT licence](LICENSE); text, figures and records under
 [CC BY 4.0](LICENSE-CC-BY-4.0.txt). The data tables belong to their owners and are not included.

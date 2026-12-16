@@ -23,7 +23,7 @@ unless an experiment says otherwise.
 |---|---|---|
 | 1 | Formula search, December 1–2 | code and summary |
 | 2 | Recurrences | code and summary; the results of use 1 were known |
-| 3 | Shared factors (not in this branch, see [NEGATIVE-RESULTS.md](NEGATIVE-RESULTS.md)) | code and summary |
+| 3 | Shared factors (not included here, see [NEGATIVE-RESULTS.md](NEGATIVE-RESULTS.md)) | code and summary |
 | 4 | Hints | code and summary; formulas taken from use 1 |
 | 5 | Full-length tables, December 16 | this file and [`experiments/full_length.py`](experiments/full_length.py) |
 

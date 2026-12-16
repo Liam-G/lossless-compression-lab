@@ -26,7 +26,7 @@ relations by itself, as short closed formulas with nonlinear terms, and compare 
 among the printable values sorted by distance to the prediction. The second leaves the cell in place and gives the prediction to a context-mixing
 compressor as a \emph{hint}: the decoder can compute it too, so it costs nothing beyond the formula. On \heldout\ held-out tables from a public collection, the search keeps
 a formula in \found. Ranks shrink the archives of these \found\ tables by \ranksHallSaved\ in total and hints by \hintsHallSaved, against the same
-compressor told the column structure; per table the two do not differ significantly ($p=\pHall$). On the \fullok\ held-out tables longer than 2\,MiB, compressed up to 24\,MiB with a comparison fixed in advance, hints save \fullhintsSaved\ and ranks \fullranksSaved, and hints are smaller in \fullwins\ of \fullok\ ($p=\fullp$). When the search is applied to data that no formula made,
+compressor told the column structure; per table the two do not differ significantly ($p=\pHall$). On the \fullok\ held-out tables longer than 2\,MiB, compressed up to 24\,MiB with a comparison fixed in advance, hints save \fullhintsSaved\ and ranks \fullranksSaved, and hints are smaller in \fullwins\ of \fullok\ ($p=\fullp$); most of that advantage is already there when the same tables are cut at 2\,MiB. When the search is applied to data that no formula made,
 it returns coincidences, which save about as many bits as it takes to name them.
 \end{abstract}
 
@@ -46,7 +46,7 @@ This paper makes three contributions.
 \item A search for sparse formulas with nonlinear terms between the columns of a delimited table, accepted only if the archive of the whole table, formula
       included, gets smaller, with a decoder that evaluates them in exact arithmetic (\cref{sec:method}).
 \item A comparison, with the same formulas and the same context mixer, between storing ranks and giving hints. They are level over all
-      tables cut at 2\,MiB, and hints are better on the longer tables, in a test whose comparison was fixed before the run (\cref{sec:hints,sec:long,sec:full}).
+      tables cut at 2\,MiB, and hints are better on those that are longer than that, in a test whose comparison was fixed before the run (\cref{sec:hints,sec:long,sec:full}).
 \item Controls at every step: formulas replaced by a lookup table or a constant, tables with shuffled columns, hints given to the wrong rows, and
       a measurement of what the same kind of search returns when there is nothing to find (\cref{sec:limit}).
 \end{enumerate}
@@ -55,8 +55,8 @@ All reported sizes are those of real archives that were decoded and compared wit
 
 \section{Related work}
 
-\paragraph{Dependencies between columns.} \citet{buchsbaum} group and order columns so that a generic compressor profits from neighbours, and \citet{vovo} sort a column by
-the context of the columns it depends on. SPARTAN~\citep{spartan} predicts columns with regression trees within an error bound,
+\paragraph{Dependencies between columns.} \citet{buchsbaum} group and order columns so that a generic compressor profits from neighbours, and \citet{vovo} exploit
+dependencies between columns in a table transform. SPARTAN~\citep{spartan} predicts columns with regression trees within an error bound,
 Squish~\citep{squish} combines Bayesian networks with arithmetic coding, and DeepSqueeze~\citep{deepsqueeze} uses autoencoders.
 Corra~\citep{corra} stores a column as its difference from a reference column, chosen among a few relations. Closest to our work is Virtual~\citep{virtual}, which discovers sparse
 \emph{linear} relations between columns automatically, stores offsets and outliers, and targets fast analytic file formats. The idea of finding functions between columns for
@@ -141,12 +141,12 @@ told where fields end: six contexts use the current field, its neighbours to the
 \begin{table}[t]
 \centering\small
 \input{generated/columns}
-\caption{Telling the mixer the columns, on the first 24\,MiB of three tables: daily weather records (NOAA GHCN-Daily, years 2020 and 1990) and forest cover. The control adds four contexts that know nothing about columns; the version told the columns adds six contexts and one mixer. \dev\,Used during development.}
+\caption{Telling the mixer the columns, on the first 24\,MiB of three tables: daily weather records (NOAA GHCN-Daily, years 2020 and 1990) and forest cover. The control adds four contexts that know nothing about columns; the version told the columns adds six contexts and one mixer. Control sizes are from the corrected mixer, the others from the build before it was cleaned up; the two builds differ by a byte or so. \dev\,Used during development.}
 \label{tab:columns}
 \end{table}
 
 This alone is worth more than any formula on the tables of \cref{tab:columns}. \textbf{All comparisons below are therefore against CM3 already told the columns}, not against a general tool. As a
-reference point outside tables, the same program compresses \texttt{enwik8} to \enwik\ bytes. On that file it is better than the older paq8l
+reference point outside tables, the same program, before it was cleaned up, compressed \texttt{enwik8} to \enwik\ bytes. On that file it is better than the older paq8l
 and behind current programs: paq8px reaches 15.8\,MB and cmix 14.6\,MB~\citep{ltcb}.
 
 \section{Experimental setup}
@@ -234,7 +234,7 @@ both hints and ranks, in percentage points; \emph{wins} counts tables where both
 \end{table}
 
 On the \found\ held-out tables with a formula, both hints together save \hintsHallSaved\ and ranks \ranksHallSaved\ (\cref{tab:hints}). The interval for the difference in total size excludes zero, \ciHall\ points, but hints are smaller in only \winsHall\ of \found\ tables ($p=\pHall$),
-and on the development tables ranks are slightly ahead in total. We conclude that the two are level on tables of up to 2\,MiB, with an advantage for hints in total size on the held-out part that the development part does not confirm.
+and on the development tables ranks are slightly ahead in total. Split by kind, hints win more often where the formulas are only estimates, in both parts ($p=\pHestimates$ and $\pDestimates$, a split tested afterwards), and not where a formula is exact. We conclude that the two are level over all tables cut at 2\,MiB, with an advantage for hints in total size on the held-out part that the development part does not confirm.
 
 The gain comes from the hint's content: hints given to the wrong rows save little more than moving the columns. The lookup hint
 adds almost nothing to the formula hint here. Choosing the smallest of the table as it is, ranks and hints for each table saves \smallestSaved; that choice was added after the run.
@@ -254,7 +254,7 @@ ranks make the archive \emph{larger} (\powerranks) and hints save \powerhintsSav
 
 A plausible reason is that a longer table lets the mixer learn the column's own values and their relation to the parents. A rank hides them, while a hint only adds to them. Two tables, one of them used for design, are weak evidence, which is why we ran the next experiment.
 
-\subsection{Full length: hints are better on longer tables}
+\subsection{Hints are better on the tables that are long}
 \label{sec:full}
 
 \begin{figure}[t]
@@ -271,7 +271,7 @@ The expectation holds (\cref{fig:full}, \cref{tab:full}). Hints save \fullhintsS
 ranks in \ranksbelow. The longest table, \texttt{flights}, weighs a lot in the total: without it hints save \resthintsSaved\ and ranks \restranksSaved.
 
 Two findings limit what this says about length itself. First, ranks did not lose their gain here as they did on the two tables of \cref{tab:long}. Second, on the same \fullok\ tables cut at 2\,MiB hints were already smaller in \firstwins\ ($p=\firstp$), by \firstgeo\ on geometric average
-against \fullgeo\ at full length. The advantage grows with length, but modestly ($p=\gapp$, a comparison that we added afterwards), and most of it belongs to the kind of table that is long. One table, \texttt{weather}, shows the cost of hints: its columns must be
+against \fullgeo\ at full length. The advantage grows with length, but only modestly ($p=\gapp$, a comparison that we added afterwards), and most of it belongs to the kind of table that is long. One table, \texttt{weather}, shows the cost of hints: its columns must be
 moved, and this alone costs more than the hints return.
 
 \begin{table}[t]

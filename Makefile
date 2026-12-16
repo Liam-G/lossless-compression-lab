@@ -20,7 +20,7 @@ paper/generated/numbers.tex: paper/analysis.py $(wildcard results/*/*.json*)
 paper: paper/generated/numbers.tex
 	cd paper && latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex
 
-check: paper/generated/numbers.tex
+check:
 	python3 paper/analysis.py --check
 
 clean:
