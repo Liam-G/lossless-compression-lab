@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+message: If you use this work, please cite it as below.
+title: "Formulas as Side Information: Lossless Compression of Tables with Automatically Discovered Column Dependencies"
+authors:
+  - alias: Liam-G
+date-released: 2026-12-16
+url: https://github.com/Liam-G/lossless-compression-lab
+license: [MIT, CC-BY-4.0]

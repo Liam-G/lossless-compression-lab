@@ -1,0 +1,293 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.6cm]{geometry}
+\usepackage{microtype,booktabs,amsmath,amssymb,graphicx,tikz,enumitem}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks,linkcolor=black,citecolor=black,urlcolor=blue!50!black]{hyperref}
+\usepackage{cleveref}
+\usetikzlibrary{arrows.meta,positioning}
+\input{generated/numbers}
+\newcommand{\dev}{$^\dagger$}
+
+\title{Formulas as Side Information:\\Lossless Compression of Tables with\\Automatically Discovered Column Dependencies}
+\author{Liam-G}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+Many columns of real tables were computed from other columns, exactly or up to rounding. We describe a lossless compressor that finds such
+relations by itself, as short closed formulas with nonlinear terms, and compare two ways to use them. The first replaces a cell by its \emph{rank}
+among the printable values sorted by distance to the prediction. The second leaves the cell in place and gives the prediction to a context-mixing
+compressor as a \emph{hint}: the decoder can compute it too, so it costs nothing beyond the formula. On \heldout\ held-out tables from a public collection, the search keeps
+a formula in \found. Ranks shrink the archives of these \found\ tables by \ranksHallSaved\ in total and hints by \hintsHallSaved, against the same
+compressor told the column structure; per table the two do not differ significantly ($p=\pHall$). \FULLABSTRACT\ When the search is applied to data that no formula made,
+it returns coincidences, which save about as many bits as it takes to name them.
+\end{abstract}
+
+\section{Introduction}
+
+A table of flights stores the scheduled time, the actual time and the delay. A table of body measurements stores weight, height and an
+index computed from both. General-purpose compressors see bytes, and cannot use the fact that one column is a function of others. If the function is
+known, the column is nearly free: the decoder computes it.
+
+Two questions follow. Can a program find these functions without being told anything about the table? And once a function is known, how should a
+strong compressor use it? The usual answer to the second is to store residuals. A residual is small, but it has lost
+the cell's own form: if a column has few distinct values, or repeats the value above, the model can no longer see it. An alternative is to keep the cell and offer
+the prediction as side information that both encoder and decoder have.
+
+This paper makes three contributions.
+\begin{enumerate}[nosep]
+\item A search for sparse formulas with nonlinear terms between the columns of a delimited table, accepted only if the archive of the whole table, formula
+      included, gets smaller, with a decoder that evaluates them in exact arithmetic (\cref{sec:method}).
+\item A comparison, with the same formulas and the same context mixer, between storing ranks and giving hints. They are level on short
+      tables; \FULLCONTRIB\ (\cref{sec:hints,sec:long}).
+\item Controls at every step: formulas replaced by a lookup table or a constant, tables with shuffled columns, hints given to the wrong rows, and
+      a measurement of what the same kind of search returns when there is nothing to find (\cref{sec:limit}).
+\end{enumerate}
+
+All reported sizes are those of real archives that were decoded and compared with the input, unless a control is marked otherwise.
+
+\section{Related work}
+
+\paragraph{Dependencies between columns.} \citet{buchsbaum} group and order columns so that a generic compressor profits from neighbours, and \citet{vovo} sort a column by
+the context of the columns it depends on. SPARTAN~\citep{spartan} predicts columns with regression trees within an error bound,
+Squish~\citep{squish} combines Bayesian networks with arithmetic coding, and DeepSqueeze~\citep{deepsqueeze} uses autoencoders.
+Corra~\citep{corra} stores a column as its difference from a reference column, chosen among a few relations. Closest to our work is Virtual~\citep{virtual}, which discovers sparse
+\emph{linear} relations between columns automatically, stores offsets and outliers, and targets fast analytic file formats. The idea of finding functions between columns for
+compression is therefore not new. What we add is the nonlinear function class with exact handling of printed precision, and the use of a formula as side information for a
+context mixer instead of as a source of residuals.
+
+\paragraph{Context mixing.} PAQ-style compressors~\citep{mahoney,knoll} predict each bit by combining many context models with a gated online learner. They include contexts for
+fixed-length records; ours uses delimited fields. They hold the best results on general text~\citep{ltcb} at the price of speed, and our mixer
+inherits both properties.
+
+\paragraph{Symbolic regression.} Systems such as those of \citet{schmidt} and \citet{feynman} search for expressions that explain data. Our search is narrower and cheaper, and its
+criterion is description length in the sense of \citet{rissanen}: a formula is worth keeping if it and the data it explains take fewer bytes than the data alone.
+
+\section{Method}
+\label{sec:method}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[font=\small, >={Stealth[length=2mm]}, node distance=6mm and 9mm,
+  box/.style={draw=black!55, rounded corners=1.5pt, align=center, inner sep=5pt, minimum height=9mm}]
+  \node[box] (t) {table};
+  \node[box, right=of t] (s) {formula\\search};
+  \node[box, right=of s] (h) {hints for row $i$, from\\cells already seen};
+  \node[box, right=of h] (m) {context mixer\\codes cell $x_{i,j}$};
+  \node[box, right=of m] (a) {archive};
+  \draw[->] (t) -- (s); \draw[->] (s) -- node[above]{$f$} (h); \draw[->] (h) -- node[above]{$\hat x_{i,j}$} (m); \draw[->] (m) -- (a);
+  \draw[->] (t.south) |- ([yshift=-5mm]h.south) -| node[pos=.25,below]{the cells, unchanged} (m.south);
+  \draw[->] (s.north) |- ([yshift=5mm]h.north) -| node[pos=.25,above]{the formulas (paid for)} (a.north);
+\end{tikzpicture}
+\caption{Encoder with hints. The decoder reads the formulas first. Before each predicted cell it computes the same hint $\hat x_{i,j}$ from the cells it has already decoded, so hints are not stored.}
+\label{fig:encoder}
+\end{figure}
+
+\subsection{Cells}
+
+The encoder finds the delimiter and reads each cell as an exact decimal number if printing the number again gives the same bytes; other cells stay text. A numeric column has a \emph{number line}, the ordered set
+of values its format can print: decimals with a fixed or trimmed number of places, a fixed number of significant digits, or 32- and 64-bit floating point.
+ISO dates are read as seconds.
+
+\subsection{Formulas}
+
+For a target column $y$ and other columns $x_1,\dots,x_k$ of the same row, a formula is
+\begin{equation}
+  g(y) \;\approx\; c_0 + \sum_{t=1}^{T} c_t\, \phi_t(x_{a_t})\,\psi_t(x_{b_t}), \qquad T \le 8,
+\end{equation}
+where $g$ is one of $y$, $\log y$, $y^2$ or the minutes of an \texttt{HHMM} time, and each factor $\phi_t,\psi_t$ is the constant 1 or one of $x$, $x^2$, $1/x$, $\sqrt x$, $\log x$, $\sin x$, $\cos x$ (in degrees),
+parts of an \texttt{HHMM} time, or parts of a date. A plain sum may have up to 64 terms, which covers totals and indicator columns.
+
+Candidate parents are ranked by correlation over all functions and by binned mutual information. A beam search adds terms on a sample of 4{,}000 rows, split into rows for
+fitting and rows for judging. Coefficients are fitted by least squares with outliers given less weight, then shortened: small fractions and short decimals are tried first.
+
+\paragraph{Acceptance.} The formula is accepted only if the xz archive of the whole table, formula included, shrinks by at least 0.25\% and 16 bytes. The
+saving must also exceed that of two replacements: a constant in place of the formula, and the formula's predictions assigned to the wrong rows. The relations among columns must be acyclic.
+
+\paragraph{Exact decoding.} The search uses floating point, the decoder does not. It evaluates formulas in 96-bit fixed point with 80-bit coefficients and 45-digit correctly
+rounded decimals for $\log$ and $\exp$. The only exception is the number line of columns printed as binary floats, which uses IEEE-754 conversion.
+
+\subsection{Ranks}
+
+The prediction is placed on the number line of the target and the cell is replaced by its rank among the printable values, sorted by distance from the prediction: $0$ is the nearest value, $1$ the next, and so on. A
+formula that is exact up to rounding gives a column of zeros. The mapping is a bijection on numeric cells; others are escaped.
+
+\subsection{Hints}
+\label{sec:hintmethod}
+
+With hints the cell is coded as it is. The mixer receives up to two strings before the cell: the \emph{formula hint}, the printable value nearest to the prediction, and the
+\emph{lookup hint}, the value this column had the last time the parent cells were the same. The lookup needs no function, only the list of parents. Extra contexts of the
+mixer combine the hint with the characters of the cell coded so far, the column, and whether the hint has been right up to this point. The mixer therefore learns
+how far to trust a hint, where a rank commits to the formula. Columns are reordered only where a formula needs a column to the right of its
+target. \Cref{fig:encoder} shows the data flow.
+
+\subsection{Recurrences}
+
+In a variant the parents may also be cells of the previous row, including the target's own column. Differences and running sums are then special cases.
+
+\section{The context mixer}
+\label{sec:mixer}
+
+Our compressor, CM3, predicts each bit from about thirty hashed contexts and two match models, mixed by gated logistic units and corrected by adaptive probability maps. It is
+told where fields end: six contexts use the current field, its neighbours to the left and the field above, and one mixer is selected by the column.
+
+\begin{table}[t]
+\centering\small
+\input{generated/columns}
+\caption{Telling the mixer the columns, on the first 24\,MiB of three tables: daily weather records (NOAA GHCN-Daily, years 2020 and 1990) and forest cover. The control adds four contexts that know nothing about columns; the version told the columns adds six contexts and one mixer. \dev\,Used during development.}
+\label{tab:columns}
+\end{table}
+
+This alone is worth more than any formula on the tables of \cref{tab:columns}. \textbf{All comparisons below are therefore against CM3 already told the columns}, not against a general tool. As a
+reference point outside tables, the same program compresses \texttt{enwik8} to \enwik\ bytes. On that file it is better than the older paq8l
+and behind current programs: paq8px reaches 15.8\,MB and cmix 14.6\,MB~\citep{ltcb}.
+
+\section{Experimental setup}
+
+\paragraph{Tables.} We take every table of the Rdatasets collection~\citep{rdatasets}, at a fixed commit, with at least 500 rows, 3 numeric columns and 20{,}000 cells and at most 200 columns: \tables\ tables after
+removing identical files. A hash of the name assigns \development\ to development and \heldout\ to the held-out part. The first 2\,MiB of each
+table are used, except in \cref{sec:long}. That section also uses the first 24\,MiB of two larger tables from the UCI repository: forest
+cover~\citep{covertype,blackard}, which was used to design the method, and household electricity~\citep{power}.
+
+\paragraph{Protocol.} Code and analysis scripts were frozen before each run on the held-out tables; \texttt{PROTOCOL.md} in the repository lists every use. The held-out tables were used five times,
+so \emph{held-out} here means that they did not guide the design, not that they were seen once.
+
+\paragraph{Statistics.} We report the change in total size, dominated by the larger tables, with 95\% bootstrap intervals over tables (10{,}000 resamples), and a two-sided Wilcoxon
+signed-rank test on the log ratio of the two sizes, which weights tables equally. These intervals and tests were added after the runs, except in \cref{sec:full}.
+
+\paragraph{Controls.} \emph{Constant}: each formula is replaced by its best constant. \emph{Lookup}: each formula is replaced by the value last seen with the same parents. \emph{Shuffled}: every column is permuted
+independently before the search. \emph{Wrong rows}: each hint is given to another row. \emph{Moved}: columns reordered as for the hints, without hints.
+
+\section{Results}
+
+\subsection{Formulas are found in most tables}
+\label{sec:formulas}
+
+\begin{table}[t]
+\centering\small
+\input{generated/formulas}
+\caption{Formula search with ranks. A formula is \emph{exact} if at least 95\% of its ranks are 0. Changes are in total archive size.}
+\label{tab:formulas}
+\end{table}
+
+The search keeps \kept\ formulas in \found\ of \heldout\ held-out tables (\cref{tab:formulas}). With xz the total falls by \xztotalSaved, with a lookup in place of the formulas by \xzlookupSaved, and the median table by \xzmedianSaved.
+In \falsealarms\ shuffled tables a formula is still kept. Most of the gain comes from relations that are exact: the \foundexact\ tables with an exact formula account for \exactshare\ of the saved bytes. CM3 already finds part of
+the structure, yet formulas still save \ranksHallSaved\ where they were found; \cmlarger\ of these \found\ tables get larger.
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{llr}
+\toprule
+Table & Formula found & Rank 0 \\
+\midrule
+\texttt{nycflights13/flights} & $\mathrm{hhmm}(\mathit{arr\_time}) = \mathrm{hhmm}(\mathit{sched\_arr\_time}) + \mathit{arr\_delay}$ & 98\% \\
+\texttt{Lahman/Teams} & $\mathit{ERA} = 27\,\mathit{ER}/\mathit{IPouts}$ & 99\% \\
+\texttt{wooldridge/cps91} & $\mathit{age} = 6 + \mathit{educ} + \mathit{exper}$ & 100\% \\
+\texttt{openintro/mlb\_players\_18} & $\mathit{OPS} = \mathit{OBP} + \mathit{SLG}$ & 88\% \\
+\texttt{gt/nuclides} & $\mathit{mass} = 10^6 z + 10^6 n + 1.073544\,\mathit{mass\_excess}$ & 35\% \\
+\texttt{modeldata/cells} & $\log \mathit{volume} = -2.364124 + 1.5 \log \mathit{area}$ & 1\% \\
+\texttt{survival/nafld1} & $\log \mathit{bmi} = 9.215 + 0.99976 \log \mathit{weight} - 2.0007 \log \mathit{height}$ & 0\% \\
+\texttt{causaldata/nhefs} & $\mathit{age} = 19.5 + 54 \sin(\mathit{smokeyrs}) + 3\sqrt{\mathit{education}}\,\mathit{older}$ & 13\% \\
+\bottomrule
+\end{tabular}
+\caption{Formulas found in held-out tables, chosen by us as illustrations; column names are abbreviated in two rows.}
+\label{tab:examples}
+\end{table}
+
+\Cref{tab:examples} shows what is found. Some formulas are definitions that the authors of the table used. Others recover constants: $1.073544$ is the number of micro-units of atomic mass per keV, and
+$-2.364124$ is $-\log(6\sqrt\pi)$, from the volume and the surface of a sphere. The last example is a curve fit without a meaning, kept because it saves bytes. A compression criterion does not tell the two kinds apart.
+
+The collection is oriented towards teaching, and some sources add squares and logarithms of their own columns. Without the \texttt{wooldridge} package, the main source of these, the total still falls by \notextbookSaved; also
+without near-copies of development tables, by \notwinsSaved.
+
+\subsection{The previous row helps some tables}
+
+\begin{table}[t]
+\centering\small
+\input{generated/recurrences}
+\caption{Recurrences on the \lagtables\ held-out tables under 900\,kB and 30 columns, a limit set by the cost of the larger search; \lagused\ of them use the previous row.}
+\label{tab:recurrences}
+\end{table}
+
+When formulas may use the previous row, \lagused\ of \lagtables\ tables use it (\cref{tab:recurrences}). Plain differences give most of that gain. With shuffled rows, \lagfalse\ tables keep a recurrence. The rest of the paper
+uses formulas inside the row only.
+
+\subsection{Hints and ranks are level on short tables}
+\label{sec:hints}
+
+\begin{table}[t]
+\centering\footnotesize\setlength{\tabcolsep}{2.9pt}
+\input{generated/hints}
+\caption{Hints against ranks with CM3, for tables with at least one formula; change in total size (\%) against the table as it is. \emph{Lookup}, \emph{Formula} and \emph{Both} are hints. The interval is for the difference between
+both hints and ranks, in percentage points; \emph{wins} counts tables where both hints are smaller than ranks; $p$ is from the Wilcoxon test.}
+\label{tab:hints}
+\end{table}
+
+On the \found\ held-out tables with a formula, both hints together save \hintsHallSaved\ and ranks \ranksHallSaved\ (\cref{tab:hints}). The interval for the difference in total size excludes zero, \ciHall\ points, but hints are smaller in only \winsHall\ of \found\ tables ($p=\pHall$),
+and on the development tables ranks are slightly ahead in total. We conclude that the two are level on tables of up to 2\,MiB, with an advantage for hints in total size on the held-out part that the development part does not confirm.
+
+The gain comes from the hint's content: hints given to the wrong rows save little more than moving the columns. The lookup hint
+adds almost nothing to the formula hint here. Choosing the smallest of the table as it is, ranks and hints for each table saves \smallestSaved; that choice was added after the run.
+
+\subsection{On long tables hints keep their gain}
+\label{sec:long}
+
+\begin{table}[t]
+\centering\small
+\input{generated/long}
+\caption{Two tables at 24\,MiB, archive bytes with CM3. Formulas were searched in the first 2\,MiB. \dev\,Used during development.}
+\label{tab:long}
+\end{table}
+
+On two long tables the picture changes (\cref{tab:long}). On forest cover ranks save \forestranksSaved\ and hints \foresthintsSaved, more than ranks around a formula for solar illumination that we wrote by hand from the geometry of the terrain (\foresthandSaved\ saved). On electricity
+ranks make the archive \emph{larger} (\powerranks) and hints save \powerhintsSaved, though most of that comes from moving the columns (\powermovedSaved); the hints themselves add \powervalueSaved\ on top.
+
+A plausible reason is that a longer table lets the mixer learn the column's own values and their relation to the parents. A rank hides them, while a hint only adds to them. Two tables, one of them used for design, are weak evidence, which is why we ran the next experiment.
+
+\input{full}
+
+\section{When there is no formula to find}
+\label{sec:limit}
+
+\begin{figure}[t]
+\centering
+\includegraphics{generated/search-limit}
+\caption{Longest exact match found by exhaustive search in families of rules (digits of irrational numbers, automata, recurrences, seeds of generators) against the bits needed to name the best rule. Real data are text, compressed files and
+random bytes. Several planted matches are cut off at the length of the test.}
+\label{fig:limit}
+\end{figure}
+
+The acceptance rule above matters because a large search always finds something. Let a family contain $G$ rules and let the target be unrelated to all of them. A given rule reproduces the first $k$ bits with probability $2^{-k}$,
+so the best of $G$ reaches $k\approx\log_2 G$, which is also the number of bits needed to say which rule it was. A coincidence therefore pays for its own name and for nothing else.
+
+We measured this in \limitn\ searches over families of $2^{20}$ to $2^{36}$ rules, on Wikipedia text, on the output of strong compressors and on random bytes (\cref{fig:limit}). The bits found differ from the bits needed by \limitworst\ to \limitbest. Data planted by a rule of the family are found every time. Formula
+search therefore works on tables because tables contain columns that were computed. We found no use for it on text or on data that are already compressed; the repository lists these attempts.
+
+\section{Limitations}
+
+\begin{itemize}[nosep]
+\item \textbf{Missing baselines.} We did not run paq8px, cmix, Squish or Virtual on these tables. A stronger mixer might find some of these relations without formulas, so the gains hold relative to CM3 only.
+\item \textbf{One collection.} Rdatasets favours clean teaching data. Tables with many computed columns are probably more frequent there than elsewhere.
+\item \textbf{Repeated use.} The held-out tables served several experiments, and the hints experiment reuses formulas whose effect with ranks was already known. Tables from the same source are not independent, which makes the intervals and $p$-values optimistic.
+\item \textbf{Speed.} The median search takes \searchmedian\ seconds and the longest \searchmax\ minutes. The mixer is slow in both directions: \texttt{enwik8}, with the LSTM that only this file uses, took 1.7 hours each way, about 16\,kB/s.
+\item \textbf{Portability.} Formulas are evaluated exactly, but the mixer uses floating point. An archive must be decoded with the same binary on the same type of processor.
+\item \textbf{A faulty control, corrected.} In an earlier version two of the four contexts of the control in \cref{tab:columns} were duplicates of existing contexts because of a parsing error. The table shows the corrected runs; the original records are kept in the repository.
+\end{itemize}
+
+\section{Conclusion}
+
+A compressor can find by itself the formulas behind many columns of real tables and profit from them, even when it is already a context mixer that knows the columns. \FULLCONCLUSION\ What the search cannot do is create structure: where no formula
+made the data, naming what it finds costs what it saves.
+
+\paragraph{Availability.} Code, the records behind every number, and the script that turns them into the tables and figures of this paper are in the repository that contains this document
+(\url{https://github.com/Liam-G/lossless-compression-lab}).
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+\end{document}
