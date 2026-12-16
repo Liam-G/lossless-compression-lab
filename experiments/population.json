@@ -1,0 +1,3119 @@
+{
+"source": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/1dcc2bf5f955cc1224a3e1307256e1fe86b68dae/",
+"index_tables": 3648,
+"missing": [],
+"tables": [
+{
+"table": "AER/CollegeDistance",
+"rows": 4739,
+"columns": 14,
+"bytes": 589996,
+"sha256": "7e41d11d682572b34de068b474c4d3b4e4c1778d5cce49ba73768cb10008abc7",
+"part": "development"
+},
+{
+"table": "AER/CPS1988",
+"rows": 28155,
+"columns": 7,
+"bytes": 1048570,
+"sha256": "ef5ee9cbf3674f9cf242549517cf7801bffc5e98c1006055c9fdefebaf386251",
+"part": "development"
+},
+{
+"table": "AER/CPSSW8",
+"rows": 61395,
+"columns": 5,
+"bytes": 2210631,
+"sha256": "908a60fa4fb5f12d6dad1e5beb2181e5da606346b75046f41f0316572bcfaf27",
+"part": "held-out"
+},
+{
+"table": "AER/DoctorVisits",
+"rows": 5190,
+"columns": 12,
+"bytes": 232590,
+"sha256": "156452d7b7e2d5c8758517f33c19dd15443f5ab180bdefabae6da94413bd0bad",
+"part": "held-out"
+},
+{
+"table": "AER/GSS7402",
+"rows": 9120,
+"columns": 10,
+"bytes": 332885,
+"sha256": "ee9165a6c4a4cfa2858daf9e9564527ad031255284a3ce0c68969775979c96bf",
+"part": "held-out"
+},
+{
+"table": "AER/HMDA",
+"rows": 2380,
+"columns": 14,
+"bytes": 204841,
+"sha256": "d142067a4bad8835339f562f57dd2b402e9a5ba7f3b77238d72f0f4efa6fee54",
+"part": "development"
+},
+{
+"table": "AER/NMES1988",
+"rows": 4406,
+"columns": 19,
+"bytes": 339929,
+"sha256": "cbaf6eb0ae09f36ef6ff64efe6e31c1e2e18e2c0b95d5813a9ebb63ded19fd3f",
+"part": "development"
+},
+{
+"table": "AER/PSID7682",
+"rows": 4165,
+"columns": 14,
+"bytes": 252833,
+"sha256": "70c780eb792c7d0aea277d3c8447cdb68c4afb75d258fc45c456a837008af366",
+"part": "held-out"
+},
+{
+"table": "AER/STAR",
+"rows": 11598,
+"columns": 47,
+"bytes": 2124167,
+"sha256": "0e8b179ea3d883730b25008ca1293c4c8f886aa8d5d299c03ab6ff05d0123ae6",
+"part": "held-out"
+},
+{
+"table": "agridat/barrero.maize",
+"rows": 14568,
+"columns": 14,
+"bytes": 1278457,
+"sha256": "7ecfbe18cec6dc5730c22fee41a19f8580ee6c1d480dd93ab028269c99d5a6e8",
+"part": "development"
+},
+{
+"table": "agridat/belamkar.augmented",
+"rows": 2700,
+"columns": 9,
+"bytes": 118791,
+"sha256": "ffbe4b6536b1058ab31ef650a3c746fa26f95dfe770b278aa309fa1bbb78160f",
+"part": "held-out"
+},
+{
+"table": "agridat/cleveland.soil",
+"rows": 8641,
+"columns": 5,
+"bytes": 283523,
+"sha256": "d340cd8469d86fa9eb03b934f98b5f10ca00c1f5cb058e50040e011fb750ed9f",
+"part": "held-out"
+},
+{
+"table": "agridat/edwards.oats",
+"rows": 3694,
+"columns": 7,
+"bytes": 147500,
+"sha256": "6209e55f2b46ed07d15a17c27120535cab17e2702b8385f3446bfcf183105c82",
+"part": "development"
+},
+{
+"table": "agridat/gartner.corn",
+"rows": 4949,
+"columns": 8,
+"bytes": 274448,
+"sha256": "d2f259443c0e691a0a51fae901232b01ffe21e0dca1e4758d9db5963b4450b5d",
+"part": "development"
+},
+{
+"table": "agridat/george.wheat",
+"rows": 13996,
+"columns": 5,
+"bytes": 415779,
+"sha256": "de193909b2da052a5e1220a94b37e651f6ae4f2c0f5753234600322814b4d358",
+"part": "held-out"
+},
+{
+"table": "agridat/kayad.alfalfa",
+"rows": 8628,
+"columns": 4,
+"bytes": 328712,
+"sha256": "d4d12e7c71f55089ecf530ae0901254f7fabb7ba0a44689237b7966a2f2dc279",
+"part": "held-out"
+},
+{
+"table": "agridat/lasrosas.corn",
+"rows": 3443,
+"columns": 9,
+"bytes": 209277,
+"sha256": "6b22fac17e658e9760b14d4fd5ebc2cdf00c7d9790d5db16a035af28cae9a89a",
+"part": "development"
+},
+{
+"table": "agridat/lee.potatoblight",
+"rows": 14570,
+"columns": 7,
+"bytes": 540225,
+"sha256": "3d0750f503b551e439e77aaadf437780b673f08a5c508c86e7b2b3a1029c2c27",
+"part": "development"
+},
+{
+"table": "agridat/nass.corn",
+"rows": 6381,
+"columns": 4,
+"bytes": 191978,
+"sha256": "17d9912cc371365a993c2caf0eb682bbe6003d424fa2643f87d7da15757acd4e",
+"part": "development"
+},
+{
+"table": "agridat/nass.hay",
+"rows": 5044,
+"columns": 4,
+"bytes": 158830,
+"sha256": "84f68b4e80b56dbe98274d60322c07bb5f2c3ac86221db2d43e267210ce6b3ab",
+"part": "development"
+},
+{
+"table": "agridat/nass.wheat",
+"rows": 5963,
+"columns": 4,
+"bytes": 179229,
+"sha256": "6eb1267321432c4f41a00f9c19ab886097f8930d56539635ccb62e0e84ddf0a7",
+"part": "development"
+},
+{
+"table": "agridat/paez.coffee.uniformity",
+"rows": 4190,
+"columns": 5,
+"bytes": 88528,
+"sha256": "13434af6dd90bffb258ca39e2126ab2a5fa29b8373355318ba37fde07bb3f95c",
+"part": "development"
+},
+{
+"table": "agridat/steptoe.morex.pheno",
+"rows": 2432,
+"columns": 10,
+"bytes": 105097,
+"sha256": "cfe96306ac60c2da3ef15abab263ad1f6db715b547ffad60956604b8d1ae3bc5",
+"part": "development"
+},
+{
+"table": "bayesrules/big_word_club",
+"rows": 818,
+"columns": 32,
+"bytes": 68718,
+"sha256": "8b93538d7c00ff4eaed9a1163cd36bf00720501d482e3cbc7842963ac7539bdf",
+"part": "development"
+},
+{
+"table": "bayesrules/bird_counts",
+"rows": 18706,
+"columns": 7,
+"bytes": 1229815,
+"sha256": "362314123333355b957d420898c34c72f8c6d8de4d2a221867f1a9796882edc3",
+"part": "development"
+},
+{
+"table": "bayesrules/climbers_sub",
+"rows": 2076,
+"columns": 24,
+"bytes": 270243,
+"sha256": "5a42e806bb5b65d4ab7b6449814a3eabc8060c068f58f478128741a0769ff197",
+"part": "development"
+},
+{
+"table": "bayesrules/coffee_ratings",
+"rows": 1339,
+"columns": 27,
+"bytes": 264661,
+"sha256": "a13ec17d34d879fa3f4995ca716747d6841310d4ce3c3df31ffca4e6c93eee13",
+"part": "held-out"
+},
+{
+"table": "bayesrules/hotel_bookings",
+"rows": 1000,
+"columns": 32,
+"bytes": 145761,
+"sha256": "23ea7419f202903985808e1d1af1ccd206ada7ad0eb5424380f7482c26827b5c",
+"part": "held-out"
+},
+{
+"table": "bayesrules/weather_perth",
+"rows": 1000,
+"columns": 21,
+"bytes": 83078,
+"sha256": "4f3aa83c4b736f5a0589f4b548316ec025ed589a6a8c801f012cd2cbc99696e5",
+"part": "held-out"
+},
+{
+"table": "boot/amis",
+"rows": 8437,
+"columns": 4,
+"bytes": 120136,
+"sha256": "83a22ea2ae737c74d05f8df77d71cc23a4e7ac7fb6b9ab19442d20b5a5c8d43e",
+"part": "development"
+},
+{
+"table": "camerondata/incpanel",
+"rows": 4856,
+"columns": 9,
+"bytes": 160646,
+"sha256": "217ab5b99692b92ec712a1034920629e3c5ccc5b80a6155151e4a897e6adb2ac",
+"part": "held-out"
+},
+{
+"table": "camerondata/jobless",
+"rows": 3343,
+"columns": 43,
+"bytes": 503297,
+"sha256": "7acedaf6bd4e33aa7c739a3af31b5a96e459bc73ee675f13978ffb69316c80fa",
+"part": "development"
+},
+{
+"table": "camerondata/laborpanel",
+"rows": 5320,
+"columns": 8,
+"bytes": 323569,
+"sha256": "156f8fc0c87cfd004a1987b0e90c21f0d0886ae29dd83b18c55c4c0f28aca8de",
+"part": "development"
+},
+{
+"table": "camerondata/laborpanelprec",
+"rows": 5320,
+"columns": 8,
+"bytes": 329466,
+"sha256": "8b98d0dcdafc5b1c2c9d84a2e4879cab8e3ebbe99b3b6aa821f158cc85e1f7f3",
+"part": "held-out"
+},
+{
+"table": "camerondata/nswproject",
+"rows": 2675,
+"columns": 18,
+"bytes": 247441,
+"sha256": "34b7cf4dc36a5ba29f79420586d37c85443e512c72e7621de3a4b6bb348e02de",
+"part": "development"
+},
+{
+"table": "camerondata/randhealth",
+"rows": 20190,
+"columns": 45,
+"bytes": 6471451,
+"sha256": "d493c2dec910f99ba632b359cfd4a1a1d578d3a1014befa8f4ef5c9b51dcd7fc",
+"part": "development"
+},
+{
+"table": "camerondata/schooling",
+"rows": 5226,
+"columns": 101,
+"bytes": 1333555,
+"sha256": "9621020180249b35e1b84c972ef63c11a20d4bba951ef1c42e5768af25985478",
+"part": "development"
+},
+{
+"table": "camerondata/vietnam_hh",
+"rows": 5999,
+"columns": 8,
+"bytes": 314934,
+"sha256": "cdecec5b89a50516bb85bf37a93589527b257a52eb06c1c5a90ce9cffeb1c7b5",
+"part": "held-out"
+},
+{
+"table": "camerondata/vietnam_ind",
+"rows": 27766,
+"columns": 12,
+"bytes": 1769152,
+"sha256": "7731da986b842e5d7ac63f498dbeef5315044a9671b084e413a77c84e5b52706",
+"part": "held-out"
+},
+{
+"table": "camerondata/vietnamlss",
+"rows": 5999,
+"columns": 9,
+"bytes": 415025,
+"sha256": "44ef1547b43a23207ff673921b7554582a45ccfa83cdffdbf2418cb2c8cc7dae",
+"part": "development"
+},
+{
+"table": "carData/Arrests",
+"rows": 5226,
+"columns": 8,
+"bytes": 195651,
+"sha256": "c6982b28e80bf1acc1c77e6ea2614e20671e169381655d39a34e0cf788591720",
+"part": "development"
+},
+{
+"table": "carData/CES11",
+"rows": 2231,
+"columns": 9,
+"bytes": 126624,
+"sha256": "42cab9306f829925f058cb5c19d7605583d47dc59bcc65852bce909c604d8bad",
+"part": "held-out"
+},
+{
+"table": "carData/Chile",
+"rows": 2700,
+"columns": 8,
+"bytes": 99046,
+"sha256": "2f825754d58d18414f97ba8190c37b3bd9d2de1983d04bfa106e03327abd7e70",
+"part": "held-out"
+},
+{
+"table": "carData/GSSvocab",
+"rows": 28867,
+"columns": 8,
+"bytes": 1325871,
+"sha256": "5f3df1ca8b0a6c81f78108c99fa3a43b8467ff5b6a78766f5da9d3fe421e9566",
+"part": "development"
+},
+{
+"table": "carData/KosteckiDillon",
+"rows": 4152,
+"columns": 9,
+"bytes": 195722,
+"sha256": "107b32cdf44d965567a8a0ca8271809e3e994993d9e988be468bad4a0efded51",
+"part": "development"
+},
+{
+"table": "carData/MplsStops",
+"rows": 51920,
+"columns": 14,
+"bytes": 5863405,
+"sha256": "ae1c24a80a2c407eaa3c4e8afe4bb40dc59af351e0ebe44deb842cb2403316a7",
+"part": "development"
+},
+{
+"table": "carData/SLID",
+"rows": 7425,
+"columns": 5,
+"bytes": 206965,
+"sha256": "7081ea37b8bc867992e95ff23e98e5e3cd6f7f3d1855374d4af5d27826fe4de0",
+"part": "held-out"
+},
+{
+"table": "carData/Vocab",
+"rows": 30351,
+"columns": 4,
+"bytes": 761176,
+"sha256": "176d0c333e2092d4097ddb5e5b57b44209f6cbfa315fdb1c7b271245bac9b601",
+"part": "development"
+},
+{
+"table": "CardioDataSets/cardiac_gwas_df",
+"rows": 9919,
+"columns": 7,
+"bytes": 579423,
+"sha256": "6ce34c035da00e6ad229dd0f2ddf3c18a271240826a24bdea04e6a3097d8b376",
+"part": "development"
+},
+{
+"table": "CardioDataSets/mriCardioVars_tbl_df",
+"rows": 735,
+"columns": 30,
+"bytes": 88880,
+"sha256": "bcd993e0b736bb35362b60861aacee69a681d64e1106cb4bf34883ff0a3c38db",
+"part": "development"
+},
+{
+"table": "CardioDataSets/muscatine_coronary_risk_df",
+"rows": 14568,
+"columns": 7,
+"bytes": 343642,
+"sha256": "9e2e6cc35b0b0f40d31297a090ede39b26499034d6afcf457023ae720be5a43c",
+"part": "held-out"
+},
+{
+"table": "CardioDataSets/scottish_CVD_df",
+"rows": 8804,
+"columns": 8,
+"bytes": 441864,
+"sha256": "fbc9c31c99dceb6efa205b64e615ff851a53705d6858fbd5fa1f8320f7b560fb",
+"part": "held-out"
+},
+{
+"table": "causaldata/abortion",
+"rows": 19584,
+"columns": 22,
+"bytes": 3345257,
+"sha256": "d44cbf019647e7699993f7a03113162b1539ced4df2b95c93da6a3210b23982d",
+"part": "development"
+},
+{
+"table": "causaldata/adult_services",
+"rows": 1787,
+"columns": 31,
+"bytes": 215834,
+"sha256": "19488c61c647721c9e0a4429f1c560e5fb4a7c32f24c89c222be7a1a1f26976b",
+"part": "held-out"
+},
+{
+"table": "causaldata/black_politicians",
+"rows": 5593,
+"columns": 14,
+"bytes": 570947,
+"sha256": "31866ccb1166048827c72f924ff5da6af01a2828f458f618ee7ce34b6e359d0d",
+"part": "held-out"
+},
+{
+"table": "causaldata/castle",
+"rows": 550,
+"columns": 139,
+"bytes": 367214,
+"sha256": "968835273bec489fe26836b575ee99a7637d42f229622296701758e6c463cd40",
+"part": "held-out"
+},
+{
+"table": "causaldata/ccdrug",
+"rows": 16973,
+"columns": 45,
+"bytes": 2846662,
+"sha256": "639a8e4f106bdfb9a72511bfad748bfb9ad8c271861aa5c383e718b50032e822",
+"part": "held-out"
+},
+{
+"table": "causaldata/close_college",
+"rows": 3010,
+"columns": 8,
+"bytes": 114210,
+"sha256": "4889237dbcde9f22bb09573ee698f2949810a602702b5f0b8284bd386ea01a5f",
+"part": "development"
+},
+{
+"table": "causaldata/close_elections_lmb",
+"rows": 13588,
+"columns": 9,
+"bytes": 1030684,
+"sha256": "58cf9d8ef80b2871a96c00844fae975051a5aac443dff3d317fe92ffd6a516b7",
+"part": "development"
+},
+{
+"table": "causaldata/cps_mixtape",
+"rows": 15992,
+"columns": 11,
+"bytes": 1086556,
+"sha256": "e357e728bfefa729ff880377aca072aa01563a4b412d956dcf70f2539446cdf5",
+"part": "development"
+},
+{
+"table": "causaldata/mortgages",
+"rows": 214144,
+"columns": 6,
+"bytes": 6343312,
+"sha256": "3001d3ffea8b5a298fc786a296a65875fcba2ca78d62e6bb14464ee83abe1871",
+"part": "development"
+},
+{
+"table": "causaldata/nhefs",
+"rows": 1629,
+"columns": 67,
+"bytes": 425376,
+"sha256": "c28e1a9c337de4ac0a1dd31468e445b19ff4e73efc99bc030ff574cc3afcd739",
+"part": "held-out"
+},
+{
+"table": "causaldata/nhefs_complete",
+"rows": 1566,
+"columns": 67,
+"bytes": 410736,
+"sha256": "e29d98d35265a96e17793449434ea37a690507885be91b5ca676d8289aae612d",
+"part": "held-out"
+},
+{
+"table": "causaldata/restaurant_inspections",
+"rows": 27178,
+"columns": 5,
+"bytes": 1225920,
+"sha256": "107a6678184fb42802e842a8e6ece3e38d3f44b7d97d114466a05577fba097b0",
+"part": "held-out"
+},
+{
+"table": "causaldata/scorecard",
+"rows": 48445,
+"columns": 8,
+"bytes": 3106195,
+"sha256": "15b35a077d543013f6ee9b356162470c3c6c1e77e575484c811498fa99e0896f",
+"part": "development"
+},
+{
+"table": "causaldata/thornton_hiv",
+"rows": 4820,
+"columns": 7,
+"bytes": 210289,
+"sha256": "02f6ddae15abbd80aa9f56872a922cca4bcbba4ea0af1eac5fcce062df079522",
+"part": "held-out"
+},
+{
+"table": "collegeScorecard/school",
+"rows": 11300,
+"columns": 25,
+"bytes": 1961388,
+"sha256": "a3b380c6ca3f5a77a74300bdc18708d00849105ecce4dcbf2545fdcd6b89c5df",
+"part": "held-out"
+},
+{
+"table": "collegeScorecard/scorecard",
+"rows": 183306,
+"columns": 24,
+"bytes": 13380835,
+"sha256": "6c60e00ac5a8b191914446aaced8ad46cb85963b7eeb569e95f746e480649d2f",
+"part": "development"
+},
+{
+"table": "COUNT/azpro",
+"rows": 3589,
+"columns": 6,
+"bytes": 99355,
+"sha256": "96fe9300283f632ab29db701e87377656f53bf2ff61be57bae4f82d6f051e303",
+"part": "held-out"
+},
+{
+"table": "COUNT/azprocedure",
+"rows": 3589,
+"columns": 6,
+"bytes": 99582,
+"sha256": "af1d761d35fab97ca93d977ddf84f7d0268ed0a819ed0c84a44a09cafb44460f",
+"part": "development"
+},
+{
+"table": "COUNT/mdvis",
+"rows": 2227,
+"columns": 13,
+"bytes": 105955,
+"sha256": "c7d6e3ff818eb0c3da7b0a09ce7609677b875adf2868c8e730420ac14ef81347",
+"part": "development"
+},
+{
+"table": "COUNT/rwm",
+"rows": 27326,
+"columns": 4,
+"bytes": 710575,
+"sha256": "ba21539c1d75d800ed7ff53c48d911f79c2a3ab129c06c065eccb31f17d70244",
+"part": "held-out"
+},
+{
+"table": "COUNT/rwm1984",
+"rows": 3874,
+"columns": 15,
+"bytes": 182391,
+"sha256": "267fffd26b9f6d91576ea018d076cdcaed4df4a21e551c0b2fc72ad4a7b6abc3",
+"part": "held-out"
+},
+{
+"table": "COUNT/rwm5yr",
+"rows": 19609,
+"columns": 17,
+"bytes": 1134391,
+"sha256": "d9f8b54a760b88c26296de82447db15698efe6672ccaeb8416cd5c36941254e2",
+"part": "held-out"
+},
+{
+"table": "crch/RainIbk",
+"rows": 4971,
+"columns": 12,
+"bytes": 1044340,
+"sha256": "1e1f4db555faabb310dd88dbcad8e2fc28e17fa0c4c8571298219699929e6d46",
+"part": "held-out"
+},
+{
+"table": "crimedatasets/crimOffenders_df",
+"rows": 5855,
+"columns": 16,
+"bytes": 908762,
+"sha256": "4851da095d9a87e509291c56d85ca866315fa3347b7d03e42d0ed5ede876eafc",
+"part": "held-out"
+},
+{
+"table": "crimedatasets/FBICriminal_tbl_df",
+"rows": 11648,
+"columns": 35,
+"bytes": 1380140,
+"sha256": "c9ac350313fbfda63cd0496c07d2deb4d5156f2a142b8183443918b2788486e9",
+"part": "development"
+},
+{
+"table": "crimedatasets/homicides15_tbl_df",
+"rows": 1922,
+"columns": 15,
+"bytes": 281586,
+"sha256": "bd2f6bd5b2c2a8d12aa883e820e99e8e26dd352e4005e56afabd4e88bd218326",
+"part": "held-out"
+},
+{
+"table": "crimedatasets/NCAdata_tbl_df",
+"rows": 1891,
+"columns": 19,
+"bytes": 82442,
+"sha256": "8d14df52cb68f631087bc415bde69279c003cd5fd5f364f8343ff208bf566586",
+"part": "held-out"
+},
+{
+"table": "crimedatasets/NVCAdata_tbl_df",
+"rows": 1891,
+"columns": 19,
+"bytes": 82442,
+"sha256": "7a7e52b279dbe9b835b7aa0efe0a53d5600ec79b5af1655a61a398fc100523ba",
+"part": "held-out"
+},
+{
+"table": "crimedatasets/vehiclethefts_tbl_df",
+"rows": 35746,
+"columns": 9,
+"bytes": 4176007,
+"sha256": "70e7167d6d82539bd7a20f045c9d20452f18f8236a7345a47e346c367a8da210",
+"part": "held-out"
+},
+{
+"table": "DAAG/cps1",
+"rows": 15992,
+"columns": 10,
+"bytes": 725154,
+"sha256": "06bb86f71868bf92a85db7e172426cfc3f1f8d5bedcbaf784674a56e6810a73c",
+"part": "held-out"
+},
+{
+"table": "DAAG/cps2",
+"rows": 2369,
+"columns": 10,
+"bytes": 102223,
+"sha256": "494e71a18375f809667afa22e3aa3af9bd856720db74ab30f34eda35a54f0245",
+"part": "held-out"
+},
+{
+"table": "DAAG/cricketer",
+"rows": 5960,
+"columns": 8,
+"bytes": 194147,
+"sha256": "530c85394739c67106fb2863783e6cd7b62bf0476766556a3baae3d3a6cf350a",
+"part": "development"
+},
+{
+"table": "DAAG/dengue",
+"rows": 2000,
+"columns": 13,
+"bytes": 259589,
+"sha256": "15aebc7837238eab76aa7751aff8611548f8a3124f9ae090385819e7e6d19303",
+"part": "held-out"
+},
+{
+"table": "DAAG/edcT",
+"rows": 5788,
+"columns": 5,
+"bytes": 225420,
+"sha256": "8b58ff67fb2bb5165dd06d2efaf49c65b27437b6e4e4f92b101d54bbb6d8bd23",
+"part": "development"
+},
+{
+"table": "DAAG/headInjury",
+"rows": 3121,
+"columns": 11,
+"bytes": 83341,
+"sha256": "0698283896738e2cf7a75118c938face81e4e366a4c42b61b2ba387ab3573728",
+"part": "development"
+},
+{
+"table": "DAAG/nassCDS",
+"rows": 26217,
+"columns": 15,
+"bytes": 2405111,
+"sha256": "33d6f4a2d32e32153817f8df338757c74469b1168b496261313b18422adeadc3",
+"part": "development"
+},
+{
+"table": "DAAG/nsw74psid1",
+"rows": 2675,
+"columns": 10,
+"bytes": 125720,
+"sha256": "d2b20c630ee64f53c0ff08889516a28b1bf5b346b159626408d5194a2ed102b8",
+"part": "held-out"
+},
+{
+"table": "DAAG/nswpsid1",
+"rows": 2787,
+"columns": 10,
+"bytes": 130155,
+"sha256": "8b428c38d2759c0bc52e4dc9308cf309f15a45dead30e37fb95e4619d0ae43d7",
+"part": "held-out"
+},
+{
+"table": "DAAG/psid1",
+"rows": 2490,
+"columns": 10,
+"bytes": 118930,
+"sha256": "e66261aba97aec4bb67950efb4af49f9cd31444beeaab9a5c5150f69c19770f3",
+"part": "held-out"
+},
+{
+"table": "DAAG/spam7",
+"rows": 4601,
+"columns": 7,
+"bytes": 114360,
+"sha256": "c827e9bc30cacd7e30071a1ac6b886c5ac7c46a01f86c368c02e220b6493f6f6",
+"part": "held-out"
+},
+{
+"table": "dplyr/storms",
+"rows": 20778,
+"columns": 13,
+"bytes": 1286252,
+"sha256": "f7c58accf7472a32ee92218afba12843ae3952529ce8247ba7ae0db6c7602b6c",
+"part": "held-out"
+},
+{
+"table": "dragracer/rpdr_contep",
+"rows": 2320,
+"columns": 11,
+"bytes": 95100,
+"sha256": "c08845277497faf2d69ea15b1dcec7eaa653e05f9304b36d6aac0548976159bb",
+"part": "development"
+},
+{
+"table": "dslabs/gapminder",
+"rows": 10545,
+"columns": 9,
+"bytes": 762306,
+"sha256": "a87f0c69eff27b973eb74ad31ff307f9fc44459528a248c867a915282a6c958b",
+"part": "development"
+},
+{
+"table": "dslabs/movielens",
+"rows": 100004,
+"columns": 7,
+"bytes": 7195118,
+"sha256": "8f308cfd0e77c0968d82ef6f893f2d523442219bec717af4ca9453bf078fa5ab",
+"part": "held-out"
+},
+{
+"table": "dslabs/polls_us_election_2016",
+"rows": 4208,
+"columns": 15,
+"bytes": 419895,
+"sha256": "35d926eeb2692512d6cd99cd00835b75831fa04ebb47b2bcada8af3fc07d5b2d",
+"part": "held-out"
+},
+{
+"table": "dslabs/us_contagious_diseases",
+"rows": 16065,
+"columns": 6,
+"bytes": 683172,
+"sha256": "9addabb338c31e1ea3dd9c1a33569ff3fdc4036382f1b71fb8ccad9e3b5e8fe3",
+"part": "development"
+},
+{
+"table": "Ecdat/Benefits",
+"rows": 4877,
+"columns": 18,
+"bytes": 385193,
+"sha256": "88889d1e80089714bcfff15c73d54ef781046f47ffd371118d2ca341a7fe9fce",
+"part": "held-out"
+},
+{
+"table": "Ecdat/BudgetFood",
+"rows": 23972,
+"columns": 6,
+"bytes": 1030556,
+"sha256": "f1a308b45002f856eddffb3f23ac2e255a4542fb1c846a6e48cdb49d61ca0eeb",
+"part": "held-out"
+},
+{
+"table": "Ecdat/Car",
+"rows": 4654,
+"columns": 70,
+"bytes": 1409772,
+"sha256": "312d2b0126f8904641d26df72ebd8a9f61ec05f91fca129440ae7cded9d33f54",
+"part": "development"
+},
+{
+"table": "Ecdat/Catsup",
+"rows": 2798,
+"columns": 14,
+"bytes": 228701,
+"sha256": "ba79575c3b7709b7476b242cd4eeee57f455a7921221f01dad635b14d37473ac",
+"part": "development"
+},
+{
+"table": "Ecdat/Computers",
+"rows": 6259,
+"columns": 10,
+"bytes": 246509,
+"sha256": "9cfb2d536ea8071941ee43b4765ed857585eefe0db662b1faedf41cd671e7301",
+"part": "development"
+},
+{
+"table": "Ecdat/Cracker",
+"rows": 3292,
+"columns": 14,
+"bytes": 250927,
+"sha256": "d87ba2a9aad203ee19414f2b7eabf7aee1be0732883ee6ad74fb07041dd79636",
+"part": "development"
+},
+{
+"table": "Ecdat/DoctorAUS",
+"rows": 5190,
+"columns": 15,
+"bytes": 251091,
+"sha256": "ce0ae406e03ea45f1b29dcf977a2345063e4d22a3fe1b79ea71a0c45cf832cdb",
+"part": "held-out"
+},
+{
+"table": "Ecdat/DoctorContacts",
+"rows": 20186,
+"columns": 15,
+"bytes": 2000241,
+"sha256": "79a01959561d6460cb0f0026b27bbc14c273fc3ed59347bbe7ddaca6809ba62f",
+"part": "development"
+},
+{
+"table": "Ecdat/Hdma",
+"rows": 2381,
+"columns": 13,
+"bytes": 187799,
+"sha256": "0495c860eded48049e8dd6fd3efb1eaf1c11d06a9b76054cab2da95bef45bdd0",
+"part": "held-out"
+},
+{
+"table": "Ecdat/HI",
+"rows": 22272,
+"columns": 13,
+"bytes": 1369451,
+"sha256": "a87562a8482c2366a91f02c9f2a87e75b711abd1182681ed812f4343a0151983",
+"part": "development"
+},
+{
+"table": "Ecdat/Hmda",
+"rows": 2381,
+"columns": 13,
+"bytes": 187799,
+"sha256": "b52090f205ef186548172fb3b5b3989f8f7985df23edba1d213d3b3e06406e39",
+"part": "held-out"
+},
+{
+"table": "Ecdat/Kakadu",
+"rows": 1827,
+"columns": 22,
+"bytes": 115552,
+"sha256": "a63f2a087bfb7df81495bf9c34bd35f7ab4d584595f4a86d530f47d13e47139c",
+"part": "development"
+},
+{
+"table": "Ecdat/Ketchup",
+"rows": 4956,
+"columns": 7,
+"bytes": 183022,
+"sha256": "85f068c8e455a56fe06aa9e75affebd8c65de00edffe55dcfebb737441d9702c",
+"part": "held-out"
+},
+{
+"table": "Ecdat/LaborSupply",
+"rows": 5320,
+"columns": 7,
+"bytes": 161480,
+"sha256": "cce2922cef1f4f3977b9ce315b35a9c3317e53092d0fc0c85680b548fd68e9a1",
+"part": "development"
+},
+{
+"table": "Ecdat/Males",
+"rows": 4360,
+"columns": 12,
+"bytes": 421907,
+"sha256": "3ba3ff675e9140290ce7aa840e4b3f335a5248906a4a8992ef57da7ba68e4494",
+"part": "development"
+},
+{
+"table": "Ecdat/MedExp",
+"rows": 5574,
+"columns": 15,
+"bytes": 526351,
+"sha256": "d4a38be8f82a1e0d9c8af55553e140bd5786ee8b17e9da152fc1ea06def9823d",
+"part": "held-out"
+},
+{
+"table": "Ecdat/OFP",
+"rows": 4406,
+"columns": 19,
+"bytes": 308282,
+"sha256": "e8f53f9a4c75d480bb1128c9180fe5e3c55d59d018bfab00e49ec7f601661aa2",
+"part": "held-out"
+},
+{
+"table": "Ecdat/PatentsHGH",
+"rows": 1730,
+"columns": 18,
+"bytes": 166065,
+"sha256": "46241bb0cb885e761e12dd79e617125fb9c269a84c63426d39349458fba286fa",
+"part": "held-out"
+},
+{
+"table": "Ecdat/PSID",
+"rows": 4856,
+"columns": 8,
+"bytes": 185628,
+"sha256": "c894f367901750158d625302788e1e690c7f12d9d6af19b2f30bd70b6097531b",
+"part": "held-out"
+},
+{
+"table": "Ecdat/RetSchool",
+"rows": 5225,
+"columns": 17,
+"bytes": 236070,
+"sha256": "77a6ea8b841a6af91cc7c2fecee24cb8806511255da8c0c8422ac9fd1deafd81",
+"part": "development"
+},
+{
+"table": "Ecdat/Schooling",
+"rows": 3010,
+"columns": 28,
+"bytes": 302253,
+"sha256": "d2027e2bd26092b8456dd55605d84422d52d5443d308836167e706dd66daaba6",
+"part": "held-out"
+},
+{
+"table": "Ecdat/Star",
+"rows": 5748,
+"columns": 8,
+"bytes": 259202,
+"sha256": "2a029cf43fad58cfc477d8dd1ae431a370e01cf92ef608ede5f421e1c4b93be1",
+"part": "development"
+},
+{
+"table": "Ecdat/SumHes",
+"rows": 3250,
+"columns": 7,
+"bytes": 126435,
+"sha256": "c4196e8083d474bad9c63fa4ee285db1aa23e1dc848d2d88b049dbb63beba3ab",
+"part": "development"
+},
+{
+"table": "Ecdat/Tobacco",
+"rows": 2724,
+"columns": 9,
+"bytes": 144706,
+"sha256": "01cb334cb638b681ac797920d45efbd30b3f99ed16d858a4e63674ca46cee975",
+"part": "held-out"
+},
+{
+"table": "Ecdat/Train",
+"rows": 2929,
+"columns": 11,
+"bytes": 129414,
+"sha256": "0e72d7f6473c06933d1223a44249adecd529b6c7e0d17a34eeb5cec1f2ef8d5d",
+"part": "held-out"
+},
+{
+"table": "Ecdat/Treatment",
+"rows": 2675,
+"columns": 10,
+"bytes": 162131,
+"sha256": "1dcc793cdb69fb718a92da5b4cad8718282b079628b9fcdedd41765cdc4373d7",
+"part": "held-out"
+},
+{
+"table": "Ecdat/Tuna",
+"rows": 13705,
+"columns": 8,
+"bytes": 564011,
+"sha256": "ff7d413a61736bb9db04eb1e5249a99636393dacda025154c9dfbf7c634168c2",
+"part": "held-out"
+},
+{
+"table": "Ecdat/UnempDur",
+"rows": 3343,
+"columns": 11,
+"bytes": 141304,
+"sha256": "b2af5323840983b8d758f40a0c9367de04066d79351db0ee8ba53509aa39296e",
+"part": "development"
+},
+{
+"table": "Ecdat/VietNamH",
+"rows": 5999,
+"columns": 11,
+"bytes": 366782,
+"sha256": "363f2d187d829fb2b975cd4547b6a1056dfd65bbfa66db26a948ac2fd8141835",
+"part": "held-out"
+},
+{
+"table": "Ecdat/VietNamI",
+"rows": 27765,
+"columns": 12,
+"bytes": 1353680,
+"sha256": "0abd606b9a5bec631a91f2cc764acbedfb1d2d52f52f09368439f2225129276f",
+"part": "held-out"
+},
+{
+"table": "Ecdat/Wages",
+"rows": 4165,
+"columns": 12,
+"bytes": 205363,
+"sha256": "abe2c57bbd05fda31e80de7670e4302484272124657ecfc69b0e96997653b362",
+"part": "development"
+},
+{
+"table": "Ecdat/Workinghours",
+"rows": 3382,
+"columns": 12,
+"bytes": 126319,
+"sha256": "a9bfa55eb55ab10d4c7dafcf546a6804018cb92cf5b6143aa1ad2bf9ea64a00e",
+"part": "held-out"
+},
+{
+"table": "Ecdat/Yogurt",
+"rows": 2412,
+"columns": 10,
+"bytes": 155598,
+"sha256": "522552372b313d537a7c8b9d7acf28a3d9a6ba8950c69a0dd78d86f0e164cf0d",
+"part": "held-out"
+},
+{
+"table": "fishdata/adult_growth",
+"rows": 16795,
+"columns": 4,
+"bytes": 458892,
+"sha256": "005ca0f3503827afac7715b16184c459d3298a3a4ac6002a9dc7b6f9fd7e7cb9",
+"part": "held-out"
+},
+{
+"table": "fishdata/juvenile_growth",
+"rows": 87581,
+"columns": 5,
+"bytes": 2845959,
+"sha256": "b7be19a0996ea0219366f28a3adfa13bc0e2f63fe6563242a57bd328f84c2272",
+"part": "held-out"
+},
+{
+"table": "fivethirtyeight/bachelorette",
+"rows": 887,
+"columns": 23,
+"bytes": 46800,
+"sha256": "527d87304093f51974b8b632108d5a615c93207ea6172aaeb68a32e51d4243a1",
+"part": "development"
+},
+{
+"table": "fivethirtyeight/bechdel",
+"rows": 1794,
+"columns": 15,
+"bytes": 214943,
+"sha256": "5dde01fb7db72d4adc0e6f6ade54b422c37a0795b07079b183bcd9dc04bbb2c7",
+"part": "held-out"
+},
+{
+"table": "fivethirtyeight/dem_candidates",
+"rows": 811,
+"columns": 33,
+"bytes": 136045,
+"sha256": "6d30e8d980277da6f2d985838c569bde37a781a8b35c404e2a09e21f2785a8e7",
+"part": "development"
+},
+{
+"table": "fivethirtyeight/generic_polllist",
+"rows": 1981,
+"columns": 21,
+"bytes": 436176,
+"sha256": "dfb77aa88c70ab1c7ec90e2034ab014fb145a81e47f7939d9033f5ee4cab12a0",
+"part": "held-out"
+},
+{
+"table": "fivethirtyeight/governor_state_forecast",
+"rows": 7743,
+"columns": 10,
+"bytes": 518026,
+"sha256": "8df85374816cae0d9aa84de3a6b18bd5b6f2d2cce5ece1586f297237d7646ae0",
+"part": "held-out"
+},
+{
+"table": "fivethirtyeight/mlb_as_play_talent",
+"rows": 3930,
+"columns": 15,
+"bytes": 408862,
+"sha256": "1a141c9c5ffd8b23c2dd4d0b31d72213580228fcbf22936c1c47156b23187cca",
+"part": "development"
+},
+{
+"table": "fivethirtyeight/nba_elo_latest",
+"rows": 1230,
+"columns": 24,
+"bytes": 340968,
+"sha256": "6d5d43cf65b56cf0368caaa67fe5468a898c31e01a9e3053b4e87436159b2c74",
+"part": "development"
+},
+{
+"table": "fivethirtyeight/ncaa_w_bball_tourney",
+"rows": 2092,
+"columns": 19,
+"bytes": 196731,
+"sha256": "5cffafd0daea80f672707676e6eff4ef92b33e3850e9e8b51507437a90e57a52",
+"part": "development"
+},
+{
+"table": "fivethirtyeight/nflwr_hist",
+"rows": 6496,
+"columns": 6,
+"bytes": 423896,
+"sha256": "76c9c6aa586b9efe3d83c81651ccd40372e672129121e7baea1db3bfddfe6e95",
+"part": "development"
+},
+{
+"table": "fivethirtyeight/sandy_311",
+"rows": 1783,
+"columns": 25,
+"bytes": 114408,
+"sha256": "1262031839a0bcc3498afd1eb5ab0a51f29d17cb3512116c04cb2a0e317c72e8",
+"part": "development"
+},
+{
+"table": "fivethirtyeight/senate_seat_forecast",
+"rows": 28353,
+"columns": 12,
+"bytes": 2191238,
+"sha256": "00fa98155d8d3d7da8cdaf2052beb7ae260a65f705b91a11ea3bc79b4cc95330",
+"part": "held-out"
+},
+{
+"table": "fivethirtyeight/state_words",
+"rows": 2223,
+"columns": 9,
+"bytes": 136256,
+"sha256": "c1f44fea712c5e443a99a5be337313236cbb9cf804f80dd18d53d4794dc4290c",
+"part": "development"
+},
+{
+"table": "fivethirtyeight/trump_approval_poll",
+"rows": 4929,
+"columns": 19,
+"bytes": 1106289,
+"sha256": "6304bbb03edaed791b82d9a0c35a46b5b8b3aca9ca4eaa32395a8b6a8648ea66",
+"part": "development"
+},
+{
+"table": "fivethirtyeight/US_births_1994_2003",
+"rows": 3652,
+"columns": 6,
+"bytes": 130702,
+"sha256": "0d49b33d2a434c217b5882d682308d01a9402388396f3cc09518c07aa58bbbfe",
+"part": "development"
+},
+{
+"table": "fivethirtyeight/US_births_2000_2014",
+"rows": 5479,
+"columns": 6,
+"bytes": 196625,
+"sha256": "70f201c39f5f5fc72bb30c1a49450464ba9a0a2b0f9f1e247f0c5e122af2b2e1",
+"part": "development"
+},
+{
+"table": "folio/intcal13",
+"rows": 5141,
+"columns": 5,
+"bytes": 147376,
+"sha256": "c23c696e2a00df44b36ee8a76adade95e1272e3caacb4f260dbf4bb211dac39e",
+"part": "held-out"
+},
+{
+"table": "folio/intcal20",
+"rows": 9501,
+"columns": 5,
+"bytes": 263333,
+"sha256": "814e458a0c9b7d9c9895b34c9917274e86b46fa73f73a24c8c96e2d9692e565c",
+"part": "held-out"
+},
+{
+"table": "folio/ngrip2010",
+"rows": 6114,
+"columns": 4,
+"bytes": 172426,
+"sha256": "bf43be714c9913304eb2bd4f424190ef5838cbe70ddfd430b36f18a4eae16c5a",
+"part": "development"
+},
+{
+"table": "folio/shipwrecks",
+"rows": 1784,
+"columns": 13,
+"bytes": 118476,
+"sha256": "0f4c72686fb0c450d3646608d0cef2922bbdf52aa8078690b39d01e1eee969b7",
+"part": "development"
+},
+{
+"table": "fpp2/elecdemand",
+"rows": 17520,
+"columns": 3,
+"bytes": 448760,
+"sha256": "fd707850ff7efc39d5bdea163347a0a509fb81ffca3a18b154e29a70d1e992b3",
+"part": "development"
+},
+{
+"table": "generalCorr/da",
+"rows": 1176,
+"columns": 51,
+"bytes": 183211,
+"sha256": "2becb00f1accf5dfb73a9eb5c5b27383a0494b5ba1d2361c9bd7777c11d2c924",
+"part": "development"
+},
+{
+"table": "generalCorr/da2Lag",
+"rows": 1176,
+"columns": 51,
+"bytes": 178971,
+"sha256": "d6c0e4c3425427c6de0863d035b704d26ec01e9d3dedb8a0ee0e4b9f0ac45fee",
+"part": "development"
+},
+{
+"table": "generalCorr/mtx",
+"rows": 1176,
+"columns": 23,
+"bytes": 83850,
+"sha256": "ea8f5154e183aaa534aac4d69f85ad15fd43aab2afc67c3385d1a53f4bc88982",
+"part": "development"
+},
+{
+"table": "generalCorr/mtx0",
+"rows": 1176,
+"columns": 25,
+"bytes": 81840,
+"sha256": "6f8e131098c9d08ce62ee8a63819946900acae70b6ea5fd7b6b3cdaa11ce9bdd",
+"part": "held-out"
+},
+{
+"table": "generalCorr/mtx2",
+"rows": 1176,
+"columns": 22,
+"bytes": 69862,
+"sha256": "b67d295dbbc4f5fdc766b988c18311bf3e09bee1b88e5bd7a699e77fe4b3f64c",
+"part": "development"
+},
+{
+"table": "generalCorr/rhs1",
+"rows": 1176,
+"columns": 24,
+"bytes": 75550,
+"sha256": "5f13eb4266cf5b0fbfd5c1db3734d93f48016fec1d8c2c9d2baceaa46086f09a",
+"part": "development"
+},
+{
+"table": "ggplot2/diamonds",
+"rows": 53940,
+"columns": 10,
+"bytes": 2761026,
+"sha256": "974c2ce1c1ce245508bd357ca11a7fba2b37813ecf0f1158808a9249ebff67a1",
+"part": "held-out"
+},
+{
+"table": "ggplot2/txhousing",
+"rows": 8602,
+"columns": 9,
+"bytes": 550903,
+"sha256": "dcd1d3d019f3a29dd4d3906334e05bc9080d9f2f52f10d302e9f6c258592a53d",
+"part": "development"
+},
+{
+"table": "ggplot2movies/movies",
+"rows": 58788,
+"columns": 24,
+"bytes": 5569471,
+"sha256": "3b98576b924c6df8ffd010e689a45319b5dbcb36818ed977fc514eb98a9467d6",
+"part": "held-out"
+},
+{
+"table": "gt/nuclides",
+"rows": 3383,
+"columns": 29,
+"bytes": 394162,
+"sha256": "548441da9c6e0bda0587902268ea2afd989a42ad08030621c0af6922cc5741e0",
+"part": "held-out"
+},
+{
+"table": "gt/reactions",
+"rows": 1683,
+"columns": 39,
+"bytes": 369493,
+"sha256": "ea379b8c810969ef870921a2f69e8caf9362aa80281c62b0469705a4df72303a",
+"part": "development"
+},
+{
+"table": "gt/sp500",
+"rows": 16607,
+"columns": 7,
+"bytes": 994600,
+"sha256": "5acfcefea0055687a7ab03e32c552d7a32cc75c3517498304cea4c187a5ca373",
+"part": "development"
+},
+{
+"table": "heplots/TIPI",
+"rows": 1799,
+"columns": 16,
+"bytes": 174424,
+"sha256": "6f366107559469331f4aba590b952f953561312fac2e255ea46831bd83c19a04",
+"part": "development"
+},
+{
+"table": "HistData/Quarrels",
+"rows": 779,
+"columns": 84,
+"bytes": 145287,
+"sha256": "990576f1ad54b395620c1fbc32a65ef45d875ae71e18598da81d801c4f78c604",
+"part": "development"
+},
+{
+"table": "HLMdiag/wages",
+"rows": 6402,
+"columns": 15,
+"bytes": 417067,
+"sha256": "ff3dadca0093e5ca25e4b3e3336c1f50c68c8567728430d0b6c5312650e72bf1",
+"part": "development"
+},
+{
+"table": "insuranceData/ClaimsLong",
+"rows": 120000,
+"columns": 6,
+"bytes": 2643146,
+"sha256": "8d1a79b1f4374e2155d61b499e360cfa95fc94b47cafa1d9f49a177c763ef341",
+"part": "development"
+},
+{
+"table": "insuranceData/dataCar",
+"rows": 67856,
+"columns": 11,
+"bytes": 4426766,
+"sha256": "62709d9e060c12bc8321a3afd9ae5e47a8a6dde6c52c3a245caa8186f3ae187b",
+"part": "held-out"
+},
+{
+"table": "insuranceData/dataOhlsson",
+"rows": 64548,
+"columns": 9,
+"bytes": 1998778,
+"sha256": "782c34d4cf4ccc72b2b70a48db0faf0cdcf59a4d459099e11399cbff6edc253d",
+"part": "held-out"
+},
+{
+"table": "insuranceData/SingaporeAuto",
+"rows": 7483,
+"columns": 15,
+"bytes": 421746,
+"sha256": "6da55d1a87be41b84a1104c43372ed088d185c3bf8683b8d8515a06963aabb26",
+"part": "development"
+},
+{
+"table": "ISLR/Caravan",
+"rows": 5822,
+"columns": 86,
+"bytes": 1041013,
+"sha256": "785be82cdfea57df561296dd88f07a8ab7a0676976ac902c6cc66b8104d87838",
+"part": "development"
+},
+{
+"table": "ISLR/Wage",
+"rows": 3000,
+"columns": 11,
+"bytes": 417485,
+"sha256": "f4856202eeb7b716ee2929c11051a06a58982ca51141055104b004d59c93c326",
+"part": "development"
+},
+{
+"table": "itsadug/simdat",
+"rows": 75600,
+"columns": 6,
+"bytes": 4497833,
+"sha256": "ade7e792c26d0859258355f8f8739b485aa5a90ad99c00f96042059638b6b702",
+"part": "held-out"
+},
+{
+"table": "KMsurv/pneumon",
+"rows": 3470,
+"columns": 15,
+"bytes": 131492,
+"sha256": "c3109b3889d931f7f16f35815fae1ce5c7863230160a1002c78fb4968d3e56d1",
+"part": "development"
+},
+{
+"table": "KMsurv/std",
+"rows": 877,
+"columns": 24,
+"bytes": 50446,
+"sha256": "7f463034f719ebf8ad94bcb3a91b3b212d43806aeaa7a50c53e2a8dfbfd85ea4",
+"part": "held-out"
+},
+{
+"table": "Lahman/AllstarFull",
+"rows": 6425,
+"columns": 8,
+"bytes": 280578,
+"sha256": "b37a7579fcc67e237adf09a2146c615cd7c92eb7634b87d8e8728d9bad02c83e",
+"part": "development"
+},
+{
+"table": "Lahman/Appearances",
+"rows": 128512,
+"columns": 21,
+"bytes": 8493388,
+"sha256": "c1f5ed768ef4161d5a8813ba0d6061fb984acb442a393d53078f376811a2f6f3",
+"part": "held-out"
+},
+{
+"table": "Lahman/AwardsSharePlayers",
+"rows": 7613,
+"columns": 7,
+"bytes": 390518,
+"sha256": "2d8af2e03786dc4d3a9a369c21f64bb36b8f545868b04687496ad641f6202c19",
+"part": "development"
+},
+{
+"table": "Lahman/Batting",
+"rows": 128598,
+"columns": 22,
+"bytes": 8659566,
+"sha256": "a4083e2d4bacf411c352686fd7c0696eaa4bc8719b718db5e9c45ac90fd95b35",
+"part": "development"
+},
+{
+"table": "Lahman/BattingPost",
+"rows": 18687,
+"columns": 22,
+"bytes": 1237523,
+"sha256": "212f125cb4496373a8970f317e6802464c826135f8e758cc323c16b59054130c",
+"part": "development"
+},
+{
+"table": "Lahman/Fielding",
+"rows": 174332,
+"columns": 18,
+"bytes": 9702373,
+"sha256": "202fbf252db61fc9cc579a220b28a34dd1a1cf39e3555bed7bbf925f70cccaee",
+"part": "held-out"
+},
+{
+"table": "Lahman/FieldingOF",
+"rows": 12028,
+"columns": 6,
+"bytes": 347514,
+"sha256": "b73efb911fdc913a802ffa26ecbe8369ea56a3b1e82418af9671451ffc28cd5d",
+"part": "development"
+},
+{
+"table": "Lahman/FieldingOFsplit",
+"rows": 45147,
+"columns": 18,
+"bytes": 2485020,
+"sha256": "89a0f53ddd2da3a38fba21bc97e39e32f2db1ae3665b6dae21cfb36dc35929fc",
+"part": "development"
+},
+{
+"table": "Lahman/FieldingPost",
+"rows": 17934,
+"columns": 17,
+"bytes": 984215,
+"sha256": "f3ef14713825c14d10b873e9a1eda6255f7327471b8d2173af74b794d03203f7",
+"part": "held-out"
+},
+{
+"table": "Lahman/HallOfFame",
+"rows": 6426,
+"columns": 9,
+"bytes": 339427,
+"sha256": "1dee6bcd83481fb18e35ef6c0046d39a7da0423115b835621b0b01a2ba80c220",
+"part": "development"
+},
+{
+"table": "Lahman/HomeGames",
+"rows": 3303,
+"columns": 9,
+"bytes": 190162,
+"sha256": "51d9dba817370b7ed12ebfd3ac06a03e2b29a76e25468915bbedd4c33faeca1a",
+"part": "development"
+},
+{
+"table": "Lahman/Managers",
+"rows": 4410,
+"columns": 10,
+"bytes": 186089,
+"sha256": "f27d37a2767692c68bfc4d1f44298e56820e0299aa00adb843211306aae7dd8d",
+"part": "development"
+},
+{
+"table": "Lahman/People",
+"rows": 24270,
+"columns": 26,
+"bytes": 3594200,
+"sha256": "33aacfdea45b8e19166e4d725191ac6b874b334260584d2999107b42cc746a81",
+"part": "held-out"
+},
+{
+"table": "Lahman/Pitching",
+"rows": 57630,
+"columns": 30,
+"bytes": 5389524,
+"sha256": "6c45460dabbe2384b6ede22958c03f4881c0a7f249f30f02be92ce23a24d3ba8",
+"part": "held-out"
+},
+{
+"table": "Lahman/PitchingPost",
+"rows": 7474,
+"columns": 30,
+"bytes": 653711,
+"sha256": "079c81bed37ab1cf2a3db942fd74ec6882b9dc3396a6ec17f7b7eea3dd3b736b",
+"part": "held-out"
+},
+{
+"table": "Lahman/Teams",
+"rows": 3614,
+"columns": 48,
+"bytes": 714740,
+"sha256": "9d1c390df5d2a422175f6bcfb56d099cfb9c5805586ba5e3f8c895a9952423ad",
+"part": "held-out"
+},
+{
+"table": "MedDataSets/smoking_tbl_df",
+"rows": 1691,
+"columns": 12,
+"bytes": 149474,
+"sha256": "c58f2cb7064ca095cc169d65a9f69303bbb8eb9ee5fc4097788283b9f4e04e81",
+"part": "development"
+},
+{
+"table": "mediation/student",
+"rows": 9679,
+"columns": 13,
+"bytes": 331223,
+"sha256": "1ac50689df1e97afede22f5d7db1b27e535e53e3c842ec62b5046b9a650e94b2",
+"part": "held-out"
+},
+{
+"table": "medicaldata/covid_testing",
+"rows": 15524,
+"columns": 17,
+"bytes": 1584563,
+"sha256": "fc7d7c522749144b2c15c126658401cf653e78d55641b9013ec8f12936303752",
+"part": "held-out"
+},
+{
+"table": "medicaldata/opt",
+"rows": 823,
+"columns": 171,
+"bytes": 563250,
+"sha256": "91e87352dd984d774f871a9cf5a38db21e47d1d0d9d4307f6f79c21d78835211",
+"part": "development"
+},
+{
+"table": "MLDataR/PreDiabetes",
+"rows": 3059,
+"columns": 9,
+"bytes": 115858,
+"sha256": "19f17935824449bddc82ed6fccc83e03d0ebb23edcaca3bce7228aa06317236f",
+"part": "held-out"
+},
+{
+"table": "MLDataR/stroke_classification",
+"rows": 5110,
+"columns": 11,
+"bytes": 212836,
+"sha256": "07b22a4d724799f1ccd8ed5cb297e8b2408a03d1f301eb34f45ac05f6cc93b45",
+"part": "development"
+},
+{
+"table": "MLDataR/thyroid_disease",
+"rows": 3772,
+"columns": 28,
+"bytes": 302218,
+"sha256": "1b79eb137ff233a54f489600835bbe2a670fa09a14797d545700465eb8e20f73",
+"part": "held-out"
+},
+{
+"table": "mlmRev/bdf",
+"rows": 2287,
+"columns": 28,
+"bytes": 355133,
+"sha256": "72bea64ea2a06d08c554aea4ff794fb5e9db2b4579a4f729203278a4d922eec6",
+"part": "development"
+},
+{
+"table": "mlmRev/Chem97",
+"rows": 31022,
+"columns": 8,
+"bytes": 1566999,
+"sha256": "3a8379992f43dab30bbb1631f63a7fc406f7356d4cb2f35c73c850704b484dcc",
+"part": "held-out"
+},
+{
+"table": "mlmRev/egsingle",
+"rows": 7230,
+"columns": 12,
+"bytes": 424235,
+"sha256": "8015a2222197dfdaab6bae8f6c45f3a12679a2829f55b5aee19a8e6a7faa6462",
+"part": "development"
+},
+{
+"table": "mlmRev/Exam",
+"rows": 4059,
+"columns": 10,
+"bytes": 286514,
+"sha256": "9c87dc2a85401f0589bdb1c1e95049bd86648f80ab00c73b388f6b7079e711ac",
+"part": "held-out"
+},
+{
+"table": "mlmRev/Hsb82",
+"rows": 7185,
+"columns": 8,
+"bytes": 557288,
+"sha256": "d820cf853af77e3163ffb828361defb25ac005f0074703c61fd35cad5cbd6b37",
+"part": "held-out"
+},
+{
+"table": "mlmRev/s3bby",
+"rows": 2449,
+"columns": 100,
+"bytes": 501339,
+"sha256": "dfbe697c04610ae829d87ed848f01b1c77eef6fa8672e6fadb1f55ff17441f8b",
+"part": "development"
+},
+{
+"table": "mlmRev/ScotsSec",
+"rows": 3435,
+"columns": 6,
+"bytes": 68923,
+"sha256": "dd6d41b25a829dfd8bf194f786b90caa671db05609ee886c63eb64de5f390b6f",
+"part": "held-out"
+},
+{
+"table": "mlmRev/star",
+"rows": 26796,
+"columns": 18,
+"bytes": 1997960,
+"sha256": "27f0eb3d2d260ba15d27d8bcc750323e1b4a94b98f5155e347d6c74e489a5875",
+"part": "held-out"
+},
+{
+"table": "modeldata/ames",
+"rows": 2930,
+"columns": 74,
+"bytes": 1284472,
+"sha256": "500eea48e9175223a10ac7ccbc4d57b79693d4a1132628b6269c7c781e974141",
+"part": "held-out"
+},
+{
+"table": "modeldata/attrition",
+"rows": 1470,
+"columns": 31,
+"bytes": 269147,
+"sha256": "22db7ee590589479392aeb9f44b9e11ea8d9c2458cc0fd942e8c233d95393d4b",
+"part": "held-out"
+},
+{
+"table": "modeldata/cat_adoption",
+"rows": 2257,
+"columns": 20,
+"bytes": 192250,
+"sha256": "666b27a79fd7a2cf4f2f8b15836d695df6cd7c92a655ed04c185ea689d26d286",
+"part": "held-out"
+},
+{
+"table": "modeldata/cells",
+"rows": 2019,
+"columns": 58,
+"bytes": 1783029,
+"sha256": "69d9aed0bd25f8614d622287ea49d3f18fc898e838b3bcefdf9dca52deb1e249",
+"part": "held-out"
+},
+{
+"table": "modeldata/check_times",
+"rows": 13626,
+"columns": 25,
+"bytes": 1115477,
+"sha256": "60bd21e3a2ed12f9ff537acd04cbb83072deb48faf1c96c4ec1e56dfd35ac2d7",
+"part": "held-out"
+},
+{
+"table": "modeldata/Chicago",
+"rows": 5698,
+"columns": 50,
+"bytes": 1582825,
+"sha256": "1a95c62b6fe8268583f0d66a4304640d23d313d50cb211b1ded8ebe621e9b109",
+"part": "development"
+},
+{
+"table": "modeldata/credit_data",
+"rows": 4454,
+"columns": 14,
+"bytes": 286820,
+"sha256": "acd2b41f7923a4b7e2264e6b9ae2eff8f3e8f9ba3080fb6967df1cfec9568cac",
+"part": "development"
+},
+{
+"table": "modeldata/deliveries",
+"rows": 10012,
+"columns": 31,
+"bytes": 826891,
+"sha256": "421a04142cea7ed0aa379b96a22565d2b9934f724a79f76f9be9302c29d18ad8",
+"part": "development"
+},
+{
+"table": "modeldata/hotel_rates",
+"rows": 15402,
+"columns": 28,
+"bytes": 2801737,
+"sha256": "95cbaa8737181fb7dfc340655f37d52cd3e5ebbc0716407705f43ee83ecbf2a4",
+"part": "development"
+},
+{
+"table": "modeldata/hpc_cv",
+"rows": 3467,
+"columns": 7,
+"bytes": 337391,
+"sha256": "4fb38a37c6387091c0e1177c63db83fb62faf381a613969c300614a9764bc70f",
+"part": "development"
+},
+{
+"table": "modeldata/hpc_data",
+"rows": 4331,
+"columns": 8,
+"bytes": 176767,
+"sha256": "3c5aedf52d915667bcfe0e473196088066626c52ac0f923783bd68753c344157",
+"part": "held-out"
+},
+{
+"table": "modeldata/leaf_id_flavia",
+"rows": 1907,
+"columns": 59,
+"bytes": 1109596,
+"sha256": "7f365342574be5aa60e734e10d98b8a7bb249da5e9b0e65f134542c50ad7b715",
+"part": "development"
+},
+{
+"table": "modeldata/lending_club",
+"rows": 9857,
+"columns": 23,
+"bytes": 999022,
+"sha256": "0e27aa7be8f496fde17083a7ca28487de84ee0e66da6fe09c0d69f19d5adcb7f",
+"part": "development"
+},
+{
+"table": "modeldata/mlc_churn",
+"rows": 5000,
+"columns": 20,
+"bytes": 475220,
+"sha256": "58f21b63c526bded47dd6df9d58d03b11611d3ad628c2aa5e353f3abb8d51a9c",
+"part": "held-out"
+},
+{
+"table": "modeldata/stackoverflow",
+"rows": 5594,
+"columns": 21,
+"bytes": 422979,
+"sha256": "e26c3fb90766b403f64ba96b65bdf7960dc934e350b518090dc35deb240df143",
+"part": "held-out"
+},
+{
+"table": "modeldata/wa_churn",
+"rows": 7043,
+"columns": 20,
+"bytes": 854772,
+"sha256": "720b67923e990d9c6ea5b6fa07c0ff15552d7f5bd79d48843fd5c7505a8e71a6",
+"part": "held-out"
+},
+{
+"table": "mosaicData/Birthdays",
+"rows": 372864,
+"columns": 7,
+"bytes": 18159786,
+"sha256": "61f2481016b193b9355a9730d451c31a228d3be1233108b54e9e38f81edcfd17",
+"part": "development"
+},
+{
+"table": "mosaicData/Births",
+"rows": 7305,
+"columns": 8,
+"bytes": 298958,
+"sha256": "5c0632a1943c497ab141c391270d6101ad422cbe9c84b7de895cb0a4e22bd6fb",
+"part": "held-out"
+},
+{
+"table": "mosaicData/BirthsCDC",
+"rows": 3652,
+"columns": 8,
+"bytes": 149986,
+"sha256": "227467212550a06a1c8c580c9a0b77e6077baf89182c16bbbaef70291cb8ce0c",
+"part": "development"
+},
+{
+"table": "mosaicData/BirthsSSA",
+"rows": 5479,
+"columns": 8,
+"bytes": 225548,
+"sha256": "d67f78a958907e78014bde70e8660f65844c275d464230b0570f4198e8d8aecf",
+"part": "held-out"
+},
+{
+"table": "mosaicData/Gestation",
+"rows": 1236,
+"columns": 23,
+"bytes": 229310,
+"sha256": "3d9508672804acdc550519f33ef93cc1de361829c1c784548a240225939589a6",
+"part": "development"
+},
+{
+"table": "mosaicData/SaratogaHouses",
+"rows": 1728,
+"columns": 16,
+"bytes": 139737,
+"sha256": "6bbdaa99a9428b83a5638a44db3c71e0a7035ce6dee39921cbc7a2f71e71e51a",
+"part": "development"
+},
+{
+"table": "mosaicData/TenMileRace",
+"rows": 8636,
+"columns": 5,
+"bytes": 197699,
+"sha256": "f73be18de788b033924488229750ba04fc98e777b349120a39bb232530f62e2b",
+"part": "held-out"
+},
+{
+"table": "mosaicData/Weather",
+"rows": 3655,
+"columns": 25,
+"bytes": 364860,
+"sha256": "c1a43828e6a509e93e3c5a9387c3f4ec6c65e130c736deb143225d618c1ab0ea",
+"part": "held-out"
+},
+{
+"table": "mstate/ebmt2",
+"rows": 8966,
+"columns": 9,
+"bytes": 710004,
+"sha256": "c5c6709f54768101d1719c46144aad444c47eb0dbe196eeee00e244dd1912240",
+"part": "development"
+},
+{
+"table": "mstate/ebmt4",
+"rows": 2279,
+"columns": 15,
+"bytes": 173673,
+"sha256": "6ccb89ff15db31acd7ad54cdf95393d72fa6babd43ad6a50b032b1d86157ca00",
+"part": "held-out"
+},
+{
+"table": "NeuroDataSets/ASD_risks_tbl_df",
+"rows": 1985,
+"columns": 28,
+"bytes": 212419,
+"sha256": "8f31628b5b1758068fd984f5e09866d1cad1d334214317901381290ced418b6c",
+"part": "development"
+},
+{
+"table": "NeuroDataSets/brains_cognitive_matrix",
+"rows": 6240,
+"columns": 13,
+"bytes": 225877,
+"sha256": "a52c53b49e449045ea8563ee3a638897436462dcfe9a137de027d9ec97a4de14",
+"part": "development"
+},
+{
+"table": "nlme/MathAchieve",
+"rows": 7185,
+"columns": 6,
+"bytes": 277757,
+"sha256": "4d27c8692c3757f34ea9b2f6ecd0f5e86aa43f978c84bebd66a932501d51d15f",
+"part": "development"
+},
+{
+"table": "nlme/Quinidine",
+"rows": 1471,
+"columns": 14,
+"bytes": 92228,
+"sha256": "c58e0bf13c80ddb04c2e4ec451c28cc7a47779b4131a42b3e10c3f4377704126",
+"part": "held-out"
+},
+{
+"table": "nlme/Remifentanil",
+"rows": 2107,
+"columns": 12,
+"bytes": 124398,
+"sha256": "16492abd6b316646a17355afecf15466a608e8e13436679c2227586874b5f1d5",
+"part": "held-out"
+},
+{
+"table": "nycflights13/flights",
+"rows": 336776,
+"columns": 19,
+"bytes": 33206996,
+"sha256": "b791a2590c9167aa0bd3cb45af3f64101180878cf088c183eae4011e3a654f42",
+"part": "held-out"
+},
+{
+"table": "nycflights13/planes",
+"rows": 3322,
+"columns": 9,
+"bytes": 255972,
+"sha256": "95a3cd5a64dc1c4ae0c002e6aec457084455ea5835d73368114285f79a66a65c",
+"part": "held-out"
+},
+{
+"table": "nycflights13/weather",
+"rows": 26115,
+"columns": 15,
+"bytes": 2391865,
+"sha256": "e69580cc3c18070692b6bf2f52e890803a313507c23283b15f06dbbae86451cf",
+"part": "held-out"
+},
+{
+"table": "OncoDataSets/ColonCancerChemo_df",
+"rows": 1858,
+"columns": 16,
+"bytes": 84108,
+"sha256": "6f3472a64f696e3195daa198f054180c3e4c66408f7fb8c548c6f4c7b8f898ee",
+"part": "held-out"
+},
+{
+"table": "OncoDataSets/ProstateMethylation_df",
+"rows": 5067,
+"columns": 9,
+"bytes": 573491,
+"sha256": "b82c4d6946bf0262d008a3e62da09cfa82510c1f8888e933ad5690a058fe57e5",
+"part": "held-out"
+},
+{
+"table": "OncoDataSets/RotterdamBreastCancer_df",
+"rows": 2982,
+"columns": 15,
+"bytes": 156609,
+"sha256": "62703670d3be5d49c5476fb7131b020bdca9f1c25bb4522fd6abe8f9dab61f1b",
+"part": "development"
+},
+{
+"table": "openintro/acs12",
+"rows": 2000,
+"columns": 13,
+"bytes": 157197,
+"sha256": "e3065a8e290ca0bdf5ff0b0bc498251e15cd34b6dc1ce562e68f63460e54f82c",
+"part": "held-out"
+},
+{
+"table": "openintro/ames",
+"rows": 2930,
+"columns": 82,
+"bytes": 942336,
+"sha256": "c1cb43a02ef44910669a56fb2823f48f3520ab4bea122cca10e581fe73182dd8",
+"part": "held-out"
+},
+{
+"table": "openintro/birds",
+"rows": 19302,
+"columns": 17,
+"bytes": 3259482,
+"sha256": "57b8e874db93d9f8f65878d57f8b2705a6d98891fffc59488cbf2fb574b5d19d",
+"part": "development"
+},
+{
+"table": "openintro/china",
+"rows": 9788,
+"columns": 3,
+"bytes": 96740,
+"sha256": "582e0cd1f38a4b80a4a9ee3357ce115aea03ba4c46a5c854d238b9bf77ccdcf7",
+"part": "held-out"
+},
+{
+"table": "openintro/email",
+"rows": 3921,
+"columns": 21,
+"bytes": 299237,
+"sha256": "4e2da1ce02921037e2add0b2474b4252e693cc6fd93020b763500bf660ed80d0",
+"part": "development"
+},
+{
+"table": "openintro/email_test",
+"rows": 1252,
+"columns": 21,
+"bytes": 94213,
+"sha256": "f6953d943f304c5d1783046384afd8ddc655713e81057d1a29960e824ed58ca7",
+"part": "held-out"
+},
+{
+"table": "openintro/epa2012",
+"rows": 1129,
+"columns": 28,
+"bytes": 245493,
+"sha256": "b702330d804c895c1f91bc18301123d0fff708f771f2382a418ccd8a0b275b66",
+"part": "held-out"
+},
+{
+"table": "openintro/epa2021",
+"rows": 1108,
+"columns": 28,
+"bytes": 255455,
+"sha256": "6177a3e6e59e1dffad88584551bb4bf512e44855aa7eda53fb00bff0e6cb71d7",
+"part": "held-out"
+},
+{
+"table": "openintro/hfi",
+"rows": 1458,
+"columns": 123,
+"bytes": 1181538,
+"sha256": "5afefcacbb9e06b1336e16a713b9ac9a4dc4aac53389d92287590de893def11c",
+"part": "development"
+},
+{
+"table": "openintro/labor_market_discrimination",
+"rows": 4870,
+"columns": 63,
+"bytes": 1371717,
+"sha256": "f473f38854f400cfefc467c9dfbb8089450856edd2092f46edc4c5ce8d0061f9",
+"part": "held-out"
+},
+{
+"table": "openintro/loans_full_schema",
+"rows": 10000,
+"columns": 55,
+"bytes": 2531307,
+"sha256": "50561436dd63f94233e341a418f00326421b65363cb3eb527b11e2e623a5dd41",
+"part": "held-out"
+},
+{
+"table": "openintro/mlb_players_18",
+"rows": 1270,
+"columns": 19,
+"bytes": 88517,
+"sha256": "a8e9748d4322707b7e084b6a938111fd68b62d6fe8b28e4031a9d0ad055b29c0",
+"part": "held-out"
+},
+{
+"table": "openintro/mlb_teams",
+"rows": 2784,
+"columns": 41,
+"bytes": 491573,
+"sha256": "12d44fbdf25021a7026a65ec243df2a4a5734d30a6ec86e036f5f8b962a4020e",
+"part": "development"
+},
+{
+"table": "openintro/mlbbat10",
+"rows": 1199,
+"columns": 19,
+"bytes": 77791,
+"sha256": "ebc9a44911596d270fa233346c98ce8bc8183b221f320ae27fc1f4f13d0b7a52",
+"part": "development"
+},
+{
+"table": "openintro/nycflights",
+"rows": 32735,
+"columns": 16,
+"bytes": 2211683,
+"sha256": "8113fb0ed79d21c77a8209f85105edaaeef0318c3f60e65e08922c4f88cc34da",
+"part": "held-out"
+},
+{
+"table": "openintro/reddit_finance",
+"rows": 1998,
+"columns": 65,
+"bytes": 945359,
+"sha256": "89d7b585b7cc744f7ef70d02ef6c2133de89da2c65ecd643ba3713bb97a43016",
+"part": "development"
+},
+{
+"table": "openintro/resume",
+"rows": 4870,
+"columns": 30,
+"bytes": 627632,
+"sha256": "57031282a8bc735e1dc6e79bef45496940206d12793d108f6c1087ae8103b3ee",
+"part": "development"
+},
+{
+"table": "openintro/sp500_1950_2018",
+"rows": 17346,
+"columns": 7,
+"bytes": 1343867,
+"sha256": "378e23e7bf9be617187bef953595756829099a841f58b202eca56e650659f788",
+"part": "held-out"
+},
+{
+"table": "openintro/us_temperature",
+"rows": 18759,
+"columns": 9,
+"bytes": 1668863,
+"sha256": "85c05351264f8f4a6d65128168e9a565c067764cb30b3d01f6f639cbe64f1ffa",
+"part": "development"
+},
+{
+"table": "openintro/yrbss",
+"rows": 13583,
+"columns": 13,
+"bytes": 922544,
+"sha256": "35a423b60beda0697f7c9f572676ef00bbdc2647c4a3fe93f39c9fcec5b3a8d2",
+"part": "held-out"
+},
+{
+"table": "pharmaverseadam/adab",
+"rows": 6430,
+"columns": 72,
+"bytes": 3234198,
+"sha256": "22e437c76af88925674f915986e55d8a6a65267c9e517536636abf5a174300f6",
+"part": "development"
+},
+{
+"table": "pharmaverseadam/adae",
+"rows": 1191,
+"columns": 107,
+"bytes": 889694,
+"sha256": "f5beebfd9023a6c431ddf52b8daca7f7925114f88d998e6244c79c959de5359a",
+"part": "development"
+},
+{
+"table": "pharmaverseadam/adbcva_ophtha",
+"rows": 7672,
+"columns": 71,
+"bytes": 3210514,
+"sha256": "a6463f281649d299447048b7cfcb462dd0e610a7abcf0f971978af52d3defb53",
+"part": "held-out"
+},
+{
+"table": "pharmaverseadam/adcm",
+"rows": 7510,
+"columns": 95,
+"bytes": 4533579,
+"sha256": "ffa1084d0b251c73d60cb79feb2690976f3093471a1c6d6c82953b079bf1f454",
+"part": "development"
+},
+{
+"table": "pharmaverseadam/adcoeq_metabolic",
+"rows": 1110,
+"columns": 85,
+"bytes": 606869,
+"sha256": "72991fe018954e619d77ed57b1b4413a67fba95e8ece078331d282b34293a1d2",
+"part": "held-out"
+},
+{
+"table": "pharmaverseadam/adeg",
+"rows": 78756,
+"columns": 108,
+"bytes": 55099900,
+"sha256": "8bfa0efe47276e59f0469c4c46fabeb4d7ed63e5b44565975e2fa00b9e315d6f",
+"part": "development"
+},
+{
+"table": "pharmaverseadam/adex",
+"rows": 6315,
+"columns": 92,
+"bytes": 3669161,
+"sha256": "2d9de4a7f1efa34b8b695b4965f2e146a0057586393d37b4d1f0ce343cc7cb06",
+"part": "development"
+},
+{
+"table": "pharmaverseadam/adlb",
+"rows": 83652,
+"columns": 115,
+"bytes": 64578939,
+"sha256": "5c7336f9fc80ffffb65cda48c4b218c01ffa4b0ea23aef6c841c414c6f8541b3",
+"part": "development"
+},
+{
+"table": "pharmaverseadam/admh",
+"rows": 1818,
+"columns": 114,
+"bytes": 1254971,
+"sha256": "1a1fc44d6aba99ae6f606fd276871c45857a12b8e5de3682ca4482730fea2082",
+"part": "development"
+},
+{
+"table": "pharmaverseadam/adoe_ophtha",
+"rows": 19136,
+"columns": 103,
+"bytes": 12648744,
+"sha256": "5124d4fe83ee967c6d7dc5a206f54a979bd56fe3c62bd1bd207d11d6a143c290",
+"part": "development"
+},
+{
+"table": "pharmaverseadam/adpc",
+"rows": 4479,
+"columns": 128,
+"bytes": 4107640,
+"sha256": "63966e96c777b005b4224c16cbe4e9f043a9ad83b985ce482a467da0f8527830",
+"part": "development"
+},
+{
+"table": "pharmaverseadam/adpp",
+"rows": 2688,
+"columns": 79,
+"bytes": 1618613,
+"sha256": "9a3b51f2da8785b4021e72f0814c2036141b8d6ef7392718cea031ec87f967e9",
+"part": "development"
+},
+{
+"table": "pharmaverseadam/adppk",
+"rows": 3522,
+"columns": 61,
+"bytes": 1613803,
+"sha256": "b3d40244a71dd444555dd5e647f79012e5f32bcd63f4ec693a708f66a056844d",
+"part": "held-out"
+},
+{
+"table": "pharmaverseadam/adrs_onco",
+"rows": 3694,
+"columns": 79,
+"bytes": 1754985,
+"sha256": "ed21938f6762981bbaac32124aa2ecdf63dc98c300a692aae47245d417f23edb",
+"part": "held-out"
+},
+{
+"table": "pharmaverseadam/advfq_ophtha",
+"rows": 28798,
+"columns": 89,
+"bytes": 15681220,
+"sha256": "5a4d9da82e529e28bc7ca6162069f2df76f9c77893e2ec33ef93832514ba9af2",
+"part": "held-out"
+},
+{
+"table": "pharmaverseadam/advs",
+"rows": 65032,
+"columns": 105,
+"bytes": 42742326,
+"sha256": "37e861c9393e3fec2c02e597385d595e7785d9e81a6277e9e788ae665dcea914",
+"part": "development"
+},
+{
+"table": "pharmaverseadam/advs_metabolic",
+"rows": 760,
+"columns": 101,
+"bytes": 462387,
+"sha256": "dd1e9d431c738f701e5899c224e838b0cf514676a163b98a7698a263987232f1",
+"part": "development"
+},
+{
+"table": "pharmaverseadam/advs_peds",
+"rows": 546,
+"columns": 80,
+"bytes": 294293,
+"sha256": "5e48ed0f3c47edeefa50b1491ab2219d497e489745d234a2783e7addb49d9a3a",
+"part": "development"
+},
+{
+"table": "pharmaversesdtm/ae",
+"rows": 1191,
+"columns": 35,
+"bytes": 327522,
+"sha256": "ea3b112475af783693ecd0f1cd594a3d3482d6032ed1e35bc3fc3cfa5a31e0d4",
+"part": "development"
+},
+{
+"table": "pharmaversesdtm/ae_ophtha",
+"rows": 1191,
+"columns": 37,
+"bytes": 330003,
+"sha256": "96f0c12a609c21ad1237cbbbe0ea85237a26cab3dc0935bc16b5bc059b7beefa",
+"part": "development"
+},
+{
+"table": "pharmaversesdtm/cm",
+"rows": 7510,
+"columns": 22,
+"bytes": 1106903,
+"sha256": "e735adf5385363dce8c252f0a8dee78418ec65d5594bb4a0ef2883852988a5cc",
+"part": "held-out"
+},
+{
+"table": "pharmaversesdtm/eg",
+"rows": 26717,
+"columns": 23,
+"bytes": 4237940,
+"sha256": "913039447b363e5e5104bb72b42fc0e5a02887759ef41039c560f525b89e72d4",
+"part": "held-out"
+},
+{
+"table": "pharmaversesdtm/lb",
+"rows": 59580,
+"columns": 23,
+"bytes": 9159326,
+"sha256": "ace84ed8a5bed4eaabfd432a669445de4b1e66a0baa0aa312b677a3b65ce8057",
+"part": "held-out"
+},
+{
+"table": "pharmaversesdtm/mh",
+"rows": 1818,
+"columns": 28,
+"bytes": 430813,
+"sha256": "c7694c4a337b886e2bd904184354e5c5fd01164c1ecaeae0e81f8dc743ee86e4",
+"part": "development"
+},
+{
+"table": "pharmaversesdtm/oe_ophtha",
+"rows": 19180,
+"columns": 25,
+"bytes": 4053787,
+"sha256": "f7b564110a30590012ef71ed3a26b3bde983537d495aa712fe1370c569f966e7",
+"part": "held-out"
+},
+{
+"table": "pharmaversesdtm/pc",
+"rows": 4572,
+"columns": 21,
+"bytes": 799381,
+"sha256": "95221dc36532cfa647893ea3afda9b2fa045d5d9c61dc772468c6c11cc28a9f5",
+"part": "held-out"
+},
+{
+"table": "pharmaversesdtm/pp",
+"rows": 2688,
+"columns": 14,
+"bytes": 392438,
+"sha256": "358700ed6e70c80150ce00f53cff862038ea553db6ab70a98b76f3d3306d75bf",
+"part": "held-out"
+},
+{
+"table": "pharmaversesdtm/rs_onco",
+"rows": 5808,
+"columns": 19,
+"bytes": 831206,
+"sha256": "e6ead3ab1cf6603ccff7a17483e23d344ba7670d61ac4c9be56b94c73c09f0e3",
+"part": "held-out"
+},
+{
+"table": "pharmaversesdtm/tr_onco",
+"rows": 55995,
+"columns": 24,
+"bytes": 8991283,
+"sha256": "7b935944a6b5088c1253d0ce56809f2006b0a0d3d9e52d9d82ca3dd3336aac8c",
+"part": "held-out"
+},
+{
+"table": "pharmaversesdtm/tu_onco",
+"rows": 7734,
+"columns": 18,
+"bytes": 1205586,
+"sha256": "deb0d859fa51d0c7f538010a6e4c452b1f8d2fa41f64deea7e6b4099da8e64a5",
+"part": "development"
+},
+{
+"table": "pharmaversesdtm/vs",
+"rows": 29643,
+"columns": 24,
+"bytes": 5064087,
+"sha256": "ae84db8e7db7d00c63abaabacb1b1becef1b38245c0e9ebab73ab0269b318bf8",
+"part": "development"
+},
+{
+"table": "plm/Crime",
+"rows": 630,
+"columns": 44,
+"bytes": 338464,
+"sha256": "6d58659daed16ebccf18c3cd8ff60771ac9adae82b2c1ee7609c49bbb1bb9053",
+"part": "development"
+},
+{
+"table": "plm/Males",
+"rows": 4360,
+"columns": 12,
+"bytes": 421908,
+"sha256": "6c5b4e88be3d4c3d6d31fa0bc22838b2c0c8825a67a301255af388a0c77024f7",
+"part": "held-out"
+},
+{
+"table": "plm/RiceFarms",
+"rows": 1026,
+"columns": 20,
+"bytes": 93546,
+"sha256": "c5b33303b1214ac3e42094c6d0266d44f0761be5627366252b64ee32876be829",
+"part": "held-out"
+},
+{
+"table": "plm/Snmesp",
+"rows": 5904,
+"columns": 8,
+"bytes": 398182,
+"sha256": "84589aa8ca58662c191a1b105b648f7208d36b4d9a144e9aed2c38c3304050e3",
+"part": "held-out"
+},
+{
+"table": "plyr/baseball",
+"rows": 21699,
+"columns": 22,
+"bytes": 1512113,
+"sha256": "f5813e40b426af3fbee05c3df1caeddef9d2f55f8d32064a12937795c37578fc",
+"part": "development"
+},
+{
+"table": "psych/bfi",
+"rows": 2800,
+"columns": 28,
+"bytes": 175772,
+"sha256": "68ae71a96c2157b0c49b8d8f8ccaee1292f5e92adce9a3f202fdc7efac883dc9",
+"part": "held-out"
+},
+{
+"table": "ratdat/complete",
+"rows": 35549,
+"columns": 13,
+"bytes": 2741661,
+"sha256": "7d6b264e0ba90b141cd4d82af4afc6b3b751eb1c86b8a25643f919b670ce261f",
+"part": "held-out"
+},
+{
+"table": "ratdat/complete_old",
+"rows": 16878,
+"columns": 13,
+"bytes": 1285355,
+"sha256": "8751bd9ce2585fa498c38ad673c80510543ce65df13a33745ce37ed23f602e9f",
+"part": "development"
+},
+{
+"table": "ratdat/surveys",
+"rows": 35549,
+"columns": 9,
+"bytes": 1223785,
+"sha256": "0e7b92161a10b1fcc4cf1594914803bc726a12620de5ffe37164dcc2067d511c",
+"part": "held-out"
+},
+{
+"table": "robustbase/NOxEmissions",
+"rows": 8088,
+"columns": 4,
+"bytes": 481956,
+"sha256": "40a1fa82f0b032cc9b711e297f19112c63a2b3cb15c486a8e2e6bc8c73d349e1",
+"part": "development"
+},
+{
+"table": "sampleSelection/nlswork",
+"rows": 28534,
+"columns": 21,
+"bytes": 2828451,
+"sha256": "cb1c743d76b2e24395be9641d368634a965070dfc803a0f5ae40204ed6422854",
+"part": "development"
+},
+{
+"table": "sampleSelection/RandHIE",
+"rows": 20190,
+"columns": 45,
+"bytes": 6105888,
+"sha256": "ee37d1f769532423dcf790ef9e0f0cdd9415d041706e44b5c011dde8e5896d27",
+"part": "development"
+},
+{
+"table": "sandwich/InstInnovation",
+"rows": 6208,
+"columns": 25,
+"bytes": 1736406,
+"sha256": "e468b2eea80a8d327dd907066926fc3095ba8cc859a748b669701f573422f503",
+"part": "development"
+},
+{
+"table": "sandwich/PetersenCL",
+"rows": 5000,
+"columns": 4,
+"bytes": 247873,
+"sha256": "42e66b75f088c0568b425c51c025833b08835edf9df2f48545019cb45a9be972",
+"part": "development"
+},
+{
+"table": "Stat2Data/Kershaw",
+"rows": 3402,
+"columns": 24,
+"bytes": 453513,
+"sha256": "3748a7b9cd1cbab634618aea564edf4369fa0987b3795024b7845b913a3f539b",
+"part": "held-out"
+},
+{
+"table": "Stat2Data/MathPlacement",
+"rows": 2696,
+"columns": 16,
+"bytes": 125337,
+"sha256": "856fd5fa2afcfde2ae3ab4dd7277aa0f0350057d4c3d219bcb23ffc79cdafe70",
+"part": "held-out"
+},
+{
+"table": "Stat2Data/NCbirths",
+"rows": 1450,
+"columns": 15,
+"bytes": 73968,
+"sha256": "5ac0dca39756dc5a94d29c4aad4def06ab928621fd9e13fe47586ffc7b2697bd",
+"part": "held-out"
+},
+{
+"table": "Stat2Data/SuicideChina",
+"rows": 2571,
+"columns": 11,
+"bytes": 164455,
+"sha256": "6a152609c56d800bdf3b17d13aeeb7569dedfb4dfba6a52a1fbc2a94fc4c39e8",
+"part": "development"
+},
+{
+"table": "Stat2Data/YouthRisk",
+"rows": 13387,
+"columns": 6,
+"bytes": 252009,
+"sha256": "98f30494fad450f0764ffa44fe5d0cf43dd42b59f555bb4130b73ef684e78db6",
+"part": "held-out"
+},
+{
+"table": "stevedata/anes_partytherms",
+"rows": 33830,
+"columns": 19,
+"bytes": 1934823,
+"sha256": "2ec07ab342aeebadc782f26f6732602432cfed713211ae2e0c78c015f9051a84",
+"part": "held-out"
+},
+{
+"table": "stevedata/anes_prochoice",
+"rows": 5914,
+"columns": 14,
+"bytes": 499297,
+"sha256": "0dd2b0a52c19d480ec085340b9fb2f22ec1c14007bd9cf7d7d8b6859fca88357",
+"part": "development"
+},
+{
+"table": "stevedata/anes_vote84",
+"rows": 2257,
+"columns": 9,
+"bytes": 59338,
+"sha256": "c3506b72d976d2fda13631c78b220d19a2a16bfb546d84969f5446ad10cc23cb",
+"part": "development"
+},
+{
+"table": "stevedata/chile88",
+"rows": 2700,
+"columns": 8,
+"bytes": 99027,
+"sha256": "ea57c06782ea446ef483a7c883b6c4abbd4661c1359bdc9ba5c18f332ee43aaa",
+"part": "held-out"
+},
+{
+"table": "stevedata/coffee_imports",
+"rows": 4282,
+"columns": 6,
+"bytes": 187228,
+"sha256": "9ba66b47f8c6901d77c41fec3da1462696758d93a219b85cd11c78c85afc2a1d",
+"part": "development"
+},
+{
+"table": "stevedata/Dee04",
+"rows": 9227,
+"columns": 8,
+"bytes": 236995,
+"sha256": "a191d55dee15bfa6e390d4c8018bbcba26f14864b039eebf045c4b893557f812",
+"part": "held-out"
+},
+{
+"table": "stevedata/eq_passengercars",
+"rows": 60424,
+"columns": 6,
+"bytes": 6729091,
+"sha256": "156b2be51599ac4c16867ce8b6366c3419b66945c1df7faf7d95e1649feac086",
+"part": "development"
+},
+{
+"table": "stevedata/ESS10NO",
+"rows": 1411,
+"columns": 24,
+"bytes": 304453,
+"sha256": "bcfe9aa6219fe42bd4f981b3375783c46cc7922a2c79f1a21e24b8372791c6c6",
+"part": "held-out"
+},
+{
+"table": "stevedata/ESS9GB",
+"rows": 1905,
+"columns": 19,
+"bytes": 180093,
+"sha256": "8663d7e33c6e2c3e2a5eef8515f6e08cf1d48a9be4def3537fce2dd65a21f2d8",
+"part": "development"
+},
+{
+"table": "stevedata/fakeAPI",
+"rows": 10000,
+"columns": 11,
+"bytes": 1451638,
+"sha256": "0beb649a7a15ec43fa89a6cf2f87e3fb2c7dbe701c9d2495e87a4a274bdb09e4",
+"part": "development"
+},
+{
+"table": "stevedata/fakeTSCS",
+"rows": 2500,
+"columns": 8,
+"bytes": 271318,
+"sha256": "0e86994f449b319a949b7ee05bff759675f7b0885030a2a6605b83cc6a991c98",
+"part": "held-out"
+},
+{
+"table": "stevedata/gss_abortion",
+"rows": 64814,
+"columns": 18,
+"bytes": 4336592,
+"sha256": "5bf5e8df84f9dcab6570693f90d22fdf4b456e845cb4057823e1b7bb4bb88c4a",
+"part": "held-out"
+},
+{
+"table": "stevedata/gss_spending",
+"rows": 2348,
+"columns": 33,
+"bytes": 187185,
+"sha256": "57da6a879ad4330e4ee51860abc9ebb8027814631fc9fa4aa501eaac226d39fc",
+"part": "development"
+},
+{
+"table": "stevedata/gss_wages",
+"rows": 61697,
+"columns": 11,
+"bytes": 5140429,
+"sha256": "958f8f24bc84d34cda32cd8ecaac89191078b0d8af2c617397e93319880e8704",
+"part": "development"
+},
+{
+"table": "stevedata/mm_nhis",
+"rows": 18790,
+"columns": 10,
+"bytes": 788092,
+"sha256": "1ce036e4294d46ed31f75645c6b0945550604fe4ea36fb86141f8c4fac8fe080",
+"part": "development"
+},
+{
+"table": "stevedata/mmb_war",
+"rows": 2324,
+"columns": 9,
+"bytes": 81570,
+"sha256": "060675c7c8ee2bbc1f09cdb6a4366627b4764d7b8e9331104353db8293c3cfaf",
+"part": "development"
+},
+{
+"table": "stevedata/nesarc_drinkspd",
+"rows": 43093,
+"columns": 8,
+"bytes": 1126011,
+"sha256": "daf57c7502c389b9d146ca3d46b047f7aa59c8c7c58d7445c7d967a608675fd0",
+"part": "development"
+},
+{
+"table": "stevedata/rok_unga",
+"rows": 6095,
+"columns": 17,
+"bytes": 1287030,
+"sha256": "7f8abf03081033b15d13b96f3aa53e0a0d3b22f63cc52ef4d2f7bba94b92737a",
+"part": "development"
+},
+{
+"table": "stevedata/TV16",
+"rows": 64600,
+"columns": 21,
+"bytes": 7074236,
+"sha256": "48fa8f7082177787c664731a1dfd6b50f0c29daadef2ba4baa71b30e8b6e2349",
+"part": "development"
+},
+{
+"table": "stevedata/USFAHR",
+"rows": 1654,
+"columns": 18,
+"bytes": 292876,
+"sha256": "9dc2a42f5ca63d29351f992b7c4c3fc38c08fd8e142f5e13b02d93f336a92bca",
+"part": "held-out"
+},
+{
+"table": "stevedata/wbd_example",
+"rows": 4537,
+"columns": 7,
+"bytes": 250882,
+"sha256": "c47e1b0b196b21576ffcbc1c1dc1d8d926ce6d67861e81acf205c75999dda947",
+"part": "development"
+},
+{
+"table": "stevedata/wvs_immig",
+"rows": 310388,
+"columns": 6,
+"bytes": 10664352,
+"sha256": "ea50f9677e9a24b51c87a9d7c8c1d56b6b8230c60b390df444fd050e2b9d0673",
+"part": "development"
+},
+{
+"table": "stevedata/wvs_justifbribe",
+"rows": 348532,
+"columns": 6,
+"bytes": 12092192,
+"sha256": "d372827ab375d8a3ec1316371a20c1d0e4f31b3c366a542875c1fa71070674af",
+"part": "development"
+},
+{
+"table": "stevedata/wvs_usa_abortion",
+"rows": 10387,
+"columns": 16,
+"bytes": 450490,
+"sha256": "c6c15570e289e26b5081fe1dfa6245003f19d0646205df12ad551b6eadbea363",
+"part": "held-out"
+},
+{
+"table": "survival/flchain",
+"rows": 7874,
+"columns": 11,
+"bytes": 336493,
+"sha256": "a96bcc58addb4c127e5012c5974aec8c7daf66123ddb104f309a78f158daa563",
+"part": "development"
+},
+{
+"table": "survival/nafld1",
+"rows": 17549,
+"columns": 9,
+"bytes": 856361,
+"sha256": "5b59129b36f6c600d065a042e1f93fefa0940685e5e149a3ef92f731b0572444",
+"part": "held-out"
+},
+{
+"table": "survival/nafld2",
+"rows": 400123,
+"columns": 4,
+"bytes": 10034551,
+"sha256": "455adafefe44b7c9e10e993755418ebb56dd8609a593fdcdd763a540f4ae12cb",
+"part": "development"
+},
+{
+"table": "survival/nwtco",
+"rows": 4028,
+"columns": 9,
+"bytes": 132705,
+"sha256": "2484933ed730f05f73fbce6af476a205fb29fef1b7ad75cd966a1a835161fa7a",
+"part": "development"
+},
+{
+"table": "survival/pbcseq",
+"rows": 1945,
+"columns": 19,
+"bytes": 156390,
+"sha256": "03aca2f2e449c388b14ec130383654a09d91240f85f935ce364d206c8e848aed",
+"part": "development"
+},
+{
+"table": "tidyr/who",
+"rows": 7240,
+"columns": 60,
+"bytes": 767610,
+"sha256": "d65b505bcb10ee2d81f231687b17aea51167250e854dc8677e32c10222181d6a",
+"part": "held-out"
+},
+{
+"table": "tidyr/who2",
+"rows": 7240,
+"columns": 58,
+"bytes": 716834,
+"sha256": "47fbe3b946f8f0e84def1bf015c6041775cfe34d067e724035218405a66595e9",
+"part": "development"
+},
+{
+"table": "tidyr/world_bank_pop",
+"rows": 1064,
+"columns": 20,
+"bytes": 265707,
+"sha256": "a5438adec8dc7f61d13085b1e46f1581357716b0ecd45c7d6a5618864e487aa1",
+"part": "held-out"
+},
+{
+"table": "tsibbledata/gafa_stock",
+"rows": 5032,
+"columns": 8,
+"bytes": 404218,
+"sha256": "67aaa90ce6ab3cb2832b2658f50af5a9ff700810fa79c688178aec7a0b49bdfb",
+"part": "held-out"
+},
+{
+"table": "tsibbledata/global_economy",
+"rows": 15150,
+"columns": 9,
+"bytes": 1442577,
+"sha256": "41fb76a649865ea22aeaf123d8bde4536dc7f63308dd8ea606e3f90c80f743a1",
+"part": "held-out"
+},
+{
+"table": "tsibbledata/nyc_bikes",
+"rows": 4268,
+"columns": 12,
+"bytes": 612751,
+"sha256": "62e13671b30d93fdcbfd55b485e54e64352e731e0639d045796aad8658d238bc",
+"part": "development"
+},
+{
+"table": "usdatasets/county_tbl_df",
+"rows": 3142,
+"columns": 15,
+"bytes": 332403,
+"sha256": "d1bfe439a5c1cfd764e79f01164ef3f9466bcf484238826d2f45384cad30e2f5",
+"part": "held-out"
+},
+{
+"table": "usdatasets/us_temp_tbl_df",
+"rows": 10118,
+"columns": 9,
+"bytes": 926812,
+"sha256": "f5ec4836ce323437c63f57354c151012cc37b8c842754c496ceb6aad0d7dbc6a",
+"part": "development"
+},
+{
+"table": "vcd/Bundesliga",
+"rows": 14018,
+"columns": 7,
+"bytes": 985778,
+"sha256": "aa8eb38bf5ba3e1e3dac62bc9954575e8ec543d9fdf33d7ff6ab470747add1de",
+"part": "held-out"
+},
+{
+"table": "wooldridge/airfare",
+"rows": 4596,
+"columns": 14,
+"bytes": 654626,
+"sha256": "d4ba0cc4635eb39008ead593745049342fca2fc4f811a053da1512d22a8becb8",
+"part": "held-out"
+},
+{
+"table": "wooldridge/alcohol",
+"rows": 9822,
+"columns": 33,
+"bytes": 1598300,
+"sha256": "3a3ce4b9cfac6f3deaed0bd52a4188ab47d722dd38dc9960dda5b200cfaa7b1c",
+"part": "held-out"
+},
+{
+"table": "wooldridge/beauty",
+"rows": 1260,
+"columns": 17,
+"bytes": 92610,
+"sha256": "95fc65c3adbd239f1d95f4f96afbd17f58f4169116c5da13ad9b6e7a0dc18c51",
+"part": "held-out"
+},
+{
+"table": "wooldridge/benefits",
+"rows": 1848,
+"columns": 18,
+"bytes": 447260,
+"sha256": "31cf705df6b1ac7085c7d633053c902eb47c72371c8b0d9f981701a0919f83f5",
+"part": "held-out"
+},
+{
+"table": "wooldridge/big9salary",
+"rows": 786,
+"columns": 30,
+"bytes": 106852,
+"sha256": "b493312de9b10275a63376dfb96e2ed601c53c289dfa76ba6344b20ab6b5217b",
+"part": "held-out"
+},
+{
+"table": "wooldridge/bwght2",
+"rows": 1832,
+"columns": 23,
+"bytes": 142739,
+"sha256": "87b6b0a01259f5ca71ddbf5066efa05d2e834fda9a2d288768973f0d3c4cd554",
+"part": "held-out"
+},
+{
+"table": "wooldridge/card",
+"rows": 3010,
+"columns": 34,
+"bytes": 314233,
+"sha256": "326dad817467b20d51bdfd015033e3e3e313931f51f812c38c0776249e7fd711",
+"part": "development"
+},
+{
+"table": "wooldridge/catholic",
+"rows": 7430,
+"columns": 13,
+"bytes": 395638,
+"sha256": "26f7523fe8fed6dd92d51a949703d8b2e606f99588806af08a44b7038d90127f",
+"part": "held-out"
+},
+{
+"table": "wooldridge/census2000",
+"rows": 29501,
+"columns": 6,
+"bytes": 1140875,
+"sha256": "004c2c93b4078d6145612e622e4a37afeb3151e9bebbeffa641aa97be45bd04e",
+"part": "development"
+},
+{
+"table": "wooldridge/charity",
+"rows": 4268,
+"columns": 8,
+"bytes": 237163,
+"sha256": "bbfae7854e82e9d8b17f316ecd1fcf19ea435c81ce1347861334fc5141ea5208",
+"part": "held-out"
+},
+{
+"table": "wooldridge/countymurders",
+"rows": 37349,
+"columns": 20,
+"bytes": 4204671,
+"sha256": "c3506e1a348b9f17d42020de5d3a39d6a9b012056492e570ca8ac7dd58240aa6",
+"part": "development"
+},
+{
+"table": "wooldridge/cps91",
+"rows": 5634,
+"columns": 24,
+"bytes": 509713,
+"sha256": "dac897efc425a900dbf57a38b5c4c5aaafc705f6183765648cc233624d26619f",
+"part": "held-out"
+},
+{
+"table": "wooldridge/crime1",
+"rows": 2725,
+"columns": 16,
+"bytes": 179372,
+"sha256": "f90eb0e8fa0b5fbd7c322f3c662863a1312dae90df85f1a8162bdb9fab8d6465",
+"part": "development"
+},
+{
+"table": "wooldridge/crime4",
+"rows": 630,
+"columns": 59,
+"bytes": 578152,
+"sha256": "19ab4e493d81b68862c95bed0ab684466165309dde4cd7f823298f8a8a8814a1",
+"part": "held-out"
+},
+{
+"table": "wooldridge/driving",
+"rows": 1200,
+"columns": 56,
+"bytes": 348438,
+"sha256": "cb4f4b7944874211f34d62bbd1a0eac8299deb7f8c14c10ed5526945d5c1d9f5",
+"part": "development"
+},
+{
+"table": "wooldridge/elem94_95",
+"rows": 1848,
+"columns": 14,
+"bytes": 312615,
+"sha256": "c85c557ebff915f08b4427eb65be82ff0bf23779caab606091bfe03b41ee3bd7",
+"part": "held-out"
+},
+{
+"table": "wooldridge/fertil1",
+"rows": 1129,
+"columns": 27,
+"bytes": 74337,
+"sha256": "b75af2877648a1bdf60138b7b4cef9bea7f3d2dc9c568dfb26fd7a0b173de27d",
+"part": "development"
+},
+{
+"table": "wooldridge/fertil2",
+"rows": 4361,
+"columns": 27,
+"bytes": 275555,
+"sha256": "14e664a0805c643272e6eb3d8b37a27e74fb1a619059a2e8fd743f9346b99e3a",
+"part": "held-out"
+},
+{
+"table": "wooldridge/fringe",
+"rows": 616,
+"columns": 39,
+"bytes": 168858,
+"sha256": "b6296d4c803efbbf7f9c155620542d4034c429d2defd66f91086d86932f7ca61",
+"part": "held-out"
+},
+{
+"table": "wooldridge/gpa2",
+"rows": 4137,
+"columns": 12,
+"bytes": 404012,
+"sha256": "808cf7af464281a930e647bfb3db277f8971363f2a899e0ecbcbe2363f0cae42",
+"part": "development"
+},
+{
+"table": "wooldridge/happiness",
+"rows": 17137,
+"columns": 33,
+"bytes": 2478145,
+"sha256": "8d066950a078d1b91c4ed759086aee49242b83605a91e7c9e1d735c4c8140f4f",
+"part": "development"
+},
+{
+"table": "wooldridge/htv",
+"rows": 1230,
+"columns": 23,
+"bytes": 176203,
+"sha256": "8b6d2b3761f79ac5b740fb7f436b9edd4fe7d001ff7e3ec1d7af4af8fca8b923",
+"part": "held-out"
+},
+{
+"table": "wooldridge/injury",
+"rows": 7150,
+"columns": 30,
+"bytes": 1302635,
+"sha256": "4a8ff14a3ff757140262aa9352d20e349fa81dac65594b5105b584224538ce90",
+"part": "development"
+},
+{
+"table": "wooldridge/jtrain3",
+"rows": 2675,
+"columns": 20,
+"bytes": 289168,
+"sha256": "7c96dddc73d58a72dedc5687bbdffe9bcd7b90c8a54d7305e4c2f5c08659b7b4",
+"part": "held-out"
+},
+{
+"table": "wooldridge/k401ksubs",
+"rows": 9275,
+"columns": 11,
+"bytes": 697725,
+"sha256": "62128c8706a238eee9dfef75776fbf2b518f9d6ac0788a1f69ef1eb7ead8d78f",
+"part": "held-out"
+},
+{
+"table": "wooldridge/labsup",
+"rows": 31857,
+"columns": 20,
+"bytes": 2994764,
+"sha256": "c3c8ba3e023bb59331f6a38dcb09755017255fa75ea6563a22e952a9ccfae032",
+"part": "held-out"
+},
+{
+"table": "wooldridge/loanapp",
+"rows": 1989,
+"columns": 59,
+"bytes": 386837,
+"sha256": "c87fe58a5bb802f5049a4bd58933731cb24ef978768661138feb7c2ea5b0060c",
+"part": "development"
+},
+{
+"table": "wooldridge/mathpnl",
+"rows": 3850,
+"columns": 52,
+"bytes": 2034472,
+"sha256": "a6abe23f2db33a46cf1ed199691622c5d6cc99a5dd17831d5de3a20d4e493a47",
+"part": "held-out"
+},
+{
+"table": "wooldridge/meap01",
+"rows": 1823,
+"columns": 11,
+"bytes": 263064,
+"sha256": "987f08175a91258bd7d1a9f83ab4d8b22f6319fda538638d6419950d6bdde872",
+"part": "development"
+},
+{
+"table": "wooldridge/minwage",
+"rows": 612,
+"columns": 58,
+"bytes": 491085,
+"sha256": "3d811451514cfa39bb9c4718a81782780483806a5e8c3e92b0417b7401ef9735",
+"part": "development"
+},
+{
+"table": "wooldridge/prison",
+"rows": 714,
+"columns": 45,
+"bytes": 411534,
+"sha256": "19a9dc51d0d54edeb057c46637bb2d98b6adbd4f8da772b87d9f91c0549f9a95",
+"part": "development"
+},
+{
+"table": "wooldridge/recid",
+"rows": 1445,
+"columns": 18,
+"bytes": 88982,
+"sha256": "c1dd8fe916fb3be5d7c7e276ba3bd191d742b5383896d45dff427c6d9613ba84",
+"part": "development"
+},
+{
+"table": "wooldridge/school93_98",
+"rows": 10668,
+"columns": 18,
+"bytes": 1433257,
+"sha256": "82918ff208678af8955fcba16bdf14e27451e1e74fd176e0ebb0db872b0ca850",
+"part": "development"
+},
+{
+"table": "wooldridge/sleep75",
+"rows": 706,
+"columns": 34,
+"bytes": 107557,
+"sha256": "883b53c589f1cc6971983b7b6defa76dc1df4acec641f3bda7317c09da5c118b",
+"part": "development"
+},
+{
+"table": "wooldridge/twoyear",
+"rows": 6763,
+"columns": 23,
+"bytes": 738732,
+"sha256": "db62766cbe58d940eb194ee054c62486a233b82cf2945ca267248448e4c9a4e8",
+"part": "held-out"
+},
+{
+"table": "wooldridge/wagepan",
+"rows": 4360,
+"columns": 44,
+"bytes": 525421,
+"sha256": "fde2f64a1ae7d153813cd679af2c6f4ce115767566a6751ce222f41a8efb9727",
+"part": "development"
+}
+]
+}
