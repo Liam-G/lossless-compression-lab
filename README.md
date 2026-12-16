@@ -3,13 +3,26 @@
 Many columns of real tables were computed from other columns. This program finds the formulas by itself and uses them to compress the table without loss. It is the
 code, the data records and the paper of one study: **[paper/main.pdf](paper/main.pdf)**.
 
-<img alt="FIGALT" src="paper/generated/full-length.svg" width="760">
+<img alt="Twenty held-out tables longer than 2 MiB, one line each. Predictions given as hints make the archive smaller than cells replaced by ranks in 16 of them." src="paper/generated/full-length.svg" width="760">
 
-*FIGCAPTION*
+*Twenty tables that did not guide the design. Both methods use the same formulas and the same context mixer, which already knows the columns; 0 is that mixer without formulas.*
 
 ## Findings
 
-RESULTS
+All sizes are real archives, decoded and compared with the input. The baseline is always our own context mixer, already told the columns.
+
+1. **Formulas can be found automatically.** On 191 held-out tables the search keeps at least one formula in 133. Most of the gain comes from
+   columns that are exact functions of others.
+2. **How a formula is used matters on longer tables.** The usual way replaces a cell by its distance from the prediction (a *rank*). We keep the cell and
+   give the prediction to the compressor as a *hint*, which the decoder can compute too.
+
+   | Held-out tables with a formula | Ranks | Hints | Hints smaller in | Wilcoxon |
+   |---|---:|---:|---:|---:|
+   | all 133, first 2 MiB | −10.9% | −12.1% | 76 | p = 0.15 |
+   | the 20 longer than 2 MiB, up to 24 MiB | −10.3% | −14.7% | 16 | p = 0.001 |
+
+   The second comparison was fixed before the run. One table (`flights`) weighs a lot in its total: without it, −7.8% and −9.9%.
+3. **Where no formula made the data, searching returns coincidences.** They save about as many bits as it takes to name them.
 
 What failed, including every attempt to find formulas in text or in already compressed files, is in [NEGATIVE-RESULTS.md](NEGATIVE-RESULTS.md).
 

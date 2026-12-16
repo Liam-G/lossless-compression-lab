@@ -43,3 +43,10 @@ are smaller, and a two-sided Wilcoxon signed-rank test on the log ratio of the t
 *Secondary.* The arm with the columns moved and no hints; the same tables at 2 MiB (use 4) next to their full length.
 
 *Settings.* Those of use 4; 2^18 buckets per context up to 4 MiB and 2^20 above, the rule already in the codec.
+
+### What happened (written after the run)
+
+The 20 held-out tables were run once, without errors, and all are reported (`results/full-length/held-out.jsonl`). Hints were smaller in 16 of 20, p = 0.001, as expected. The 18
+development tables were not run. Added afterwards: the bootstrap interval, the total without the longest table, and the test that compares the advantage at 2 MiB and at full length.
+
+In the same session 30 of the 133 tables of use 4, drawn with a fixed seed, were compressed again with the cleaned-up mixer: 163 of 210 sizes are identical and the others differ by 1 byte.

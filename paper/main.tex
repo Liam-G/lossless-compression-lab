@@ -4,6 +4,7 @@
 \usepackage[margin=2.6cm]{geometry}
 \usepackage{microtype,booktabs,amsmath,amssymb,graphicx,tikz,enumitem}
 \usepackage[font=small,labelfont=bf]{caption}
+\usepackage{placeins}
 \usepackage[numbers,sort&compress]{natbib}
 \usepackage[colorlinks,linkcolor=black,citecolor=black,urlcolor=blue!50!black]{hyperref}
 \usepackage{cleveref}
@@ -25,7 +26,7 @@ relations by itself, as short closed formulas with nonlinear terms, and compare 
 among the printable values sorted by distance to the prediction. The second leaves the cell in place and gives the prediction to a context-mixing
 compressor as a \emph{hint}: the decoder can compute it too, so it costs nothing beyond the formula. On \heldout\ held-out tables from a public collection, the search keeps
 a formula in \found. Ranks shrink the archives of these \found\ tables by \ranksHallSaved\ in total and hints by \hintsHallSaved, against the same
-compressor told the column structure; per table the two do not differ significantly ($p=\pHall$). \FULLABSTRACT\ When the search is applied to data that no formula made,
+compressor told the column structure; per table the two do not differ significantly ($p=\pHall$). On the \fullok\ held-out tables longer than 2\,MiB, compressed up to 24\,MiB with a comparison fixed in advance, hints save \fullhintsSaved\ and ranks \fullranksSaved, and hints are smaller in \fullwins\ of \fullok\ ($p=\fullp$). When the search is applied to data that no formula made,
 it returns coincidences, which save about as many bits as it takes to name them.
 \end{abstract}
 
@@ -44,8 +45,8 @@ This paper makes three contributions.
 \begin{enumerate}[nosep]
 \item A search for sparse formulas with nonlinear terms between the columns of a delimited table, accepted only if the archive of the whole table, formula
       included, gets smaller, with a decoder that evaluates them in exact arithmetic (\cref{sec:method}).
-\item A comparison, with the same formulas and the same context mixer, between storing ranks and giving hints. They are level on short
-      tables; \FULLCONTRIB\ (\cref{sec:hints,sec:long}).
+\item A comparison, with the same formulas and the same context mixer, between storing ranks and giving hints. They are level over all
+      tables cut at 2\,MiB, and hints are better on the longer tables, in a test whose comparison was fixed before the run (\cref{sec:hints,sec:long,sec:full}).
 \item Controls at every step: formulas replaced by a lookup table or a constant, tables with shuffled columns, hints given to the wrong rows, and
       a measurement of what the same kind of search returns when there is nothing to find (\cref{sec:limit}).
 \end{enumerate}
@@ -152,14 +153,17 @@ and behind current programs: paq8px reaches 15.8\,MB and cmix 14.6\,MB~\citep{lt
 
 \paragraph{Tables.} We take every table of the Rdatasets collection~\citep{rdatasets}, at a fixed commit, with at least 500 rows, 3 numeric columns and 20{,}000 cells and at most 200 columns: \tables\ tables after
 removing identical files. A hash of the name assigns \development\ to development and \heldout\ to the held-out part. The first 2\,MiB of each
-table are used, except in \cref{sec:long}. That section also uses the first 24\,MiB of two larger tables from the UCI repository: forest
+table are used, except in \cref{sec:long,sec:full}. The first of these also uses the first 24\,MiB of two larger tables from the UCI repository: forest
 cover~\citep{covertype,blackard}, which was used to design the method, and household electricity~\citep{power}.
 
 \paragraph{Protocol.} Code and analysis scripts were frozen before each run on the held-out tables; \texttt{PROTOCOL.md} in the repository lists every use. The held-out tables were used five times,
 so \emph{held-out} here means that they did not guide the design, not that they were seen once.
 
 \paragraph{Statistics.} We report the change in total size, dominated by the larger tables, with 95\% bootstrap intervals over tables (10{,}000 resamples), and a two-sided Wilcoxon
-signed-rank test on the log ratio of the two sizes, which weights tables equally. These intervals and tests were added after the runs, except in \cref{sec:full}.
+signed-rank test on the log ratio of the two sizes, which weights tables equally. The intervals and tests were added after the runs, except the test in \cref{sec:full}, which was fixed before.
+
+\paragraph{Replication.} The mixer was cleaned up for this paper. We compressed \repn\ of the \found\ tables again, drawn at random: of \reparchives\ archives \repsame\ have the size recorded before, and the others differ by \repworst\ byte, an effect of
+floating-point optimisation by the compiler.
 
 \paragraph{Controls.} \emph{Constant}: each formula is replaced by its best constant. \emph{Lookup}: each formula is replaced by the value last seen with the same parents. \emph{Shuffled}: every column is permuted
 independently before the search. \emph{Wrong rows}: each hint is given to another row. \emph{Moved}: columns reordered as for the hints, without hints.
@@ -218,7 +222,7 @@ without near-copies of development tables, by \notwinsSaved.
 When formulas may use the previous row, \lagused\ of \lagtables\ tables use it (\cref{tab:recurrences}). Plain differences give most of that gain. With shuffled rows, \lagfalse\ tables keep a recurrence. The rest of the paper
 uses formulas inside the row only.
 
-\subsection{Hints and ranks are level on short tables}
+\subsection{Hints and ranks are level on tables cut at 2\,MiB}
 \label{sec:hints}
 
 \begin{table}[t]
@@ -235,7 +239,7 @@ and on the development tables ranks are slightly ahead in total. We conclude tha
 The gain comes from the hint's content: hints given to the wrong rows save little more than moving the columns. The lookup hint
 adds almost nothing to the formula hint here. Choosing the smallest of the table as it is, ranks and hints for each table saves \smallestSaved; that choice was added after the run.
 
-\subsection{On long tables hints keep their gain}
+\subsection{Two long tables suggest that hints scale better}
 \label{sec:long}
 
 \begin{table}[t]
@@ -250,7 +254,32 @@ ranks make the archive \emph{larger} (\powerranks) and hints save \powerhintsSav
 
 A plausible reason is that a longer table lets the mixer learn the column's own values and their relation to the parents. A rank hides them, while a hint only adds to them. Two tables, one of them used for design, are weak evidence, which is why we ran the next experiment.
 
-\input{full}
+\subsection{Full length: hints are better on longer tables}
+\label{sec:full}
+
+\begin{figure}[t]
+\centering
+\includegraphics{generated/full-length}
+\caption{The \fullok\ held-out tables longer than 2\,MiB, at up to 24\,MiB, sorted by size. Left is better; 0 is the table as it is, with CM3 told the columns.}
+\label{fig:full}
+\end{figure}
+
+Before this run we fixed the tables, the settings and the test: all held-out tables with a formula and a file longer than 2\,MiB, compressed up to 24\,MiB, with the formulas found in the first 2\,MiB and the expectation that hints would be
+smaller than ranks. There are \fullok\ such tables, \fullmib\,MiB in total; two fall slightly below 2\,MiB once their row numbers are dropped. The same run on development tables, listed as optional in the protocol, was not done.
+
+The expectation holds (\cref{fig:full}, \cref{tab:full}). Hints save \fullhintsSaved\ and ranks \fullranksSaved; the interval for the difference is \fullci\ points. Hints are smaller in \fullwins\ of \fullok\ tables ($p=\fullp$). They beat the table as it is in \hintsbelow\ tables,
+ranks in \ranksbelow. The longest table, \texttt{flights}, weighs a lot in the total: without it hints save \resthintsSaved\ and ranks \restranksSaved.
+
+Two findings limit what this says about length itself. First, ranks did not lose their gain here as they did on the two tables of \cref{tab:long}. Second, on the same \fullok\ tables cut at 2\,MiB hints were already smaller in \firstwins\ ($p=\firstp$), by \firstgeo\ on geometric average
+against \fullgeo\ at full length. The advantage grows with length, but modestly ($p=\gapp$, a comparison that we added afterwards), and most of it belongs to the kind of table that is long. One table, \texttt{weather}, shows the cost of hints: its columns must be
+moved, and this alone costs more than the hints return.
+
+\begin{table}[t]
+\centering\small
+\input{generated/full}
+\caption{The tables of \cref{fig:full}. \emph{As it is} in bytes, the other columns in percent of change.}
+\label{tab:full}
+\end{table}
 
 \section{When there is no formula to find}
 \label{sec:limit}
@@ -280,9 +309,10 @@ search therefore works on tables because tables contain columns that were comput
 \item \textbf{A faulty control, corrected.} In an earlier version two of the four contexts of the control in \cref{tab:columns} were duplicates of existing contexts because of a parsing error. The table shows the corrected runs; the original records are kept in the repository.
 \end{itemize}
 
+\FloatBarrier
 \section{Conclusion}
 
-A compressor can find by itself the formulas behind many columns of real tables and profit from them, even when it is already a context mixer that knows the columns. \FULLCONCLUSION\ What the search cannot do is create structure: where no formula
+A compressor can find by itself the formulas behind many columns of real tables and profit from them, even when it is already a context mixer that knows the columns. Giving the mixer the prediction as a hint is level with storing the residual on tables cut at 2\,MiB and better on the longer tables we tested. What the search cannot do is create structure: where no formula
 made the data, naming what it finds costs what it saves.
 
 \paragraph{Availability.} Code, the records behind every number, and the script that turns them into the tables and figures of this paper are in the repository that contains this document

@@ -193,6 +193,13 @@ def full_length():
     number(fulln=len(r), fullok=len(ok), fullranks=total("ranks"), fullhints=total("two hints"), fullmoved=total("moved"), fullwins=a["wins"], fullp=a["p"], fullci=a["ci"],
            fullmib=f"{sum(x['bytes'] for x in ok) / 2 ** 20:.0f}", bign=len(big), bigranks=total("ranks", big), bighints=total("two hints", big), bigwins=b["wins"], bigp=b["p"],
            firstranks=at2(old, "formula", "original"), firsthints=at2(short, "two hints", "as it is"))
+    # post hoc: the same tables at 2 MiB, and the total without the longest table
+    full_gap = np.log([x["two hints"] / x["ranks"] for x in ok])
+    short_gap = np.log([short[x["table"]]["two hints"] / old[x["table"]]["formula"] for x in ok])
+    geo = lambda d: f"{100 * (1 - np.exp(d.mean())):.1f}\\%"  # noqa: E731
+    number(firstwins=int((short_gap < 0).sum()), firstp=f"{wilcoxon(short_gap).pvalue:.3f}", fullgeo=geo(full_gap), firstgeo=geo(short_gap),
+           gapp=f"{wilcoxon(full_gap - short_gap).pvalue:.2f}", restranks=total("ranks", ok[1:]), resthints=total("two hints", ok[1:]),
+           hintsbelow=sum(x["two hints"] < x["as it is"] for x in ok), ranksbelow=sum(x["ranks"] < x["as it is"] for x in ok))
     cell = lambda x, arm: pct(x[arm], x["as it is"]) if x[arm] else "---"  # noqa: E731
     table("full", "lrrrrr", "Held-out table & MiB & As it is & Moved & Ranks & Hints",
           [f"\\texttt{{{x['table'].replace('_', chr(92) + '_')}}} & {x['bytes'] / 2 ** 20:.1f} & {num(x['as it is'])} & {cell(x, 'moved')} & {cell(x, 'ranks')} & {cell(x, 'two hints')}" for x in r]
