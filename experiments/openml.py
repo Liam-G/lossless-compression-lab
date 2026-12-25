@@ -8,6 +8,7 @@ hashes are published; the files stay with their owners.
 """
 import hashlib
 import json
+import re
 import sys
 import time
 import urllib.request
@@ -19,6 +20,8 @@ SUITES = {"CC18": 99, "CTR23": 353}
 
 
 def get(url, tries=4):
+    if not url.startswith(("https://", "http://")):       # the address of a table comes from the server
+        raise ValueError("not a web address")
     for t in range(tries):
         try:
             with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "table-compression-study"}), timeout=180) as r:
@@ -55,10 +58,13 @@ def main():
         info = json.loads(get(f"{API}data/{d}"))["data_set_description"]
         quality = {q["name"]: q.get("value") for q in json.loads(get(f"{API}data/qualities/{d}"))["data_qualities"]["quality"]}
         n, k, m = (int(float(quality.get(q) or 0)) for q in ("NumberOfInstances", "NumberOfFeatures", "NumberOfNumericFeatures"))
-        row = {"table": f"{info['name']}-{d}", "suite": suite, "id": d, "rows": n, "columns": k, "numeric": m}
+        name = re.sub(r"[^A-Za-z0-9._-]", "_", str(info["name"]))      # the name comes from the server and becomes a file name
+        row = {"table": f"{name}-{d}", "suite": suite, "id": d, "rows": n, "columns": k, "numeric": m}
         if n < 500 or m < 3 or n * k < 20000 or k > 200:
             return {**row, "left out": "size rule"}
         f = where / f"{row['table']}.csv"
+        if f.resolve().parent != where.resolve():
+            return {**row, "left out": "name"}
         if not f.exists():
             data = body(get(info["url"]))
             if data is None:

@@ -294,7 +294,7 @@ def encode(data, work, above=False, kinds="fl", log=None, arm=M.NUMBERS):
 def decode(t, work):
     if t[:3] == b"HN1":
         raise ValueError("an archive of the first version (HN1): decode it with that version")
-    if t[:3] != MAGIC or len(t) < 9 or t[3] & 15 > 3 or t[3] > 19 or t[4] > 24:
+    if t[:3] != MAGIC or len(t) < 9 or t[3] & 15 > 3 or t[3] > 19 or t[4] not in (18, 20):     # the two sizes pack() writes
         raise ValueError("not an archive")
     mode, bits, arm = t[3] & 15, t[4], M.NUMBERS if t[3] & NUMBERS else M.TOLD
     try:

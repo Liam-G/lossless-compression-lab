@@ -57,6 +57,9 @@ struct Origins {
     static double inverse(int kind, double v) { return kind == SQRT ? v * v : kind == LOG ? std::exp(v) : std::pow(10.0, v); }
     static double function(int kind, double x) { return kind == SQRT ? std::sqrt(x) : kind == LOG ? std::log(x) : std::log10(x); }
 
+    // Whole numbers from first up to end can be counted in a double: above 2^53 adding 1 changes nothing and the loop would not end.
+    static bool exact(double first, double end) { return std::fabs(first) < 9007199254740992.0 && end < 9007199254740992.0; }
+
     // The cells that start with this text have a magnitude in lo .. lo + w. mass: of these cells; near(v): their density at v, 1 on average.
     template <class F> void extend(const Column& c, const char* text, int length, bool negative, double lo, double w, double mass, const F& near,
                                    const std::vector<int>& from, const std::vector<double>& now) {
@@ -80,9 +83,12 @@ struct Origins {
                 for (; few < c.known.size() && points < MANY; few++) points += c.known[few] * w + 1;
                 if (few < c.known.size() && w > 1e-5) continue;
                 start(kind);
-                for (int q : c.known)
-                    for (double p = std::ceil(lo * q - 1e-9); p < hi * q + 1e-9; p++)
+                for (int q : c.known) {
+                    const double first = std::ceil(lo * q - 1e-9), end = hi * q + 1e-9;
+                    if (!exact(first, end)) continue;
+                    for (double p = first; p < end; p++)
                         if (p > 0 && std::gcd((int64_t)p, (int64_t)q) == 1) add(kind, p / q, c.denominator[q] / all / (q * w));
+                }
             } else if (kind == NEW) {
                 if (w > 1.1e-5) continue;
                 start(kind);
@@ -116,7 +122,9 @@ struct Origins {
                 if (!is(q) || q < 2 || q > 1e9 || q != std::floor(q)) { open[kind] = true; continue; }
                 if (q * w > MANY) continue;
                 start(kind);
-                for (double p = std::ceil(lo * q - 1e-7); p < hi * q + 1e-7; p++) if (p > 0) add(kind, p / q, 1 / (q * w));
+                const double first = std::ceil(lo * q - 1e-7), end = hi * q + 1e-7;
+                if (exact(first, end))
+                    for (double p = first; p < end; p++) if (p > 0) add(kind, p / q, 1 / (q * w));
             }
         }
     }

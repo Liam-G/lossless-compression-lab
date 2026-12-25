@@ -100,5 +100,15 @@ Deviations, none of which changed the code or the data of the run:
 - During the first part, `Makefile` and `cm3/enwik8.config` were edited in the working tree (the paper target; settings that the mixer no longer accepts). The binaries had been
   built before, the running code was already loaded, and the second part used the frozen copy. `sha256sum -c` therefore fails on these two files at the commit that holds the results, and passes on the commit before it.
 
+Changed after the run (25 December 2026), so `sha256sum -c` also fails on `cm3/origins.hpp`, `tabhints/hints.py` and `experiments/openml.py` from that commit on:
+
+- `cm3/origins.hpp`: the search for the numerator of a quotient did not end when the numerator was above 2^53, where adding 1 to a double changes nothing. A table with a quotient of two
+  cells and one very large value made the program run forever. Such numerators are now skipped (`tests/test_numbers.py`, "quotients above 2^53").
+- `tabhints/hints.py`: an archive header is accepted only with the two table sizes the encoder writes; other values made the decoder ask for much more memory.
+- `experiments/openml.py`: the name of a table, which comes from the server, is reduced to letters, digits, dot, dash and underscore before it becomes a file name, and only web
+  addresses are fetched. None of the 107 names listed in `experiments/openml.json` changes.
+
+The arms *numbers* and *numbers + formulas* were run again on the 59 tables with the changed code: all 118 archives have the size recorded in `results/numbers/openml.jsonl`.
+
 Added afterwards (post hoc): the total without a family of five related tables, the comparison of the best CM3 arm with the best paq8px arm, the development tables at 256 KiB and
 with the LSTM of paq8px, ten columns of known entropy, text files without tables, the cost of each digit, and one table at 24 MiB in CM3 (`results/numbers/`).

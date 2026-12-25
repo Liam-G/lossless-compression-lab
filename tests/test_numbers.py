@@ -95,6 +95,9 @@ def main():
             "crlf": table(r, lambda r: f"{r.randrange(999)},{r.random():.4f}\r", 800),
             "more columns than any limit": b"".join(b",".join(b"%d" % r.randrange(99) for _ in range(400)) + b"\n" for _ in range(20)),
             "bytes": r.randbytes(20000), "nothing": b"", "one": b"1", "digits": b"1234567890" * 500, "open quote": b'"' + b"1,2\n" * 900,
+            # a quotient of two cells, then numerators so large that numerator + 1 is the same double (the search for the numerator must still end)
+            "quotients above 2^53": b"".join(b"%d,%.2f\n" % (n, (r.randrange(1, 100000) if i < 3000 else (-1) ** i * (10 ** 16 + r.randrange(10 ** 6))) / n)
+                                             for i in range(3100) for n in [r.randrange(3, 600)]),
         }
 
         def one(job):
