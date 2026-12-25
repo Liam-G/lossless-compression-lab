@@ -16,6 +16,7 @@ from tempfile import TemporaryDirectory
 from . import common as C
 from .formulas import streams
 from tabhints import hints as H
+from tabhints import mixer as M
 
 ARMS = {"as it is": None, "moved": "", "formula hint": "f", "lookup hint": "l", "two hints": "fl"}
 
@@ -24,17 +25,17 @@ def compare(name, where, packed):
     data, _ = C.read(where, name)
     out = streams(data, C.unpack(packed))["formula"]
     head = out[3:H.read_head(out, 3)[4]]
-    h = H.Hinter(head, "fl")
+    h = H.Hinter(head, "fl", False)
     row = {"table": name, "bytes": len(data), "formulas": len(packed), "moved_columns": sum(a != b for a, b in enumerate(h.order))}
     with TemporaryDirectory() as td:
         td = Path(td)
         for arm, kinds in ARMS.items():
-            a = H.pack(data, None if kinds is None else head, kinds or "", td)
+            a = H.pack(data, None if kinds is None else head, kinds or "", td, arm=M.TOLD)
             assert H.decode(a, td) == data
             row[arm] = len(a)
         text = H.layout(data, h.delim, h.k, h.order)
-        row["wrong rows"] = len(H.pack(data, head, "fl", td, C.wrong_rows(h, text)))
-        a = H.pack_ranks(data, head, td, moved=True)
+        row["wrong rows"] = len(H.pack(data, head, "fl", td, C.wrong_rows(h, text), M.TOLD))
+        a = H.pack_ranks(data, head, td, True, M.TOLD)
         assert a is None or H.decode(a, td) == data
         row["ranks, moved"] = a and len(a)
     return row

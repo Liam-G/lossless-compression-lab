@@ -1,0 +1,899 @@
+{
+"suites": {
+"CC18": 99,
+"CTR23": 353
+},
+"left out": [
+{
+"table": "kr-vs-kp-3",
+"suite": "CC18",
+"why": "size rule"
+},
+{
+"table": "balance-scale-11",
+"suite": "CC18",
+"why": "size rule"
+},
+{
+"table": "mfeat-factors-12",
+"suite": "CC18",
+"why": "size rule"
+},
+{
+"table": "breast-w-15",
+"suite": "CC18",
+"why": "size rule"
+},
+{
+"table": "mfeat-morphological-18",
+"suite": "CC18",
+"why": "size rule"
+},
+{
+"table": "cmc-23",
+"suite": "CC18",
+"why": "size rule"
+},
+{
+"table": "credit-approval-29",
+"suite": "CC18",
+"why": "size rule"
+},
+{
+"table": "diabetes-37",
+"suite": "CC18",
+"why": "size rule"
+},
+{
+"table": "splice-46",
+"suite": "CC18",
+"why": "size rule"
+},
+{
+"table": "tic-tac-toe-50",
+"suite": "CC18",
+"why": "size rule"
+},
+{
+"table": "vehicle-54",
+"suite": "CC18",
+"why": "size rule"
+},
+{
+"table": "eucalyptus-188",
+"suite": "CC18",
+"why": "size rule"
+},
+{
+"table": "isolet-300",
+"suite": "CC18",
+"why": "size rule"
+},
+{
+"table": "vowel-307",
+"suite": "CC18",
+"why": "size rule"
+},
+{
+"table": "analcatdata_dmft-469",
+"suite": "CC18",
+"why": "size rule"
+},
+{
+"table": "mnist_784-554",
+"suite": "CC18",
+"why": "size rule"
+},
+{
+"table": "kc2-1063",
+"suite": "CC18",
+"why": "size rule"
+},
+{
+"table": "banknote-authentication-1462",
+"suite": "CC18",
+"why": "size rule"
+},
+{
+"table": "blood-transfusion-service-center-1464",
+"suite": "CC18",
+"why": "size rule"
+},
+{
+"table": "cnae-9-1468",
+"suite": "CC18",
+"why": "size rule"
+},
+{
+"table": "har-1478",
+"suite": "CC18",
+"why": "size rule"
+},
+{
+"table": "ilpd-1480",
+"suite": "CC18",
+"why": "size rule"
+},
+{
+"table": "madelon-1485",
+"suite": "CC18",
+"why": "size rule"
+},
+{
+"table": "semeion-1501",
+"suite": "CC18",
+"why": "size rule"
+},
+{
+"table": "wdbc-1510",
+"suite": "CC18",
+"why": "size rule"
+},
+{
+"table": "Bioresponse-4134",
+"suite": "CC18",
+"why": "size rule"
+},
+{
+"table": "PhishingWebsites-4534",
+"suite": "CC18",
+"why": "size rule"
+},
+{
+"table": "dresses-sales-23381",
+"suite": "CC18",
+"why": "size rule"
+},
+{
+"table": "connect-4-40668",
+"suite": "CC18",
+"why": "size rule"
+},
+{
+"table": "dna-40670",
+"suite": "CC18",
+"why": "size rule"
+},
+{
+"table": "Devnagari-Script-40923",
+"suite": "CC18",
+"why": "size rule"
+},
+{
+"table": "CIFAR_10-40927",
+"suite": "CC18",
+"why": "size rule"
+},
+{
+"table": "car-40975",
+"suite": "CC18",
+"why": "size rule"
+},
+{
+"table": "Internet-Advertisements-40978",
+"suite": "CC18",
+"why": "size rule"
+},
+{
+"table": "mfeat-pixel-40979",
+"suite": "CC18",
+"why": "size rule"
+},
+{
+"table": "climate-model-simulation-crashes-40994",
+"suite": "CC18",
+"why": "size rule"
+},
+{
+"table": "Fashion-MNIST-40996",
+"suite": "CC18",
+"why": "size rule"
+},
+{
+"table": "Moneyball-41021",
+"suite": "CTR23",
+"why": "size rule"
+},
+{
+"table": "airfoil_self_noise-44957",
+"suite": "CTR23",
+"why": "size rule"
+},
+{
+"table": "auction_verification-44958",
+"suite": "CTR23",
+"why": "size rule"
+},
+{
+"table": "concrete_compressive_strength-44959",
+"suite": "CTR23",
+"why": "size rule"
+},
+{
+"table": "energy_efficiency-44960",
+"suite": "CTR23",
+"why": "size rule"
+},
+{
+"table": "forest_fires-44962",
+"suite": "CTR23",
+"why": "size rule"
+},
+{
+"table": "solar_flare-44966",
+"suite": "CTR23",
+"why": "size rule"
+},
+{
+"table": "QSAR_fish_toxicity-44970",
+"suite": "CTR23",
+"why": "size rule"
+},
+{
+"table": "red_wine-44972",
+"suite": "CTR23",
+"why": "size rule"
+},
+{
+"table": "socmob-44987",
+"suite": "CTR23",
+"why": "size rule"
+},
+{
+"table": "cars-44994",
+"suite": "CTR23",
+"why": "size rule"
+}
+],
+"tables": [
+{
+"table": "letter-6",
+"suite": "CC18",
+"id": 6,
+"rows": 20000,
+"columns": 17,
+"numeric": 16,
+"bytes": 712565,
+"sha256": "8ff8ec650859678e78cf6c4c4cf5063a5fdf39b5b938bc0c1406116d1e23f4fa",
+"url": "https://openml.org/data/v1/download/6/letter.arff"
+},
+{
+"table": "mfeat-fourier-14",
+"suite": "CC18",
+"id": 14,
+"rows": 2000,
+"columns": 77,
+"numeric": 76,
+"bytes": 1676200,
+"sha256": "c7ca324c3673e2a18daddaa8bfefa3fead26a7f8d4b793cab8ce0264c3b5a630",
+"url": "https://openml.org/data/v1/download/14/mfeat-fourier.arff"
+},
+{
+"table": "mfeat-karhunen-16",
+"suite": "CC18",
+"id": 16,
+"rows": 2000,
+"columns": 65,
+"numeric": 64,
+"bytes": 1476503,
+"sha256": "863533a08918d62afb424194f04f7d87f3e09d8af17f31d356fd06af82e3b15a",
+"url": "https://openml.org/data/v1/download/16/mfeat-karhunen.arff"
+},
+{
+"table": "mfeat-zernike-22",
+"suite": "CC18",
+"id": 22,
+"rows": 2000,
+"columns": 48,
+"numeric": 47,
+"bytes": 1132275,
+"sha256": "95036bd2c3ef467a4a2b4d9843de1bd59c339d19658441979e6bdf6a428a579f",
+"url": "https://openml.org/data/v1/download/22/mfeat-zernike.arff"
+},
+{
+"table": "optdigits-28",
+"suite": "CC18",
+"id": 28,
+"rows": 5620,
+"columns": 65,
+"numeric": 64,
+"bytes": 828351,
+"sha256": "ff5bdca1a597fde4361854eeec741dc671a97633a1de46f1ac23fc173f95306b",
+"url": "https://openml.org/data/v1/download/28/optdigits.arff"
+},
+{
+"table": "credit-g-31",
+"suite": "CC18",
+"id": 31,
+"rows": 1000,
+"columns": 21,
+"numeric": 7,
+"bytes": 151685,
+"sha256": "d0dc775e37ad1f1e9c6fff8e0200c9140a959262d0ffda80854753761c984606",
+"url": "https://openml.org/data/v1/download/31/credit-g.arff"
+},
+{
+"table": "pendigits-32",
+"suite": "CC18",
+"id": 32,
+"rows": 10992,
+"columns": 17,
+"numeric": 16,
+"bytes": 736464,
+"sha256": "e9a6af17a84b09dee8d5c0b2b1fc3df5aaceab3c6fa188ec935984bd733f2d68",
+"url": "https://openml.org/data/v1/download/32/pendigits.arff"
+},
+{
+"table": "sick-38",
+"suite": "CC18",
+"id": 38,
+"rows": 3772,
+"columns": 30,
+"numeric": 7,
+"bytes": 301276,
+"sha256": "71f95eba9f7e502d66519fc0f8d1f637e2362261dff81c0fd86dc063accd8ec4",
+"url": "https://openml.org/data/v1/download/38/sick.arff"
+},
+{
+"table": "spambase-44",
+"suite": "CC18",
+"id": 44,
+"rows": 4601,
+"columns": 58,
+"numeric": 57,
+"bytes": 698341,
+"sha256": "ebec58cfca94ea61c77df632314acae15bad410f4769d38b1a66cb41050e3431",
+"url": "https://openml.org/data/v1/download/44/spambase.arff"
+},
+{
+"table": "electricity-151",
+"suite": "CC18",
+"id": 151,
+"rows": 45312,
+"columns": 9,
+"numeric": 7,
+"bytes": 3091620,
+"sha256": "fc404db78124abaef4f0c05352d190ec614a4801fe7a24736dba3b564da90126",
+"url": "https://openml.org/data/v1/download/2419/electricity.arff"
+},
+{
+"table": "satimage-182",
+"suite": "CC18",
+"id": 182,
+"rows": 6430,
+"columns": 37,
+"numeric": 36,
+"bytes": 2217100,
+"sha256": "a6e860e3f5b123538a81ca5587ffe517c0f49635b4a4581a894ffaedce48297c",
+"url": "https://openml.org/data/v1/download/3619/satimage.arff"
+},
+{
+"table": "analcatdata_authorship-458",
+"suite": "CC18",
+"id": 458,
+"rows": 841,
+"columns": 71,
+"numeric": 70,
+"bytes": 142296,
+"sha256": "84f97ff52619b1295567824dee12b2ee647f07266ffbc432fb9021a97f5db14a",
+"url": "https://openml.org/data/v1/download/52570/analcatdata_authorship.arff"
+},
+{
+"table": "pc4-1049",
+"suite": "CC18",
+"id": 1049,
+"rows": 1458,
+"columns": 38,
+"numeric": 37,
+"bytes": 181184,
+"sha256": "a47768e8c8cd038a7e4e7c27fed73fa998687e87454f652a0c646599aaa0990c",
+"url": "https://openml.org/data/v1/download/53932/pc4.arff"
+},
+{
+"table": "pc3-1050",
+"suite": "CC18",
+"id": 1050,
+"rows": 1563,
+"columns": 38,
+"numeric": 37,
+"bytes": 200986,
+"sha256": "1e1a65718700c43e560b7c3509e9146be80ffe67680c56446c1c00728c3e0c14",
+"url": "https://openml.org/data/v1/download/53933/pc3.arff"
+},
+{
+"table": "jm1-1053",
+"suite": "CC18",
+"id": 1053,
+"rows": 10885,
+"columns": 22,
+"numeric": 21,
+"bytes": 845568,
+"sha256": "c3fe5d4040ed89d4010ee8ba8d3842fe3bf83fc5bd84eb8fd171be235bfa4287",
+"url": "https://openml.org/data/v1/download/53936/jm1.arff"
+},
+{
+"table": "kc1-1067",
+"suite": "CC18",
+"id": 1067,
+"rows": 2109,
+"columns": 22,
+"numeric": 21,
+"bytes": 151392,
+"sha256": "01aaac742194681ea50b7b75696844db96e38f6180e9abd2857a82d4773312f3",
+"url": "https://openml.org/data/v1/download/53950/kc1.arff"
+},
+{
+"table": "pc1-1068",
+"suite": "CC18",
+"id": 1068,
+"rows": 1109,
+"columns": 22,
+"numeric": 21,
+"bytes": 89891,
+"sha256": "3638169eaa1424ba6c4a6ef3796da0c93643574b29afae00d3b3560a84414ae9",
+"url": "https://openml.org/data/v1/download/53951/pc1.arff"
+},
+{
+"table": "bank-marketing-1461",
+"suite": "CC18",
+"id": 1461,
+"rows": 45211,
+"columns": 17,
+"numeric": 7,
+"bytes": 3655477,
+"sha256": "869861f5932ee92298ae06635a1d92c69f0da83f8a37c4061e04b801c3d57ba9",
+"url": "https://openml.org/data/v1/download/1586218/bank-marketing.arff"
+},
+{
+"table": "first-order-theorem-proving-1475",
+"suite": "CC18",
+"id": 1475,
+"rows": 6118,
+"columns": 52,
+"numeric": 51,
+"bytes": 2679347,
+"sha256": "f2fad57b4c157b99229d2d1294a345f49d551834520757e0cdc12ca4b2da9027",
+"url": "https://openml.org/data/v1/download/1587932/first-order-theorem-proving.arff"
+},
+{
+"table": "nomao-1486",
+"suite": "CC18",
+"id": 1486,
+"rows": 34465,
+"columns": 119,
+"numeric": 89,
+"bytes": 20198020,
+"sha256": "6278d6291fcdb6a844e50ed54921fd1428709e4b208cb3cbeef361317b0dbb34",
+"url": "https://openml.org/data/v1/download/1592278/nomao.arff"
+},
+{
+"table": "ozone-level-8hr-1487",
+"suite": "CC18",
+"id": 1487,
+"rows": 2534,
+"columns": 73,
+"numeric": 72,
+"bytes": 900087,
+"sha256": "a1852aae32cf16ef89ce58560d6cbf00adbc004eab61d99f0744cae99dd7dbc7",
+"url": "https://openml.org/data/v1/download/1592279/ozone-level-8hr.arff"
+},
+{
+"table": "phoneme-1489",
+"suite": "CC18",
+"id": 1489,
+"rows": 5404,
+"columns": 6,
+"numeric": 5,
+"bytes": 267303,
+"sha256": "dc986021c84543f19084cdf485dd6a366a78240bbcc0231c0a13c4420cc20698",
+"url": "https://openml.org/data/v1/download/1592281/phoneme.arff"
+},
+{
+"table": "qsar-biodeg-1494",
+"suite": "CC18",
+"id": 1494,
+"rows": 1055,
+"columns": 42,
+"numeric": 41,
+"bytes": 153178,
+"sha256": "0258564927e4409b7b8194053ed8e98ddb8571f7e1dc4c8f5905a28acd476a74",
+"url": "https://openml.org/data/v1/download/1592286/qsar-biodeg.arff"
+},
+{
+"table": "wall-robot-navigation-1497",
+"suite": "CC18",
+"id": 1497,
+"rows": 5456,
+"columns": 25,
+"numeric": 24,
+"bytes": 711950,
+"sha256": "54744871be610a53fed73b0cc10ad0c8f44c1f25c4de09d964190cb595d0597e",
+"url": "https://openml.org/data/v1/download/1592289/wall-robot-navigation.arff"
+},
+{
+"table": "adult-1590",
+"suite": "CC18",
+"id": 1590,
+"rows": 48842,
+"columns": 15,
+"numeric": 6,
+"bytes": 5961154,
+"sha256": "021d824c66e055f6bcc8d1a23f648fd4a8813cce36eefa2600dac4a4e609a371",
+"url": "https://openml.org/data/v1/download/1595261/adult.arff"
+},
+{
+"table": "GesturePhaseSegmentationProcessed-4538",
+"suite": "CC18",
+"id": 4538,
+"rows": 9873,
+"columns": 33,
+"numeric": 32,
+"bytes": 3505254,
+"sha256": "2090f40b7bb7d1de188af61eb15766f6bb3d042445234f919c7a69420864fdf8",
+"url": "https://openml.org/data/v1/download/1798765/GesturePhaseSegmentationProcessed.arff"
+},
+{
+"table": "cylinder-bands-6332",
+"suite": "CC18",
+"id": 6332,
+"rows": 540,
+"columns": 40,
+"numeric": 18,
+"bytes": 103299,
+"sha256": "090f66744eaa468969c72a7b5142e79e2f7ffb8765f45ddf941561e22e2d94a5",
+"url": "https://openml.org/data/v1/download/1854224/cylinder-bands.arff"
+},
+{
+"table": "numerai28.6-23517",
+"suite": "CC18",
+"id": 23517,
+"rows": 96320,
+"columns": 22,
+"numeric": 21,
+"bytes": 36584973,
+"sha256": "4c8df1ecd614895e005d23193650402ed54ec6523dbc92234cd446bb64adff8e",
+"url": "https://openml.org/data/v1/download/2160285/numerai28.6.arff"
+},
+{
+"table": "texture-40499",
+"suite": "CC18",
+"id": 40499,
+"rows": 5500,
+"columns": 41,
+"numeric": 40,
+"bytes": 1523292,
+"sha256": "5772c77d8cf1dd8e8cf8b5c46750b164251ddfefa093315eee15b23fd7c28b7a",
+"url": "https://openml.org/data/v1/download/4535764/texture.arff"
+},
+{
+"table": "churn-40701",
+"suite": "CC18",
+"id": 40701,
+"rows": 5000,
+"columns": 21,
+"numeric": 16,
+"bytes": 411218,
+"sha256": "7ea4c26e1a2e311aa09f91d45ecf245323c27ad8b41d20f226d970d05daa83a6",
+"url": "https://openml.org/data/v1/download/4965302/churn.arff"
+},
+{
+"table": "MiceProtein-40966",
+"suite": "CC18",
+"id": 40966,
+"rows": 1080,
+"columns": 82,
+"numeric": 77,
+"bytes": 1022176,
+"sha256": "a39aebc2e8929b6c283d988d593eebe6452160bc0fc35066854ac2c8c64c7ce3",
+"url": "https://openml.org/data/v1/download/17928620/MiceProtein.arff"
+},
+{
+"table": "steel-plates-fault-40982",
+"suite": "CC18",
+"id": 40982,
+"rows": 1941,
+"columns": 28,
+"numeric": 27,
+"bytes": 293372,
+"sha256": "0ea9804a5f6e7199cf320cb684efb8fb0255080ef07f4b860edad722492fe83c",
+"url": "https://openml.org/data/v1/download/18151921/steel-plates-fault.arff"
+},
+{
+"table": "wilt-40983",
+"suite": "CC18",
+"id": 40983,
+"rows": 4839,
+"columns": 6,
+"numeric": 5,
+"bytes": 256325,
+"sha256": "c9c6a3172f6a7a0b5c99d38bb2cc1e6289d77b60d973c03a506e256027efea88",
+"url": "https://openml.org/data/v1/download/18151926/wilt.arff"
+},
+{
+"table": "segment-40984",
+"suite": "CC18",
+"id": 40984,
+"rows": 2310,
+"columns": 20,
+"numeric": 19,
+"bytes": 306918,
+"sha256": "a8d7fe8e2f33b98b9561a967672e62acc92c3e5478ca9b1cec8d1e68917607e6",
+"url": "https://openml.org/data/v1/download/18151937/segment.arff"
+},
+{
+"table": "jungle_chess_2pcs_raw_endgame_complete-41027",
+"suite": "CC18",
+"id": 41027,
+"rows": 44819,
+"columns": 7,
+"numeric": 6,
+"bytes": 627466,
+"sha256": "cdb0f0819c952c71f8d62fb80fff2f4f0e70ca86e15f2d0a88a6b29abde562ce",
+"url": "https://openml.org/data/v1/download/18631418/jungle_chess_2pcs_raw_endgame_complete.arff"
+},
+{
+"table": "abalone-44956",
+"suite": "CTR23",
+"id": 44956,
+"rows": 4177,
+"columns": 9,
+"numeric": 8,
+"bytes": 200225,
+"sha256": "7b008b0e830858853f9534f9425a98e1c403565f75c24a5929d99f68d4c52303",
+"url": "https://openml.org/data/v1/download/22111820/abalone.arff"
+},
+{
+"table": "physiochemical_protein-44963",
+"suite": "CTR23",
+"id": 44963,
+"rows": 45730,
+"columns": 10,
+"numeric": 10,
+"bytes": 3528658,
+"sha256": "b115e8c1106416560a696c8e045ac26451a0a0e28e44559c4dcd724b055ac6ed",
+"url": "https://openml.org/data/v1/download/22111827/physiochemical_protein.arff"
+},
+{
+"table": "superconductivity-44964",
+"suite": "CTR23",
+"id": 44964,
+"rows": 21263,
+"columns": 82,
+"numeric": 82,
+"bytes": 23836755,
+"sha256": "6e66e5c2f1750accaf54f487e33135b72ed9104dda1fc17ccb8b5ad24318280d",
+"url": "https://openml.org/data/v1/download/22111828/superconductivity.arff"
+},
+{
+"table": "geographical_origin_of_music-44965",
+"suite": "CTR23",
+"id": 44965,
+"rows": 1059,
+"columns": 117,
+"numeric": 117,
+"bytes": 1179457,
+"sha256": "14e2b18cfdfc7df65ca5a2089514703770f8742fe1cbb3ed56cf927e26108f8b",
+"url": "https://openml.org/data/v1/download/22111829/geographical_origin_of_music.arff"
+},
+{
+"table": "student_performance_por-44967",
+"suite": "CTR23",
+"id": 44967,
+"rows": 649,
+"columns": 31,
+"numeric": 14,
+"bytes": 90396,
+"sha256": "f2d2463d14b92ed9b0c30e1ae0cfe7697d261c3e3c366f56db2f2d7ce6b56711",
+"url": "https://openml.org/data/v1/download/22111831/student_performance_por.arff"
+},
+{
+"table": "naval_propulsion_plant-44969",
+"suite": "CTR23",
+"id": 44969,
+"rows": 11934,
+"columns": 15,
+"numeric": 15,
+"bytes": 1295456,
+"sha256": "927bd751d5f678b1318b872615cdbfaf67832772b3f0dd18069ec82638e59b7b",
+"url": "https://openml.org/data/v1/download/22111833/naval_propulsion_plant.arff"
+},
+{
+"table": "white_wine-44971",
+"suite": "CTR23",
+"id": 44971,
+"rows": 4898,
+"columns": 12,
+"numeric": 12,
+"bytes": 264254,
+"sha256": "380b27818f3c62551d4a0907993f8f701e0a2a5df471baca5deb0d07cb8fcc1a",
+"url": "https://openml.org/data/v1/download/22111835/white_wine.arff"
+},
+{
+"table": "grid_stability-44973",
+"suite": "CTR23",
+"id": 44973,
+"rows": 10000,
+"columns": 13,
+"numeric": 13,
+"bytes": 2407787,
+"sha256": "e50f401d7573b7ed35cc3a0c54858ab24141179cb6e2fc5e56c2578e4d981afa",
+"url": "https://openml.org/data/v1/download/22111837/grid_stability.arff"
+},
+{
+"table": "video_transcoding-44974",
+"suite": "CTR23",
+"id": 44974,
+"rows": 68784,
+"columns": 19,
+"numeric": 17,
+"bytes": 8780898,
+"sha256": "dd8fea02cd1e0ecb2af482c35361adb690321d13fda395b38ff57c0e271f2e69",
+"url": "https://openml.org/data/v1/download/22111838/video_transcoding.arff"
+},
+{
+"table": "wave_energy-44975",
+"suite": "CTR23",
+"id": 44975,
+"rows": 72000,
+"columns": 49,
+"numeric": 49,
+"bytes": 33243256,
+"sha256": "f1d850e0040c3288fd06e09eacaba7880bbc796912f23fbbb98283ffbccfda51",
+"url": "https://openml.org/data/v1/download/22111839/wave_energy.arff"
+},
+{
+"table": "sarcos-44976",
+"suite": "CTR23",
+"id": 44976,
+"rows": 48933,
+"columns": 22,
+"numeric": 22,
+"bytes": 13009851,
+"sha256": "89b5304c11b312192a24ea87fad175c2cacfce99d43ac31f7be518401b54ccbf",
+"url": "https://openml.org/data/v1/download/22111840/sarcos.arff"
+},
+{
+"table": "california_housing-44977",
+"suite": "CTR23",
+"id": 44977,
+"rows": 20640,
+"columns": 9,
+"numeric": 9,
+"bytes": 988260,
+"sha256": "f7e46157b6d1842f2dedffc0ffd2463787c63f93c46d8ab6d8901d69f68587c8",
+"url": "https://openml.org/data/v1/download/22111841/california_housing.arff"
+},
+{
+"table": "cpu_activity-44978",
+"suite": "CTR23",
+"id": 44978,
+"rows": 8192,
+"columns": 22,
+"numeric": 22,
+"bytes": 726604,
+"sha256": "798848a70a8e9224d16600e87cdf19f1366087f388b415d330beae7cb8ce6c84",
+"url": "https://openml.org/data/v1/download/22111842/cpu_activity.arff"
+},
+{
+"table": "diamonds-44979",
+"suite": "CTR23",
+"id": 44979,
+"rows": 53940,
+"columns": 10,
+"numeric": 7,
+"bytes": 2772075,
+"sha256": "9371adebfcb4adc5d3578502730373936a05154708b70a98052cfbb9cba04a59",
+"url": "https://openml.org/data/v1/download/22111843/diamonds.arff"
+},
+{
+"table": "kin8nm-44980",
+"suite": "CTR23",
+"id": 44980,
+"rows": 8192,
+"columns": 9,
+"numeric": 9,
+"bytes": 815568,
+"sha256": "5bea8b503d19f127c6e7f3842dcbbc5e66c5dd7b5218b2f4e214fe35ef8d5bda",
+"url": "https://openml.org/data/v1/download/22111844/kin8nm.arff"
+},
+{
+"table": "pumadyn32nh-44981",
+"suite": "CTR23",
+"id": 44981,
+"rows": 8192,
+"columns": 33,
+"numeric": 33,
+"bytes": 2853505,
+"sha256": "a6b5c0348d7e7b123d5ddc40f41ed65fdc3172843f23c6fb17a2288cb0473d6b",
+"url": "https://openml.org/data/v1/download/22111845/pumadyn32nh.arff"
+},
+{
+"table": "miami_housing-44983",
+"suite": "CTR23",
+"id": 44983,
+"rows": 13932,
+"columns": 16,
+"numeric": 16,
+"bytes": 1756972,
+"sha256": "13466e061e76357fc0b6cec93e38e6011d5c118ef0ac7bd165d5ce0b82b0366e",
+"url": "https://openml.org/data/v1/download/22111847/miami_housing.arff"
+},
+{
+"table": "cps88wages-44984",
+"suite": "CTR23",
+"id": 44984,
+"rows": 28155,
+"columns": 7,
+"numeric": 3,
+"bytes": 1115920,
+"sha256": "41e43f54226d9d4a69cecb720b908e007f794d4e2de5e3cfb134f3b836948800",
+"url": "https://openml.org/data/v1/download/22111848/cps88wages.arff"
+},
+{
+"table": "kings_county-44989",
+"suite": "CTR23",
+"id": 44989,
+"rows": 21613,
+"columns": 22,
+"numeric": 18,
+"bytes": 2141467,
+"sha256": "c88a7a29676ca8458ad7501458a766aaf955559c4097d1a4cd0ee18580f736a2",
+"url": "https://openml.org/data/v1/download/22111853/kings_county.arff"
+},
+{
+"table": "brazilian_houses-44990",
+"suite": "CTR23",
+"id": 44990,
+"rows": 10692,
+"columns": 10,
+"numeric": 6,
+"bytes": 777296,
+"sha256": "d6d269764e3d78f7d124ce710890f764c76ac036d2f2e63ca27a4587b0b3475b",
+"url": "https://openml.org/data/v1/download/22111854/brazilian_houses.arff"
+},
+{
+"table": "fps_benchmark-44992",
+"suite": "CTR23",
+"id": 44992,
+"rows": 24624,
+"columns": 44,
+"numeric": 31,
+"bytes": 6899205,
+"sha256": "2d481ca87d7195d7a7a4943f4ee8cfe53fdd81d2bbc0ce82782cddaac888eae8",
+"url": "https://openml.org/data/v1/download/22111856/fps_benchmark.arff"
+},
+{
+"table": "health_insurance-44993",
+"suite": "CTR23",
+"id": 44993,
+"rows": 22272,
+"columns": 12,
+"numeric": 5,
+"bytes": 1558635,
+"sha256": "9818ae422fbcd30f3ad5a9c0681925747de9231599cdc32ecb7733e57361e330",
+"url": "https://openml.org/data/v1/download/22111857/health_insurance.arff"
+},
+{
+"table": "fifa-45012",
+"suite": "CTR23",
+"id": 45012,
+"rows": 19178,
+"columns": 29,
+"numeric": 28,
+"bytes": 1835280,
+"sha256": "19f67c205283b54edd92e753b27356095c73d9a2a97b480e73e5bfbe564a2446",
+"url": "https://openml.org/data/v1/download/22111894/fifa.arff"
+},
+{
+"table": "space_ga-45402",
+"suite": "CTR23",
+"id": 45402,
+"rows": 3107,
+"columns": 7,
+"numeric": 7,
+"bytes": 328087,
+"sha256": "be4b9d88abb529a9ff20caf4f8bac41eb689fb8b47c21ace329cd75a8aed907f",
+"url": "https://openml.org/data/v1/download/22116370/space_ga.arff"
+}
+]
+}

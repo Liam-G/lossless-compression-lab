@@ -3,7 +3,7 @@
     python3 -m experiments.long_tables fetch DIR                              forest cover and household electricity (UCI), checked by SHA-256
     python3 -m experiments.long_tables run TABLE OUT.jsonl [ARM ...]          2^20 buckets: about 2 GB of memory, 5 to 15 minutes per arm
 
-Every size is a real archive, decoded and compared, except "wrong rows".
+Every size is a real archive, decoded and compared, except "wrong rows". The arms with "numbers" add the number model (second paper).
 """
 import gzip
 import hashlib
@@ -18,9 +18,11 @@ from tempfile import TemporaryDirectory
 
 from . import common as C
 from tabhints import hints as H
+from tabhints import mixer as M
 
 SIZE = 24 << 20
-ARMS = {"as it is": None, "moved": "", "formula hint": "f", "lookup hint": "l", "two hints": "fl", "wrong rows": "fl", "ranks": None, "ranks, moved": None}
+ARMS = {"as it is": None, "moved": "", "formula hint": "f", "lookup hint": "l", "two hints": "fl", "wrong rows": "fl", "ranks": None, "ranks, moved": None,
+        "numbers": None, "numbers, two hints": "fl"}
 UCI = "https://archive.ics.uci.edu/static/public/"
 SOURCES = {"covertype-prefix": (UCI + "31/covertype.zip", "covtype.data.gz", "bf1f664919a72ae6f44ea81268e7085b9b6d09ce3f6c8743207df8723f06ee98"),
            "household_power_consumption.txt": (UCI + "235/individual+household+electric+power+consumption.zip", "household_power_consumption.txt", None)}
@@ -49,15 +51,15 @@ def run(src, out, arms):
     head = H.formulas_of(data)
     assert head, "no formula in the first 2 MiB"
     for arm in arms:
-        t0, kinds = time.time(), ARMS[arm]
-        h = H.Hinter(head, kinds or "")
+        t0, kinds, settings = time.time(), ARMS[arm], M.NUMBERS if arm.startswith("numbers") else M.TOLD
         with TemporaryDirectory(dir=out.parent) as td:
             td = Path(td)
             if arm.startswith("ranks"):
-                a = H.pack_ranks(data, head, td, moved=arm.endswith("moved"))
+                a = H.pack_ranks(data, head, td, arm.endswith("moved"), settings)
             else:
+                h = H.Hinter(head, kinds or "", False)
                 lines = C.wrong_rows(h, H.layout(data, h.delim, h.k, h.order)) if arm == "wrong rows" else None
-                a = H.pack(data, None if arm == "as it is" else head, kinds or "", td, lines)
+                a = H.pack(data, None if kinds is None else head, kinds or "", td, lines, settings)
             packed = round(time.time() - t0)
             if arm != "wrong rows":
                 assert H.decode(a, td) == data

@@ -1,0 +1,50 @@
+{"table": "n, count / n [18.566]", "arm": "paq8px", "bytes": 181529, "size": 46598, "seconds": 300.6}
+{"table": "n, count / n [18.566]", "arm": "paq8px + numbers", "bytes": 181529, "size": 18744, "seconds": 300.5}
+{"table": "count / 365 [11.833]", "arm": "paq8px", "bytes": 144627, "size": 13235, "seconds": 153.4}
+{"table": "count / 365 [11.833]", "arm": "paq8px + numbers", "bytes": 144627, "size": 11960, "seconds": 163.2}
+{"table": "32-bit float [25]", "arm": "paq8px", "bytes": 144049, "size": 50383, "seconds": 190.9}
+{"table": "32-bit float [25]", "arm": "paq8px + numbers", "bytes": 144049, "size": 25149, "seconds": 204.1}
+{"table": "the same as a 32-bit float [13.273]", "arm": "paq8px", "bytes": 135364, "size": 36786, "seconds": 190.6}
+{"table": "the same as a 32-bit float [13.273]", "arm": "paq8px + numbers", "bytes": 135364, "size": 13427, "seconds": 203.5}
+{"table": "logarithm of a price [13.273]", "arm": "paq8px", "bytes": 135296, "size": 37795, "seconds": 135.0}
+{"table": "logarithm of a price [13.273]", "arm": "paq8px + numbers", "bytes": 135296, "size": 13418, "seconds": 123.7}
+{"table": "square root [12.287]", "arm": "paq8px", "bytes": 133584, "size": 30648, "seconds": 90.7}
+{"table": "square root [12.287]", "arm": "paq8px + numbers", "bytes": 133584, "size": 12452, "seconds": 87.6}
+{"table": "y = 0.73 x + noise [20.979]", "arm": "paq8px", "bytes": 93803, "size": 23997, "seconds": 56.2}
+{"table": "y = 0.73 x + noise [20.979]", "arm": "paq8px + numbers", "bytes": 93803, "size": 21207, "seconds": 67.8}
+{"table": "uniform, six digits [19.932]", "arm": "paq8px", "bytes": 72000, "size": 20002, "seconds": 43.5}
+{"table": "random walk, two decimals [8.691]", "arm": "paq8px", "bytes": 56064, "size": 9142, "seconds": 32.0}
+{"table": "uniform, six digits [19.932]", "arm": "paq8px + numbers", "bytes": 72000, "size": 19997, "seconds": 49.9}
+{"table": "random walk, two decimals [8.691]", "arm": "paq8px + numbers", "bytes": 56064, "size": 8832, "seconds": 31.4}
+{"table": "normal, two decimals [12.013]", "arm": "paq8px", "bytes": 46495, "size": 12126, "seconds": 35.5}
+{"table": "n, count / n [18.566]", "arm": "xz -9e", "bytes": 181529, "size": 60840, "seconds": 0.2}
+{"table": "n, count / n [18.566]", "arm": "cm3", "bytes": 181529, "size": 49823, "seconds": 15.8}
+{"table": "normal, two decimals [12.013]", "arm": "paq8px + numbers", "bytes": 46495, "size": 12102, "seconds": 39.8}
+{"table": "count / 365 [11.833]", "arm": "xz -9e", "bytes": 144627, "size": 20992, "seconds": 0.1}
+{"table": "n, count / n [18.566]", "arm": "numbers", "bytes": 181529, "size": 18820, "seconds": 17.6}
+{"table": "count / 365 [11.833]", "arm": "cm3", "bytes": 144627, "size": 14671, "seconds": 9.4}
+{"table": "32-bit float [25]", "arm": "xz -9e", "bytes": 144049, "size": 59344, "seconds": 0.1}
+{"table": "count / 365 [11.833]", "arm": "numbers", "bytes": 144627, "size": 12089, "seconds": 15.9}
+{"table": "32-bit float [25]", "arm": "cm3", "bytes": 144049, "size": 51110, "seconds": 13.3}
+{"table": "the same as a 32-bit float [13.273]", "arm": "xz -9e", "bytes": 135364, "size": 45696, "seconds": 0.2}
+{"table": "the same as a 32-bit float [13.273]", "arm": "cm3", "bytes": 135364, "size": 38056, "seconds": 13.9}
+{"table": "32-bit float [25]", "arm": "numbers", "bytes": 144049, "size": 25169, "seconds": 18.5}
+{"table": "logarithm of a price [13.273]", "arm": "xz -9e", "bytes": 135296, "size": 47004, "seconds": 0.1}
+{"table": "logarithm of a price [13.273]", "arm": "cm3", "bytes": 135296, "size": 38773, "seconds": 11.9}
+{"table": "the same as a 32-bit float [13.273]", "arm": "numbers", "bytes": 135364, "size": 13458, "seconds": 16.0}
+{"table": "square root [12.287]", "arm": "xz -9e", "bytes": 133584, "size": 39128, "seconds": 0.2}
+{"table": "square root [12.287]", "arm": "cm3", "bytes": 133584, "size": 31456, "seconds": 8.6}
+{"table": "logarithm of a price [13.273]", "arm": "numbers", "bytes": 135296, "size": 13463, "seconds": 16.7}
+{"table": "y = 0.73 x + noise [20.979]", "arm": "xz -9e", "bytes": 93803, "size": 34612, "seconds": 0.2}
+{"table": "y = 0.73 x + noise [20.979]", "arm": "cm3", "bytes": 93803, "size": 28133, "seconds": 10.0}
+{"table": "square root [12.287]", "arm": "numbers", "bytes": 133584, "size": 12517, "seconds": 18.2}
+{"table": "uniform, six digits [19.932]", "arm": "xz -9e", "bytes": 72000, "size": 24748, "seconds": 0.2}
+{"table": "uniform, six digits [19.932]", "arm": "cm3", "bytes": 72000, "size": 20187, "seconds": 8.1}
+{"table": "y = 0.73 x + noise [20.979]", "arm": "numbers", "bytes": 93803, "size": 21233, "seconds": 17.3}
+{"table": "random walk, two decimals [8.691]", "arm": "xz -9e", "bytes": 56064, "size": 13576, "seconds": 0.2}
+{"table": "uniform, six digits [19.932]", "arm": "numbers", "bytes": 72000, "size": 20029, "seconds": 13.7}
+{"table": "random walk, two decimals [8.691]", "arm": "cm3", "bytes": 56064, "size": 9531, "seconds": 6.0}
+{"table": "normal, two decimals [12.013]", "arm": "xz -9e", "bytes": 46495, "size": 16656, "seconds": 0.1}
+{"table": "normal, two decimals [12.013]", "arm": "cm3", "bytes": 46495, "size": 12338, "seconds": 4.4}
+{"table": "random walk, two decimals [8.691]", "arm": "numbers", "bytes": 56064, "size": 8796, "seconds": 7.2}
+{"table": "normal, two decimals [12.013]", "arm": "numbers", "bytes": 46495, "size": 12133, "seconds": 5.6}

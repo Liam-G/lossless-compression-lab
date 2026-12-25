@@ -1,0 +1,80 @@
+{"table": "DAAG/cricketer", "cut": 75000, "level": "-6", "arm": "paq8px", "size": 292, "decoded": true}
+{"table": "Ecdat/Cracker", "cut": 75000, "level": "-6", "arm": "paq8px", "size": 2187, "decoded": true}
+{"table": "Ecdat/Wages", "cut": 75000, "level": "-6", "arm": "paq8px", "size": 4375, "decoded": true}
+{"table": "Lahman/FieldingOFsplit", "cut": 75000, "level": "-6", "arm": "paq8px", "size": 6711, "decoded": true}
+{"table": "NeuroDataSets/ASD_risks_tbl_df", "cut": 75000, "level": "-6", "arm": "paq8px", "size": 2672, "decoded": true}
+{"table": "Stat2Data/SuicideChina", "cut": 75000, "level": "-6", "arm": "paq8px", "size": 3226, "decoded": true}
+{"table": "agridat/edwards.oats", "cut": 75000, "level": "-6", "arm": "paq8px", "size": 7246, "decoded": true}
+{"table": "agridat/lasrosas.corn", "cut": 75000, "level": "-6", "arm": "paq8px", "size": 5541, "decoded": true}
+{"table": "agridat/nass.hay", "cut": 75000, "level": "-6", "arm": "paq8px", "size": 5720, "decoded": true}
+{"table": "camerondata/vietnamlss", "cut": 75000, "level": "-6", "arm": "paq8px", "size": 19691, "decoded": true}
+{"table": "fivethirtyeight/nba_elo_latest", "cut": 75000, "level": "-6", "arm": "paq8px", "size": 19160, "decoded": true}
+{"table": "fivethirtyeight/sandy_311", "cut": 75000, "level": "-6", "arm": "paq8px", "size": 3813, "decoded": true}
+{"table": "generalCorr/da2Lag", "cut": 75000, "level": "-6", "arm": "paq8px", "size": 4395, "decoded": true}
+{"table": "generalCorr/mtx2", "cut": 75000, "level": "-6", "arm": "paq8px", "size": 1401, "decoded": true}
+{"table": "gt/reactions", "cut": 75000, "level": "-6", "arm": "paq8px", "size": 10317, "decoded": true}
+{"table": "modeldata/leaf_id_flavia", "cut": 75000, "level": "-6", "arm": "paq8px", "size": 20085, "decoded": true}
+{"table": "mosaicData/Gestation", "cut": 75000, "level": "-6", "arm": "paq8px", "size": 4215, "decoded": true}
+{"table": "mstate/ebmt2", "cut": 75000, "level": "-6", "arm": "paq8px", "size": 4131, "decoded": true}
+{"table": "pharmaverseadam/advs", "cut": 75000, "level": "-6", "arm": "paq8px", "size": 1682, "decoded": true}
+{"table": "pharmaversesdtm/ae", "cut": 75000, "level": "-6", "arm": "paq8px", "size": 2958, "decoded": true}
+{"table": "sampleSelection/RandHIE", "cut": 75000, "level": "-6", "arm": "paq8px", "size": 8465, "decoded": true}
+{"table": "stevedata/mm_nhis", "cut": 75000, "level": "-6", "arm": "paq8px", "size": 7130, "decoded": true}
+{"table": "wooldridge/happiness", "cut": 75000, "level": "-6", "arm": "paq8px", "size": 2911, "decoded": true}
+{"table": "wooldridge/recid", "cut": 75000, "level": "-6", "arm": "paq8px", "size": 6806, "decoded": true}
+{"table": "DAAG/cricketer", "cut": 75000, "level": "-6", "arm": "paq8px + numbers", "size": 202, "decoded": true}
+{"table": "Ecdat/Cracker", "cut": 75000, "level": "-6", "arm": "paq8px + numbers", "size": 2099, "decoded": true}
+{"table": "Ecdat/Wages", "cut": 75000, "level": "-6", "arm": "paq8px + numbers", "size": 3610, "decoded": true}
+{"table": "Lahman/FieldingOFsplit", "cut": 75000, "level": "-6", "arm": "paq8px + numbers", "size": 6313, "decoded": true}
+{"table": "NeuroDataSets/ASD_risks_tbl_df", "cut": 75000, "level": "-6", "arm": "paq8px + numbers", "size": 2405, "decoded": true}
+{"table": "Stat2Data/SuicideChina", "cut": 75000, "level": "-6", "arm": "paq8px + numbers", "size": 3106, "decoded": true}
+{"table": "agridat/edwards.oats", "cut": 75000, "level": "-6", "arm": "paq8px + numbers", "size": 7102, "decoded": true}
+{"table": "agridat/lasrosas.corn", "cut": 75000, "level": "-6", "arm": "paq8px + numbers", "size": 4376, "decoded": true}
+{"table": "agridat/nass.hay", "cut": 75000, "level": "-6", "arm": "paq8px + numbers", "size": 5455, "decoded": true}
+{"table": "camerondata/vietnamlss", "cut": 75000, "level": "-6", "arm": "paq8px + numbers", "size": 9729, "decoded": true}
+{"table": "fivethirtyeight/nba_elo_latest", "cut": 75000, "level": "-6", "arm": "paq8px + numbers", "size": 17140, "decoded": true}
+{"table": "fivethirtyeight/sandy_311", "cut": 75000, "level": "-6", "arm": "paq8px + numbers", "size": 3351, "decoded": true}
+{"table": "generalCorr/da2Lag", "cut": 75000, "level": "-6", "arm": "paq8px + numbers", "size": 3765, "decoded": true}
+{"table": "generalCorr/mtx2", "cut": 75000, "level": "-6", "arm": "paq8px + numbers", "size": 1074, "decoded": true}
+{"table": "gt/reactions", "cut": 75000, "level": "-6", "arm": "paq8px + numbers", "size": 10085, "decoded": true}
+{"table": "modeldata/leaf_id_flavia", "cut": 75000, "level": "-6", "arm": "paq8px + numbers", "size": 18105, "decoded": true}
+{"table": "mosaicData/Gestation", "cut": 75000, "level": "-6", "arm": "paq8px + numbers", "size": 4014, "decoded": true}
+{"table": "mstate/ebmt2", "cut": 75000, "level": "-6", "arm": "paq8px + numbers", "size": 3286, "decoded": true}
+{"table": "pharmaverseadam/advs", "cut": 75000, "level": "-6", "arm": "paq8px + numbers", "size": 1521, "decoded": true}
+{"table": "pharmaversesdtm/ae", "cut": 75000, "level": "-6", "arm": "paq8px + numbers", "size": 2943, "decoded": true}
+{"table": "sampleSelection/RandHIE", "cut": 75000, "level": "-6", "arm": "paq8px + numbers", "size": 4429, "decoded": true}
+{"table": "stevedata/mm_nhis", "cut": 75000, "level": "-6", "arm": "paq8px + numbers", "size": 6942, "decoded": true}
+{"table": "wooldridge/happiness", "cut": 75000, "level": "-6", "arm": "paq8px + numbers", "size": 2781, "decoded": true}
+{"table": "wooldridge/recid", "cut": 75000, "level": "-6", "arm": "paq8px + numbers", "size": 6054, "decoded": true}
+{"table": "Lahman/FieldingOFsplit", "cut": 262144, "level": "-6", "arm": "paq8px", "size": 21289, "decoded": true}
+{"table": "camerondata/vietnamlss", "cut": 262144, "level": "-6", "arm": "paq8px", "size": 59419, "decoded": true}
+{"table": "modeldata/leaf_id_flavia", "cut": 262144, "level": "-6", "arm": "paq8px", "size": 68845, "decoded": true}
+{"table": "mstate/ebmt2", "cut": 262144, "level": "-6", "arm": "paq8px", "size": 10847, "decoded": true}
+{"table": "pharmaverseadam/advs", "cut": 262144, "level": "-6", "arm": "paq8px", "size": 3492, "decoded": true}
+{"table": "sampleSelection/RandHIE", "cut": 262144, "level": "-6", "arm": "paq8px", "size": 26382, "decoded": true}
+{"table": "stevedata/mm_nhis", "cut": 262144, "level": "-6", "arm": "paq8px", "size": 23328, "decoded": true}
+{"table": "wooldridge/happiness", "cut": 262144, "level": "-6", "arm": "paq8px", "size": 8456, "decoded": true}
+{"table": "Lahman/FieldingOFsplit", "cut": 262144, "level": "-6", "arm": "paq8px + numbers", "size": 20407, "decoded": true}
+{"table": "camerondata/vietnamlss", "cut": 262144, "level": "-6", "arm": "paq8px + numbers", "size": 32657, "decoded": true}
+{"table": "modeldata/leaf_id_flavia", "cut": 262144, "level": "-6", "arm": "paq8px + numbers", "size": 61987, "decoded": true}
+{"table": "mstate/ebmt2", "cut": 262144, "level": "-6", "arm": "paq8px + numbers", "size": 9736, "decoded": true}
+{"table": "pharmaverseadam/advs", "cut": 262144, "level": "-6", "arm": "paq8px + numbers", "size": 2978, "decoded": true}
+{"table": "sampleSelection/RandHIE", "cut": 262144, "level": "-6", "arm": "paq8px + numbers", "size": 14064, "decoded": true}
+{"table": "stevedata/mm_nhis", "cut": 262144, "level": "-6", "arm": "paq8px + numbers", "size": 22892, "decoded": true}
+{"table": "wooldridge/happiness", "cut": 262144, "level": "-6", "arm": "paq8px + numbers", "size": 8065, "decoded": true}
+{"table": "DAAG/cricketer", "cut": 75000, "level": "-8L", "arm": "paq8px", "size": 292, "decoded": true}
+{"table": "Ecdat/Cracker", "cut": 75000, "level": "-8L", "arm": "paq8px", "size": 2188, "decoded": true}
+{"table": "agridat/nass.hay", "cut": 75000, "level": "-8L", "arm": "paq8px", "size": 5678, "decoded": true}
+{"table": "camerondata/vietnamlss", "cut": 75000, "level": "-8L", "arm": "paq8px", "size": 19658, "decoded": true}
+{"table": "generalCorr/da2Lag", "cut": 75000, "level": "-8L", "arm": "paq8px", "size": 4362, "decoded": true}
+{"table": "generalCorr/mtx2", "cut": 75000, "level": "-8L", "arm": "paq8px", "size": 1394, "decoded": true}
+{"table": "modeldata/leaf_id_flavia", "cut": 75000, "level": "-8L", "arm": "paq8px", "size": 20026, "decoded": true}
+{"table": "sampleSelection/RandHIE", "cut": 75000, "level": "-8L", "arm": "paq8px", "size": 8450, "decoded": true}
+{"table": "DAAG/cricketer", "cut": 75000, "level": "-8L", "arm": "paq8px + numbers", "size": 204, "decoded": true}
+{"table": "Ecdat/Cracker", "cut": 75000, "level": "-8L", "arm": "paq8px + numbers", "size": 2101, "decoded": true}
+{"table": "agridat/nass.hay", "cut": 75000, "level": "-8L", "arm": "paq8px + numbers", "size": 5441, "decoded": true}
+{"table": "camerondata/vietnamlss", "cut": 75000, "level": "-8L", "arm": "paq8px + numbers", "size": 9726, "decoded": true}
+{"table": "generalCorr/da2Lag", "cut": 75000, "level": "-8L", "arm": "paq8px + numbers", "size": 3764, "decoded": true}
+{"table": "generalCorr/mtx2", "cut": 75000, "level": "-8L", "arm": "paq8px + numbers", "size": 1076, "decoded": true}
+{"table": "modeldata/leaf_id_flavia", "cut": 75000, "level": "-8L", "arm": "paq8px + numbers", "size": 18097, "decoded": true}
+{"table": "sampleSelection/RandHIE", "cut": 75000, "level": "-8L", "arm": "paq8px + numbers", "size": 4428, "decoded": true}

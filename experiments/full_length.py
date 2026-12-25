@@ -34,8 +34,8 @@ def compare(name, where, packed):
     row = {"table": name, "part": C.TABLES[name]["part"], "bytes": len(data), "bits": M.size_class(len(data)), "formulas": len(packed)}
     with TemporaryDirectory() as td:
         td = Path(td)
-        for arm, make in (("as it is", lambda: H.pack(data, None, "", td)), ("moved", lambda: H.pack(data, head, "", td)),
-                          ("ranks", lambda: H.pack_ranks(data, head, td)), ("two hints", lambda: H.pack(data, head, "fl", td))):
+        for arm, make in (("as it is", lambda: H.pack(data, None, "", td, arm=M.TOLD)), ("moved", lambda: H.pack(data, head, "", td, arm=M.TOLD)),
+                          ("ranks", lambda: H.pack_ranks(data, head, td, arm=M.TOLD)), ("two hints", lambda: H.pack(data, head, "fl", td, arm=M.TOLD))):
             a = make()
             assert a is None or H.decode(a, td) == data, arm
             row[arm] = a and len(a)                      # None: these formulas cannot be stored as ranks for the whole table
