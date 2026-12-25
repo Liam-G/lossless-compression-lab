@@ -1,0 +1,36 @@
+{
+ "name": "null-xz",
+ "bytes": 1048576,
+ "sha256": "c11e223e707e161d65c9dea8e96c68878ce33cc9cd619a309f6281345a0d7f27",
+ "cells": "byte",
+ "dims": [
+  1048576
+ ],
+ "moves": [],
+ "header_and_moves_bytes": 14,
+ "raw": {
+  "xz": 1048688,
+  "zstd": 1048609
+ },
+ "puzzle": {
+  "xz": 1048702,
+  "zstd": 1048623
+ },
+ "decoded": {
+  "xz": true,
+  "zstd": true
+ },
+ "state_as_corrections_bytes": 1048555.5912861127,
+ "raw_as_corrections_bytes": 1048555.5912861127,
+ "foldings_tried": [
+  {
+   "cells": "byte",
+   "dims": [
+    1048576
+   ],
+   "xz": 1048702,
+   "moves": 0
+  }
+ ],
+ "seconds": 28.0
+}

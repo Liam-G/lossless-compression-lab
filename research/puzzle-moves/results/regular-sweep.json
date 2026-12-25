@@ -1,0 +1,254 @@
+{
+ "enwik8": {
+  "file": 22604,
+  "first": 54420,
+  "habit": {
+   "1": 55784,
+   "4": 58692,
+   "32": 64364,
+   "256": 64944
+  },
+  "lanes": {
+   "4 lanes, last used first, reach 0": {
+    "rows down": 66336,
+    "source row": 69584
+   },
+   "4 lanes, last used first, reach 2": {
+    "rows down": 66552,
+    "source row": 69104
+   },
+   "4 lanes, last used first, reach 8": {
+    "rows down": 66800,
+    "source row": 68916
+   },
+   "4 lanes, oldest first, reach 0": {
+    "rows down": 68004,
+    "source row": 69808
+   },
+   "4 lanes, oldest first, reach 2": {
+    "rows down": 67912,
+    "source row": 69676
+   },
+   "4 lanes, oldest first, reach 8": {
+    "rows down": 67696,
+    "source row": 69316
+   },
+   "16 lanes, last used first, reach 0": {
+    "rows down": 66948,
+    "source row": 69548
+   },
+   "16 lanes, last used first, reach 2": {
+    "rows down": 66288,
+    "source row": 68356
+   },
+   "16 lanes, last used first, reach 8": {
+    "rows down": 66364,
+    "source row": 68088
+   },
+   "16 lanes, oldest first, reach 0": {
+    "rows down": 67904,
+    "source row": 68256
+   },
+   "16 lanes, oldest first, reach 2": {
+    "rows down": 67276,
+    "source row": 67728
+   },
+   "16 lanes, oldest first, reach 8": {
+    "rows down": 66756,
+    "source row": 67804
+   },
+   "64 lanes, last used first, reach 0": {
+    "rows down": 66960,
+    "source row": 69328
+   },
+   "64 lanes, last used first, reach 2": {
+    "rows down": 66228,
+    "source row": 68212
+   },
+   "64 lanes, last used first, reach 8": {
+    "rows down": 66344,
+    "source row": 68052
+   },
+   "64 lanes, oldest first, reach 0": {
+    "rows down": 67684,
+    "source row": 68152
+   },
+   "64 lanes, oldest first, reach 2": {
+    "rows down": 67184,
+    "source row": 67288
+   },
+   "64 lanes, oldest first, reach 8": {
+    "rows down": 67340,
+    "source row": 67396
+   }
+  }
+ },
+ "mr": {
+  "file": 13452,
+  "first": 23616,
+  "habit": {
+   "1": 24924,
+   "4": 27084,
+   "32": 33056,
+   "256": 32112
+  },
+  "lanes": {
+   "4 lanes, last used first, reach 0": {
+    "rows down": 30424,
+    "source row": 31640
+   },
+   "4 lanes, last used first, reach 2": {
+    "rows down": 29992,
+    "source row": 31032
+   },
+   "4 lanes, last used first, reach 8": {
+    "rows down": 30380,
+    "source row": 31332
+   },
+   "4 lanes, oldest first, reach 0": {
+    "rows down": 31616,
+    "source row": 32872
+   },
+   "4 lanes, oldest first, reach 2": {
+    "rows down": 31336,
+    "source row": 33068
+   },
+   "4 lanes, oldest first, reach 8": {
+    "rows down": 31128,
+    "source row": 33032
+   },
+   "16 lanes, last used first, reach 0": {
+    "rows down": 30616,
+    "source row": 31576
+   },
+   "16 lanes, last used first, reach 2": {
+    "rows down": 29848,
+    "source row": 30932
+   },
+   "16 lanes, last used first, reach 8": {
+    "rows down": 30104,
+    "source row": 31280
+   },
+   "16 lanes, oldest first, reach 0": {
+    "rows down": 31060,
+    "source row": 32056
+   },
+   "16 lanes, oldest first, reach 2": {
+    "rows down": 30372,
+    "source row": 31636
+   },
+   "16 lanes, oldest first, reach 8": {
+    "rows down": 30424,
+    "source row": 31912
+   },
+   "64 lanes, last used first, reach 0": {
+    "rows down": 30460,
+    "source row": 31576
+   },
+   "64 lanes, last used first, reach 2": {
+    "rows down": 30040,
+    "source row": 30904
+   },
+   "64 lanes, last used first, reach 8": {
+    "rows down": 30296,
+    "source row": 31384
+   },
+   "64 lanes, oldest first, reach 0": {
+    "rows down": 31020,
+    "source row": 32020
+   },
+   "64 lanes, oldest first, reach 2": {
+    "rows down": 30308,
+    "source row": 31524
+   },
+   "64 lanes, oldest first, reach 8": {
+    "rows down": 30364,
+    "source row": 31960
+   }
+  }
+ },
+ "random": {
+  "file": 65600,
+  "first": 81440,
+  "habit": {
+   "1": 81876,
+   "4": 82252,
+   "32": 88308,
+   "256": 105032
+  },
+  "lanes": {
+   "4 lanes, last used first, reach 0": {
+    "rows down": 92800,
+    "source row": 95652
+   },
+   "4 lanes, last used first, reach 2": {
+    "rows down": 88676,
+    "source row": 91428
+   },
+   "4 lanes, last used first, reach 8": {
+    "rows down": 88508,
+    "source row": 91120
+   },
+   "4 lanes, oldest first, reach 0": {
+    "rows down": 92860,
+    "source row": 95736
+   },
+   "4 lanes, oldest first, reach 2": {
+    "rows down": 88784,
+    "source row": 91640
+   },
+   "4 lanes, oldest first, reach 8": {
+    "rows down": 88488,
+    "source row": 91252
+   },
+   "16 lanes, last used first, reach 0": {
+    "rows down": 92784,
+    "source row": 95696
+   },
+   "16 lanes, last used first, reach 2": {
+    "rows down": 88312,
+    "source row": 90980
+   },
+   "16 lanes, last used first, reach 8": {
+    "rows down": 88216,
+    "source row": 90632
+   },
+   "16 lanes, oldest first, reach 0": {
+    "rows down": 92872,
+    "source row": 95720
+   },
+   "16 lanes, oldest first, reach 2": {
+    "rows down": 88452,
+    "source row": 91240
+   },
+   "16 lanes, oldest first, reach 8": {
+    "rows down": 88400,
+    "source row": 91192
+   },
+   "64 lanes, last used first, reach 0": {
+    "rows down": 92724,
+    "source row": 95552
+   },
+   "64 lanes, last used first, reach 2": {
+    "rows down": 88028,
+    "source row": 90772
+   },
+   "64 lanes, last used first, reach 8": {
+    "rows down": 88108,
+    "source row": 90256
+   },
+   "64 lanes, oldest first, reach 0": {
+    "rows down": 92764,
+    "source row": 95640
+   },
+   "64 lanes, oldest first, reach 2": {
+    "rows down": 87912,
+    "source row": 90592
+   },
+   "64 lanes, oldest first, reach 8": {
+    "rows down": 88004,
+    "source row": 90272
+   }
+  }
+ }
+}

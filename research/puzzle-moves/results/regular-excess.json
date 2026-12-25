@@ -1,0 +1,146 @@
+{
+ "256": {
+  "enwik8": {
+   "xz file": 22604,
+   "xz lane plane once": 22604,
+   "xz lane plane twice": 22684,
+   "xz whole list": 22932,
+   "header": 316,
+   "zstd file": 23182,
+   "zstd zeros then file": 23161,
+   "zstd whole list": 23222
+  },
+  "dickens": {
+   "xz file": 24396,
+   "xz lane plane once": 24396,
+   "xz lane plane twice": 24480,
+   "xz whole list": 24708,
+   "header": 308,
+   "zstd file": 24902,
+   "zstd zeros then file": 24786,
+   "zstd whole list": 24847
+  },
+  "ptt5": {
+   "xz file": 2720,
+   "xz lane plane once": 2724,
+   "xz lane plane twice": 2776,
+   "xz whole list": 2968,
+   "header": 277,
+   "zstd file": 2575,
+   "zstd zeros then file": 2564,
+   "zstd whole list": 2652
+  },
+  "kennedy": {
+   "xz file": 4920,
+   "xz lane plane once": 4932,
+   "xz lane plane twice": 5024,
+   "xz whole list": 5292,
+   "header": 295,
+   "zstd file": 7776,
+   "zstd zeros then file": 6895,
+   "zstd whole list": 6902
+  },
+  "mr": {
+   "xz file": 13452,
+   "xz lane plane once": 13412,
+   "xz lane plane twice": 13500,
+   "xz whole list": 13772,
+   "header": 291,
+   "zstd file": 15696,
+   "zstd zeros then file": 15399,
+   "zstd whole list": 15154
+  },
+  "x-ray": {
+   "xz file": 36432,
+   "xz lane plane once": 36464,
+   "xz lane plane twice": 36548,
+   "xz whole list": 36984,
+   "header": 377,
+   "zstd file": 44094,
+   "zstd zeros then file": 43989,
+   "zstd whole list": 44348
+  },
+  "random": {
+   "xz file": 65600,
+   "xz lane plane once": 65600,
+   "xz lane plane twice": 65744,
+   "xz whole list": 67268,
+   "header": 525,
+   "zstd file": 65546,
+   "zstd zeros then file": 65594,
+   "zstd whole list": 66246
+  }
+ },
+ "512": {
+  "enwik8": {
+   "xz file": 79116,
+   "xz lane plane once": 79116,
+   "xz lane plane twice": 79236,
+   "xz whole list": 80056,
+   "header": 353,
+   "zstd file": 81801,
+   "zstd zeros then file": 81923,
+   "zstd whole list": 82104
+  },
+  "dickens": {
+   "xz file": 85820,
+   "xz lane plane once": 85820,
+   "xz lane plane twice": 85936,
+   "xz whole list": 86716,
+   "header": 326,
+   "zstd file": 86981,
+   "zstd zeros then file": 87245,
+   "zstd whole list": 87415
+  },
+  "ptt5": {
+   "xz file": 25444,
+   "xz lane plane once": 25412,
+   "xz lane plane twice": 25512,
+   "xz whole list": 27400,
+   "header": 315,
+   "zstd file": 27557,
+   "zstd zeros then file": 27649,
+   "zstd whole list": 28068
+  },
+  "kennedy": {
+   "xz file": 14420,
+   "xz lane plane once": 13900,
+   "xz lane plane twice": 14024,
+   "xz whole list": 16488,
+   "header": 364,
+   "zstd file": 18208,
+   "zstd zeros then file": 19288,
+   "zstd whole list": 18062
+  },
+  "mr": {
+   "xz file": 62024,
+   "xz lane plane once": 61760,
+   "xz lane plane twice": 61876,
+   "xz whole list": 62648,
+   "header": 307,
+   "zstd file": 70559,
+   "zstd zeros then file": 71972,
+   "zstd whole list": 71871
+  },
+  "x-ray": {
+   "xz file": 137552,
+   "xz lane plane once": 137640,
+   "xz lane plane twice": 137756,
+   "xz whole list": 139152,
+   "header": 527,
+   "zstd file": 165393,
+   "zstd zeros then file": 165570,
+   "zstd whole list": 166776
+  },
+  "random": {
+   "xz file": 262216,
+   "xz lane plane once": 262216,
+   "xz lane plane twice": 262588,
+   "xz whole list": 265936,
+   "header": 525,
+   "zstd file": 262159,
+   "zstd zeros then file": 262175,
+   "zstd whole list": 264708
+  }
+ }
+}

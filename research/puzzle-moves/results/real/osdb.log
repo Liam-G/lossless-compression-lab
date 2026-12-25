@@ -1,0 +1,21 @@
+osdb: 1048576 bytes
+  raw xz: 314072
+  bytes (1048576,): 312892  [rev 0]
+  bytes (262144, 4): 314087  []
+  bytes (131072, 2, 4): 314088  []
+  bytes (11915, 88): 314086  []
+  bytes (11915, 22, 4): 314087  []
+  bytes (11915, 11, 8): 314087  []
+  bytes (131072, 8): 314087  []
+  bytes (11915, 11, 2, 4): 314088  []
+  bytes (26214, 40): 314087  []
+  bytes (26214, 10, 4): 314088  []
+  bytes (26214, 5, 8): 314088  []
+  bytes (32768, 32): 314087  []
+  best: bytes (1048576,) moves ['rev 0'] header 16 B, xz 314072 -> 312892 (-0.38%), decoded ok
+  zstd: raw 343454, after the moves 342715, decoded True
+  cm3: raw 253649, after the moves 251140, decoded True
+    cm3 after [delta 0]: 312141
+    cm3 after [xdelta 0]: 310724
+    cm3 after [rev 0]: 251140
+  cm3, its own choice among 3 lists: 251140 with ['rev 0']

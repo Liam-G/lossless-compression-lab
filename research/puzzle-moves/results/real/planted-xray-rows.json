@@ -1,0 +1,145 @@
+{
+ "name": "planted-xray-rows",
+ "bytes": 1048576,
+ "sha256": "3364b5c8cb2ffdfc3c7cb0af4019ff0bb2da831f6079125e2bea279aefa56bee",
+ "cells": "byte",
+ "dims": [
+  524288,
+  2
+ ],
+ "moves": [
+  [
+   "delta",
+   0
+  ],
+  [
+   "swap",
+   0,
+   1
+  ],
+  [
+   "rev",
+   0
+  ]
+ ],
+ "header_and_moves_bytes": 22,
+ "raw": {
+  "xz": 543900,
+  "zstd": 632786
+ },
+ "puzzle": {
+  "xz": 473562,
+  "zstd": 488717
+ },
+ "decoded": {
+  "xz": true,
+  "zstd": true
+ },
+ "state_as_corrections_bytes": 589717.355425213,
+ "raw_as_corrections_bytes": 818176.9723184345,
+ "foldings_tried": [
+  {
+   "cells": "byte",
+   "dims": [
+    524288,
+    2
+   ],
+   "xz": 473562,
+   "moves": 3
+  },
+  {
+   "cells": "bit",
+   "dims": [
+    524288,
+    16
+   ],
+   "xz": 495412,
+   "moves": 4
+  },
+  {
+   "cells": "byte",
+   "dims": [
+    262144,
+    2,
+    2
+   ],
+   "xz": 496394,
+   "moves": 4
+  },
+  {
+   "cells": "byte",
+   "dims": [
+    174762,
+    3,
+    2
+   ],
+   "xz": 498089,
+   "moves": 2
+  },
+  {
+   "cells": "byte",
+   "dims": [
+    131072,
+    4,
+    2
+   ],
+   "xz": 498249,
+   "moves": 3
+  },
+  {
+   "cells": "byte",
+   "dims": [
+    262144,
+    4
+   ],
+   "xz": 506510,
+   "moves": 4
+  },
+  {
+   "cells": "byte",
+   "dims": [
+    1048576
+   ],
+   "xz": 513986,
+   "moves": 2
+  },
+  {
+   "cells": "byte",
+   "dims": [
+    174762,
+    6
+   ],
+   "xz": 519148,
+   "moves": 4
+  },
+  {
+   "cells": "bit",
+   "dims": [
+    262144,
+    32
+   ],
+   "xz": 521726,
+   "moves": 3
+  },
+  {
+   "cells": "byte",
+   "dims": [
+    131072,
+    2,
+    4
+   ],
+   "xz": 525909,
+   "moves": 2
+  },
+  {
+   "cells": "byte",
+   "dims": [
+    131072,
+    8
+   ],
+   "xz": 526972,
+   "moves": 6
+  }
+ ],
+ "seconds": 385.0
+}

@@ -1,0 +1,63 @@
+{
+ "name": "enwik8",
+ "bytes": 1048576,
+ "sha256": "4fb5efa9f35df431737731bf3c8f38a467b69731940ff82a4ee0e218aae58834",
+ "cells": "byte",
+ "dims": [
+  1048576
+ ],
+ "moves": [],
+ "header_and_moves_bytes": 14,
+ "raw": {
+  "xz": 302792,
+  "zstd": 312661
+ },
+ "puzzle": {
+  "xz": 302806,
+  "zstd": 312675
+ },
+ "decoded": {
+  "xz": true,
+  "zstd": true
+ },
+ "state_as_corrections_bytes": 665324.7436226842,
+ "raw_as_corrections_bytes": 665324.7436226842,
+ "foldings_tried": [
+  {
+   "cells": "byte",
+   "dims": [
+    1048576
+   ],
+   "xz": 302806,
+   "moves": 0
+  },
+  {
+   "cells": "byte",
+   "dims": [
+    349525,
+    3
+   ],
+   "xz": 302807,
+   "moves": 0
+  },
+  {
+   "cells": "bit",
+   "dims": [
+    524288,
+    16
+   ],
+   "xz": 302807,
+   "moves": 0
+  },
+  {
+   "cells": "bit",
+   "dims": [
+    262144,
+    32
+   ],
+   "xz": 302807,
+   "moves": 0
+  }
+ ],
+ "seconds": 50.5
+}

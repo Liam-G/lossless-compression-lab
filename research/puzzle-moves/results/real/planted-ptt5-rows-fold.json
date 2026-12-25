@@ -1,0 +1,57 @@
+{
+ "name": "planted-ptt5-rows-fold",
+ "bytes": 513216,
+ "sha256": "c0e7b7f6f1421eb66457267b73899f67fd13f31e60bcbd1a7f999fc2f32dc18f",
+ "cells": "bit",
+ "dims": [
+  2376,
+  1728
+ ],
+ "moves": [
+  [
+   "rolls",
+   0,
+   1,
+   "2376 numbers"
+  ],
+  [
+   "rev",
+   1
+  ]
+ ],
+ "header_and_moves_bytes": 3400,
+ "raw": {
+  "xz": 56084,
+  "zstd": 57880
+ },
+ "puzzle": {
+  "xz": 43944,
+  "zstd": 47845
+ },
+ "decoded": {
+  "xz": true,
+  "zstd": true
+ },
+ "state_as_corrections_bytes": 78826.80813350195,
+ "raw_as_corrections_bytes": 78657.02294811606,
+ "foldings_tried": [
+  {
+   "cells": "bit",
+   "dims": [
+    2376,
+    1728
+   ],
+   "xz": 43944,
+   "moves": 2
+  },
+  {
+   "cells": "byte",
+   "dims": [
+    513216
+   ],
+   "xz": 53452,
+   "moves": 1
+  }
+ ],
+ "seconds": 18.4
+}

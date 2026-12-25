@@ -1,0 +1,115 @@
+{
+ "name": "kennedy",
+ "bytes": 1029744,
+ "sha256": "9af47239ca29dfe20e633f80bbbb9a4cc9783d0803d7b2b5626f42e4c3790420",
+ "cells": "byte",
+ "dims": [
+  79211,
+  13
+ ],
+ "moves": [
+  [
+   "xdelta",
+   0
+  ]
+ ],
+ "header_and_moves_bytes": 17,
+ "raw": {
+  "xz": 51868,
+  "zstd": 64825,
+  "cm3": 14296
+ },
+ "puzzle": {
+  "xz": 24241,
+  "zstd": 27518,
+  "cm3": 28227
+ },
+ "decoded": {
+  "xz": true,
+  "zstd": true,
+  "cm3": true
+ },
+ "state_as_corrections_bytes": 128011.61886877727,
+ "raw_as_corrections_bytes": 459970.0219748833,
+ "foldings_tried": [
+  {
+   "cells": "byte",
+   "dims": [
+    79211,
+    13
+   ],
+   "xz": 24241,
+   "moves": 1
+  },
+  {
+   "cells": "bit",
+   "dims": [
+    79211,
+    104
+   ],
+   "xz": 24241,
+   "moves": 1
+  },
+  {
+   "cells": "byte",
+   "dims": [
+    39605,
+    26
+   ],
+   "xz": 26861,
+   "moves": 1
+  },
+  {
+   "cells": "byte",
+   "dims": [
+    39605,
+    2,
+    13
+   ],
+   "xz": 26862,
+   "moves": 1
+  },
+  {
+   "cells": "bit",
+   "dims": [
+    39605,
+    208
+   ],
+   "xz": 27238,
+   "moves": 1
+  },
+  {
+   "cells": "byte",
+   "dims": [
+    26403,
+    39
+   ],
+   "xz": 28777,
+   "moves": 1
+  },
+  {
+   "cells": "byte",
+   "dims": [
+    26403,
+    3,
+    13
+   ],
+   "xz": 28778,
+   "moves": 2
+  },
+  {
+   "cells": "byte",
+   "dims": [
+    1029744
+   ],
+   "xz": 51882,
+   "moves": 0
+  }
+ ],
+ "cm3_own_choice": {
+  "bytes": 14296,
+  "moves": [],
+  "tried": 7
+ },
+ "seconds": 800.1
+}

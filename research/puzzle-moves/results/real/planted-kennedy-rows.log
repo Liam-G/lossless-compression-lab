@@ -1,0 +1,11 @@
+planted-kennedy-rows: 1029744 bytes
+  raw xz: 239064
+  bytes (1029744,): 239078  []
+  bytes (514872, 2): 239079  []
+  bytes (93613, 11): 239079  []
+  bytes (257436, 4): 239079  []
+  bytes (257436, 2, 2): 239080  []
+  bits (49035, 168): 239080  []
+  bits (79211, 104): 89389  [rolls 0 1 [79211 numbers, 104 distinct]; delta 0; rev 1]
+  best: bits (79211, 104) moves ['rolls 0 1 [79211 numbers, 104 distinct]', 'delta 0', 'rev 1'] header 50625 B, xz 239064 -> 89389 (-62.61%), decoded ok
+  zstd: raw 276127, after the moves 94757, decoded True

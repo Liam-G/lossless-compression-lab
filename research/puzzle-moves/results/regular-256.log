@@ -1,0 +1,96 @@
+enwik8 sorted order, habit: xz 64936, zstd 84899, cm3 62808
+enwik8 file order, first: {'already in place': 3430, 'from the lane in use': 0, 'from another known lane': 0, 'from a known lane, columns aside': 0, 'from a new lane': 0, 'from elsewhere': 61850}; xz 103812 / by row 102056, zstd 106248 / by row 101921, cm3 100800 / by row 95070
+enwik8 file order, lanes: {'already in place': 4020, 'from the lane in use': 21570, 'from another known lane': 21165, 'from a known lane, columns aside': 5155, 'from a new lane': 6149, 'from elsewhere': 7221}; xz 66860 / by row 68928, zstd 69781 / by row 70679, cm3 64695 / by row 61465
+enwik8 two rings: 131072 moves; xz 118864 records / 108192 planes / 107392 steps, zstd 128187 records / 125519 planes / 107474 steps, cm3 120514 records / 105654 planes / 106396 steps
+enwik8 warehouse: 196608 moves; xz 158416 records / 142168 planes / 116404 steps, zstd 183642 records / 208823 planes / 115192 steps, cm3 126843 records / 129011 planes / 108370 steps
+enwik8 warehouse, hub: 262144 moves; xz 78272 records / 122768 planes / 42360 steps, zstd 105373 records / 111658 planes / 41621 steps, cm3 66414 records / 118371 planes / 36426 steps
+enwik8 tall: 196608 moves; xz 33808 records / 51836 planes / 23248 steps, zstd 36623 records / 52997 planes / 23538 steps, cm3 27170 records / 40166 planes / 18818 steps
+enwik8: file xz 22604, zstd 23182, cm3 17845 (1354 s)
+dickens sorted order, habit: xz 64900, zstd 83609, cm3 61779
+dickens file order, first: {'already in place': 4829, 'from the lane in use': 0, 'from another known lane': 0, 'from a known lane, columns aside': 0, 'from a new lane': 0, 'from elsewhere': 60451}; xz 102812 / by row 102284, zstd 105434 / by row 102227, cm3 99755 / by row 94642
+dickens file order, lanes: {'already in place': 5648, 'from the lane in use': 21766, 'from another known lane': 22532, 'from a known lane, columns aside': 4580, 'from a new lane': 5240, 'from elsewhere': 5514}; xz 64200 / by row 67228, zstd 67209 / by row 68916, cm3 62054 / by row 58749
+dickens two rings: 131072 moves; xz 127448 records / 113480 planes / 112868 steps, zstd 129132 records / 131468 planes / 113138 steps, cm3 123884 records / 110502 planes / 112051 steps
+dickens warehouse: 196608 moves; xz 155044 records / 141192 planes / 118612 steps, zstd 206623 records / 207410 planes / 117714 steps, cm3 123058 records / 128155 planes / 109768 steps
+dickens warehouse, hub: 262144 moves; xz 81484 records / 124164 planes / 44320 steps, zstd 105524 records / 110040 planes / 43559 steps, cm3 62676 records / 115262 planes / 37229 steps
+dickens tall: 196608 moves; xz 35260 records / 55888 planes / 25016 steps, zstd 40167 records / 56154 planes / 25155 steps, cm3 27510 records / 42204 planes / 20286 steps
+dickens: file xz 24396, zstd 24902, cm3 19160 (1524 s)
+mr sorted order, habit: xz 33603, zstd 35939, cm3 27586
+mr file order, first: {'already in place': 28310, 'from the lane in use': 0, 'from another known lane': 0, 'from a known lane, columns aside': 0, 'from a new lane': 0, 'from elsewhere': 36970}; xz 44791 / by row 46947, zstd 53020 / by row 54008, cm3 42374 / by row 38966
+mr file order, lanes: {'already in place': 37412, 'from the lane in use': 14251, 'from another known lane': 5768, 'from a known lane, columns aside': 2334, 'from a new lane': 600, 'from elsewhere': 4915}; xz 30395 / by row 31479, zstd 34417 / by row 36442, cm3 27860 / by row 26699
+mr two rings: 131072 moves; xz 66163 records / 49167 planes / 50655 steps, zstd 80739 records / 60159 planes / 62240 steps, cm3 66873 records / 42636 planes / 43107 steps
+mr warehouse: 196608 moves; xz 92319 records / 69707 planes / 45847 steps, zstd 153611 records / 119477 planes / 65194 steps, cm3 61793 records / 55074 planes / 51252 steps
+mr warehouse, hub: 262144 moves; xz 37671 records / 54259 planes / 17767 steps, zstd 62179 records / 66124 planes / 20948 steps, cm3 28702 records / 51278 planes / 15823 steps
+mr tall: 196608 moves; xz 21671 records / 30863 planes / 14063 steps, zstd 27206 records / 34698 planes / 15445 steps, cm3 14667 records / 24601 planes / 12417 steps
+mr: file xz 13452, zstd 15696, cm3 11757 (1269 s)
+x-ray sorted order, habit: xz 64985, zstd 68868, cm3 58402
+x-ray file order, first: {'already in place': 2295, 'from the lane in use': 0, 'from another known lane': 0, 'from a known lane, columns aside': 0, 'from a new lane': 0, 'from elsewhere': 62985}; xz 94261 / by row 94217, zstd 105686 / by row 107083, cm3 89564 / by row 90324
+x-ray file order, lanes: {'already in place': 3446, 'from the lane in use': 16898, 'from another known lane': 10968, 'from a known lane, columns aside': 7021, 'from a new lane': 6797, 'from elsewhere': 20150}; xz 76933 / by row 78753, zstd 85018 / by row 86600, cm3 73523 / by row 74247
+x-ray two rings: 131072 moves; xz 123769 records / 87589 planes / 91669 steps, zstd 129026 records / 105778 planes / 107935 steps, cm3 116352 records / 78527 planes / 78623 steps
+x-ray warehouse: 196608 moves; xz 134041 records / 109281 planes / 95557 steps, zstd 175344 records / 152126 planes / 121445 steps, cm3 111519 records / 102638 planes / 98823 steps
+x-ray warehouse, hub: 262144 moves; xz 79773 records / 111841 planes / 43669 steps, zstd 123976 records / 122904 planes / 54371 steps, cm3 61615 records / 111815 planes / 42742 steps
+x-ray tall: 196608 moves; xz 66837 records / 73165 planes / 37361 steps, zstd 75328 records / 79557 planes / 44725 steps, cm3 35471 records / 48644 planes / 32660 steps
+x-ray: file xz 36432, zstd 44094, cm3 31729 (1452 s)
+ptt5 sorted order, habit: xz 6857, zstd 7037, cm3 6330
+ptt5 file order, first: {'already in place': 60977, 'from the lane in use': 0, 'from another known lane': 0, 'from a known lane, columns aside': 0, 'from a new lane': 0, 'from elsewhere': 4303}; xz 7845 / by row 7609, zstd 8054 / by row 8414, cm3 7577 / by row 7470
+ptt5 file order, lanes: {'already in place': 61369, 'from the lane in use': 866, 'from another known lane': 362, 'from a known lane, columns aside': 478, 'from a new lane': 69, 'from elsewhere': 2136}; xz 7037 / by row 6781, zstd 7071 / by row 7299, cm3 6519 / by row 6580
+ptt5 two rings: 131072 moves; xz 8813 records / 8485 planes / 8105 steps, zstd 9249 records / 9588 planes / 8173 steps, cm3 9432 records / 8736 planes / 8234 steps
+ptt5 warehouse: 196608 moves; xz 54269 records / 29873 planes / 10165 steps, zstd 82243 records / 152195 planes / 10980 steps, cm3 23524 records / 13276 planes / 10717 steps
+ptt5 warehouse, hub: 262144 moves; xz 26589 records / 33389 planes / 5193 steps, zstd 83279 records / 80846 planes / 5294 steps, cm3 15154 records / 20383 planes / 5310 steps
+ptt5 tall: 196608 moves; xz 5513 records / 6773 planes / 3245 steps, zstd 5502 records / 6530 planes / 2929 steps, cm3 5045 records / 5926 planes / 3595 steps
+ptt5: file xz 2720, zstd 2575, cm3 2651 (1401 s)
+kennedy sorted order, habit: xz 48603, zstd 51879, cm3 41587
+kennedy file order, first: {'already in place': 19131, 'from the lane in use': 0, 'from another known lane': 0, 'from a known lane, columns aside': 0, 'from a new lane': 0, 'from elsewhere': 46149}; xz 50695 / by row 49927, zstd 57922 / by row 58505, cm3 51838 / by row 45346
+kennedy file order, lanes: {'already in place': 23122, 'from the lane in use': 19908, 'from another known lane': 12322, 'from a known lane, columns aside': 2728, 'from a new lane': 876, 'from elsewhere': 6324}; xz 33063 / by row 34155, zstd 36732 / by row 38759, cm3 32533 / by row 29883
+kennedy two rings: 131072 moves; xz 58839 records / 49975 planes / 54587 steps, zstd 83765 records / 69405 planes / 59301 steps, cm3 83685 records / 50355 planes / 51284 steps
+kennedy warehouse: 196608 moves; xz 108451 records / 99363 planes / 65891 steps, zstd 149327 records / 157901 planes / 77499 steps, cm3 92697 records / 84304 planes / 67319 steps
+kennedy warehouse, hub: 262144 moves; xz 34851 records / 82655 planes / 10935 steps, zstd 44636 records / 75286 planes / 13824 steps, cm3 39749 records / 62172 planes / 9708 steps
+kennedy tall: 196608 moves; xz 8823 records / 12339 planes / 5587 steps, zstd 14255 records / 13413 planes / 7197 steps, cm3 8724 records / 8918 planes / 3364 steps
+kennedy: file xz 4920, zstd 7776, cm3 2605 (1515 s)
+random sorted order, habit: xz 89089, zstd 92441, cm3 80461
+random file order, first: {'already in place': 278, 'from the lane in use': 0, 'from another known lane': 0, 'from a known lane, columns aside': 0, 'from a new lane': 0, 'from elsewhere': 65002}; xz 115893 / by row 117877, zstd 116837 / by row 122086, cm3 114347 / by row 115611
+random file order, lanes: {'already in place': 263, 'from the lane in use': 15412, 'from another known lane': 6288, 'from a known lane, columns aside': 10564, 'from a new lane': 8623, 'from elsewhere': 24130}; xz 89093 / by row 91761, zstd 92659 / by row 96739, cm3 87054 / by row 88228
+random two rings: 131072 moves; xz 134305 records / 135121 planes / 132725 steps, zstd 131958 records / 158216 planes / 131653 steps, cm3 133310 records / 132858 planes / 131824 steps
+random warehouse: 196608 moves; xz 182165 records / 162133 planes / 152229 steps, zstd 213408 records / 230373 planes / 152128 steps, cm3 166891 records / 150907 planes / 146312 steps
+random warehouse, hub: 262144 moves; xz 115257 records / 156529 planes / 74601 steps, zstd 153755 records / 152534 planes / 75547 steps, cm3 95615 records / 171490 planes / 71600 steps
+random tall: 196608 moves; xz 114521 records / 148853 planes / 67793 steps, zstd 121649 records / 163068 planes / 66771 steps, cm3 67312 records / 93888 planes / 66815 steps
+random: file xz 65600, zstd 65546, cm3 65654 (1219 s)
+enwik8 sorted + 1 turns sorted order, habit: xz 752, zstd 613
+enwik8 sorted + 1 turns file order, first: {'already in place': 65188, 'from the lane in use': 0, 'from another known lane': 0, 'from a known lane, columns aside': 0, 'from a new lane': 0, 'from elsewhere': 92}; xz 808 / by row 824, zstd 676 / by row 697
+enwik8 sorted + 1 turns file order, lanes: {'already in place': 65188, 'from the lane in use': 0, 'from another known lane': 44, 'from a known lane, columns aside': 0, 'from a new lane': 2, 'from elsewhere': 46}; xz 812 / by row 824, zstd 681 / by row 695
+enwik8 sorted + 1 turns two rings: 131072 moves; xz 604 records / 620 planes / 624 steps, zstd 432 records / 395 planes / 408 steps
+enwik8 sorted + 1 turns warehouse: 196608 moves; xz 73228 records / 18116 planes / 2512 steps, zstd 84188 records / 129068 planes / 2856 steps
+enwik8 sorted + 1 turns warehouse, hub: 262144 moves; xz 23236 records / 24060 planes / 1796 steps, zstd 20924 records / 69799 planes / 1827 steps
+enwik8 sorted + 1 turns tall: 196608 moves; xz 1316 records / 1404 planes / 1040 steps, zstd 1152 records / 1568 planes / 846 steps
+enwik8 sorted + 1 turns: file xz 476, zstd 376 (43 s)
+enwik8 sorted + 4 turns sorted order, habit: xz 7356, zstd 8095
+enwik8 sorted + 4 turns file order, first: {'already in place': 60704, 'from the lane in use': 0, 'from another known lane': 0, 'from a known lane, columns aside': 0, 'from a new lane': 0, 'from elsewhere': 4576}; xz 2556 / by row 3736, zstd 3066 / by row 4111
+enwik8 sorted + 4 turns file order, lanes: {'already in place': 60022, 'from the lane in use': 400, 'from another known lane': 108, 'from a known lane, columns aside': 60, 'from a new lane': 341, 'from elsewhere': 4349}; xz 2976 / by row 3660, zstd 3202 / by row 4119
+enwik8 sorted + 4 turns two rings: 131072 moves; xz 3692 records / 2768 planes / 2592 steps, zstd 3859 records / 3285 planes / 2961 steps
+enwik8 sorted + 4 turns warehouse: 196608 moves; xz 46936 records / 21496 planes / 5680 steps, zstd 101775 records / 127809 planes / 6333 steps
+enwik8 sorted + 4 turns warehouse, hub: 262144 moves; xz 24608 records / 22488 planes / 3236 steps, zstd 23515 records / 31074 planes / 3525 steps
+enwik8 sorted + 4 turns tall: 196608 moves; xz 2208 records / 2572 planes / 1568 steps, zstd 2263 records / 3139 planes / 1488 steps
+enwik8 sorted + 4 turns: file xz 988, zstd 1018 (56 s)
+enwik8 sorted + 16 turns sorted order, habit: xz 14736, zstd 17822
+enwik8 sorted + 16 turns file order, first: {'already in place': 43865, 'from the lane in use': 0, 'from another known lane': 0, 'from a known lane, columns aside': 0, 'from a new lane': 0, 'from elsewhere': 21415}; xz 8768 / by row 14856, zstd 10811 / by row 16677
+enwik8 sorted + 16 turns file order, lanes: {'already in place': 53667, 'from the lane in use': 2703, 'from another known lane': 1393, 'from a known lane, columns aside': 767, 'from a new lane': 885, 'from elsewhere': 5865}; xz 10596 / by row 11736, zstd 11446 / by row 14256
+enwik8 sorted + 16 turns two rings: 131072 moves; xz 11408 records / 8928 planes / 8284 steps, zstd 13338 records / 11106 planes / 9765 steps
+enwik8 sorted + 16 turns warehouse: 196608 moves; xz 46388 records / 26156 planes / 11844 steps, zstd 111748 records / 124066 planes / 12932 steps
+enwik8 sorted + 16 turns warehouse, hub: 262144 moves; xz 27372 records / 27192 planes / 6000 steps, zstd 28122 records / 40657 planes / 6507 steps
+enwik8 sorted + 16 turns tall: 196608 moves; xz 4524 records / 5152 planes / 2776 steps, zstd 5041 records / 6415 planes / 2752 steps
+enwik8 sorted + 16 turns: file xz 2132, zstd 2314 (59 s)
+enwik8 sorted + 64 turns sorted order, habit: xz 27252, zstd 35292
+enwik8 sorted + 64 turns file order, first: {'already in place': 29021, 'from the lane in use': 0, 'from another known lane': 0, 'from a known lane, columns aside': 0, 'from a new lane': 0, 'from elsewhere': 36259}; xz 23736 / by row 31344, zstd 28644 / by row 36452
+enwik8 sorted + 64 turns file order, lanes: {'already in place': 46664, 'from the lane in use': 5994, 'from another known lane': 2477, 'from a known lane, columns aside': 1399, 'from a new lane': 1757, 'from elsewhere': 6989}; xz 21944 / by row 24076, zstd 24130 / by row 29054
+enwik8 sorted + 64 turns two rings: 131072 moves; xz 31228 records / 25976 planes / 24804 steps, zstd 35301 records / 30953 planes / 27587 steps
+enwik8 sorted + 64 turns warehouse: 196608 moves; xz 52336 records / 39828 planes / 28884 steps, zstd 121199 records / 117631 planes / 32301 steps
+enwik8 sorted + 64 turns warehouse, hub: 262144 moves; xz 34788 records / 36744 planes / 13624 steps, zstd 37474 records / 46678 planes / 14748 steps
+enwik8 sorted + 64 turns tall: 196608 moves; xz 10540 records / 12512 planes / 6220 steps, zstd 12673 records / 15889 planes / 6675 steps
+enwik8 sorted + 64 turns: file xz 5544, zstd 6226 (73 s)
+enwik8 sorted + 256 turns sorted order, habit: xz 47776, zstd 61498
+enwik8 sorted + 256 turns file order, first: {'already in place': 16021, 'from the lane in use': 0, 'from another known lane': 0, 'from a known lane, columns aside': 0, 'from a new lane': 0, 'from elsewhere': 49259}; xz 68028 / by row 71152, zstd 73631 / by row 78049
+enwik8 sorted + 256 turns file order, lanes: {'already in place': 28214, 'from the lane in use': 12822, 'from another known lane': 7667, 'from a known lane, columns aside': 3957, 'from a new lane': 3805, 'from elsewhere': 8815}; xz 48312 / by row 53428, zstd 50086 / by row 61517
+enwik8 sorted + 256 turns two rings: 131072 moves; xz 86500 records / 79060 planes / 78460 steps, zstd 91659 records / 92168 planes / 82664 steps
+enwik8 sorted + 256 turns warehouse: 196608 moves; xz 75976 records / 74788 planes / 70400 steps, zstd 129500 records / 123971 planes / 78646 steps
+enwik8 sorted + 256 turns warehouse, hub: 262144 moves; xz 42056 records / 66808 planes / 31904 steps, zstd 64226 records / 73229 planes / 33915 steps
+enwik8 sorted + 256 turns tall: 196608 moves; xz 29776 records / 35724 planes / 18364 steps, zstd 37173 records / 44345 planes / 20563 steps
+enwik8 sorted + 256 turns: file xz 17712, zstd 20096 (98 s)

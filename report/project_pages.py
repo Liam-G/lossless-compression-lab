@@ -356,6 +356,7 @@ LAB_PORTS = {  # projects recovered from the lab notebooks; their pages are writ
     "division-chain": 1, "matrix-cellular": 1, "data-portraits": 1, "recompression": 4, "formula-columns": 4, "formula-search": 4, "shared-factors": 4, "recurrences": 4, "hints": 4,
     "coincidence-hunt": 2, "rules-vs-noise": 2, "block-programs": 2, "transform-controls": 4,
     "stride-scan": 4, "reshape-tournament": 4, "article-order": 4, "grammar-probes": 6, "bwt-lab": 6,
+    "puzzle-moves": 4,
 }
 TITLES = {1: "1 · The record archive", 2: "2 · Formulas, numbers and coincidences", 3: "3 · Automata and matrix factors",
           4: "4 · Preprocessing: making data more compressible", 5: "5 · Specialised models", 6: "6 · Text compressors"}

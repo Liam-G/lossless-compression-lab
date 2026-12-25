@@ -1,0 +1,16 @@
+nci: 1048576 bytes
+  raw xz: 64580
+  bytes (1048576,): 64594  []
+  bytes (14979, 70): 64594  []
+  bytes (2139, 7, 70): 64595  []
+  bytes (4993, 210): 64595  []
+  bytes (4993, 70, 3): 64595  []
+  bytes (4993, 35, 6): 64595  []
+  bytes (3744, 280): 64595  []
+  bytes (349525, 3): 64595  []
+  bytes (2496, 420): 64595  []
+  bytes (2496, 140, 3): 64596  []
+  bytes (2496, 70, 6): 64595  []
+  bytes (1664, 630): 64595  []
+  best: bytes (1048576,) moves [] header 14 B, xz 64580 -> 64594 (+0.02%), decoded ok
+  zstd: raw 70518, after the moves 70532, decoded True

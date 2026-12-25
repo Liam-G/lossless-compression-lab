@@ -1,0 +1,218 @@
+{
+ "name": "mr",
+ "bytes": 1048576,
+ "sha256": "470f6baf5a1e97e0003e84ab6bebfa9ca680145630504b09c22d8653de91a4ac",
+ "cells": "byte",
+ "dims": [
+  1024,
+  512,
+  2
+ ],
+ "moves": [
+  [
+   "swap",
+   0,
+   2
+  ],
+  [
+   "delta",
+   1
+  ],
+  [
+   "delta",
+   2
+  ],
+  [
+   "rev",
+   1
+  ],
+  [
+   "swap",
+   1,
+   2
+  ],
+  [
+   "rev",
+   1
+  ],
+  [
+   "rev",
+   2
+  ],
+  [
+   "rev",
+   0
+  ]
+ ],
+ "header_and_moves_bytes": 34,
+ "raw": {
+  "xz": 264592,
+  "zstd": 302146,
+  "cm3": 211181
+ },
+ "puzzle": {
+  "xz": 224374,
+  "zstd": 228439,
+  "cm3": 202249
+ },
+ "decoded": {
+  "xz": true,
+  "zstd": true,
+  "cm3": true
+ },
+ "state_as_corrections_bytes": 318686.50838871853,
+ "raw_as_corrections_bytes": 439760.6147502214,
+ "foldings_tried": [
+  {
+   "cells": "byte",
+   "dims": [
+    1024,
+    512,
+    2
+   ],
+   "xz": 224374,
+   "moves": 8
+  },
+  {
+   "cells": "byte",
+   "dims": [
+    2,
+    512,
+    512,
+    2
+   ],
+   "xz": 225041,
+   "moves": 8
+  },
+  {
+   "cells": "byte",
+   "dims": [
+    1026,
+    511,
+    2
+   ],
+   "xz": 227258,
+   "moves": 9
+  },
+  {
+   "cells": "byte",
+   "dims": [
+    1022,
+    513,
+    2
+   ],
+   "xz": 228284,
+   "moves": 6
+  },
+  {
+   "cells": "byte",
+   "dims": [
+    1026,
+    1022
+   ],
+   "xz": 232273,
+   "moves": 7
+  },
+  {
+   "cells": "byte",
+   "dims": [
+    1022,
+    1026
+   ],
+   "xz": 232319,
+   "moves": 6
+  },
+  {
+   "cells": "byte",
+   "dims": [
+    524288,
+    2
+   ],
+   "xz": 238494,
+   "moves": 3
+  },
+  {
+   "cells": "byte",
+   "dims": [
+    262144,
+    2,
+    2
+   ],
+   "xz": 243018,
+   "moves": 4
+  },
+  {
+   "cells": "byte",
+   "dims": [
+    1024,
+    256,
+    4
+   ],
+   "xz": 244778,
+   "moves": 7
+  },
+  {
+   "cells": "byte",
+   "dims": [
+    1024,
+    1024
+   ],
+   "xz": 245687,
+   "moves": 2
+  },
+  {
+   "cells": "byte",
+   "dims": [
+    1048576
+   ],
+   "xz": 253390,
+   "moves": 2
+  },
+  {
+   "cells": "byte",
+   "dims": [
+    262144,
+    4
+   ],
+   "xz": 256294,
+   "moves": 2
+  }
+ ],
+ "cm3_own_choice": {
+  "bytes": 201848,
+  "moves": [
+   [
+    "swap",
+    0,
+    2
+   ],
+   [
+    "delta",
+    1
+   ],
+   [
+    "delta",
+    2
+   ],
+   [
+    "rev",
+    1
+   ],
+   [
+    "swap",
+    1,
+    2
+   ],
+   [
+    "rev",
+    1
+   ],
+   [
+    "rev",
+    2
+   ]
+  ],
+  "tried": 18
+ },
+ "seconds": 1844.2
+}

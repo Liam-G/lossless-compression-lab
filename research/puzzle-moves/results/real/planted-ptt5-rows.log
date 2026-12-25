@@ -1,0 +1,5 @@
+planted-ptt5-rows: 513216 bytes
+  raw xz: 56084
+  bytes (513216,): 53452  [rev 0]
+  best: bytes (513216,) moves ['rev 0'] header 16 B, xz 56084 -> 53452 (-4.69%), decoded ok
+  zstd: raw 57880, after the moves 57660, decoded True

@@ -1,0 +1,15 @@
+planted-xray-rows: 1048576 bytes
+  raw xz: 543900
+  bytes (1048576,): 513986  [xdelta 0; delta 0]
+  bytes (524288, 2): 473562  [delta 0; swap 0 1; rev 0]
+  bytes (262144, 4): 506510  [delta 0; swap 0 1; rolls 0 1 [4 numbers, 4 distinct]; shear 0 1 1]
+  bytes (262144, 2, 2): 496394  [swap 0 2; delta 1; swap 0 1; rev 0]
+  bytes (174762, 6): 519148  [delta 0; swap 0 1; rolls 0 1 [6 numbers, 6 distinct]; shear 0 1 -1]
+  bytes (174762, 3, 2): 498089  [swap 0 2; delta 1]
+  bytes (131072, 8): 526972  [delta 0; swap 0 1; rev 0; rolls 0 1 [8 numbers, 8 distinct]; shear 0 1 1; shear 0 1 1]
+  bytes (131072, 4, 2): 498249  [swap 0 2; delta 1; shear 1 2 -1]
+  bytes (131072, 2, 4): 525909  [swap 0 2; delta 1]
+  bits (524288, 16): 495412  [delta 0; swap 0 1; rolls 0 1 [16 numbers, 2 distinct]; rev 1]
+  bits (262144, 32): 521726  [delta 0; swap 0 1; rev 1]
+  best: bytes (524288, 2) moves ['delta 0', 'swap 0 1', 'rev 0'] header 22 B, xz 543900 -> 473562 (-12.93%), decoded ok
+  zstd: raw 632786, after the moves 488717, decoded True

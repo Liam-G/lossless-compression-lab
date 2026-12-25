@@ -1,0 +1,289 @@
+{
+ "enwik8": {
+  "bytes": 1048575,
+  "sha256": "ebafdc542fd9ab9f401eeb36365c14c46dc002de7c87f6676457702d0162eb04",
+  "moves_in_puzzle": 80,
+  "deepest": 7,
+  "blocks": 349525,
+  "moves": 1952927,
+  "var_bytes": 2651977,
+  "fixed_bytes": 2796201,
+  "moves_per_block": 5.587374293684285,
+  "list_at_uniform_price": 1918719.8858285819,
+  "order0_entropy": {
+   "file": 665324.3805686458,
+   "list": 1815549.4830784444
+  },
+  "file": {
+   "xz": 302792,
+   "zstd": 312661,
+   "cm3": 225003
+  },
+  "list_var": {
+   "xz": 532404,
+   "zstd": 538369,
+   "cm3": 402234
+  },
+  "list_fixed": {
+   "xz": 457276,
+   "zstd": 540543,
+   "cm3": 406095
+  },
+  "list_planes": {
+   "xz": 1326129,
+   "zstd": 1333796,
+   "cm3": 1292282
+  },
+  "list": {
+   "xz": 457276,
+   "zstd": 538369,
+   "cm3": 402234
+  }
+ },
+ "dickens": {
+  "bytes": 1048575,
+  "sha256": "c0d16d27d6c197feb8ac6c6ea9d8ff514c0ad2a4e01e7ea4bbc0fbfd9e51da88",
+  "moves_in_puzzle": 80,
+  "deepest": 7,
+  "blocks": 349525,
+  "moves": 1960912,
+  "var_bytes": 2659962,
+  "fixed_bytes": 2796201,
+  "moves_per_block": 5.610219583720764,
+  "list_at_uniform_price": 1925219.2103082913,
+  "order0_entropy": {
+   "file": 590087.0350335708,
+   "list": 1811185.2310809842
+  },
+  "file": {
+   "xz": 310240,
+   "zstd": 313515,
+   "cm3": 230466
+  },
+  "list_var": {
+   "xz": 489780,
+   "zstd": 488595,
+   "cm3": 349972
+  },
+  "list_fixed": {
+   "xz": 413252,
+   "zstd": 486605,
+   "cm3": 352385
+  },
+  "list_planes": {
+   "xz": 1438477,
+   "zstd": 1437014,
+   "cm3": 1372705
+  },
+  "list": {
+   "xz": 413252,
+   "zstd": 486605,
+   "cm3": 349972
+  }
+ },
+ "ptt5": {
+  "bytes": 513216,
+  "sha256": "0ec3a75089bb52342813496b17e51377bc9eba3cb519a444d67025354841d650",
+  "moves_in_puzzle": 80,
+  "deepest": 7,
+  "blocks": 171072,
+  "moves": 132777,
+  "var_bytes": 474921,
+  "fixed_bytes": 1368577,
+  "moves_per_block": 0.7761468855218855,
+  "list_at_uniform_price": 217699.66894727864,
+  "order0_entropy": {
+   "file": 77635.20699004171,
+   "list": 204352.659009176
+  },
+  "file": {
+   "xz": 39860,
+   "zstd": 43640,
+   "cm3": 43634
+  },
+  "list_var": {
+   "xz": 74960,
+   "zstd": 76717,
+   "cm3": 59345
+  },
+  "list_fixed": {
+   "xz": 72444,
+   "zstd": 83880,
+   "cm3": 62791
+  },
+  "list_planes": {
+   "xz": 114501,
+   "zstd": 121748,
+   "cm3": 120891
+  },
+  "list": {
+   "xz": 72444,
+   "zstd": 76717,
+   "cm3": 59345
+  }
+ },
+ "kennedy": {
+  "bytes": 1029744,
+  "sha256": "9af47239ca29dfe20e633f80bbbb9a4cc9783d0803d7b2b5626f42e4c3790420",
+  "moves_in_puzzle": 80,
+  "deepest": 7,
+  "blocks": 343248,
+  "moves": 1368734,
+  "var_bytes": 2055230,
+  "fixed_bytes": 2745985,
+  "moves_per_block": 3.987594975061763,
+  "list_at_uniform_price": 1445025.392184387,
+  "order0_entropy": {
+   "file": 459970.0219748834,
+   "list": 1248046.0649599535
+  },
+  "file": {
+   "xz": 51868,
+   "zstd": 64825,
+   "cm3": 14296
+  },
+  "list_var": {
+   "xz": 270832,
+   "zstd": 289680,
+   "cm3": 151022
+  },
+  "list_fixed": {
+   "xz": 179280,
+   "zstd": 214330,
+   "cm3": 158374
+  },
+  "list_planes": {
+   "xz": 324405,
+   "zstd": 380205,
+   "cm3": 285080
+  },
+  "list": {
+   "xz": 179280,
+   "zstd": 214330,
+   "cm3": 151022
+  }
+ },
+ "mr": {
+  "bytes": 1048575,
+  "sha256": "36b9b50dc2257e07dbf448d58f7493f97976ac8565ae363d1dcb336e27161a8e",
+  "moves_in_puzzle": 80,
+  "deepest": 7,
+  "blocks": 349525,
+  "moves": 1031181,
+  "var_bytes": 1730231,
+  "fixed_bytes": 2796201,
+  "moves_per_block": 2.9502353193619912,
+  "list_at_uniform_price": 1135750.894109826,
+  "order0_entropy": {
+   "file": 439760.51644811634,
+   "list": 1083549.9850862664
+  },
+  "file": {
+   "xz": 264592,
+   "zstd": 302146,
+   "cm3": 211181
+  },
+  "list_var": {
+   "xz": 411260,
+   "zstd": 416038,
+   "cm3": 284386
+  },
+  "list_fixed": {
+   "xz": 356372,
+   "zstd": 440474,
+   "cm3": 289329
+  },
+  "list_planes": {
+   "xz": 700621,
+   "zstd": 747673,
+   "cm3": 623914
+  },
+  "list": {
+   "xz": 356372,
+   "zstd": 416038,
+   "cm3": 284386
+  }
+ },
+ "x-ray": {
+  "bytes": 1048575,
+  "sha256": "89dcc966b07330c069ea6b8431acd7287b670702100a17ce58a1ab7dcabf2198",
+  "moves_in_puzzle": 80,
+  "deepest": 7,
+  "blocks": 349525,
+  "moves": 1855870,
+  "var_bytes": 2554920,
+  "fixed_bytes": 2796201,
+  "moves_per_block": 5.309691724483227,
+  "list_at_uniform_price": 1841737.4639403964,
+  "order0_entropy": {
+   "file": 818176.5327413725,
+   "list": 1753132.2186415796
+  },
+  "file": {
+   "xz": 536956,
+   "zstd": 630298,
+   "cm3": 444706
+  },
+  "list_var": {
+   "xz": 968852,
+   "zstd": 985735,
+   "cm3": 729690
+  },
+  "list_fixed": {
+   "xz": 813540,
+   "zstd": 1011740,
+   "cm3": 746439
+  },
+  "list_planes": {
+   "xz": 1455809,
+   "zstd": 1453970,
+   "cm3": 1387522
+  },
+  "list": {
+   "xz": 813540,
+   "zstd": 985735,
+   "cm3": 729690
+  }
+ },
+ "random": {
+  "bytes": 1048575,
+  "sha256": "e096cd593e394072063f2c174464baac18bfca8ceba4277b739c0d8d58eb84f3",
+  "moves_in_puzzle": 80,
+  "deepest": 7,
+  "blocks": 349525,
+  "moves": 1922487,
+  "var_bytes": 2621537,
+  "fixed_bytes": 2796201,
+  "moves_per_block": 5.500284672054931,
+  "list_at_uniform_price": 1894602.9494275355,
+  "order0_entropy": {
+   "file": 1048549.4770577418,
+   "list": 1833144.500353062
+  },
+  "file": {
+   "xz": 1048688,
+   "zstd": 1048608,
+   "cm3": 1049384
+  },
+  "list_var": {
+   "xz": 1557548,
+   "zstd": 1677395,
+   "cm3": 1332779
+  },
+  "list_fixed": {
+   "xz": 1456572,
+   "zstd": 1684002,
+   "cm3": 1384794
+  },
+  "list_planes": {
+   "xz": 1552913,
+   "zstd": 1534820,
+   "cm3": 1513140
+  },
+  "list": {
+   "xz": 1456572,
+   "zstd": 1534820,
+   "cm3": 1332779
+  }
+ }
+}

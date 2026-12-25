@@ -1,0 +1,21 @@
+ptt5: 513216 bytes
+  raw xz: 39860
+  bytes (513216,): 38852  [rev 0]
+  bytes (2376, 216): 36736  [swap 0 1; rev 0]
+  bytes (1188, 432): 39875  []
+  bytes (79, 15, 432): 39875  []
+  bytes (792, 648): 39875  []
+  bytes (79, 10, 648): 39875  []
+  bits (2376, 1728): 39687  [rev 1; rolls 1 0 [1728 numbers, 9 distinct]; rev 1]
+  bits (1188, 3456): 39875  []
+  best: bytes (2376, 216) moves ['swap 0 1', 'rev 0'] header 20 B, xz 39860 -> 36736 (-7.84%), decoded ok
+  zstd: raw 43640, after the moves 38711, decoded True
+  cm3: raw 43634, after the moves 29618, decoded True
+    cm3 after [swap 0 1]: 29620
+    cm3 after [delta 0]: 46343
+    cm3 after [xdelta 0]: 43191
+    cm3 after [rev 0]: 43695
+    cm3 after [delta 1]: 55000
+    cm3 after [xdelta 1]: 53274
+    cm3 after [rev 1]: 43938
+  cm3, its own choice among 7 lists: 29618 with ['swap 0 1', 'rev 0']

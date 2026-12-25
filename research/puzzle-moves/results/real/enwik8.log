@@ -1,0 +1,8 @@
+enwik8: 1048576 bytes
+  raw xz: 302792
+  bytes (1048576,): 302806  []
+  bytes (349525, 3): 302807  []
+  bits (524288, 16): 302807  []
+  bits (262144, 32): 302807  []
+  best: bytes (1048576,) moves [] header 14 B, xz 302792 -> 302806 (+0.00%), decoded ok
+  zstd: raw 312661, after the moves 312675, decoded True

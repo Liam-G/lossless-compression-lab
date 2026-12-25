@@ -1,0 +1,21 @@
+sao: 1048576 bytes
+  raw xz: 650276
+  bytes (1048576,): 647280  [rev 0]
+  bytes (37449, 28): 645229  [rev 1]
+  bytes (18724, 56): 645611  [rev 1; rev 0]
+  bytes (18724, 2, 28): 645242  [rev 2]
+  bytes (7489, 140): 647675  [rev 1; rev 0]
+  bytes (7489, 5, 28): 645265  [rev 2]
+  bits (37449, 224): 650292  []
+  bits (18724, 448): 650292  []
+  best: bytes (37449, 28) moves ['rev 1'] header 17 B, xz 650276 -> 645229 (-0.78%), decoded ok
+  zstd: raw 732075, after the moves 731732, decoded True
+  cm3: raw 645302, after the moves 621244, decoded True
+    cm3 after [delta 0]: 712929
+    cm3 after [xdelta 0]: 731423
+    cm3 after [rev 0]: 646383
+    cm3 after [swap 0 1]: 657751
+    cm3 after [delta 1]: 740404
+    cm3 after [xdelta 1]: 740678
+    cm3 after [rev 1]: 621244
+  cm3, its own choice among 7 lists: 621244 with ['rev 1']

@@ -1,0 +1,140 @@
+{
+ "name": "nci",
+ "bytes": 1048576,
+ "sha256": "3d234780bf0ef1a8f13459589904c5f6b0abe8da8c3e2119f20201c6bea6010d",
+ "cells": "byte",
+ "dims": [
+  1048576
+ ],
+ "moves": [],
+ "header_and_moves_bytes": 14,
+ "raw": {
+  "xz": 64580,
+  "zstd": 70518
+ },
+ "puzzle": {
+  "xz": 64594,
+  "zstd": 70532
+ },
+ "decoded": {
+  "xz": true,
+  "zstd": true
+ },
+ "state_as_corrections_bytes": 320240.02864053956,
+ "raw_as_corrections_bytes": 320240.02864053956,
+ "foldings_tried": [
+  {
+   "cells": "byte",
+   "dims": [
+    1048576
+   ],
+   "xz": 64594,
+   "moves": 0
+  },
+  {
+   "cells": "byte",
+   "dims": [
+    14979,
+    70
+   ],
+   "xz": 64594,
+   "moves": 0
+  },
+  {
+   "cells": "byte",
+   "dims": [
+    2139,
+    7,
+    70
+   ],
+   "xz": 64595,
+   "moves": 0
+  },
+  {
+   "cells": "byte",
+   "dims": [
+    4993,
+    210
+   ],
+   "xz": 64595,
+   "moves": 0
+  },
+  {
+   "cells": "byte",
+   "dims": [
+    4993,
+    70,
+    3
+   ],
+   "xz": 64595,
+   "moves": 0
+  },
+  {
+   "cells": "byte",
+   "dims": [
+    4993,
+    35,
+    6
+   ],
+   "xz": 64595,
+   "moves": 0
+  },
+  {
+   "cells": "byte",
+   "dims": [
+    3744,
+    280
+   ],
+   "xz": 64595,
+   "moves": 0
+  },
+  {
+   "cells": "byte",
+   "dims": [
+    349525,
+    3
+   ],
+   "xz": 64595,
+   "moves": 0
+  },
+  {
+   "cells": "byte",
+   "dims": [
+    2496,
+    420
+   ],
+   "xz": 64595,
+   "moves": 0
+  },
+  {
+   "cells": "byte",
+   "dims": [
+    2496,
+    70,
+    6
+   ],
+   "xz": 64595,
+   "moves": 0
+  },
+  {
+   "cells": "byte",
+   "dims": [
+    1664,
+    630
+   ],
+   "xz": 64595,
+   "moves": 0
+  },
+  {
+   "cells": "byte",
+   "dims": [
+    2496,
+    140,
+    3
+   ],
+   "xz": 64596,
+   "moves": 0
+  }
+ ],
+ "seconds": 112.9
+}

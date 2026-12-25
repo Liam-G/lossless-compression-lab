@@ -1,0 +1,16 @@
+planted-mr-rows-fold: 1048576 bytes
+  raw xz: 273308
+  bytes (1048576,): 261986  [xdelta 0; delta 0]
+  bytes (1024, 1024): 250896  [rolls 0 1 [1024 numbers, 642 distinct]; delta 0; rev 1]
+  bytes (1024, 512, 2): 243985  [delta 1; swap 1 2]
+  bytes (524288, 2): 244574  [delta 0; swap 0 1; rev 0]
+  bytes (262144, 4): 262066  [swap 0 1; xdelta 0; delta 0; shear 0 1 1]
+  bytes (262144, 2, 2): 249996  [swap 0 1; swap 0 2; rev 0]
+  bytes (174762, 6): 273323  []
+  bytes (174762, 3, 2): 249876  [swap 0 1; swap 0 2; rev 0]
+  bytes (131072, 8): 273323  []
+  bytes (131072, 4, 2): 249996  [swap 0 1; swap 0 2; rev 0]
+  bytes (131072, 2, 4): 262138  [swap 0 1; swap 0 2; xdelta 0; delta 0]
+  bits (524288, 16): 273323  []
+  best: bytes (1024, 512, 2) moves ['delta 1', 'swap 1 2'] header 21 B, xz 273308 -> 243985 (-10.73%), decoded ok
+  zstd: raw 306753, after the moves 255925, decoded True

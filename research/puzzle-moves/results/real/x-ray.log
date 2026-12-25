@@ -1,0 +1,24 @@
+x-ray: 1048576 bytes
+  raw xz: 536956
+  bytes (1048576,): 512546  [xdelta 0; delta 0]
+  bytes (275, 1900, 2): 471782  [swap 0 2; delta 1; rev 1; swap 1 2]
+  bytes (524288, 2): 470832  [delta 0; swap 0 1]
+  bytes (262144, 4): 502052  [delta 0; swap 0 1; shear 0 1 -1]
+  bytes (262144, 2, 2): 492131  [swap 0 2; delta 1; rev 1]
+  bytes (275, 3800): 500298  [swap 0 1; rev 0; rev 1]
+  bytes (275, 950, 4): 495840  [swap 0 2; rolls 1 0 [950 numbers, 2 distinct]; delta 1; rolls 1 0 [950 numbers, 2 distinct]; shear 0 2 1]
+  bytes (276, 3798): 496677  [rolls 0 1 [276 numbers, 143 distinct]; swap 0 1; xdelta 0; delta 0]
+  bytes (276, 1899, 2): 471566  [swap 0 2; delta 1; swap 1 2; rev 2]
+  bits (524288, 16): 481124  [delta 0; swap 0 1]
+  bits (262144, 32): 507386  [delta 0; swap 0 1; rev 1]
+  best: bytes (524288, 2) moves ['delta 0', 'swap 0 1'] header 20 B, xz 536956 -> 470832 (-12.31%), decoded ok
+  zstd: raw 630299, after the moves 475477, decoded True
+  cm3: raw 444706, after the moves 457065, decoded True
+    cm3 after [delta 0]: 455074
+    cm3 after [xdelta 0]: 468267
+    cm3 after [rev 0]: 445328
+    cm3 after [swap 0 1]: 458255
+    cm3 after [delta 1]: 541410
+    cm3 after [xdelta 1]: 527332
+    cm3 after [rev 1]: 440444
+  cm3, its own choice among 7 lists: 440444 with ['rev 1']

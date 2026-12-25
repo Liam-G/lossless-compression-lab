@@ -1,0 +1,130 @@
+{
+ "name": "ptt5",
+ "bytes": 513216,
+ "sha256": "0ec3a75089bb52342813496b17e51377bc9eba3cb519a444d67025354841d650",
+ "cells": "byte",
+ "dims": [
+  2376,
+  216
+ ],
+ "moves": [
+  [
+   "swap",
+   0,
+   1
+  ],
+  [
+   "rev",
+   0
+  ]
+ ],
+ "header_and_moves_bytes": 20,
+ "raw": {
+  "xz": 39860,
+  "zstd": 43640,
+  "cm3": 43634
+ },
+ "puzzle": {
+  "xz": 36736,
+  "zstd": 38711,
+  "cm3": 29618
+ },
+ "decoded": {
+  "xz": true,
+  "zstd": true,
+  "cm3": true
+ },
+ "state_as_corrections_bytes": 77635.20699004173,
+ "raw_as_corrections_bytes": 77635.20699004173,
+ "foldings_tried": [
+  {
+   "cells": "byte",
+   "dims": [
+    2376,
+    216
+   ],
+   "xz": 36736,
+   "moves": 2
+  },
+  {
+   "cells": "byte",
+   "dims": [
+    513216
+   ],
+   "xz": 38852,
+   "moves": 1
+  },
+  {
+   "cells": "bit",
+   "dims": [
+    2376,
+    1728
+   ],
+   "xz": 39687,
+   "moves": 3
+  },
+  {
+   "cells": "byte",
+   "dims": [
+    1188,
+    432
+   ],
+   "xz": 39875,
+   "moves": 0
+  },
+  {
+   "cells": "byte",
+   "dims": [
+    79,
+    15,
+    432
+   ],
+   "xz": 39875,
+   "moves": 0
+  },
+  {
+   "cells": "byte",
+   "dims": [
+    792,
+    648
+   ],
+   "xz": 39875,
+   "moves": 0
+  },
+  {
+   "cells": "byte",
+   "dims": [
+    79,
+    10,
+    648
+   ],
+   "xz": 39875,
+   "moves": 0
+  },
+  {
+   "cells": "bit",
+   "dims": [
+    1188,
+    3456
+   ],
+   "xz": 39875,
+   "moves": 0
+  }
+ ],
+ "cm3_own_choice": {
+  "bytes": 29618,
+  "moves": [
+   [
+    "swap",
+    0,
+    1
+   ],
+   [
+    "rev",
+    0
+   ]
+  ],
+  "tried": 7
+ },
+ "seconds": 422.4
+}

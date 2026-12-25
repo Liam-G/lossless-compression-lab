@@ -1,0 +1,22 @@
+{
+ "planted-mr-rows": {
+  "with_true_key": 226072,
+  "header_bytes": 1732,
+  "rows_matched_to_key": 0.8875855327468231
+ },
+ "planted-xray-rows": {
+  "with_true_key": 471719,
+  "header_bytes": 571,
+  "rows_matched_to_key": 0.5401459854014599
+ },
+ "planted-ptt5-rows": {
+  "with_true_key": 43930,
+  "header_bytes": 4070,
+  "rows_matched_to_key": 0.6795789473684211
+ },
+ "planted-kennedy-rows": {
+  "with_true_key": 72358,
+  "header_bytes": 48134,
+  "rows_matched_to_key": 0.9732104532256028
+ }
+}

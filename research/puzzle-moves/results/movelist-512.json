@@ -1,0 +1,682 @@
+{
+ "rows": 512,
+ "columns": 512,
+ "tools": [
+  "xz",
+  "zstd"
+ ],
+ "files": {
+  "enwik8": {
+   "name": "enwik8",
+   "bytes": 262144,
+   "rows": 512,
+   "columns": 512,
+   "sha256": "0cdfd008d5327addbf5b118b4a8d616a8cc2971627727b10bfb20e97920881e7",
+   "raw": {
+    "xz": 79116,
+    "zstd": 81801
+   },
+   "solvers": {
+    "first": {
+     "cells_fetched": 261575,
+     "moves": 1046300,
+     "moves_uncompressed": 5231500,
+     "fetches_uncompressed": 1046528,
+     "moves | xz | records": 727549,
+     "moves | xz | planes": 518097,
+     "moves | xz": 518097,
+     "moves | zstd | records": 1534475,
+     "moves | zstd | planes": 701151,
+     "moves | zstd": 701151,
+     "fetches | xz | records": 223765,
+     "fetches | xz | planes": 219245,
+     "fetches | xz": 219245,
+     "fetches | zstd | records": 319592,
+     "fetches | zstd | planes": 252927,
+     "fetches | zstd": 252927
+    },
+    "near": {
+     "cells_fetched": 261569,
+     "moves": 1046276,
+     "moves_uncompressed": 5231380,
+     "fetches_uncompressed": 1046528,
+     "moves | xz | records": 903341,
+     "moves | xz | planes": 591337,
+     "moves | xz": 591337,
+     "moves | zstd | records": 1538201,
+     "moves | zstd | planes": 752850,
+     "moves | zstd": 752850,
+     "fetches | xz | records": 303589,
+     "fetches | xz | planes": 258377,
+     "fetches | xz": 258377,
+     "fetches | zstd | records": 371208,
+     "fetches | zstd | planes": 282876,
+     "fetches | zstd": 282876
+    }
+   },
+   "gaps": {
+    "xz": 189000,
+    "zstd": 199452
+   },
+   "side_bytes": 865,
+   "seconds": 53.2
+  },
+  "dickens": {
+   "name": "dickens",
+   "bytes": 262144,
+   "rows": 512,
+   "columns": 512,
+   "sha256": "becc366f2948cfbaefb219df19f54b101a842737428b01c7538b871a35c3edf4",
+   "raw": {
+    "xz": 85820,
+    "zstd": 86981
+   },
+   "solvers": {
+    "first": {
+     "cells_fetched": 258637,
+     "moves": 1034548,
+     "moves_uncompressed": 5172740,
+     "fetches_uncompressed": 1046528,
+     "moves | xz | records": 699950,
+     "moves | xz | planes": 493298,
+     "moves | xz": 493298,
+     "moves | zstd | records": 1355340,
+     "moves | zstd | planes": 683715,
+     "moves | zstd": 683715,
+     "fetches | xz | records": 212110,
+     "fetches | xz | planes": 208518,
+     "fetches | xz": 208518,
+     "fetches | zstd | records": 308887,
+     "fetches | zstd | planes": 236655,
+     "fetches | zstd": 236655
+    },
+    "near": {
+     "cells_fetched": 258630,
+     "moves": 1034520,
+     "moves_uncompressed": 5172600,
+     "fetches_uncompressed": 1046528,
+     "moves | xz | records": 864750,
+     "moves | xz | planes": 568242,
+     "moves | xz": 568242,
+     "moves | zstd | records": 1461156,
+     "moves | zstd | planes": 731211,
+     "moves | zstd": 731211,
+     "fetches | xz | records": 291974,
+     "fetches | xz | planes": 245530,
+     "fetches | xz": 245530,
+     "fetches | zstd | records": 360851,
+     "fetches | zstd | planes": 267932,
+     "fetches | zstd": 267932
+    }
+   },
+   "gaps": {
+    "xz": 188185,
+    "zstd": 198336
+   },
+   "side_bytes": 838,
+   "seconds": 47.8
+  },
+  "ptt5": {
+   "name": "ptt5",
+   "bytes": 262144,
+   "rows": 512,
+   "columns": 512,
+   "sha256": "edbbf1f36ca41f656ef1530992dda844bac87d7d350fc6364044c9ac3acc3d5b",
+   "raw": {
+    "xz": 25444,
+    "zstd": 27557
+   },
+   "solvers": {
+    "first": {
+     "cells_fetched": 202269,
+     "moves": 809076,
+     "moves_uncompressed": 4045380,
+     "fetches_uncompressed": 1046528,
+     "moves | xz | records": 328251,
+     "moves | xz | planes": 151079,
+     "moves | xz": 151079,
+     "moves | zstd | records": 635886,
+     "moves | zstd | planes": 244670,
+     "moves | zstd": 244670,
+     "fetches | xz | records": 66603,
+     "fetches | xz | planes": 54371,
+     "fetches | xz": 54371,
+     "fetches | zstd | records": 99335,
+     "fetches | zstd | planes": 63748,
+     "fetches | zstd": 63748
+    },
+    "near": {
+     "cells_fetched": 202267,
+     "moves": 809068,
+     "moves_uncompressed": 4045340,
+     "fetches_uncompressed": 1046528,
+     "moves | xz | records": 279515,
+     "moves | xz | planes": 163371,
+     "moves | xz": 163371,
+     "moves | zstd | records": 622094,
+     "moves | zstd | planes": 260711,
+     "moves | zstd": 260711,
+     "fetches | xz | records": 63187,
+     "fetches | xz | planes": 57299,
+     "fetches | xz": 57299,
+     "fetches | zstd | records": 78743,
+     "fetches | zstd | planes": 65653,
+     "fetches | zstd": 65653
+    }
+   },
+   "gaps": {
+    "xz": 44094,
+    "zstd": 45004
+   },
+   "side_bytes": 827,
+   "seconds": 31.0
+  },
+  "kennedy": {
+   "name": "kennedy",
+   "bytes": 262144,
+   "rows": 512,
+   "columns": 512,
+   "sha256": "1e85811596e68261f386b33a39d508a5ba3ad47e0781eda9656b89d68294ace8",
+   "raw": {
+    "xz": 14420,
+    "zstd": 18208
+   },
+   "solvers": {
+    "first": {
+     "cells_fetched": 261626,
+     "moves": 1046504,
+     "moves_uncompressed": 5232520,
+     "fetches_uncompressed": 1046528,
+     "moves | xz | records": 600764,
+     "moves | xz | planes": 340880,
+     "moves | xz": 340880,
+     "moves | zstd | records": 1295113,
+     "moves | zstd | planes": 544364,
+     "moves | zstd": 544364,
+     "fetches | xz | records": 168008,
+     "fetches | xz | planes": 130672,
+     "fetches | xz": 130672,
+     "fetches | zstd | records": 264406,
+     "fetches | zstd | planes": 144007,
+     "fetches | zstd": 144007
+    },
+    "near": {
+     "cells_fetched": 261628,
+     "moves": 1046512,
+     "moves_uncompressed": 5232560,
+     "fetches_uncompressed": 1046528,
+     "moves | xz | records": 705052,
+     "moves | xz | planes": 403756,
+     "moves | xz": 403756,
+     "moves | zstd | records": 1317621,
+     "moves | zstd | planes": 602230,
+     "moves | zstd": 602230,
+     "fetches | xz | records": 210728,
+     "fetches | xz | planes": 148576,
+     "fetches | xz": 148576,
+     "fetches | zstd | records": 305699,
+     "fetches | zstd | planes": 159625,
+     "fetches | zstd": 159625
+    }
+   },
+   "gaps": {
+    "xz": 17271,
+    "zstd": 18449
+   },
+   "side_bytes": 876,
+   "seconds": 49.5
+  },
+  "mr": {
+   "name": "mr",
+   "bytes": 262144,
+   "rows": 512,
+   "columns": 512,
+   "sha256": "288236c90013320462fbe5864774054b26334be4ee59a8bde8a9797fbc9148f7",
+   "raw": {
+    "xz": 62024,
+    "zstd": 70559
+   },
+   "solvers": {
+    "first": {
+     "cells_fetched": 261623,
+     "moves": 1046492,
+     "moves_uncompressed": 5232460,
+     "fetches_uncompressed": 1046528,
+     "moves | xz | records": 503287,
+     "moves | xz | planes": 342495,
+     "moves | xz": 342495,
+     "moves | zstd | records": 941961,
+     "moves | zstd | planes": 473733,
+     "moves | zstd": 473733,
+     "fetches | xz | records": 130011,
+     "fetches | xz | planes": 98231,
+     "fetches | xz": 98231,
+     "fetches | zstd | records": 211209,
+     "fetches | zstd | planes": 113143,
+     "fetches | zstd": 113143
+    },
+    "near": {
+     "cells_fetched": 261627,
+     "moves": 1046508,
+     "moves_uncompressed": 5232540,
+     "fetches_uncompressed": 1046528,
+     "moves | xz | records": 571627,
+     "moves | xz | planes": 361703,
+     "moves | xz": 361703,
+     "moves | zstd | records": 1025245,
+     "moves | zstd | planes": 503030,
+     "moves | zstd": 503030,
+     "fetches | xz | records": 146823,
+     "fetches | xz | planes": 114467,
+     "fetches | xz": 114467,
+     "fetches | zstd | records": 202314,
+     "fetches | zstd | planes": 126430,
+     "fetches | zstd": 126430
+    }
+   },
+   "gaps": {
+    "xz": 87866,
+    "zstd": 89577
+   },
+   "side_bytes": 819,
+   "seconds": 43.1
+  },
+  "x-ray": {
+   "name": "x-ray",
+   "bytes": 262144,
+   "rows": 512,
+   "columns": 512,
+   "sha256": "51c0a846c6cbe121f3f734d32100d60fd8bdd5b79ea9506d72608665e5fef7b1",
+   "raw": {
+    "xz": 137552,
+    "zstd": 165393
+   },
+   "solvers": {
+    "first": {
+     "cells_fetched": 261611,
+     "moves": 1046444,
+     "moves_uncompressed": 5232220,
+     "fetches_uncompressed": 1046528,
+     "moves | xz | records": 819199,
+     "moves | xz | planes": 556323,
+     "moves | xz": 556323,
+     "moves | zstd | records": 1462997,
+     "moves | zstd | planes": 696096,
+     "moves | zstd": 696096,
+     "fetches | xz | records": 245343,
+     "fetches | xz | planes": 199651,
+     "fetches | xz": 199651,
+     "fetches | zstd | records": 335609,
+     "fetches | zstd | planes": 215979,
+     "fetches | zstd": 215979
+    },
+    "near": {
+     "cells_fetched": 261621,
+     "moves": 1046484,
+     "moves_uncompressed": 5232420,
+     "fetches_uncompressed": 1046528,
+     "moves | xz | records": 864455,
+     "moves | xz | planes": 611779,
+     "moves | xz": 611779,
+     "moves | zstd | records": 1490925,
+     "moves | zstd | planes": 746770,
+     "moves | zstd": 746770,
+     "fetches | xz | records": 282355,
+     "fetches | xz | planes": 214867,
+     "fetches | xz": 214867,
+     "fetches | zstd | records": 362663,
+     "fetches | zstd | planes": 227960,
+     "fetches | zstd": 227960
+    }
+   },
+   "gaps": {
+    "xz": 175042,
+    "zstd": 173856
+   },
+   "side_bytes": 1039,
+   "seconds": 46.9
+  },
+  "random": {
+   "name": "random",
+   "bytes": 262144,
+   "rows": 512,
+   "columns": 512,
+   "sha256": "8eff23b93e05a3add3c7f2be5c475b255685b93cfe80e54d03d66d65a50a5df8",
+   "raw": {
+    "xz": 262216,
+    "zstd": 262159
+   },
+   "solvers": {
+    "first": {
+     "cells_fetched": 261132,
+     "moves": 1044528,
+     "moves_uncompressed": 5222640,
+     "fetches_uncompressed": 1046528,
+     "moves | xz | records": 1164997,
+     "moves | xz | planes": 766365,
+     "moves | xz": 766365,
+     "moves | zstd | records": 1619501,
+     "moves | zstd | planes": 938865,
+     "moves | zstd": 938865,
+     "fetches | xz | records": 379125,
+     "fetches | xz | planes": 327237,
+     "fetches | xz": 327237,
+     "fetches | zstd | records": 504091,
+     "fetches | zstd | planes": 341739,
+     "fetches | zstd": 341739
+    },
+    "near": {
+     "cells_fetched": 261101,
+     "moves": 1044404,
+     "moves_uncompressed": 5222020,
+     "fetches_uncompressed": 1046528,
+     "moves | xz | records": 1163589,
+     "moves | xz | planes": 782265,
+     "moves | xz": 782265,
+     "moves | zstd | records": 1604156,
+     "moves | zstd | planes": 949230,
+     "moves | zstd": 949230,
+     "fetches | xz | records": 399713,
+     "fetches | xz | planes": 337553,
+     "fetches | xz": 337553,
+     "fetches | zstd | records": 517376,
+     "fetches | zstd | planes": 347779,
+     "fetches | zstd": 347779
+    }
+   },
+   "gaps": {
+    "xz": 320540,
+    "zstd": 320896
+   },
+   "side_bytes": 1037,
+   "seconds": 51.5
+  }
+ },
+ "planted": {
+  "1": {
+   "name": "enwik8 sorted + 1 turns",
+   "bytes": 262144,
+   "rows": 512,
+   "columns": 512,
+   "sha256": "239c2a6107694390f39970ed80a75ca39d3ce39177cccebc2dd266e2e942e3e4",
+   "raw": {
+    "xz": 620,
+    "zstd": 489
+   },
+   "solvers": {
+    "first": {
+     "cells_fetched": 0,
+     "moves": 0,
+     "moves_uncompressed": 0,
+     "fetches_uncompressed": 1046528,
+     "moves | xz | records": 897,
+     "moves | xz | planes": 897,
+     "moves | xz": 897,
+     "moves | zstd | records": 874,
+     "moves | zstd | planes": 874,
+     "moves | zstd": 874,
+     "fetches | xz | records": 1149,
+     "fetches | xz | planes": 1149,
+     "fetches | xz": 1149,
+     "fetches | zstd | records": 914,
+     "fetches | zstd | planes": 914,
+     "fetches | zstd": 914
+    },
+    "near": {
+     "cells_fetched": 0,
+     "moves": 0,
+     "moves_uncompressed": 0,
+     "fetches_uncompressed": 1046528,
+     "moves | xz | records": 897,
+     "moves | xz | planes": 897,
+     "moves | xz": 897,
+     "moves | zstd | records": 874,
+     "moves | zstd | planes": 874,
+     "moves | zstd": 874,
+     "fetches | xz | records": 1149,
+     "fetches | xz | planes": 1149,
+     "fetches | xz": 1149,
+     "fetches | zstd | records": 914,
+     "fetches | zstd | planes": 914,
+     "fetches | zstd": 914
+    }
+   },
+   "gaps": {
+    "xz": 1508,
+    "zstd": 1425
+   },
+   "side_bytes": 865,
+   "seconds": 1.5,
+   "planted_moves": 1,
+   "planted_list_bytes": 5
+  },
+  "4": {
+   "name": "enwik8 sorted + 4 turns",
+   "bytes": 262144,
+   "rows": 512,
+   "columns": 512,
+   "sha256": "9c27b53964371d28de06cdb83b09775a0814c1c588c2798bd8c08c4d7ddf0447",
+   "raw": {
+    "xz": 1472,
+    "zstd": 1428
+   },
+   "solvers": {
+    "first": {
+     "cells_fetched": 63548,
+     "moves": 254192,
+     "moves_uncompressed": 1270960,
+     "fetches_uncompressed": 1046528,
+     "moves | xz | records": 84589,
+     "moves | xz | planes": 47457,
+     "moves | xz": 47457,
+     "moves | zstd | records": 146013,
+     "moves | zstd | planes": 84056,
+     "moves | zstd": 84056,
+     "fetches | xz | records": 10485,
+     "fetches | xz | planes": 8857,
+     "fetches | xz": 8857,
+     "fetches | zstd | records": 14509,
+     "fetches | zstd | planes": 9835,
+     "fetches | zstd": 9835
+    },
+    "near": {
+     "cells_fetched": 63687,
+     "moves": 254748,
+     "moves_uncompressed": 1273740,
+     "fetches_uncompressed": 1046528,
+     "moves | xz | records": 77793,
+     "moves | xz | planes": 54221,
+     "moves | xz": 54221,
+     "moves | zstd | records": 140417,
+     "moves | zstd | planes": 96387,
+     "moves | zstd": 96387,
+     "fetches | xz | records": 10593,
+     "fetches | xz | planes": 9253,
+     "fetches | xz": 9253,
+     "fetches | zstd | records": 14792,
+     "fetches | zstd | planes": 10318,
+     "fetches | zstd": 10318
+    }
+   },
+   "gaps": {
+    "xz": 2716,
+    "zstd": 2887
+   },
+   "side_bytes": 865,
+   "seconds": 12.8,
+   "planted_moves": 4,
+   "planted_list_bytes": 20
+  },
+  "16": {
+   "name": "enwik8 sorted + 16 turns",
+   "bytes": 262144,
+   "rows": 512,
+   "columns": 512,
+   "sha256": "f6abfeedc4e9982c4e7221cab906de52e4eeb086ef64dc4275877a22d41c5ca2",
+   "raw": {
+    "xz": 3416,
+    "zstd": 3599
+   },
+   "solvers": {
+    "first": {
+     "cells_fetched": 109609,
+     "moves": 438436,
+     "moves_uncompressed": 2192180,
+     "fetches_uncompressed": 1046528,
+     "moves | xz | records": 169209,
+     "moves | xz | planes": 87101,
+     "moves | xz": 87101,
+     "moves | zstd | records": 342238,
+     "moves | zstd | planes": 147206,
+     "moves | zstd": 147206,
+     "fetches | xz | records": 26809,
+     "fetches | xz | planes": 24385,
+     "fetches | xz": 24385,
+     "fetches | zstd | records": 36688,
+     "fetches | zstd | planes": 27505,
+     "fetches | zstd": 27505
+    },
+    "near": {
+     "cells_fetched": 109525,
+     "moves": 438100,
+     "moves_uncompressed": 2190500,
+     "fetches_uncompressed": 1046528,
+     "moves | xz | records": 174925,
+     "moves | xz | planes": 98077,
+     "moves | xz": 98077,
+     "moves | zstd | records": 315088,
+     "moves | zstd | planes": 157903,
+     "moves | zstd": 157903,
+     "fetches | xz | records": 27673,
+     "fetches | xz | planes": 25697,
+     "fetches | xz": 25697,
+     "fetches | zstd | records": 38230,
+     "fetches | zstd | planes": 29159,
+     "fetches | zstd": 29159
+    }
+   },
+   "gaps": {
+    "xz": 4064,
+    "zstd": 4373
+   },
+   "side_bytes": 865,
+   "seconds": 22.2,
+   "planted_moves": 16,
+   "planted_list_bytes": 80
+  },
+  "64": {
+   "name": "enwik8 sorted + 64 turns",
+   "bytes": 262144,
+   "rows": 512,
+   "columns": 512,
+   "sha256": "d6faf438361adce993de6e23568fde976e1a00fe26102a8aac76c0f2159df267",
+   "raw": {
+    "xz": 8480,
+    "zstd": 9851
+   },
+   "solvers": {
+    "first": {
+     "cells_fetched": 177249,
+     "moves": 708996,
+     "moves_uncompressed": 3544980,
+     "fetches_uncompressed": 1046528,
+     "moves | xz | records": 321205,
+     "moves | xz | planes": 145517,
+     "moves | xz": 145517,
+     "moves | zstd | records": 588523,
+     "moves | zstd | planes": 228934,
+     "moves | zstd": 228934,
+     "fetches | xz | records": 56989,
+     "fetches | xz | planes": 50529,
+     "fetches | xz": 50529,
+     "fetches | zstd | records": 75923,
+     "fetches | zstd | planes": 55429,
+     "fetches | zstd": 55429
+    },
+    "near": {
+     "cells_fetched": 177174,
+     "moves": 708696,
+     "moves_uncompressed": 3543480,
+     "fetches_uncompressed": 1046528,
+     "moves | xz | records": 299877,
+     "moves | xz | planes": 160801,
+     "moves | xz": 160801,
+     "moves | zstd | records": 558310,
+     "moves | zstd | planes": 248729,
+     "moves | zstd": 248729,
+     "fetches | xz | records": 57445,
+     "fetches | xz | planes": 52781,
+     "fetches | xz": 52781,
+     "fetches | zstd | records": 75936,
+     "fetches | zstd | planes": 58187,
+     "fetches | zstd": 58187
+    }
+   },
+   "gaps": {
+    "xz": 9420,
+    "zstd": 10509
+   },
+   "side_bytes": 865,
+   "seconds": 49.8,
+   "planted_moves": 64,
+   "planted_list_bytes": 320
+  },
+  "256": {
+   "name": "enwik8 sorted + 256 turns",
+   "bytes": 262144,
+   "rows": 512,
+   "columns": 512,
+   "sha256": "6d5011b63b67a173c87f594faefd7f5cfa3f86c1040ffecdf6d13d0d68dd28c1",
+   "raw": {
+    "xz": 29412,
+    "zstd": 34998
+   },
+   "solvers": {
+    "first": {
+     "cells_fetched": 241990,
+     "moves": 967960,
+     "moves_uncompressed": 4839800,
+     "fetches_uncompressed": 1046528,
+     "moves | xz | records": 542665,
+     "moves | xz | planes": 283433,
+     "moves | xz": 283433,
+     "moves | zstd | records": 922856,
+     "moves | zstd | planes": 403362,
+     "moves | zstd": 403362,
+     "fetches | xz | records": 132565,
+     "fetches | xz | planes": 116853,
+     "fetches | xz": 116853,
+     "fetches | zstd | records": 180979,
+     "fetches | zstd | planes": 128835,
+     "fetches | zstd": 128835
+    },
+    "near": {
+     "cells_fetched": 241980,
+     "moves": 967920,
+     "moves_uncompressed": 4839600,
+     "fetches_uncompressed": 1046528,
+     "moves | xz | records": 497981,
+     "moves | xz | planes": 292657,
+     "moves | xz": 292657,
+     "moves | zstd | records": 829192,
+     "moves | zstd | planes": 411429,
+     "moves | zstd": 411429,
+     "fetches | xz | records": 132525,
+     "fetches | xz | planes": 119765,
+     "fetches | xz": 119765,
+     "fetches | zstd | records": 172856,
+     "fetches | zstd | planes": 130514,
+     "fetches | zstd": 130514
+    }
+   },
+   "gaps": {
+    "xz": 40652,
+    "zstd": 43232
+   },
+   "side_bytes": 865,
+   "seconds": 69.3,
+   "planted_moves": 256,
+   "planted_list_bytes": 1280
+  }
+ }
+}

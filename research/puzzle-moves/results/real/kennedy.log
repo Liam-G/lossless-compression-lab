@@ -1,0 +1,21 @@
+kennedy: 1029744 bytes
+  raw xz: 51868
+  bytes (1029744,): 51882  []
+  bytes (79211, 13): 24241  [xdelta 0]
+  bytes (39605, 26): 26861  [delta 0]
+  bytes (39605, 2, 13): 26862  [delta 0]
+  bytes (26403, 39): 28777  [delta 0]
+  bytes (26403, 3, 13): 28778  [swap 0 1; swap 0 2]
+  bits (79211, 104): 24241  [delta 0]
+  bits (39605, 208): 27238  [delta 0]
+  best: bytes (79211, 13) moves ['xdelta 0'] header 17 B, xz 51868 -> 24241 (-53.26%), decoded ok
+  zstd: raw 64825, after the moves 27518, decoded True
+  cm3: raw 14296, after the moves 28227, decoded True
+    cm3 after [delta 0]: 24472
+    cm3 after [xdelta 0]: 28227
+    cm3 after [rev 0]: 20132
+    cm3 after [swap 0 1]: 27731
+    cm3 after [delta 1]: 32346
+    cm3 after [xdelta 1]: 32903
+    cm3 after [rev 1]: 26052
+  cm3, its own choice among 7 lists: 14296 with no move

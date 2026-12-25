@@ -1,0 +1,132 @@
+{
+ "moves": 224,
+ "move_bits": 7.807354922057604,
+ "start_states": 9,
+ "radius": 3,
+ "back_ball_new_states": [
+  9,
+  692,
+  62360,
+  5471501
+ ],
+ "back_ball_generated": 14125673,
+ "planted": [
+  {
+   "start": "symmetric",
+   "planted_moves": 2,
+   "trials": 10,
+   "recovered": 10,
+   "mean_found_length": 1.1,
+   "bits_for_k_moves": 22.78463484555752,
+   "shorter_than_64_bits": 10,
+   "states_generated": 15617962.0,
+   "blind_search_states": 50176.0
+  },
+  {
+   "start": "symmetric",
+   "planted_moves": 4,
+   "trials": 10,
+   "recovered": 10,
+   "mean_found_length": 3.1,
+   "bits_for_k_moves": 40.39934468967273,
+   "shorter_than_64_bits": 10,
+   "states_generated": 16345222.8,
+   "blind_search_states": 2517630976.0
+  },
+  {
+   "start": "symmetric",
+   "planted_moves": 6,
+   "trials": 10,
+   "recovered": 10,
+   "mean_found_length": 3.1,
+   "bits_for_k_moves": 56.01405453378793,
+   "shorter_than_64_bits": 10,
+   "states_generated": 15996835.6,
+   "blind_search_states": 126324651851776.0
+  },
+  {
+   "start": "irregular",
+   "planted_moves": 2,
+   "trials": 10,
+   "recovered": 10,
+   "mean_found_length": 2.0,
+   "bits_for_k_moves": 22.78463484555752,
+   "shorter_than_64_bits": 10,
+   "states_generated": 21165590.8,
+   "blind_search_states": 50176.0
+  },
+  {
+   "start": "irregular",
+   "planted_moves": 4,
+   "trials": 10,
+   "recovered": 10,
+   "mean_found_length": 3.8,
+   "bits_for_k_moves": 40.39934468967273,
+   "shorter_than_64_bits": 10,
+   "states_generated": 20921722.0,
+   "blind_search_states": 2517630976.0
+  },
+  {
+   "start": "irregular",
+   "planted_moves": 6,
+   "trials": 10,
+   "recovered": 10,
+   "mean_found_length": 5.6,
+   "bits_for_k_moves": 56.01405453378793,
+   "shorter_than_64_bits": 10,
+   "states_generated": 21122694.8,
+   "blind_search_states": 126324651851776.0
+  }
+ ],
+ "files": {
+  "random.bin": {
+   "blocks": 2000,
+   "depth_histogram": {
+    "99": 2000
+   },
+   "mean_bits_per_block": 65.0
+  },
+  "enwik8": {
+   "blocks": 2000,
+   "depth_histogram": {
+    "4": 1,
+    "99": 1999
+   },
+   "mean_bits_per_block": 64.98769967234485
+  },
+  "ptt5": {
+   "blocks": 2000,
+   "depth_histogram": {
+    "0": 1451,
+    "1": 3,
+    "2": 4,
+    "3": 31,
+    "4": 94,
+    "5": 110,
+    "99": 307
+   },
+   "mean_bits_per_block": 18.851629298580583
+  },
+  "kennedy.xls": {
+   "blocks": 2000,
+   "depth_histogram": {
+    "4": 3,
+    "5": 335,
+    "99": 1662
+   },
+   "mean_bits_per_block": 62.15022120199933
+  }
+ },
+ "price_bits": {
+  "0": 5.169925001442312,
+  "1": 14.977279923499916,
+  "2": 22.78463484555752,
+  "3": 32.59198976761512,
+  "4": 40.39934468967273,
+  "5": 48.20669961173033,
+  "6": 56.01405453378793,
+  "7": 65.82140945584554,
+  "8": 73.62876437790314
+ },
+ "seconds": 1443.5
+}

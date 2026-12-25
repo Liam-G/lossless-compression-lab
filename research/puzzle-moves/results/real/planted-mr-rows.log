@@ -1,0 +1,15 @@
+planted-mr-rows: 1048576 bytes
+  raw xz: 273308
+  bytes (1048576,): 261986  [xdelta 0; delta 0]
+  bytes (524288, 2): 244574  [delta 0; swap 0 1; rev 0]
+  bytes (262144, 4): 262066  [swap 0 1; xdelta 0; delta 0; shear 0 1 1]
+  bytes (262144, 2, 2): 249996  [swap 0 1; swap 0 2; rev 0]
+  bytes (174762, 6): 273323  []
+  bytes (174762, 3, 2): 249876  [swap 0 1; swap 0 2; rev 0]
+  bytes (131072, 8): 273323  []
+  bytes (131072, 4, 2): 249996  [swap 0 1; swap 0 2; rev 0]
+  bytes (131072, 2, 4): 262138  [swap 0 1; swap 0 2; xdelta 0; delta 0]
+  bits (524288, 16): 273323  []
+  bits (262144, 32): 273323  []
+  best: bytes (524288, 2) moves ['delta 0', 'swap 0 1', 'rev 0'] header 22 B, xz 273308 -> 244574 (-10.51%), decoded ok
+  zstd: raw 306753, after the moves 257710, decoded True

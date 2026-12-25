@@ -1,0 +1,154 @@
+{
+ "name": "x-ray",
+ "bytes": 1048576,
+ "sha256": "7d21ad3a7773607c966985ba5abc0919081a8237d76123af1b7a909bbadcc67f",
+ "cells": "byte",
+ "dims": [
+  524288,
+  2
+ ],
+ "moves": [
+  [
+   "delta",
+   0
+  ],
+  [
+   "swap",
+   0,
+   1
+  ]
+ ],
+ "header_and_moves_bytes": 20,
+ "raw": {
+  "xz": 536956,
+  "zstd": 630299,
+  "cm3": 444706
+ },
+ "puzzle": {
+  "xz": 470832,
+  "zstd": 475477,
+  "cm3": 457065
+ },
+ "decoded": {
+  "xz": true,
+  "zstd": true,
+  "cm3": true
+ },
+ "state_as_corrections_bytes": 589363.2435935598,
+ "raw_as_corrections_bytes": 818176.9723184345,
+ "foldings_tried": [
+  {
+   "cells": "byte",
+   "dims": [
+    524288,
+    2
+   ],
+   "xz": 470832,
+   "moves": 2
+  },
+  {
+   "cells": "byte",
+   "dims": [
+    276,
+    1899,
+    2
+   ],
+   "xz": 471566,
+   "moves": 4
+  },
+  {
+   "cells": "byte",
+   "dims": [
+    275,
+    1900,
+    2
+   ],
+   "xz": 471782,
+   "moves": 4
+  },
+  {
+   "cells": "bit",
+   "dims": [
+    524288,
+    16
+   ],
+   "xz": 481124,
+   "moves": 2
+  },
+  {
+   "cells": "byte",
+   "dims": [
+    262144,
+    2,
+    2
+   ],
+   "xz": 492131,
+   "moves": 3
+  },
+  {
+   "cells": "byte",
+   "dims": [
+    275,
+    950,
+    4
+   ],
+   "xz": 495840,
+   "moves": 5
+  },
+  {
+   "cells": "byte",
+   "dims": [
+    276,
+    3798
+   ],
+   "xz": 496677,
+   "moves": 4
+  },
+  {
+   "cells": "byte",
+   "dims": [
+    275,
+    3800
+   ],
+   "xz": 500298,
+   "moves": 3
+  },
+  {
+   "cells": "byte",
+   "dims": [
+    262144,
+    4
+   ],
+   "xz": 502052,
+   "moves": 3
+  },
+  {
+   "cells": "bit",
+   "dims": [
+    262144,
+    32
+   ],
+   "xz": 507386,
+   "moves": 3
+  },
+  {
+   "cells": "byte",
+   "dims": [
+    1048576
+   ],
+   "xz": 512546,
+   "moves": 2
+  }
+ ],
+ "cm3_own_choice": {
+  "bytes": 440444,
+  "moves": [
+   [
+    "rev",
+    1
+   ]
+  ],
+  "tried": 7
+ },
+ "seconds": 1229.1
+}

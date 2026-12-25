@@ -1,0 +1,5 @@
+null-xz: 1048576 bytes
+  raw xz: 1048688
+  bytes (1048576,): 1048702  []
+  best: bytes (1048576,) moves [] header 14 B, xz 1048688 -> 1048702 (+0.00%), decoded ok
+  zstd: raw 1048609, after the moves 1048623, decoded True

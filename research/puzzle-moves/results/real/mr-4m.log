@@ -1,0 +1,16 @@
+mr-4m: 4194304 bytes
+  raw xz: 1093524
+  bytes (4194304,): 1053180  [xdelta 0; delta 0]
+  bytes (8, 512, 512, 2): 911455  [swap 1 3; delta 2; swap 0 1; delta 3; swap 1 2; rev 1; rolls 1 2 [512 numbers, 6 distinct]]
+  bytes (2097152, 2): 984990  [delta 0; swap 0 1]
+  bytes (2, 1048572, 2): 983129  [delta 1; swap 1 2; rev 0; swap 0 1; rev 0; rev 2; delta 0]
+  bytes (4096, 1024): 987178  [delta 0]
+  bytes (4096, 512, 2): 911682  [swap 0 2; delta 1; delta 2; rev 1]
+  bytes (4096, 256, 4): 987179  [delta 0]
+  bytes (4104, 1022): 1005898  [rolls 0 1 [4104 numbers, 515 distinct]; delta 0]
+  bytes (4104, 511, 2): 918155  [delta 1; swap 1 2; swap 0 1; shear 2 1 -1; delta 2; rev 0; rev 2]
+  bytes (4088, 1026): 1006577  [rolls 0 1 [4088 numbers, 517 distinct]; delta 0]
+  bytes (4088, 513, 2): 916193  [delta 1; swap 1 2; swap 0 1; shear 2 1 1; delta 2; rev 0]
+  bytes (1048576, 4): 1079569  [swap 0 1; xdelta 0; xdelta 0; rev 0; shear 0 1 1]
+  best: bytes (8, 512, 512, 2) moves ['swap 1 3', 'delta 2', 'swap 0 1', 'delta 3', 'swap 1 2', 'rev 1', 'rolls 1 2 [512 numbers, 6 distinct]'] header 67 B, xz 1093524 -> 911455 (-16.65%), decoded ok
+  zstd: raw 1242996, after the moves 933094, decoded True

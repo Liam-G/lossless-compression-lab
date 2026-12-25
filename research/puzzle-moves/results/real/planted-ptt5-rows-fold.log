@@ -1,0 +1,6 @@
+planted-ptt5-rows-fold: 513216 bytes
+  raw xz: 56084
+  bytes (513216,): 53452  [rev 0]
+  bits (2376, 1728): 43944  [rolls 0 1 [2376 numbers, 1164 distinct]; rev 1]
+  best: bits (2376, 1728) moves ['rolls 0 1 [2376 numbers, 1164 distinct]', 'rev 1'] header 3400 B, xz 56084 -> 43944 (-21.65%), decoded ok
+  zstd: raw 57880, after the moves 47845, decoded True

@@ -1,0 +1,36 @@
+enwik8 first: 1046300 moves; xz: file 79116, moves 518097, fetches 219245; zstd: file 81801, moves 701151, fetches 252927 (21 s)
+enwik8 near: 1046276 moves; xz: file 79116, moves 591337, fetches 258377; zstd: file 81801, moves 752850, fetches 282876 (52 s)
+enwik8 gaps, no puzzle: xz 189000, zstd 199452
+dickens first: 1034548 moves; xz: file 85820, moves 493298, fetches 208518; zstd: file 86981, moves 683715, fetches 236655 (23 s)
+dickens near: 1034520 moves; xz: file 85820, moves 568242, fetches 245530; zstd: file 86981, moves 731211, fetches 267932 (47 s)
+dickens gaps, no puzzle: xz 188185, zstd 198336
+ptt5 first: 809076 moves; xz: file 25444, moves 151079, fetches 54371; zstd: file 27557, moves 244670, fetches 63748 (17 s)
+ptt5 near: 809068 moves; xz: file 25444, moves 163371, fetches 57299; zstd: file 27557, moves 260711, fetches 65653 (30 s)
+ptt5 gaps, no puzzle: xz 44094, zstd 45004
+kennedy first: 1046504 moves; xz: file 14420, moves 340880, fetches 130672; zstd: file 18208, moves 544364, fetches 144007 (25 s)
+kennedy near: 1046512 moves; xz: file 14420, moves 403756, fetches 148576; zstd: file 18208, moves 602230, fetches 159625 (49 s)
+kennedy gaps, no puzzle: xz 17271, zstd 18449
+mr first: 1046492 moves; xz: file 62024, moves 342495, fetches 98231; zstd: file 70559, moves 473733, fetches 113143 (23 s)
+mr near: 1046508 moves; xz: file 62024, moves 361703, fetches 114467; zstd: file 70559, moves 503030, fetches 126430 (42 s)
+mr gaps, no puzzle: xz 87866, zstd 89577
+x-ray first: 1046444 moves; xz: file 137552, moves 556323, fetches 199651; zstd: file 165393, moves 696096, fetches 215979 (22 s)
+x-ray near: 1046484 moves; xz: file 137552, moves 611779, fetches 214867; zstd: file 165393, moves 746770, fetches 227960 (46 s)
+x-ray gaps, no puzzle: xz 175042, zstd 173856
+random first: 1044528 moves; xz: file 262216, moves 766365, fetches 327237; zstd: file 262159, moves 938865, fetches 341739 (25 s)
+random near: 1044404 moves; xz: file 262216, moves 782265, fetches 337553; zstd: file 262159, moves 949230, fetches 347779 (50 s)
+random gaps, no puzzle: xz 320540, zstd 320896
+enwik8 sorted + 1 turns first: 0 moves; xz: file 620, moves 897, fetches 1149; zstd: file 489, moves 874, fetches 914 (1 s)
+enwik8 sorted + 1 turns near: 0 moves; xz: file 620, moves 897, fetches 1149; zstd: file 489, moves 874, fetches 914 (1 s)
+enwik8 sorted + 1 turns gaps, no puzzle: xz 1508, zstd 1425
+enwik8 sorted + 4 turns first: 254192 moves; xz: file 1472, moves 47457, fetches 8857; zstd: file 1428, moves 84056, fetches 9835 (6 s)
+enwik8 sorted + 4 turns near: 254748 moves; xz: file 1472, moves 54221, fetches 9253; zstd: file 1428, moves 96387, fetches 10318 (12 s)
+enwik8 sorted + 4 turns gaps, no puzzle: xz 2716, zstd 2887
+enwik8 sorted + 16 turns first: 438436 moves; xz: file 3416, moves 87101, fetches 24385; zstd: file 3599, moves 147206, fetches 27505 (11 s)
+enwik8 sorted + 16 turns near: 438100 moves; xz: file 3416, moves 98077, fetches 25697; zstd: file 3599, moves 157903, fetches 29159 (22 s)
+enwik8 sorted + 16 turns gaps, no puzzle: xz 4064, zstd 4373
+enwik8 sorted + 64 turns first: 708996 moves; xz: file 8480, moves 145517, fetches 50529; zstd: file 9851, moves 228934, fetches 55429 (18 s)
+enwik8 sorted + 64 turns near: 708696 moves; xz: file 8480, moves 160801, fetches 52781; zstd: file 9851, moves 248729, fetches 58187 (48 s)
+enwik8 sorted + 64 turns gaps, no puzzle: xz 9420, zstd 10509
+enwik8 sorted + 256 turns first: 967960 moves; xz: file 29412, moves 283433, fetches 116853; zstd: file 34998, moves 403362, fetches 128835 (47 s)
+enwik8 sorted + 256 turns near: 967920 moves; xz: file 29412, moves 292657, fetches 119765; zstd: file 34998, moves 411429, fetches 130514 (69 s)
+enwik8 sorted + 256 turns gaps, no puzzle: xz 40652, zstd 43232

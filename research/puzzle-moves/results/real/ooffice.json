@@ -1,0 +1,59 @@
+{
+ "name": "ooffice",
+ "bytes": 1048576,
+ "sha256": "1ed1cfc6b104bb390188e22082608ac8a79b59e367cdbb82796d99b980a9e2bd",
+ "cells": "byte",
+ "dims": [
+  1048576
+ ],
+ "moves": [
+  [
+   "rev",
+   0
+  ]
+ ],
+ "header_and_moves_bytes": 16,
+ "raw": {
+  "xz": 481080,
+  "zstd": 508020
+ },
+ "puzzle": {
+  "xz": 479876,
+  "zstd": 508553
+ },
+ "decoded": {
+  "xz": true,
+  "zstd": true
+ },
+ "state_as_corrections_bytes": 856219.2605855645,
+ "raw_as_corrections_bytes": 856219.2605855645,
+ "foldings_tried": [
+  {
+   "cells": "byte",
+   "dims": [
+    1048576
+   ],
+   "xz": 479876,
+   "moves": 1
+  },
+  {
+   "cells": "bit",
+   "dims": [
+    349525,
+    24
+   ],
+   "xz": 481095,
+   "moves": 0
+  },
+  {
+   "cells": "bit",
+   "dims": [
+    262144,
+    32
+   ],
+   "xz": 481095,
+   "moves": 0
+  }
+ ],
+ "seconds": 58.6
+}
