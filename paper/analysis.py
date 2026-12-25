@@ -270,10 +270,9 @@ def save(fig, name):
     plt.close(fig)
 
 
-if __name__ == "__main__":
-    for part in (columns, formulas, recurrences, hints, long_tables, full_length, limit, replication):
-        part()
-    FILES["numbers.tex"] = "% written by analysis.py\n" + "".join(f"\\newcommand{{\\{k}}}{{{v}}}\n" for k, v in sorted(NUMBERS.items()))
+def finish(name):
+    """Writes the tables and the numbers, or compares them with the ones that are there."""
+    FILES[name + ".tex"] = f"% written by {Path(sys.argv[0]).name}\n" + "".join(f"\\newcommand{{\\{k}}}{{{v}}}\n" for k, v in sorted(NUMBERS.items()))
     if "--check" in sys.argv:
         bad = [f for f, t in FILES.items() if not (OUT / f).exists() or (OUT / f).read_text() != t]
         sys.exit(f"differs from the records: {bad}" if bad else 0)
@@ -281,3 +280,9 @@ if __name__ == "__main__":
     for f, t in FILES.items():
         (OUT / f).write_text(t)
     print("".join(f"{k} = {v}\n" for k, v in NUMBERS.items()))
+
+
+if __name__ == "__main__":
+    for part in (columns, formulas, recurrences, hints, long_tables, full_length, limit, replication):
+        part()
+    finish("numbers")

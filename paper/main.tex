@@ -301,7 +301,7 @@ search therefore works on tables because tables contain columns that were comput
 \section{Limitations}
 
 \begin{itemize}[nosep]
-\item \textbf{Missing baselines.} We did not run paq8px, cmix, Squish or Virtual on these tables. A stronger mixer might find some of these relations without formulas, so the gains hold relative to CM3 only.
+\item \textbf{Missing baselines.} We did not run paq8px, cmix, Squish or Virtual on these tables. A stronger mixer might find some of these relations without formulas, so the gains hold relative to CM3 only. A later study in this repository (\texttt{numbers.pdf}) runs paq8px on 59 other tables: there CM3 is 3.5\% larger than paq8px, and formula hints still save 6.4\% relative to CM3.
 \item \textbf{One collection.} Rdatasets favours clean teaching data. Tables with many computed columns are probably more frequent there than elsewhere.
 \item \textbf{Repeated use.} The held-out tables served several experiments, and the hints experiment reuses formulas whose effect with ranks was already known. Tables from the same source are not independent, which makes the intervals and $p$-values optimistic.
 \item \textbf{Speed.} The median search takes \searchmedian\ seconds and the longest \searchmax\ minutes. The mixer is slow in both directions: \texttt{enwik8}, with the LSTM that only this file uses, took 1.7 hours each way, about 16\,kB/s.

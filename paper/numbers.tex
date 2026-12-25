@@ -1,0 +1,221 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.6cm]{geometry}
+\usepackage{microtype,booktabs,amsmath,amssymb,graphicx,xcolor,enumitem}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{placeins}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks,linkcolor=black,citecolor=black,urlcolor=blue!50!black]{hyperref}
+\usepackage{cleveref}
+\input{generated/line-numbers}
+
+\title{Digits from Densities:\\Predicting Printed Numbers as Numbers\\Inside a Context Mixer}
+\author{Liam-G}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+The strongest lossless compressors predict a file bit by bit from the characters before it. In a table of numbers printed as text this misses what matters: that 19.99 is close to
+20.01, or that 0.41666666666666669 is 5/12. We add one model to a context mixer. It predicts the \emph{value} of a cell as a density, turns the density into probabilities for the next
+character by summing over all values that start with the characters read so far, and gives them to the mixer. A second part, which we call \emph{origins}, does the same with the
+lattices behind long decimals: 32-bit floats, fractions, logarithms, roots, and counts divided by another cell of the row. Nothing is stored in the archive. We put the model into paq8px, a
+mixer that we did not write, and tested it once, with code fixed in advance, on \openml\ tables of two public benchmark suites: the archives shrink by \maintotalSaved\ in total and \mainmeanSaved\ on average, and
+\mainwins\ of \mainn\ tables get smaller ($p=\mainp$). Nearly all of this comes from the densities; in our own mixer, where we could separate them, origins add \originstotalSaved, from a few tables. On ten synthetic columns the archives come within \knownpaqworst\ of the entropy of the source; without the model, paq8px needs \longbefore\ times the entropy
+on the six of them that hold long decimals.
+\end{abstract}
+
+\section{Introduction}
+
+Context mixing holds the best results on text~\citep{ltcb,mahoney,knoll}. Such a program predicts each bit from many contexts, all of them made of earlier characters, and mixes the predictions. For words this is
+the right view. For numbers it is not. After a cell $20.01$, a good guess for the cell below might be ``near $20$'', which covers $19.99$ and $20.03$ but shares hardly any characters with
+one of them. And the characters of a long decimal such as $0.838241696357727$ look random after the eighth digit, although the number is a 32-bit float and its first nine digits determine all the others.
+
+Compressors for numeric columns know this, but they work on binary values and store residuals or parameters~\citep{alp,btrblocks,pcodec}. A mixer has something to lose from that: once a cell is replaced by its residual,
+the contexts that recognise repeated values or text no longer work, as we saw in earlier work on formulas between columns (\texttt{main.pdf} in the same repository). Here we keep the text as it is and give the mixer a better opinion about it.
+
+Three things are new, as far as we know:
+\begin{enumerate}[nosep]
+\item a model that converts densities over values into probabilities of the next \emph{decimal character}, for numbers of variable length and format, inside a general context mixer (\cref{sec:line});
+\item lattices of \emph{origins}, learnt online, that recognise where a long decimal comes from while it is being read (\cref{sec:origins});
+\item a test in a strong mixer written by others, against sources of known entropy and on a set of tables fixed in advance (\cref{sec:results}).
+\end{enumerate}
+
+\section{Related work}
+
+\paragraph{Densities and digits.} That a distribution over numbers and a model of their digits are two views of the same thing is known. \citet{llmtime} go from digits to densities: a language model that predicts digits defines a distribution over
+values, used for forecasting. \citet{monotone} prove that next-token prediction and order-preserving compression are equivalent. Squish~\citep{squish} codes a numeric attribute by
+bisection, with branch probabilities from a cumulative distribution. In lossless image coding, TMW~\citep{tmw} blends distributions of the pixel value instead of
+predictions. The closest mechanism is inside paq8px itself~\citep{paqpx}: for 8-bit images it keeps histograms of the prediction error and obtains the next bit from
+two intervals of the histogram. A pixel is one byte and its bits are the binary digits of its value. We do this for decimal text, where a value has many lengths and formats and its characters are not its binary digits.
+
+\paragraph{Origins of numbers.} ALP~\citep{alp} and the pseudodecimal encoding of BtrBlocks~\citep{btrblocks} recognise binary doubles that began as short decimals. This is the mirror image of our case, decimals that began as binary floats. Pcodec~\citep{pcodec} detects floats that are
+multiples of a base, and 16-bit floats stored as 32-bit ones, and declares the mode for each chunk. Looking for the closed form of a given constant is an old pastime with a
+statistical theory: \citet{odrzywolek} shows that a match means something only while the number of formulas tried is below the inverse of the relative error. Our weights follow the same logic, with every candidate paying for the density of its lattice.
+
+\paragraph{Tables.} Virtual~\citep{virtual}, Corra~\citep{corra} and Squish~\citep{squish} use relations between columns; the earlier paper in this repository finds nonlinear formulas between them. The present model needs no search and no
+header, and \cref{sec:results} compares the two.
+
+\section{The number line}
+\label{sec:line}
+
+\begin{figure}[t]
+\centering
+\includegraphics{generated/line-principle}
+\caption{The principle, drawn for a density made of two guesses, 19 and 23.4. The probability of the next character is the share of the mass that lies over the values starting with it.}
+\label{fig:principle}
+\end{figure}
+
+\paragraph{Cells.} The model follows the cells of a delimited table (comma, tab, semicolon; bar or space if the first row has none of these; a delimiter inside quotes does not count). A column is \emph{numeric} if enough of its recent cells are
+plain decimal numbers. Its \emph{line} is the set of multiples of $10^{-D}$, where $D$ is the number of decimals that 95\% of its cells do not exceed.
+
+\paragraph{From density to digits.} Let $F$ be a distribution on the line and $V(t)$ the set of values whose text starts with $t$. The probability of the next character $s$ after the characters $t$ is
+\begin{equation}
+  P(s \mid t) = \frac{F(V(ts))}{F(V(t))}.
+\label{eq:chain}
+\end{equation}
+The product over the characters of a cell is $F$ of its value, so nothing is lost by coding character by character. $V(t)$ is a union of a few intervals. For $t=\texttt{1}$ with two decimals it is
+$[1,2)\cup[10,20)\cup[100,200)\cup\dots$; after the decimal point it is a single interval. Each term is therefore a sum of a few interval masses. The symbols are the ten digits, the minus sign, the point, and whatever ended the last cell. The mixer codes bits, so
+the character probabilities are summed over the characters that agree with the bits known so far.
+
+\paragraph{Predictors.} Nine predictors guess the value, all from cells that the decoder already has: the cell above; the line through the two cells above; the mean of the column; two least-squares
+regressions on the cells to the left and above, one with a long and one with a short memory; the target of the past row most similar to this one, among 1024; the last value and the mean of the rows that share a cell to the
+left with this one; and, if there is one, a formula hint. Up to 14 columns enter the regression. If the row has more, they are chosen after 100, 400 and 1600 rows by greedy forward selection.
+
+\paragraph{Errors.} Each predictor has a histogram of its error in units of the line, with two bins per octave on each side of zero, uniform inside a bin, and with slowly fading counts. The histogram is centred on the guess to give $F$. A mixture of the nine, weighted
+by how well each predicted the recent cells of the column, is the tenth input.
+
+\paragraph{In the mixer.} The mixer receives the logit of the next bit from each predictor and from the mixture, next to its usual inputs, and a set of weights chosen by the column and the position in the number. If the cell turns out not to be a number, the model falls silent until the next cell.
+
+\section{Origins}
+\label{sec:origins}
+
+A column of 32-bit floats printed with 15 digits has 50 bits of text per cell and 25 bits of content. The line of \cref{sec:line} cannot see this: it treats all printable values near the guess alike, while only one in many millions of them is a float.
+
+An origin is a family of values with a rule to enumerate them in an interval: fractions $p/q$ with a denominator seen before in the column, or a new one up to 4096; $\sqrt{m}$, $\ln m$ and $\log_{10} m$ of a short decimal $m$; the 32-bit and 64-bit floats; and $p/n$ where
+$n$ is an integer cell of the same row. Each may be rounded to a 32-bit float before it is printed. While a cell is read, the values that agree with its characters lie in an interval $I$ that shrinks tenfold with every digit. As soon as
+an origin has only a few points in $I$, each point $v$ is printed in the usual format of the column and gets the weight
+\begin{equation}
+  w(v) \;=\; \underbrace{h}_{\text{share}}\;\cdot\;\underbrace{F(I)}_{\text{mass so far}}\;\cdot\;\underbrace{\frac{\delta}{|I|}}_{\text{spacing / width}}\;\cdot\;\underbrace{\rho(v)}_{\text{density near } v},
+\label{eq:origin}
+\end{equation}
+where $h$ is how often this origin has explained a cell of the column, $\delta$ the spacing of its points and $\rho$ the local density of $F$ relative to its mean over $I$. The other $1-\sum h$ stays with the line. From then on the points that disagree with a character are dropped, and
+\cref{eq:chain} is applied to the sum of both.
+
+The factor $\delta/|I|$ keeps the count honest. An origin with a dense lattice has a point near everything, but the point gets little weight. A sparse lattice that has a point where the digits lead becomes
+almost certain after a few more digits. If a cell comes from a known origin with $N$ equally likely values, the cost is close to $\log_2 N$ bits, however long the text is. Nothing is declared; a column that changes its origin halfway is not an error.
+
+\Cref{fig:digits} shows the effect on three columns: the first digits cost what they did before and the rest cost nothing.
+
+\begin{figure}[t]
+\centering
+\includegraphics{generated/line-digits}
+\caption{Cost of each character in three synthetic columns, averaged over 4000 rows after 4000 rows of learning. The characters are those of one row. In the second column the 365 possible endings recur so often that CM3 learns them as text; in the other two it cannot.}
+\label{fig:digits}
+\end{figure}
+
+\section{Results}
+\label{sec:results}
+
+All sizes in this section are real archives that were decoded and compared with the input. The program is not counted, as usual for general tools.
+\emph{CM3} is our own mixer, told the columns of the table, with the settings of the earlier paper. \emph{paq8px} is version 217~\citep{paqpx} at level 6. The number model is the same code in both. In paq8px it
+is one added model and nothing else is changed; CM3 also has a final mixing step for the number model alone.
+
+\subsection{Columns whose entropy is known}
+
+\begin{table}[t]
+\centering\small
+\input{generated/line-known}
+\caption{Ten synthetic columns of 8000 rows: bits per row. The entropy is that of the source and does not include the cost of learning which source it is. Numbers in the lower part are printed with 15 to 17 significant digits.}
+\label{tab:known}
+\end{table}
+
+\Cref{tab:known} compares archives with the entropy of the program that made the column. In the lower part, paq8px alone needs \longbefore\ times the entropy on average. With the model it is at most \knownpaqworst\ above the entropy in all ten columns, and
+CM3 at most \knownworst, learning included. The upper part shows the number line without origins. Where one column follows from another, paq8px alone spends three bits more than the noise contains; with the model, a quarter of a bit.
+Where the values are independent and uniform there is nothing to gain, and nothing is lost.
+These columns were made by us to contain what the model looks for. They show that it reaches the limit, not how often such columns occur.
+
+\subsection{A second population}
+
+\paragraph{Set-up.} The model was designed on 24 tables of the Rdatasets collection~\citep{rdatasets}, from the part set aside for development in the earlier paper, cut to 75\,kB. For the evaluation we took
+two suites that others assembled for machine learning, OpenML-CC18~\citep{ccsuite} and OpenML-CTR23~\citep{ctrsuite}, under the size rule of the earlier paper. This leaves \openml\ tables, of which we use the first 256\,KiB
+(\openmlmb\,MB together). Before the run we fixed the code, the primary comparison and the analysis script, with hashes in the repository, and had looked at names and sizes only. Every table was run once.
+
+\begin{table}[t]
+\centering\small
+\input{generated/line-openml}
+\caption{The \openml\ OpenML tables. Change in total size (\%), change in the geometric mean with a bootstrap interval, tables that get smaller, the worst table, and a two-sided Wilcoxon signed-rank test on the log ratio. The first line is the
+comparison fixed as primary. The three indented steps multiply to the line above them.}
+\label{tab:openml}
+\end{table}
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=\linewidth]{generated/line-openml}
+\caption{Change of the paq8px archive when the number model is added, for every table of the second population.}
+\label{fig:openml}
+\end{figure}
+
+\paragraph{The primary comparison.} The expectation holds (\cref{tab:openml}, \cref{fig:openml}). With the number model the archives of paq8px are \maintotalSaved\ smaller in total (\mainold\ bytes without, \mainnew\ with) and \mainmeanSaved\ on geometric average, with a 95\% interval of
+\mainci. All \mainwins\ of \mainn\ tables get smaller ($p=\mainp$): the least by \mainleastSaved, the most by \mainbestSaved, the median table by \mainmedianSaved. The gain is smaller than on the development tables (\devtotalSaved), as one expects from a model tuned on those. Five of the six largest gains belong to one family, software metrics
+of NASA projects; without these \familyn\ tables the total still falls by \resttotalSaved, and all \restwins\ of the other \restn\ get smaller (computed afterwards). Coding and decoding
+together took \paqslower\ longer.
+
+\paragraph{In our own mixer.} CM3 gains about the same, \owntotalSaved\ in total, and again every table gets smaller. The three steps of \cref{tab:openml} are unequal. Reading delimiters inside quotes changes nothing, because no table of this population has one. The number line of \cref{sec:line}
+saves \valuestotalSaved\ and helps every table. Origins add \originstotalSaved\ in total, but that is the work of a few tables: \originswins\ get smaller, one of them by \originsbestSaved, and \originslosses\ get larger, by at most \originsworstplain. Per table the test sees no difference ($p=\originsp$). In the table
+that gains most, \texttt{space\_ga}, four of the seven columns are logarithms of whole numbers printed with 15 digits. Origins are therefore a model for a kind of column that is rare in these suites and expensive when it occurs. CM3 alone is \basetotalplain\ larger than paq8px. With the number model it
+is \crosstotalSaved\ smaller than paq8px without it, but still larger in \crosslosses\ tables. We made this separation in CM3 only; the patch for paq8px was tested as a whole.
+
+\paragraph{Formulas.} The formula search of the earlier paper, with hints, saves \formulastotalSaved\ on these tables when used alone, less than the number model alone. On top of the number model it still saves \bothtotalSaved\ ($p=\bothp$): \bothwins\ tables get smaller and \bothlosses\ larger. The regression inside the model
+finds linear relations by itself, and cheaply. In the tables where the search still gains most, the formulas it keeps are quotients and products of columns, such as $c_{24}=c_{19}/c_{18}$ in a table of software metrics, which a linear regression cannot express. The smallest total of all arms is
+that of CM3 with the number model and formulas, \bestown\ bytes, just below paq8px with the number model, although the latter is smaller in \bestpaqwins\ of the \mainn\ tables (compared afterwards).
+
+\subsection{Against the LSTM, and at other sizes}
+
+\begin{table}[t]
+\centering\small
+\input{generated/line-development}
+\caption{paq8px on development tables, archive bytes and change (\%). All of them guided the design.}
+\label{tab:development}
+\end{table}
+
+\Cref{tab:development} gives the development tables. The gain is larger at 256\,KiB than at 75\,kB. One might expect a neural network to learn the digits by itself. On \lstmn\ of the tables, chosen before for quick tests, we ran paq8px at level 8 with its LSTM. Compared with
+level 6 the archives change by \lstmalone, against \sixsame\ for the number model at level 6, and the model gains the same on top of the LSTM. At this length the network does not find the relation between a prefix of digits and a value.
+
+At 24\,MiB we have one measurement, in CM3: the table of household electricity~\citep{power} of the earlier paper takes \powerplain\ bytes without the number model, \powerhinted\ with the formula hints of that paper, and \powernumbers\ with the number
+model alone (\powergain). A second table and the combination with hints did not finish in the time we had.
+
+On text without tables the model should do nothing. The \plainn\ text files of the Canterbury corpus take \plainold\ bytes without it and \plainnew\ with it, and \plainlarger\ of them gets larger.
+
+\section{What did not help}
+
+Three ideas were tried during development and dropped. (i) Separate error histograms for calm and for restless stretches of a column: on four synthetic columns (normal, random walk, linear, uniform) they moved the cost away from the entropy, because the same counts were
+spread over more histograms. (ii) Giving the last value and the mean of a group to the regression as inputs, besides keeping them as predictors: 0.05 percentage points worse on the 24 development tables. (iii) A last mixing step for the number model alone.
+In CM3 it helps, because CM3 mixes with less resolution near certainty. In paq8px it gained 0.2\%, and we left it out to keep the patch to one added model.
+
+\section{Limitations}
+
+\begin{itemize}[nosep]
+\item \textbf{Speed.} A context mixer is slow: paq8px codes about 2\,kB per second here. On the tables of 256\,KiB the model adds \paqslower\ to its time, and \ownslower\ to that of CM3, which is faster. On the table of 24\,MiB CM3 with the model was several times slower than without, on a machine that was busy with other work; we did not measure this properly. None of this is meant for a database that must answer queries.
+\item \textbf{Size.} The main test uses the first 256\,KiB of each table. The development tables gave larger gains at 256\,KiB than at 75\,kB (\cref{tab:development}), but at many megabytes there is one table in CM3 and none in paq8px.
+\item \textbf{Same task, similar tables.} The suites were assembled for machine learning. Their tables contain more measured and computed quantities, and less text, than an average file. Several come from one source.
+\item \textbf{Format as found.} We compress the text of the files as they were uploaded. How a number was written, for example a 32-bit float with ten digits, is the choice of whoever uploaded it, and part of the gain comes from undoing that choice.
+\item \textbf{A fixed list of origins.} The model knows seven kinds. A constant multiple of a float or a sum of two logarithms is not found.
+\item \textbf{Floating point.} As with other mixers of this kind, an archive must be decoded by the same binary on the same type of processor. The printing and reading of numbers is exact in both directions.
+\end{itemize}
+
+\FloatBarrier
+\section{Conclusion}
+
+A context mixer that reads numbers as characters spends about a tenth more than it needs on the numeric tables we tested, and far more where long decimals hide short origins. The remedy needs no new file format and no transform of the data: one model that
+thinks in values and speaks in digits. It works in a mixer that was not built for it, on tables that neither we nor the model had seen. What remains open is the same question at the scale of many megabytes, and a list of origins that is learnt instead of written down.
+
+\paragraph{Availability.} The model is three header files without dependencies. They, the patch for paq8px, the protocol, and the records behind every number are in the repository that contains this document
+(\url{https://github.com/Liam-G/lossless-compression-lab}).
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+\end{document}

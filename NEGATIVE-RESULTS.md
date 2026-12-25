@@ -24,6 +24,16 @@ Two results of the notebook did hold but are engineering and not new ideas, so t
 stronger program ([recompression](https://github.com/Liam-G/lossless-compression-lab/tree/220fcaf/research/recompression)), and shrinking the program inside the record
 archive by 73,220 bytes, 0.075% ([portable-arithmetic](https://github.com/Liam-G/lossless-compression-lab/tree/220fcaf/research/portable-arithmetic)).
 
+## The number model
+
+Tried on development tables and synthetic columns, and dropped:
+
+| Attempt | Result |
+|---|---|
+| Separate error histograms for calm and restless stretches of a column | further from the entropy on 4 of 4 synthetic columns (uniform, normal, random walk, linear) |
+| Last value and mean of the group as inputs of the regression too, not only as predictors | 0.05 points worse on 24 development tables |
+| A last mixing step for the number model inside paq8px, as in CM3 | −0.2% on 8 development tables; left out to keep the patch to one added model |
+
 ## Corrections to the notebook
 
 - **The control for the column contexts was weaker than described.** A parsing error made two of its four extra contexts (`o10`, `o3w`) copies of existing ones. The
