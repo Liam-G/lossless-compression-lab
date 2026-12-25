@@ -12,10 +12,12 @@ The encoder makes four archives and keeps the smallest: the table as it is (mode
 replaced by their ranks around the guess, as in formulas.py), and with ranks and the columns in the order of the hints (mode 3).
 Modes 2 and 3 were added after the held-out run.
 
-Archive: HN1, mode, table size class of the mixer; mode 1: which hints, the formulas; then the mixer's archive.
+Archive: HN2, mode (+ 16: the mixer predicts numbers as numbers), table size class of the mixer, 4 bytes of the SHA-256 of the table; mode 1:
+which hints, the formulas; then the mixer's archive. encode decodes what it made before it writes it.
 
     python3 -m tabhints encode IN OUT | decode IN OUT
 """
+import hashlib
 import re
 import subprocess
 import sys
@@ -26,10 +28,42 @@ from . import formulas as S
 from . import mixer as M
 from . import recurrences as R
 
-MAGIC = b"HN1"
+MAGIC = b"HN2"
 KINDS = ("", "f", "l", "fl")                             # which hints: f the formula's guess, l the last value seen with the same parent cells
 SEARCH = 2 << 20                                         # the formulas are searched in the first 2 MiB
 FIELD = re.compile(rb"[,\t;]")                           # what the mixer takes for the end of a field
+FIRST = re.compile(rb" *(.?)", re.S)                    # the first character of a field that is not a space
+NUMBERS = 16                                             # in the mode byte
+
+
+class Cells:
+    """The fields of a row as the mixer sees them; the same rule as ../cm3/cells.hpp, or any of , tab ; without quotes for the older settings."""
+
+    def __init__(self, quotes):
+        self.quotes, self.field, self.first = quotes, FIELD, True
+
+    def row(self, line, whole=True):
+        """The fields of a line (whole False: of its part so far)."""
+        out = self.split(line)
+        if whole and self.first:
+            self.first = False
+            if self.quotes and not FIELD.search(line) and re.search(rb"[| ]", line):
+                self.field = re.compile(rb"\|" if b"|" in line else b" ")
+        return out
+
+    def split(self, line):
+        if not self.quotes or b'"' not in line and b"'" not in line:
+            return self.field.split(line)
+        out, at, opened, quote = [], 0, False, FIRST.match(line).group(1)
+        for m in re.finditer(b"[\"']|" + self.field.pattern, line):
+            if m.group() in (b'"', b"'"):
+                opened ^= m.group() == quote
+            elif not opened:
+                out.append(line[at:m.start()])
+                at = m.end()
+                quote = FIRST.match(line, at).group(1)
+        out.append(line[at:])
+        return out
 
 
 def read_head(t, at=0):
@@ -63,7 +97,8 @@ def arrange(formulas, k):
 class Hinter:
     """The hints of every cell, from the cells before it. Encoder and decoder run the same code on the same bytes."""
 
-    def __init__(self, head, kinds):
+    def __init__(self, head, kinds, quotes=True):
+        self.cells = Cells(quotes)
         self.delim, self.k, formulas, formats, _ = read_head(head)
         k = self.k
         formulas = R.order(formulas, k)
@@ -122,7 +157,7 @@ class Hinter:
         """(field, its hints) for every field with hints, in the order in which the mixer meets them."""
         out, rows = [], text.split(b"\n")
         for j, r in enumerate(rows):
-            cells = FIELD.split(r)
+            cells = self.cells.row(r, j < len(rows) - 1)
             if j == len(rows) - 1 and not cells[-1]:      # no newline at the end: an empty last field never starts
                 cells.pop()
             out += [(i, self.hints(cells[:i])) for i in sorted(self.targets) if i < len(cells)]
@@ -143,8 +178,8 @@ class Hinter:
             tail += pipe.read(int.from_bytes(n, "little"))
             *done, tail = tail.split(b"\n")
             for r in done:
-                self.row(FIELD.split(r))
-            send.write(b"".join(x + b"\n" for x in self.hints(FIELD.split(tail)[:-1])))
+                self.row(self.cells.row(r))
+            send.write(b"".join(x + b"\n" for x in self.hints(self.cells.row(tail, False)[:-1])))
             send.flush()
 
 
@@ -159,13 +194,13 @@ def unlayout(text, delim, k, order):
     return S.join([[r[c] for c in back] if len(r) == k else r for r in rows], delim)
 
 
-def squeeze(text, bits, work, hinter=None, lines=None):
+def squeeze(text, bits, work, hinter=None, lines=None, arm=M.NUMBERS):
     """The mixer's archive of a stream; lines replaces the hinter's own hints (controls)."""
     a, b = work / "in", work / "out"
     a.write_bytes(text)
     if hinter and not hinter.slots:                       # the moved columns alone
         hinter = None
-    env = M.settings(bits, hints=hinter.slots if hinter else 0)
+    env = M.settings(bits, arm, hinter.slots if hinter else 0)
     if hinter:
         (work / "hints").write_bytes(hinter.lines(text) if lines is None else lines)
         env.update(CM3_HINT=hinter.spec, CM3_HINT_PATH=str(work / "hints"))
@@ -173,13 +208,13 @@ def squeeze(text, bits, work, hinter=None, lines=None):
     return b.read_bytes()
 
 
-def unsqueeze(archive, bits, work, hinter=None):
+def unsqueeze(archive, bits, work, hinter=None, arm=M.NUMBERS):
     a, b = work / "in", work / "out"
     a.write_bytes(archive)
     if not hinter or not hinter.slots:
-        M.run("d", a, b, M.settings(bits))
+        M.run("d", a, b, M.settings(bits, arm))
         return b.read_bytes()
-    env = dict(M.settings(bits, hints=hinter.slots), CM3_HINT=hinter.spec)
+    env = dict(M.settings(bits, arm, hinter.slots), CM3_HINT=hinter.spec)
     with subprocess.Popen([M.CM3, "d", a, b], env=env, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL) as p:
         hinter.serve(p)
         p.stdin.close()
@@ -197,16 +232,20 @@ def formulas_of(data, above=False, log=None):
     return out[3:read_head(out, 3)[4]]
 
 
-def pack(data, head, kinds, work, lines=None):
+def start(mode, bits, data, arm):
+    return MAGIC + bytes([mode + NUMBERS * ("CM3_NUMBERS" in arm), bits]) + hashlib.sha256(data).digest()[:4]
+
+
+def pack(data, head, kinds, work, lines=None, arm=M.NUMBERS):
     """Archive with these formulas as hints (head None: the table as it is; kinds "": only the columns moved)."""
     bits = M.size_class(len(data))
     if head is None:
-        return MAGIC + bytes([0, bits]) + squeeze(data, bits, work)
-    h = Hinter(head, kinds)
+        return start(0, bits, data, arm) + squeeze(data, bits, work, arm=arm)
+    h = Hinter(head, kinds, "CM3_NUMBERS" in arm)
     text = layout(data, h.delim, h.k, h.order)
     if unlayout(text, h.delim, h.k, h.order) != data:    # a lone quote can glue cells together differently after the move
-        return pack(data, None, "", work)
-    return MAGIC + bytes([1, bits, KINDS.index(kinds)]) + S.varint(len(head)) + head + squeeze(text, bits, work, h, lines)
+        return pack(data, None, "", work, arm=arm)
+    return start(1, bits, data, arm) + bytes([KINDS.index(kinds)]) + S.varint(len(head)) + head + squeeze(text, bits, work, h, lines, arm)
 
 
 def ranks(data, head):
@@ -224,7 +263,7 @@ def ranks(data, head):
     return out if (R.decode if above else S.decode)(out) == data else None
 
 
-def pack_ranks(data, head, work, moved=False):
+def pack_ranks(data, head, work, moved=False, arm=M.NUMBERS):
     """Ranks (mode 2), or ranks with the columns moved as for the hints (mode 3)."""
     s = ranks(data, head)
     if s is None:
@@ -237,41 +276,61 @@ def pack_ranks(data, head, work, moved=False):
             return None
         s = t
     bits = M.size_class(len(data))
-    return MAGIC + bytes([3 if moved else 2, bits]) + squeeze(s, bits, work)
+    return start(3 if moved else 2, bits, data, arm) + squeeze(s, bits, work, arm=arm)
 
 
-def encode(data, work, above=False, kinds="fl", log=None):
-    """The smallest of the table as it is, with hints, and with ranks."""
-    plain = pack(data, None, "", work)
+def encode(data, work, above=False, kinds="fl", log=None, arm=M.NUMBERS):
+    """The smallest of the table as it is, with hints, and with ranks; decoded and compared before it is returned."""
+    tries = [pack(data, None, "", work, arm=arm)]
     head = formulas_of(data, above, log)
-    if head is None:
-        return plain
-    tries = [plain, pack(data, head, kinds, work), pack_ranks(data, head, work), pack_ranks(data, head, work, moved=True)]
-    return min((a for a in tries if a is not None), key=len)
+    if head is not None:
+        tries += [pack(data, head, kinds, work, arm=arm), pack_ranks(data, head, work, arm=arm), pack_ranks(data, head, work, True, arm)]
+    best = min((a for a in tries if a is not None), key=len)
+    if decode(best, work) != data:
+        raise ValueError("the archive does not decode to the input")
+    return best
 
 
 def decode(t, work):
-    assert t[:3] == MAGIC
-    mode, bits = t[3], t[4]
+    if t[:3] == b"HN1":
+        raise ValueError("an archive of the first version (HN1): decode it with that version")
+    if t[:3] != MAGIC or len(t) < 9 or t[3] & 15 > 3 or t[3] > 19 or t[4] > 24:
+        raise ValueError("not an archive")
+    mode, bits, arm = t[3] & 15, t[4], M.NUMBERS if t[3] & NUMBERS else M.TOLD
+    try:
+        data = unpack(t[9:], mode, bits, work, arm)
+    except (IndexError, KeyError, AssertionError, OSError) as e:
+        raise ValueError("damaged archive") from e
+    if hashlib.sha256(data).digest()[:4] != t[5:9]:
+        raise ValueError("damaged archive")
+    return data
+
+
+def unpack(t, mode, bits, work, arm):
     if mode == 0:
-        return unsqueeze(t[5:], bits, work)
+        return unsqueeze(t, bits, work, arm=arm)
     if mode in (2, 3):
-        s = unsqueeze(t[5:], bits, work)
+        s = unsqueeze(t, bits, work, arm=arm)
         if mode == 3:
             at = read_head(s, 3)[4]
             h = Hinter(s[3:at], "")
             s = s[:at] + unlayout(s[at:], h.delim, h.k, h.order)
         return (R.decode if s[:3] == R.MAGIC else S.decode)(s)
-    n, at = S.read_varint(t, 6)
-    h = Hinter(t[at:at + n], KINDS[t[5]])
-    return unlayout(unsqueeze(t[at + n:], bits, work, h), h.delim, h.k, h.order)
+    n, at = S.read_varint(t, 1)
+    h = Hinter(t[at:at + n], KINDS[t[0]], "CM3_NUMBERS" in arm)
+    return unlayout(unsqueeze(t[at + n:], bits, work, h, arm), h.delim, h.k, h.order)
 
 
 def main():
     a = sys.argv
-    with TemporaryDirectory(dir=Path(a[3]).resolve().parent) as td:
-        data = Path(a[2]).read_bytes()
-        out = encode(data, Path(td), log=lambda m: print(m, flush=True)) if a[1] == "encode" else decode(data, Path(td))
+    if len(a) != 4 or a[1] not in ("encode", "decode"):
+        sys.exit("usage: python3 -m tabhints encode IN OUT | decode IN OUT")
+    try:
+        with TemporaryDirectory(dir=Path(a[3]).resolve().parent) as td:
+            data = Path(a[2]).read_bytes()
+            out = encode(data, Path(td), log=lambda m: print(m, flush=True)) if a[1] == "encode" else decode(data, Path(td))
+    except (ValueError, OSError) as e:
+        sys.exit(f"tabhints: {e}")
     Path(a[3]).write_bytes(out)
 
 

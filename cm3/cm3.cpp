@@ -8,20 +8,25 @@
 //     cm3 c IN OUT        compress
 //     cm3 d IN OUT        decompress
 //
-// The archive holds an 8-byte length and the code; it does NOT hold the settings. Decode with the same environment, the same
-// binary and the same CPU type: the model uses floating point compiled with -ffast-math.
+// The archive holds the length, four bytes of a SHA-256 over the settings and the input, and the code. It does NOT hold the settings: decode
+// with the same environment, the same binary and the same CPU type, because the model uses floating point. If one of
+// them differs, or the archive is damaged, the check fails and nothing is written.
 //
 //     CM3_BITS            log2 of the buckets per context table (64 bytes each)
 //     CM3_SIZES           exceptions to CM3_BITS, "name:bits,..."
 //     CM3_ADD             extra contexts, "name,...": w1o2 st1 st2 o3w s24 o10 h20 (text), cf cfp cfa cfl cfn cra (table
 //                         columns), h hf ho (first hint), hb hbf hbo (second hint)
 //     CM3_COLMIX=1        one more mixer, selected by the table column
+//     CM3_NUMBERS=7       predict the numbers of a table as numbers (numbers.hpp): 1 + 2 for the rows that share a cell + 4 for the origins of
+//                         long numbers. Includes CM3_QUOTES.
+//     CM3_QUOTES=1        a delimiter inside quotes does not end a field; tables delimited by | or spaces (cells.hpp)
 //     CM3_LSTM            LSTM cells (0: none)
 //     CM3_HINT            "field:count,...": these fields have 1 or 2 hints each. A hint is a guess of the field that the decoder can
 //                         compute by itself, one per line, in the order of the fields. c and cost modes read them from CM3_HINT_PATH.
 //                         d mode asks for them: before such a field it writes to stdout a 4-byte count and the bytes decoded since it
 //                         last asked, then reads the lines from stdin.
 #include <algorithm>
+#include <charconv>
 #include <chrono>
 #include <cmath>
 #include <cstdint>
@@ -35,6 +40,7 @@
 #include "columns.hpp"
 #include "io.hpp"
 #include "lstm.hpp"
+#include "numbers.hpp"
 #include "sha256.hpp"
 
 // ---------------------------------------------------------------- arithmetic in the logistic domain
@@ -49,7 +55,7 @@ static inline float st(float p) {                                               
     q = std::min(std::max(q, 0), 4095);
     return STRETCH[q];
 }
-static inline double cost(float p, int bit) { p = clampp(p); return -std::log2(bit ? p : 1 - p); }
+static inline double cost(float p, int bit, float edge) { p = std::min(std::max(p, edge), 1 - edge); return -std::log2(bit ? p : 1 - p); }
 static inline uint64_t hash(uint64_t a) { a *= 0x9E3779B97F4A7C15ull; return a ^ (a >> 29); }
 
 // ---------------------------------------------------------------- tables
@@ -103,7 +109,7 @@ static inline uint8_t next_state(uint8_t s, int bit) {
 
 struct Mixer {                                                                       // logistic regression, one weight vector per selector value
     int n, chosen = 0;
-    float lr, pr = 0.5f;
+    float lr, pr = 0.5f, edge = 1.0f / 4096;                                         // no probability closer to 0 or 1 than edge
     std::vector<float> w;
     Mixer(int inputs, int sets, float rate, float start = 0.15f) : n(inputs), lr(rate), w((size_t)inputs * sets, start) {}
     float mix(const std::vector<float>& in, int set) {
@@ -111,7 +117,7 @@ struct Mixer {                                                                  
         float d = 0;
         const float *W = &w[(size_t)set * n], *X = in.data();
         for (int i = 0; i < n; i++) d += W[i] * X[i];
-        return pr = clampp(squash(d));
+        return pr = std::min(std::max(squash(d), edge), 1 - edge);
     }
     void update(const std::vector<float>& in, int bit) {
         float e = ((float)bit - pr) * lr;
@@ -236,33 +242,44 @@ struct TextState {
         } else digits = 0;
     }
 
-    uint64_t context(const std::string& c, const std::vector<uint8_t>& x, size_t i, uint64_t history) const {
+    enum { O1, O2, O3, O4, O5, O6, O7, O8, H12, W, W2, W3, WS, WC, BRK, FMT, NUM, IND, IND1, INDW, ST1, ST2, W1O2, O3W, S24, O10, H20 };
+    static int number_of(const std::string& name) {                                  // of a context, in the order above
+        static const char* NAMES[] = {"o1", "o2", "o3", "o4", "o5", "o6", "o7", "o8", "h12", "w", "w2", "w3", "ws", "wc", "brk", "fmt", "num", "ind", "ind1",
+                                      "indw", "st1", "st2", "w1o2", "o3w", "s24", "o10", "h20"};
+        for (int q = 0; q <= H20; q++) if (name == NAMES[q]) return q;
+        return -1;
+    }
+
+    uint64_t context(int c, const std::vector<uint8_t>& x, size_t i, uint64_t history) const {
         const uint64_t P = 0x100000001B3ull, Q = 0x9E3779B97F4A7C15ull, R = 0xC2B2AE3D27D4EB4Full;
         auto last = [&](int n) {                                                     // the last n bytes
             uint64_t h = 0;
             for (int q = 1; q <= n; q++) h = (h + (i >= (size_t)q ? x[i - q] : 0) + 1) * P;
             return h;
         };
-        if (c == "o10") return last(10);
-        if (c == "h12") return last(12);
-        if (c == "h20") return last(20);
-        if (c == "o3w") return word * R ^ (history & 0xFFFFFF);
-        if (c[0] == 'o') { int k = c[1] - '0'; return k >= 8 ? history : history & ((1ull << (8 * k)) - 1); }   // o1 ... o8
-        if (c == "w") return word;
-        if (c == "w2") return word ^ word1 * P;
-        if (c == "w3") return word ^ word1 * P ^ word2 * R;
-        if (c == "ws") return word ^ word2 * Q;
-        if (c == "wc") return cased;
-        if (c == "brk") return (uint64_t)bracket << 16 | (history & 0xFFFF);
-        if (c == "fmt") return (uint64_t)(bracket * 16 + line) << 16 | (history & 0xFFFF);
-        if (c == "num") return (uint64_t)digits << 16 | before_digits << 8 | (digits ? history & 255 : 0);
-        if (c == "ind") return (uint64_t)after2[history & 0xFFFF] << 16 | (history & 0xFF);
-        if (c == "ind1") return (uint64_t)after1[history & 0xFF] << 16 | (history & 0xFF);
-        if (c == "indw") return (uint64_t)after_word[word & 0xFFFFF] << 32 ^ word;
-        if (c == "st1") return stem;
-        if (c == "st2") return stem * Q ^ word;
-        if (c == "w1o2") return word1 * Q ^ (history & 0xFFFF);
-        return (history >> 8 & 0xFF) | (history >> 16 & 0xFF00);                     // s24: the second and the fourth byte back
+        switch (c) {
+            case O10: return last(10);
+            case H12: return last(12);
+            case H20: return last(20);
+            case O3W: return word * R ^ (history & 0xFFFFFF);
+            case O8: return history;
+            case W: return word;
+            case W2: return word ^ word1 * P;
+            case W3: return word ^ word1 * P ^ word2 * R;
+            case WS: return word ^ word2 * Q;
+            case WC: return cased;
+            case BRK: return (uint64_t)bracket << 16 | (history & 0xFFFF);
+            case FMT: return (uint64_t)(bracket * 16 + line) << 16 | (history & 0xFFFF);
+            case NUM: return (uint64_t)digits << 16 | before_digits << 8 | (digits ? history & 255 : 0);
+            case IND: return (uint64_t)after2[history & 0xFFFF] << 16 | (history & 0xFF);
+            case IND1: return (uint64_t)after1[history & 0xFF] << 16 | (history & 0xFF);
+            case INDW: return (uint64_t)after_word[word & 0xFFFFF] << 32 ^ word;
+            case ST1: return stem;
+            case ST2: return stem * Q ^ word;
+            case W1O2: return word1 * Q ^ (history & 0xFFFF);
+            case S24: return (history >> 8 & 0xFF) | (history >> 16 & 0xFF00);       // the second and the fourth byte back
+            default: return history & ((1ull << (8 * (c - O1 + 1))) - 1);            // o1 ... o7
+        }
     }
 };
 
@@ -285,21 +302,45 @@ static std::vector<std::string> list(const std::string& s) {
     return out;
 }
 
+extern char** environ;
+
 [[noreturn]] static void fail(const std::string& why) { std::fprintf(stderr, "cm3: %s\n", why.c_str()); std::exit(1); }
 
 int main(int argc, char** argv) {
     for (int i = 0; i < 1024; i++) RATE[i] = 1.0f / (i + 1.5f);
     for (int i = 0; i < 4096; i++) STRETCH[i] = stretch((i + 0.5f) / 4096);
 
+    // the settings, for the check of the archive; a variable that means nothing is a mistake
+    std::string settings;
+    for (const char* name : {"CM3_ADD", "CM3_BITS", "CM3_COLMIX", "CM3_HINT", "CM3_LSTM", "CM3_NUMBERS", "CM3_QUOTES", "CM3_SIZES"}) settings += std::string(name) + "=" + env(name, "") + "\n";
+    for (char** v = environ; *v; v++) {
+        const std::string name(*v, std::strcspn(*v, "="));
+        if (name.rfind("CM3_", 0) == 0 && name != "CM3_HINT_PATH" && settings.find(name + "=") == std::string::npos) fail("unknown setting " + name);
+    }
+    auto check = [&](const std::vector<uint8_t>& data) {
+        std::vector<uint8_t> all(settings.begin(), settings.end());
+        all.insert(all.end(), data.begin(), data.end());
+        const auto d = sha256(all.data(), all.size());
+        return std::vector<uint8_t>(d.begin(), d.begin() + 4);
+    };
+
     const std::string mode = argc >= 4 ? argv[1] : "";
     const bool packing = mode == "c", unpacking = mode == "d";
-    std::vector<uint8_t> x, code;
+    std::vector<uint8_t> x, code, said;                                              // the input, the archive, its check
+    size_t next = 0;                                                                 // position in the archive
     if (packing || unpacking) { if (!read_all(argv[2], unpacking ? code : x)) fail("cannot read the input"); }
     else if (argc != 2 || !read_all(argv[1], x)) fail("usage: cm3 FILE | c IN OUT | d IN OUT");
     if (unpacking) {
-        if (code.size() < 8) fail("not an archive");
         uint64_t n = 0;
-        for (int q = 0; q < 8; q++) n |= (uint64_t)code[q] << (8 * q);
+        for (int shift = 0;; shift += 7) {
+            if (next >= code.size() || shift > 56) fail("not an archive");
+            n |= (uint64_t)(code[next] & 127) << shift;
+            if (code[next++] < 128) break;
+        }
+        if (code.size() < next + 4) fail("not an archive");
+        said.assign(code.begin() + next, code.begin() + next + 4);
+        next += 4;
+        if (n / 80000 > code.size()) fail("damaged archive");                        // no prediction is that good: a bit costs at least 1 / 46000
         x.assign(n, 0);
     }
     const size_t n = x.size();
@@ -321,8 +362,8 @@ int main(int argc, char** argv) {
     std::vector<Table> table;
     double gigabytes = 0;
     for (int j = 0; j < NC; j++) { table.emplace_back(bits_of[j]); gigabytes += 64.0 * (1ull << bits_of[j]) / 1e9; }
-    std::vector<bool> in_table(NC);
-    for (int j = 0; j < NC; j++) in_table[j] = std::count(COLUMNS.begin(), COLUMNS.end(), ctx[j]);
+    std::vector<int> text_context(NC), column_context(NC);                           // -1: the other kind
+    for (int j = 0; j < NC; j++) { text_context[j] = TextState::number_of(ctx[j]); column_context[j] = ColumnState::number_of(ctx[j]); }
 
     // hints
     std::vector<uint8_t> hints_of;                                                   // per field: how many hints it gets
@@ -359,7 +400,9 @@ int main(int argc, char** argv) {
     const int CELLS = std::atoi(env("CM3_LSTM", "0").c_str());
     std::unique_ptr<LSTM> lstm(CELLS ? new LSTM(CELLS) : nullptr);
     const bool by_column = env("CM3_COLMIX", "0") == "1";
-    const int NI = 2 * NC + 1 + 2 + 2 + (CELLS ? 2 : 0) + 1, FIRST = 6 + by_column;
+    const int numbers = std::atoi(env("CM3_NUMBERS", "0").c_str());                  // 1, + 2 for the groups, + 4 for the origins
+    const bool numeric = numbers > 0;
+    const int NI = 2 * NC + 1 + 2 + 2 + (CELLS ? 2 : 0) + (numeric ? NumberModel::ROWS_OF_M : 0) + 1, FIRST = 6 + by_column;
     const float RATE0 = 0.02f, RATE_MIN = 0.0015f, RATE_HALF = 150000;
     std::vector<float> in(NI), in2(FIRST + 1), in3(5);
     Mixer by_match(NI, 16 * 8 * 8, RATE0), by_byte(NI, 256 * 8, RATE0), by_node(NI, 4096, RATE0), by_word(NI, 1024 * 8, RATE0),
@@ -371,26 +414,45 @@ int main(int argc, char** argv) {
     Matches match(n);
     TextState text;
     ColumnState col;
+    NumberModel num(numbers & 2, numbers & 4);
+    col.quotes = numeric || env("CM3_QUOTES", "0") == "1";
     std::vector<uint64_t> hc(NC);
     std::vector<Bucket*> bucket(NC);
     std::vector<Slot*> slot(NC);
 
     // arithmetic coder
     uint32_t low = 0, high = 0xffffffffu, value = 0;
-    size_t next = 8;
     std::vector<uint8_t> out;
-    if (packing) for (int q = 0; q < 8; q++) out.push_back((uint8_t)((uint64_t)n >> (8 * q)));
+    if (packing) {
+        size_t m = n;
+        for (; m >= 128; m >>= 7) out.push_back((uint8_t)(m | 128));
+        out.push_back((uint8_t)m);
+        for (uint8_t c : check(x)) out.push_back(c);
+    }
     if (unpacking) for (int q = 0; q < 4; q++) value = value << 8 | (next < code.size() ? code[next++] : 0);
 
+    Mixer line(3, numeric ? 256 * 24 : 1, 0.005f, 0.0f);                             // the usual prediction and that of the numbers
+    if (numeric) for (size_t q = 0; q < line.w.size(); q += 3) { line.w[q] = 0.6f; line.w[q + 1] = 0.4f; }
+    std::vector<float> in4(3, 0.0f);
+    Mixer sharp(2, 16 * 8, 0.005f, 0.0f);                                            // where there is no number: lets a safe prediction get safer
+    for (size_t q = 0; q < sharp.w.size(); q += 2) sharp.w[q] = 1.0f;
+    line.edge = sharp.edge = 1.5f / 65536;
+    std::vector<float> in5(2, 0.0f);
     double bits = 0;
     const auto start = std::chrono::steady_clock::now();
     for (size_t i = 0; i < n; i++) {
-        if (hints && col.offset == 0) fetch_hints(col, i);
+        if (hints && col.offset == 0) {
+            fetch_hints(col, i);
+            const std::string h(col.hint[0].begin(), col.hint[0].end());             // the first hint, if it is a number, is a prediction of the value
+            const size_t from = std::min(h.find_first_not_of(" \""), h.size()), to = h.find_last_not_of(" \"\r") + 1;
+            num.given = from < to && std::from_chars(h.data() + from, h.data() + to, num.given_value).ptr == h.data() + to;
+        }
+        if (numeric) { if (col.offset == 0) num.begin(); num.predict(); }
         uint64_t history = 0;                                                        // the last eight bytes, the newest in the low byte
         for (int k = 1; k <= 8; k++) history |= (uint64_t)(i >= (size_t)k ? x[i - k] : 0) << (8 * (k - 1));
         const int c1 = (int)(history & 255), c2 = (int)(history >> 8 & 255);
         for (int j = 0; j < NC; j++)
-            hc[j] = hash((uint64_t)(j + 1) << 58 ^ (in_table[j] ? col.context(ctx[j], x.data()) : text.context(ctx[j], x, i, history)));
+            hc[j] = hash((uint64_t)(j + 1) << 58 ^ (text_context[j] < 0 ? col.context(column_context[j], x.data()) : text.context(text_context[j], x, i, history)));
         match.find(x, i, history);
         const int expected[2] = {match.length[0] ? x[match.at[0]] : -1, match.length[1] ? x[match.at[1]] : -1};
 
@@ -429,6 +491,8 @@ int main(int argc, char** argv) {
                 in[k++] = s;
                 in[k++] = lb[0] ? s * 0.5f : 0.0f;
             }
+            if (numeric)
+                for (int e = 0; e < NumberModel::ROWS_OF_M; e++) { const float q = num.bit(e, node, done); in[k++] = q < 0 ? 0 : stretch(q); }
             in[k] = 0.25f;
 
             // mixing: by_word, by_markup and by_two keep the starting rate, the others slow down
@@ -436,7 +500,7 @@ int main(int argc, char** argv) {
             in2[0] = st(by_match.mix(in, (lb[0] * 8 + std::min(7, known * 8 / NC)) * 8 + done));
             in2[1] = st(by_byte.mix(in, c1 * 8 + done));
             in2[2] = st(by_node.mix(in, ((c2 & 0xF0) << 4 | node) % 4096));
-            in2[3] = st(by_word.mix(in, (int)(text.word & 1023) * 8 + done));
+            in2[3] = st(by_word.mix(in, (numeric && num.alive[NumberModel::MIXTURE] > 0 ? num.place() : (int)(text.word & 1023)) * 8 + done));
             in2[4] = st(by_markup.mix(in, (text.bracket * 8 + std::min(7, text.line)) * 8 + done));
             in2[5] = st(by_two.mix(in, (int)((c1 << 8 | c2) * 0x9E37u >> 19 & 1023) * 8 + done));
             if (by_column) in2[6] = st(by_field.mix(in, (int)std::min<size_t>(255, col.field) * 8 + done));
@@ -453,6 +517,18 @@ int main(int argc, char** argv) {
             const float pd = apm4.refine(p, lb[0] ? (int)cell[0] : node);
             p = p * (1 - 0.3f) + pd * 0.3f;
 
+            bool lined = false;
+            if (numeric) {
+                const float q = num.bit(NumberModel::MIXTURE, node, done);
+                if (q >= 0) {
+                    lined = true;
+                    in4[0] = stretch(p); in4[1] = stretch(q); in4[2] = 0.1f;
+                    p = line.mix(in4, (int)std::min<size_t>(255, col.field) * 24 + num.step());
+                }
+            }
+
+            if (numeric && !lined) { in5[0] = stretch(p); in5[1] = 0.1f; p = sharp.mix(in5, by_length); }
+
             // coding
             const uint32_t p16 = (uint32_t)std::min(65535.0f, std::max(1.0f, p * 65536.0f));
             const uint32_t middle = low + (uint32_t)(((uint64_t)(high - low) * p16) >> 16);
@@ -465,13 +541,15 @@ int main(int argc, char** argv) {
                 high = high << 8 | 255;
                 if (unpacking) value = value << 8 | (next < code.size() ? code[next++] : 0);
             }
-            bits += cost(p, bit);
+            bits += cost(p, bit, numeric ? 1.0f / 65536 : 1.0f / 4096);
 
             // learning
             for (Mixer* m : {&by_match, &by_byte, &by_node, &by_word, &by_markup, &by_two}) m->update(in, bit);
             if (by_column) by_field.update(in, bit);
             second.update(in2, bit);
             last.update(in3, bit);
+            if (lined) line.update(in4, bit);
+            if (numeric && !lined) sharp.update(in5, bit);
             for (APM* a : {&apm1, &apm2, &apm3, &apm4}) a->update(bit);
             for (int j = 0; j < NC; j++) {
                 Slot& z = *slot[j];
@@ -486,6 +564,7 @@ int main(int argc, char** argv) {
         }
         if (unpacking) x[i] = (uint8_t)(node & 255);
         col.observe(x[i], i);
+        if (numeric) num.observe(x[i]);
         if (lstm) lstm->update(x[i]);
         match.observe(expected, x[i]);
         text.observe(x, i, history);
@@ -496,6 +575,7 @@ int main(int argc, char** argv) {
         for (int q = 0; q < 3; q++) out.push_back(255);
         if (!write_all(argv[3], out)) fail("cannot write the output");
     }
+    if (unpacking && check(x) != said) fail("the archive is damaged, or was made with other settings or another build");
     if (unpacking && !write_all(argv[3], x)) fail("cannot write the output");
     if (hints && !unpacking && std::fgetc(hints) != EOF) fail("hints left over");
     const auto digest = sha256(x.data(), x.size());

@@ -1,0 +1,125 @@
+diff --git a/src/Models.cpp b/src/Models.cpp
+index b00ab01..9bd4ca7 100644
+--- a/src/Models.cpp
++++ b/src/Models.cpp
+@@ -188,6 +188,11 @@ auto Models::nestModel() -> NestModel & {
+   return instance;
+ }
+ 
++auto Models::numberLineModel() -> NumberLineModel & {
++  static NumberLineModel instance {shared};
++  return instance;
++}
++
+ auto Models::xmlModel() -> XMLModel & {
+   static XMLModel instance {shared, shared->mem / 4};
+   return instance;
+diff --git a/src/Models.hpp b/src/Models.hpp
+index 1ebb9fb..fc84a95 100644
+--- a/src/Models.hpp
++++ b/src/Models.hpp
+@@ -24,6 +24,7 @@
+ #include "model/SparseModel.hpp"
+ #include "model/WordModel.hpp"
+ #include "model/XMLModel.hpp"
++#include "model/NumberLineModel.hpp"
+ #include "model/DecAlphaModel.hpp"
+ #include "lstm/LstmModelContainer.hpp"
+ #include "model/IContextModel.hpp"
+@@ -57,6 +58,7 @@ public:
+   auto wordModel() -> WordModel&;
+   auto nestModel() -> NestModel&;
+   auto xmlModel() -> XMLModel&;
++  auto numberLineModel() -> NumberLineModel&;
+   auto exeModel() -> ExeModel&;
+   auto linearPredictionModel() -> LinearPredictionModel&;
+   auto jpegModel() -> JpegModel&;
+diff --git a/src/model/ContextModelText.cpp b/src/model/ContextModelText.cpp
+index a879a8e..b68f18d 100644
+--- a/src/model/ContextModelText.cpp
++++ b/src/model/ContextModelText.cpp
+@@ -17,24 +17,24 @@ public:
+       SparseModel::MIXERINPUTS_TEXT + SparseBitModel::MIXERINPUTS_TEXT + ChartModel::MIXERINPUTS_TEXT +
+       RecordModel::MIXERINPUTS + CharGroupModel::MIXERINPUTS +
+       TextModel::MIXERINPUTS + WordModel::MIXERINPUTS_TEXT + IndirectModel::MIXERINPUTS_TEXT +
+-      DmcForest::MIXERINPUTS + NestModel::MIXERINPUTS + XMLModel::MIXERINPUTS +
++      DmcForest::MIXERINPUTS + NestModel::MIXERINPUTS + XMLModel::MIXERINPUTS + NumberLineModel::MIXERINPUTS +
+       (useLSTM ? LstmModelContainer::MIXERINPUTS : 0)
+       ,
+       MatchModel::MIXERCONTEXTS + NormalModel::MIXERCONTEXTS_PRE + NormalModel::MIXERCONTEXTS_POST + SparseMatchModel::MIXERCONTEXTS +
+       SparseModel::MIXERCONTEXTS_TEXT + SparseBitModel::MIXERCONTEXTS + ChartModel::MIXERCONTEXTS +
+       RecordModel::MIXERCONTEXTS + CharGroupModel::MIXERCONTEXTS +
+       TextModel::MIXERCONTEXTS + WordModel::MIXERCONTEXTS + IndirectModel::MIXERCONTEXTS +
+-      DmcForest::MIXERCONTEXTS + NestModel::MIXERCONTEXTS + XMLModel::MIXERCONTEXTS +
++      DmcForest::MIXERCONTEXTS + NestModel::MIXERCONTEXTS + XMLModel::MIXERCONTEXTS + NumberLineModel::MIXERCONTEXTS +
+       (useLSTM ? LstmModelContainer::MIXERCONTEXTS : 0)
+       ,
+       MatchModel::MIXERCONTEXTSETS + NormalModel::MIXERCONTEXTSETS_PRE + NormalModel::MIXERCONTEXTSETS_POST + SparseMatchModel::MIXERCONTEXTSETS +
+       SparseModel::MIXERCONTEXTSETS_TEXT + SparseBitModel::MIXERCONTEXTSETS + ChartModel::MIXERCONTEXTSETS +
+       RecordModel::MIXERCONTEXTSETS + CharGroupModel::MIXERCONTEXTSETS +
+       TextModel::MIXERCONTEXTSETS + WordModel::MIXERCONTEXTSETS + IndirectModel::MIXERCONTEXTSETS +
+-      DmcForest::MIXERCONTEXTSETS + NestModel::MIXERCONTEXTSETS + XMLModel::MIXERCONTEXTSETS +
++      DmcForest::MIXERCONTEXTSETS + NestModel::MIXERCONTEXTSETS + XMLModel::MIXERCONTEXTSETS + NumberLineModel::MIXERCONTEXTSETS +
+       (useLSTM ? LstmModelContainer::MIXERCONTEXTSETS : 0)
+       ,
+-      (useLSTM ? 1 : 0)
++      (useLSTM ? 1 : 0) + NumberLineModel::PROMOTED
+     );
+     m->setScaleFactor(940, 130, 60);
+     m->setLowerLimitOfLearningRate(5, 3, 1);
+@@ -86,6 +86,7 @@ public:
+     indirectModel.mix(*m);
+     DmcForest& dmcForest = models->dmcForest();
+     dmcForest.mix(*m);
++    models->numberLineModel().mix(*m);
+ 
+     return m->p();
+   }
+diff --git a/src/model/NumberLineModel.hpp b/src/model/NumberLineModel.hpp
+new file mode 100644
+index 0000000..268e3ec
+--- /dev/null
++++ b/src/model/NumberLineModel.hpp
+@@ -0,0 +1,42 @@
++#pragma once
++
++#include "../Shared.hpp"
++#include "../Mixer.hpp"
++#include "../Stretch.hpp"
++#include "numbers.hpp"
++
++/**
++ * Predicts the cells of delimited text tables as numbers (see numbers.hpp). The mixer gets the probability of the next bit according to
++ * every predictor and to their mixture.
++ */
++class NumberLineModel {
++private:
++  const Shared* const shared;
++  NumberModel* const number = new NumberModel;
++  bool started = false;
++public:
++  static constexpr int MIXERINPUTS = 2 * NumberModel::ROWS_OF_M;
++  static constexpr int MIXERCONTEXTS = 1025 * 8;
++  static constexpr int MIXERCONTEXTSETS = 1;
++  static constexpr int PROMOTED = 1;
++  explicit NumberLineModel(const Shared* const sh) : shared(sh) {}
++  ~NumberLineModel() { delete number; }
++  void mix(Mixer& m) {
++    INJECT_SHARED_bpos
++    INJECT_SHARED_c0
++    if (bpos == 0) {
++      INJECT_SHARED_c1
++      if (!started || number->observe(c1)) number->begin();
++      started = true;
++      number->predict();
++    }
++    for (int e = 0; e < NumberModel::ROWS_OF_M; e++) {
++      const float q = number->bit(e, c0, bpos);
++      const int p = q < 0 ? 2048 : min(4095, max(1, (int)(q * 4096.0f)));
++      m.add(q < 0 ? 0 : stretch(p));
++      m.add((p - 2048) >> 1);
++      if (e == NumberModel::MIXTURE) m.promote(q < 0 ? 0 : stretch(p));
++    }
++    m.set((number->alive[NumberModel::MIXTURE] > 0 ? 1 + number->place() : 0) * 8 + bpos, MIXERCONTEXTS);
++  }
++};

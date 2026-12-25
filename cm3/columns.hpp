@@ -3,10 +3,13 @@
 #include <cstdint>
 #include <string>
 #include <vector>
+#include "cells.hpp"
 
 // Where the next byte sits in a delimited table, known from past bytes only: the field index in the row, the offset in
 // the field, the same field of the previous row. Rows end at a newline, fields at , tab or ;. No cap on fields.
 struct ColumnState {
+    bool quotes = false;                              // cells.hpp decides where a field ends; if not, any , tab or ;
+    Cells cells;
     size_t field = 0, offset = 0, start = 0;          // field index, offset in it, where it starts
     uint64_t prefix = 0, left = 0;                    // hash of this field so far; hash of the field to the left
     size_t row = 0, above_row = 0;                    // starts of this row and the previous one
@@ -21,7 +24,7 @@ struct ColumnState {
 
     void observe(uint8_t byte, size_t i) {
         pos = i + 1;
-        if (byte == '\n' || byte == ',' || byte == '\t' || byte == ';') {
+        if (quotes ? cells.ends(byte) : byte == '\n' || byte == ',' || byte == '\t' || byte == ';') {
             values.push_back(prefix);
             left = prefix;
             prefix = 0;
@@ -60,23 +63,31 @@ struct ColumnState {
         return p < end ? x[p] + 1u : 0;
     }
 
-    uint64_t context(const std::string& c, const uint8_t* x) const {
-        uint64_t f = mixin(field + 1, prefix);
-        if (c == "cf") return f;                                                           // field + its bytes so far
-        if (c == "cfp") return mixin(f, left);                                             // + the field to the left
-        if (c == "cfa") return mixin(f, above_byte(x, 0) << 9 | above_byte(x, 1));         // + the field above, aligned
-        if (c == "cfl") return mixin(f, field < above_values.size() ? above_values[field] : 0);   // + whole field above
-        if (c == "cfn") return mixin(mixin(f, left), field < above_values.size() ? above_values[field] : 0);
-        if (c[0] == 'h') {                                                                 // hints: h.. the first, hb.. the second
-            int h = c.size() > 1 && c[1] == 'b';
-            std::string kind = c.substr(1 + h);
-            uint64_t two = hint_byte(h, 0) << 9 | hint_byte(h, 1), got = hint[h].empty() ? 0 : side[h] + 1;
-            if (kind == "") return mixin(mixin(field + 1, got), two);                      // followed so far or not + the next two hint bytes
-            if (kind == "f") return mixin(mixin(f, got), two);                             // + the bytes of the field so far
-            return mixin(mixin(field + 1, got * 64 + (offset < 63 ? offset : 63)), two << 9 | hint_byte(h, 2));   // "o": + the offset, three bytes
+    enum { CF, CFP, CFA, CFL, CFN, CRA, H, HF, HO, HB, HBF, HBO };
+    static int number_of(const std::string& name) {       // of a context, in the order above
+        static const char* NAMES[] = {"cf", "cfp", "cfa", "cfl", "cfn", "cra", "h", "hf", "ho", "hb", "hbf", "hbo"};
+        for (int q = 0; q <= HBO; q++) if (name == NAMES[q]) return q;
+        return -1;
+    }
+
+    uint64_t context(int c, const uint8_t* x) const {
+        const uint64_t f = mixin(field + 1, prefix), whole_above = field < above_values.size() ? above_values[field] : 0;
+        switch (c) {
+            case CF: return f;                                                       // field + its bytes so far
+            case CFP: return mixin(f, left);                                         // + the field to the left
+            case CFA: return mixin(f, above_byte(x, 0) << 9 | above_byte(x, 1));     // + the field above, aligned
+            case CFL: return mixin(f, whole_above);                                  // + the whole field above
+            case CFN: return mixin(mixin(f, left), whole_above);
+            case CRA: {                                                              // raw column, byte above
+                const size_t p = above_row + (pos - row);
+                const uint64_t up = p < above_end ? x[p] + 1u : 0, up1 = p + 1 < above_end ? x[p + 1] + 1u : 0;
+                return mixin(up << 9 | up1, pos > row ? x[pos - 1] : 0);
+            }
         }
-        size_t p = above_row + (pos - row);                                                // cra: raw column, byte above
-        uint64_t up = p < above_end ? x[p] + 1u : 0, up1 = p + 1 < above_end ? x[p + 1] + 1u : 0;
-        return mixin(up << 9 | up1, pos > row ? x[pos - 1] : 0);
+        const int h = c >= HB, kind = c - (h ? HB : H);                              // hints: h.. the first, hb.. the second
+        const uint64_t two = hint_byte(h, 0) << 9 | hint_byte(h, 1), got = hint[h].empty() ? 0 : side[h] + 1;
+        if (kind == 0) return mixin(mixin(field + 1, got), two);                     // followed so far or not + the next two hint bytes
+        if (kind == 1) return mixin(mixin(f, got), two);                             // + the bytes of the field so far
+        return mixin(mixin(field + 1, got * 64 + (offset < 63 ? offset : 63)), two << 9 | hint_byte(h, 2));   // "o": + the offset, three bytes
     }
 };

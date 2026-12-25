@@ -10,6 +10,7 @@ COLUMNS = "cf,cfp,cfa,cfl,cfn,cra"                       # the field, its neighb
 HINTS = ("", ",h,hf,ho", ",h,hf,ho,hb,hbf,hbo")          # by number of hints per cell
 PLAIN = {"CM3_ADD": TEXT}
 TOLD = {"CM3_ADD": f"{TEXT},{COLUMNS}", "CM3_COLMIX": "1"}   # the mixer is told the columns
+NUMBERS = {**TOLD, "CM3_NUMBERS": "7"}                   # and predicts numbers as numbers (../cm3/numbers.hpp)
 
 
 def size_class(n):
@@ -22,7 +23,9 @@ def settings(bits, arm=TOLD, hints=0):
 
 
 def run(mode, source, target, env):
-    subprocess.run([CM3, mode, source, target], env=env, check=True, stdout=subprocess.DEVNULL)
+    p = subprocess.run([CM3, mode, source, target], env=env, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, text=True)
+    if p.returncode:
+        raise ValueError(p.stderr.strip() or "the mixer failed")
 
 
 def archive(data, bits, work, arm=TOLD):
