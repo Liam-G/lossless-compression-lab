@@ -1,6 +1,6 @@
 # Protocol
 
-What was fixed, when, and what was looked at before. Dates are 2026.
+What was fixed, when, and what was looked at before. Dates are 2026 unless a year is given.
 
 ## Population (fixed before any table was opened)
 
@@ -28,10 +28,11 @@ unless an experiment says otherwise.
 | 4 | Hints | code and summary; formulas taken from use 1 |
 | 5 | Full-length tables, December 16 | this file and [`experiments/full_length.py`](experiments/full_length.py) |
 | 12 | The formulas under paq8px, December 30, first 256 KiB | this file and [`experiments/stronger.py`](experiments/stronger.py); formulas taken from use 1, results in CM3 known |
+| 18 | The 58 tables without a formula coded once, and every record read again by package, 1 January 2027 | this file; nothing is compared on the 58 tables, and the analysis by package is *post hoc* |
 
 The number model ([second paper](paper/numbers.pdf)) did not use the held-out tables at all. It was designed on 24 of the development tables, cut to 75 kB, and is evaluated
 on a second population (use 6; a second look at it, use 7; the same tables as a columnar file, use 8; predictors left out, use 10; the LSTM
-of paq8px, use 11; everyday tools for scale, use 13; cmix, use 14; the number model inside cmix, use 15; Virtual, use 16) and on two long tables of the first paper (use 9; Squish on one of them, use 17).
+of paq8px, use 11; everyday tools for scale, use 13; cmix, use 14; the number model inside cmix, use 15; Virtual, use 16; the records read again by source, use 18; time and memory, use 20), on two long tables of the first paper (use 9; Squish on one of them, use 17), and on tables from outside every collection used before (use 19).
 
 So "held-out" means *not used to design the method*, not *seen once*. The comparison of hints with ranks reuses the formulas of use 1.
 
@@ -550,3 +551,215 @@ tolerance 0, with the description that comes with Squish and no tuning of ours.
 *Corra, looked for on the same day.* The article (arXiv 2403.17229, second version) names no place for its code, only one for a data
 set; the group on GitHub that publishes Virtual has 29 public repositories and none of them is Corra; a search of GitHub for the title of
 the article finds no repository. So "no public code that we found" stands, and means these three places.
+
+## Use 18: the records read again by family, and the whole population of the first paper (written before anything was computed, 1 January 2027)
+
+A review of both papers before publication asked four things of the records that exist: tables that come from one source are not
+independent and the intervals ignore that; a difference that a test does not find is reported in places as "level" or "the same"; the
+saving of the formulas is stated over the tables where a formula was found and not over all tables that were searched; and the most
+influential tables are named in one place only. This entry fixes how they are answered. No archive of a comparison is made again; every
+number below comes from records that were already in `results/`, and everything computed here is *post hoc* and is called so in the text.
+
+*Families, fixed here.* In the second population (use 6) two groups of tables share a source: the five tables of software metrics of
+NASA projects (`jm1`, `kc1`, `pc1`, `pc3`, `pc4`) and the three tables that describe the same 2,000 handwritten digits (`mfeat-fourier`,
+`mfeat-karhunen`, `mfeat-zernike`). Every other table is a family of its own: 53 families for 59 tables. We did not look for further
+groups after seeing any number of this entry. In the first population a family is the R package that a table comes from (the part of its
+name before the slash).
+
+*What is computed, for every comparison of the lists below.* (a) The change in total bytes and in the geometric mean, with a 95%
+interval from 10,000 resamples of *families* with replacement (all tables of a drawn family enter together; seed 1), beside the interval
+over tables that the papers print. (b) The median, the two quartiles and the standard deviation of the change per table. (c) A two-sided
+Wilcoxon signed-rank test on one value per family, the mean log ratio of its tables. (d) The same change with each family left out in
+turn: the smallest and the largest value and the family that moves it most, and the change without the one, three and five tables that
+contribute most bytes to it. (e) Holm's correction over all p-values that a paper prints from its population, with the number of them.
+
+*Comparisons, second paper.* At 256 KiB: paq8px with the model against paq8px (the primary comparison of use 6); its two parts (values,
+origins); CM3 with the model against CM3; formulas on top of the model; cmix with the model against cmix; paq8px with the model against
+cmix; cmix against paq8px; paq8px with the model against the columnar file. At 75 kB: the model with the LSTM, and cmix against paq8px at
+level 6. On the long tables: the gain at 2 MiB minus the gain at 256 KiB, per table.
+
+*Comparisons, first paper.* On the held-out tables with a formula, at 2 MiB: ranks against the table, both hints against the table, both
+hints against ranks (in CM3); ranks against the table in paq8px. On the full-length tables: hints against ranks.
+
+*Statements of equality.* Where a paper says that two things are level, the same, or that a gain does not change, the statement is kept
+only if the 90% interval of (a) for the ratio of the geometric means lies inside 0.99 to 1.01 (for a difference of two gains: inside
+−1 to +1 percentage points). Otherwise the text gives the interval and says that no difference was found, not that there is none. The
+margin of one percent is chosen now, with all these results known; it is the figure the text had used ("within one percent of each
+other").
+
+*The whole population of the first paper.* The search kept a formula in 133 of the 191 held-out tables, and the savings under CM3 are
+stated for those 133. For the other 58 the archive with formulas is the archive without, so their saving is 0 by construction; what is
+missing is their size, to state the saving over all 191. `experiments/whole_population.py` codes each of the 58 once with CM3 told the
+columns, as the table alone and in the container of the hints without hints, decodes both and compares them with the table. Results go
+to `results/formulas/cm3-held-out-none.jsonl`. Nothing is compared on these tables and no expectation is at stake: the saving over 191
+tables can only be smaller than over 133, by the share of bytes that the 58 hold.
+
+### What happened (written afterwards)
+
+Everything was computed from the records, by [`paper/robust.py`](paper/robust.py) and the two analysis scripts, and nothing was changed after a
+number was seen except what is listed here.
+
+*Second paper.* With 53 sources for 59 tables the primary comparison is unchanged in substance: total −11.1% with an interval of
+[−15.3, −7.6] over sources, all 53 sources smaller, and the total without
+the one, three and five tables that save most bytes −9.9%, −9.1% and −8.5%. Two results are weaker than the papers had said. Origins:
+11 of 53 sources gain and the test by source gives p = 0.08. The formula search on top of the model: p = 0.13 by source. The analysis
+makes 83 tests; 67 are below 0.05 and 59 remain so under Holm's correction. The eight that do not are named in the paper. Three
+statements of equality failed the rule above and were reworded: cmix against paq8px at 75 kB (90% interval of the ratio of geometric
+means [−0.12, +1.50]%) and at 256 KiB ([−1.17, +1.08]%), and the gain of CM3 at 2 MiB against 256 KiB ([−1.1, +0.8] points). One
+passed: the gain of paq8px at 2 MiB against 256 KiB ([−1.0, +0.2] points). Added while doing this, and not listed above: a count of
+the tables in which each of the fourteen programs has the smallest archive, with a rule for ties (where the formula search keeps
+nothing, its arm is the arm without it and the table counts for that one), because the text had called two different programs
+"the smallest"; and a table of every archive of the 59 tables for the appendix.
+
+*First paper.* The 58 tables were coded once, without errors, and decoded. Over all 191 held-out tables ranks save 8.0% and both
+hints 8.9% (10.9% and 12.1% over the 133); the 58 hold 26% of the bytes. By package (37 packages): ranks [−16.9, −5.4], hints
+[−18.0, −6.9], hints against ranks −1.4% in total [−2.2, −0.7] and +0.1% in the geometric mean with a 90% interval of [−0.6, +0.9],
+inside the margin; on the development tables [−0.2, +2.1], not inside it. The section title that said "level" was changed and the
+text gives both intervals. The analysis makes 29 tests; 20 are below 0.05 and 14 remain so. The test fixed before use 5 remains.
+Added while doing this, and not listed above: how the change under xz, by which formulas are accepted, compares with the change under
+CM3 on the same tables (rank correlation 0.81; the CM3 archive grows in 31 of 133 tables with ranks), and the time of the search over
+all held-out tables (5.0 hours, 136 seconds per megabyte).
+
+*Checks of the model, same day.* The review also asked whether the equation of the second paper holds in the code.
+[`tests/number_values.cpp`](tests/number_values.cpp) multiplies the character probabilities of the model along the text of a value and
+compares the product with the mass the model gives to the value. They agree to rounding for padded columns and whole numbers. In a
+trimmed column a cell with a zero inside its decimals loses up to 0.17 bits: the end of the cell after such a zero keeps the mass of
+the shorter value. **This flaw was left in the model**, because every archive in `results/` was made with it; it is stated in the
+paper. The weights of the origins do not keep the mass they replace (between 0.78 and 2.4 times, median 1.00), which the paper now
+says. [`tests/test_entropy.py`](tests/test_entropy.py) derives the ten entropies of the synthetic columns a second time: all agree to
+0.002 bits. The value 25 bits for a 32-bit float is right for the column it is printed for (floats drawn uniformly from [0, 1)); the
+general sentence "a 32-bit float holds 25 bits" in the paper and the README was wrong and is corrected.
+
+## Use 19: tables from outside every collection used so far (written before any of them was opened, 1 January 2027)
+
+Every table the number model has met comes from three places: Rdatasets, two suites of OpenML, and two files of the UCI repository. The
+review asked for a test on data that had no part in any of that: other publishers, other fields, longer files, other places in a file
+than its start, rows in another order, and other ways to write a number. This entry fixes that test. It is a new experiment and stands
+apart from everything before it; nothing in the papers is replaced by it.
+
+*Candidates, fixed here.* Sixteen files from sixteen publishers, in five fields, chosen by what they are and not by what is in them.
+Before this entry was written we asked the servers only whether each address answers and how long the file is; no file was downloaded or
+opened, and none of them occurs anywhere in this project (searched by name in the repository and in the laboratory folders).
+
+| Name | Field | Publisher and content |
+|---|---|---|
+| `ecb-rates` | finance | European Central Bank, euro reference rates since 1999 |
+| `binance-trades` | finance | Binance, every BTC/USDT trade of 15 January 2024 |
+| `treasury-yields` | finance | US Treasury, daily yield curve, all years |
+| `hyg-stars` | science | HYG star catalogue 4.1 |
+| `usgs-earthquakes` | science | US Geological Survey, earthquakes of January 2024 from magnitude 1 |
+| `cern-dimuon` | science | CERN Open Data, 100,000 dimuon events of CMS |
+| `noaa-co2` | science | NOAA, daily CO2 at Mauna Loa |
+| `intel-lab` | sensors | Intel Berkeley Research Lab, readings of 54 sensors |
+| `air-quality` | sensors | UCI, Air Quality (decimal commas, semicolons) |
+| `appliances` | sensors | UCI, Appliances Energy Prediction |
+| `census-counties` | administration | US Census Bureau, county population estimates 2020 to 2023 |
+| `eurostat-population` | administration | Eurostat, population on 1 January by age and sex (`demo_pjan`) |
+| `owid-covid` | administration | Our World in Data, COVID-19 compact table |
+| `higgs` | exports | UCI, HIGGS (numbers with exponents) |
+| `year-prediction` | exports | UCI, YearPredictionMSD |
+| `miniboone` | exports | UCI, MiniBooNE particle identification |
+
+The addresses are in `experiments/external.py`. None of the sixteen is in OpenML-CC18, OpenML-CTR23 or Rdatasets under its name; the UCI
+repository was used before for two other files (forest cover and household electricity).
+
+*As found.* A file is used as it was published: no line dropped, no header removed, no number written differently. Only a zip or gzip
+container is taken off (from a zip with several files, the largest, or the one named in the script). A file longer than 100 MiB is cut
+to its first 100 MiB in whole lines; of `higgs` and `year-prediction`, whose containers are too large to fetch whole, only that much
+is downloaded.
+
+*Exclusion, fixed here.* A candidate is left out, and listed as left out with the reason, if its download fails twice, if it is not
+text in lines, if it has fewer than 500 lines or less than 256 KiB, or if the eleventh line has fewer than three cells with a digit in
+them. Nothing else excludes a table, and no table is added.
+
+*Programs.* `xz -9e`; CM3 told the columns, without and with the number model; paq8px v217 at level 6 without and with it. The
+programs are those of use 7 (SHA-256 `55c75e9d…` and `2f9aa5c6…` for paq8px, `8e4c9697…` for CM3); `cm3/`, `tabhints/`,
+`experiments/numbers.py`, `experiments/external.py` and `experiments/frozen/summary_external.py` are fixed by the hashes in
+[`experiments/frozen/external.sha256`](experiments/frozen/external.sha256), written before the download. cmix is not run: at a
+quarter of an hour and 12 GB for 256 KiB it does not fit beside the rest.
+
+*Four stages.* (1) `first`: the first 256 KiB of every table, all five programs: this is the cut of use 6, and the **primary
+comparison** is paq8px with the model against paq8px on it. (2) `places`: the middle 256 KiB and the last 256 KiB of every table of
+at least 1 MiB, and the lines of the first 256 KiB in another order (the first line in its place, the rest shuffled with a fixed
+seed), all five programs. (3) `large`: the first 16 MiB of every table of at least 16 MiB, CM3 without and with the model and xz;
+paq8px would need about three hours for each archive. (4) `long`: the first 2 MiB of every table of at least 2 MiB, all five
+programs. Stage 4 is run last and only if the machine is free for it; if it is not run, or not for every table, it is reported as
+pending and no number of it is used. Every table of a stage that was run is reported, also when the archive gets larger or a program
+fails.
+
+*Expectations.* Three of the sixteen write numbers in a way the model does not read: `higgs` and `miniboone` with exponents,
+`air-quality` with decimal commas. (i) Primary: on the first 256 KiB, paq8px with the model is smaller than paq8px in total over all
+eligible tables, and smaller in at least three quarters of those that are not among the three. We state no expectation about the size
+of the saving: the 11.1% of use 6 come from suites made for machine learning. (ii) On each of the three, the model changes the archive
+of paq8px by less than 1% in either direction. (iii) With the lines shuffled the model still saves in total, and less than in the
+order of the file. (iv) At the middle and at the end of the files the model saves in total, as at the start; we do not say where it
+saves more. (v) At 16 MiB, CM3 with the model is smaller than CM3 without in total. A failed expectation is reported as failed.
+
+*What is reported.* The summary of `experiments/frozen/summary_external.py`: for every place the totals, the geometric means with
+their intervals, the tables that get smaller and larger, the worst table, the signed-rank test, and every table by name. Each table
+has its own publisher, so tables are resampled one by one. Results go to `results/external/`, with the manifest of the downloads
+(sizes, SHA-256, what was taken from each container, and why a candidate was left out).
+
+### What happened (written after the run)
+
+*Download.* All sixteen files were fetched on 1 January 2027, after the hashes were written at 19:27 and before the run began at 19:31; addresses, sizes and SHA-256 are in
+[`results/external/manifest.json`](results/external/manifest.json). One address of the list was replaced before this entry was written
+(Our World in Data had moved the file). `noaa-co2` was left out by the rule: its eleventh line is a comment and has no cell with a
+digit. Fifteen tables remained, 689 MB.
+
+*Run.* All four stages were run once, from 19:31 to 23:09, with three and then four processes: 351 archives, none failed, every one
+decoded to its input. The summary is [`results/external/summary.json`](results/external/summary.json), written by the frozen script.
+
+*Two departures from "fixed and untouched".* (1) `sha256sum -c experiments/frozen/external.sha256` passes for every file except the
+`Makefile`. Two lines of it were changed while the run was going, to make `paper/robust.py` a prerequisite of the generated files of
+the papers. They do not concern the build of the mixer, which was not rebuilt: `build/cm3` has the SHA-256 `8e4c9697…` named above
+and the date of 30 December. (2) The stages were read as each ended and not all at the end: `first` at about 19:55, `places` at
+20:35, `large` at 22:10, `long` at 23:09. No program, rule or script of this entry was changed after any of them was read; the
+analysis script of the paper, which formats what the frozen summary computes, was written while the first stage was known.
+
+*Primary comparison and expectations.*
+
+| | Result | |
+|---|---|---|
+| (i) first 256 KiB, paq8px with the model / paq8px | −9.5% in total (640,066 to 579,489 bytes), geometric mean −14.0% [−23.1, −6.5], 14 of 15 smaller, none larger, p = 0.001; of the 12 tables whose numbers the model reads, 12 smaller | **held** |
+| (ii) the three tables named as unread change by less than 1% | `higgs` 0.0%, `miniboone` 0.0%, `air-quality` −7.9% | **failed** |
+| (iii) lines shuffled: still a saving, and a smaller one | −8.6%, 14 of 15 smaller; smaller gain than in file order in 10 tables, larger in 4 (p = 0.16) | **held** |
+| (iv) middle and last 256 KiB: a saving | −7.8% (12 of 13, one larger by less than 0.05%) and −9.2% (12 of 13, none larger) | **held** |
+| (v) 16 MiB, CM3 with the model / CM3 | −9.7% in total (17,473,064 to 15,783,547 bytes), 6 of 7 smaller, `higgs` +0.1% | **held** |
+
+Stage `long`, the first 2 MiB of the ten tables of that length, for which no expectation was written: paq8px with the model −6.6%,
+9 of 10 smaller and none larger; the gain is smaller than on the first 256 KiB in 6 tables and larger in 3 (p = 0.36). CM3 on the
+first 256 KiB: −12.6%, 14 of 15.
+
+*Why (ii) failed.* The expectation was written without seeing the file, from the description "decimal commas". In its first 256 KiB
+26,105 of 53,397 cells are whole numbers, which the model reads; 14,728 have a decimal comma and are text to it. The statement in
+the paper is about cells, not tables.
+
+*A check made afterwards, not part of the run.* `miniboone`, all of whose cells have exponents, does not change in paq8px and gets
+2.6% smaller in CM3 on the first 256 KiB (4.1% at 16 MiB). Coding that cut with the four arms of CM3 gives 48,452 bytes for CM3,
+47,174 with the reader of cells alone, and 47,184 with the number model as well: the gain is the reader of cells, which the arm of
+CM3 includes and which here finds the spaces between the cells; the number model adds ten bytes.
+
+*A second figure computed afterwards.* Leaving one table out of the first stage moves the total saving in paq8px between 7.7% and
+10.5%; `census-counties` holds 29% of the bytes saved. The frozen summary does not compute this; `paper/analysis_numbers.py` does,
+from the same records.
+
+## Use 20: time and memory, measured apart (written before the run, 1 January 2027)
+
+The times in the papers are sums of coding and decoding from runs that shared the machine. `experiments/timing.py` measures them
+apart on three of the 59 tables of use 6, taken by a rule that does not look at results: the first, the twenty-first and the
+forty-first in the order of their names (`GesturePhaseSegmentationProcessed-4538`, `health_insurance-44993`, `phoneme-1489`), their
+first 256 KiB. For CM3 and for paq8px at level 6, without and with the number model, the compressor and the decompressor are each
+run three times, one process at a time, bound to one performance core of the machine. Recorded: seconds on the clock, seconds of
+processor time, and the largest resident memory of the process, as the kernel reports them. The machine is a laptop (Intel Core
+Ultra 7 165U, 2 performance and 10 efficiency cores, 30 GB) that is not free of other work: while this runs, the runs of uses 18 and
+19 are kept to the efficiency cores. So the numbers say what the model costs beside the mixer on one machine, and are not a benchmark.
+Results go to `results/numbers/timing.jsonl`. Nothing is compared with an expectation.
+
+### What happened (written after the run)
+
+The run was made once, without errors: 4 programs, 3 tables, 3 repeats, 72 processes, every decoded file equal to its input and
+every archive of an arm the same size in all three repeats. Processor seconds per megabyte, coding and decoding: CM3 10.9 and 11.1, with
+the model 16.8 and 16.9; paq8px 121.5 and 123.3, with the model 137.6 and 136.1. Largest resident memory: 529, 539, 777 and 808 MiB.
+The three repeats of an arm differ by at most 18% in processor time. The load of the machine was between 4.2 and
+5.4 during the run, from the runs of use 19 on the other cores.

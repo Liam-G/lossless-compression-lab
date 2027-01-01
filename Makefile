@@ -8,7 +8,7 @@ build/cm3: cm3/cm3.cpp $(wildcard cm3/*.hpp)
 	mkdir -p build
 	$(CXX) $(CXXFLAGS) $< -o $@
 
-TESTS = cells mixer numbers formulas recurrences hints record columnar
+TESTS = cells mixer numbers entropy formulas recurrences hints record columnar
 
 # independent of each other: make -j4 test
 test: $(TESTS:%=test-%)
@@ -18,10 +18,10 @@ $(TESTS:%=test-%): test-%: build/cm3
 # tables, figures and numbers of the papers, from results/
 RECORDS = $(wildcard results/*/*.json*)
 
-paper/generated/numbers.tex: paper/analysis.py $(RECORDS)
+paper/generated/numbers.tex: paper/analysis.py paper/robust.py $(RECORDS)
 	python3 paper/analysis.py
 
-paper/generated/line-numbers.tex: paper/analysis_numbers.py paper/analysis.py $(RECORDS)
+paper/generated/line-numbers.tex: paper/analysis_numbers.py paper/analysis.py paper/robust.py $(RECORDS)
 	python3 paper/analysis_numbers.py
 
 paper: paper/generated/numbers.tex paper/generated/line-numbers.tex

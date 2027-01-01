@@ -75,6 +75,9 @@ def main():
         (work / "check.cpp").write_text(CHECK)
         subprocess.run([os.environ.get("CXX", "g++"), "-O2", "-std=c++20", "-ffast-math", f"-I{ROOT / 'cm3'}", work / "check.cpp", "-o", work / "check"], check=True)
         subprocess.run([work / "check"], check=True)
+        # equation 1 of the paper for every format (tests/number_values.cpp says what is compared; its second output is for experiments/model_checks.py)
+        subprocess.run([os.environ.get("CXX", "g++"), "-O2", "-std=c++20", f"-I{ROOT / 'cm3'}", ROOT / "tests" / "number_values.cpp", "-o", work / "values"], check=True)
+        subprocess.run([work / "values"], check=True, stderr=subprocess.DEVNULL)
         jobs = {}
         # origins: the text is long, the information is not; bits per row that the origin needs
         jobs["float32 of 0..1"] = (table(r, lambda r: "%.15g" % f32(r.random())), 25.0)
@@ -93,6 +96,13 @@ def main():
             "bars": table(r, lambda r: f"{r.randrange(999)}|{r.random():.4f}|b c", 800),
             "spaces": table(r, lambda r: f"{r.randrange(999)} {r.random():.4f} b", 800),
             "crlf": table(r, lambda r: f"{r.randrange(999)},{r.random():.4f}\r", 800),
+            # spellings the model does not read as numbers: it must say nothing, and the archive must still give them back
+            "exponents and signs": table(r, lambda r: r.choice((f"{r.random():.18e}", f"+{r.randrange(999)}", f"{r.uniform(-1, 1):.6E}", "1e400", "-1e-400", "NaN", "inf", "-Infinity", "0x1p-3"))),
+            "decimal commas": table(r, lambda r: f"{r.randrange(999)};{r.random():.4f};{r.uniform(0, 99):.2f}".replace(".", ","), 800),
+            "thousands": table(r, lambda r: f'"{r.randrange(10 ** 9):,}",{r.randrange(10 ** 6):_}', 800),
+            "very large integers": table(r, lambda r: str(r.choice((2 ** 63 - 1, 2 ** 63, 2 ** 64, -2 ** 63, 10 ** 17 - 1, 10 ** 17, 10 ** 18, 10 ** 30)) + r.randrange(-3, 4))),
+            "very small and very long": table(r, lambda r: r.choice((f"{r.random() * 1e-15:.30f}", f"{r.random():.25f}", "0." + "0" * 38 + "1", f"{r.randrange(10 ** 16)}.{r.randrange(10 ** 16):016d}"))),
+            "a format that changes": b"".join(table(r, f, 500) for f in (lambda r: f"{r.random():.2f}", lambda r: "%g" % r.random(), lambda r: f"{r.randrange(9999)}", lambda r: f"{r.random():.8f}", lambda r: "x")),
             "more columns than any limit": b"".join(b",".join(b"%d" % r.randrange(99) for _ in range(400)) + b"\n" for _ in range(20)),
             "bytes": r.randbytes(20000), "nothing": b"", "one": b"1", "digits": b"1234567890" * 500, "open quote": b'"' + b"1,2\n" * 900,
             # a quotient of two cells, then numerators so large that numerator + 1 is the same double (the search for the numerator must still end)

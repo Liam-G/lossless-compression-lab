@@ -1,8 +1,40 @@
 cff-version: 1.2.0
-message: If you use this work, please cite it as below.
-title: "Formulas as Side Information: Lossless Compression of Tables with Automatically Discovered Column Dependencies"
+message: >-
+  If you use this work, please cite the paper it comes from. Both papers are listed under "references";
+  the repository itself is described by the fields at the top.
+title: "Lossless compression of tables: formulas and numbers"
+type: software
+abstract: >-
+  Code, records and sources of two papers on what a context-mixing compressor misses in tables of numbers:
+  formulas between columns given to the mixer as side information, and a model that predicts printed numbers as values.
 authors:
-  - alias: Liam-G
-date-released: 2026-12-16
-url: https://github.com/Liam-G/lossless-compression-lab
-license: [MIT, CC-BY-4.0]
+  - family-names: Giannini
+    given-names: Liam
+    orcid: "https://orcid.org/0009-0007-8328-3083"
+repository-code: "https://github.com/Liam-G/lossless-compression-lab"
+url: "https://github.com/Liam-G/lossless-compression-lab"
+license:
+  - MIT
+  - CC-BY-4.0
+keywords:
+  - lossless compression
+  - tabular data
+  - context mixing
+  - numeric data
+references:
+  - type: unpublished
+    title: "Formulas as Side Information: Lossless Compression of Tables with Automatically Discovered Column Dependencies"
+    authors:
+      - family-names: Giannini
+        given-names: Liam
+        orcid: "https://orcid.org/0009-0007-8328-3083"
+    year: 2027
+    notes: "Preprint, paper/main.pdf in this repository. No DOI has been assigned yet."
+  - type: unpublished
+    title: "Digits from Densities: Predicting Printed Numbers as Numbers Inside a Context Mixer"
+    authors:
+      - family-names: Giannini
+        given-names: Liam
+        orcid: "https://orcid.org/0009-0007-8328-3083"
+    year: 2027
+    notes: "Preprint, paper/numbers.pdf in this repository. No DOI has been assigned yet."

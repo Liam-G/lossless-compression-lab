@@ -17,6 +17,8 @@ import matplotlib.pyplot as plt  # noqa: E402
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from experiments.frozen import summary_formulas as SF  # noqa: E402
+sys.path.insert(0, str(ROOT / "paper"))
+import robust as R  # noqa: E402                          use 18: families, Holm
 
 RES, OUT = ROOT / "results", ROOT / "paper/generated"
 INK, MUTED, BLUE, ORANGE = "#191919", "#666666", "#257de0", "#f47230"
@@ -62,7 +64,7 @@ def compare(a, a0, b, b0, seed=1, draws=10000):
     at = np.random.default_rng(seed).integers(0, len(a), (draws, len(a)))
     diff = 100 * (a[at].sum(1) / a0[at].sum(1) - b[at].sum(1) / b0[at].sum(1))
     lo, hi = np.percentile(diff, [2.5, 97.5])
-    p = wilcoxon(d).pvalue
+    p = R.note(f"two methods on {len(d)} tables of {int(a0.sum())} bytes", wilcoxon(d).pvalue)
     return {"wins": int((d < 0).sum()), "n": len(d), "ci": f"$[{lo:+.1f}, {hi:+.1f}]$", "p": f"{p:.2f}" if p >= 0.01 else f"{p:.3f}" if p >= 0.001 else "<0.001",
             "median": 100 * (np.exp(np.median(d)) - 1)}
 
@@ -193,6 +195,8 @@ def stronger():
             continue
         key, a, b, label = part
         c = SN.compare(exact_ones if key.endswith("exact") else estimates if key.endswith("estimates") else size, a, b)
+        if c is not None:
+            R.note(f"{a} / {b}: {c['tables']} tables, {c['bytes'][1]} bytes", c["Wilcoxon p"])
         if c is None or c["tables"] < len(estimates if key.endswith("estimates") else exact_ones if key.endswith("exact") else size):      # the arms with the number model, if they did not end
             continue
         ci = "$[{:+.1f}, {:+.1f}]$".format(*c["95% interval of the mean"])
@@ -246,8 +250,8 @@ def full_length():
     full_gap = np.log([x["two hints"] / x["ranks"] for x in ok])
     short_gap = np.log([short[x["table"]]["two hints"] / old[x["table"]]["formula"] for x in ok])
     geo = lambda d: f"{100 * (1 - np.exp(d.mean())):.1f}\\%"  # noqa: E731
-    number(firstwins=int((short_gap < 0).sum()), firstp=f"{wilcoxon(short_gap).pvalue:.3f}", fullgeo=geo(full_gap), firstgeo=geo(short_gap),
-           gapp=f"{wilcoxon(full_gap - short_gap).pvalue:.2f}", restranks=total("ranks", ok[1:]), resthints=total("two hints", ok[1:]),
+    number(firstwins=int((short_gap < 0).sum()), firstp=f"{R.note('hints against ranks at 2 MiB, the long tables', wilcoxon(short_gap).pvalue):.3f}", fullgeo=geo(full_gap), firstgeo=geo(short_gap),
+           gapp=f"{R.note('hints against ranks, full length against 2 MiB', wilcoxon(full_gap - short_gap).pvalue):.2f}", restranks=total("ranks", ok[1:]), resthints=total("two hints", ok[1:]),
            hintsbelow=sum(x["two hints"] < x["as it is"] for x in ok), ranksbelow=sum(x["ranks"] < x["as it is"] for x in ok))
     cell = lambda x, arm: pct(x[arm], x["as it is"]) if x[arm] else "---"  # noqa: E731
     table("full", "lrrrrr", "Held-out table & MiB & As it is & Moved & Ranks & Hints",
@@ -457,6 +461,91 @@ def record_others():
            othersfrontsunshine=num(front[sun]), otherslastsunshine=last[sun], othersfrontshare=f"{100 * front[sun] / d['statistics'][sun]['bytes']:.3f}\\%")
 
 
+# ---------------------------------------------------------------- use 18: tables of one package as one family; many tests; the whole population
+
+def families():
+    """The main comparisons again with packages resampled, their spread, and each package left out. Computed after the runs."""
+    pair = lambda v, digits=1: "$[{:+.{d}f}, {:+.{d}f}]$".format(*v, d=digits)  # noqa: E731
+    change = lambda v: f"${round(v, 1) + 0.0:+.1f}$"  # noqa: E731
+    small = lambda q: f"{q:.2f}" if q >= 0.01 else f"{q:.3f}" if q >= 0.001 else "<0.001"  # noqa: E731
+    body = []
+    paq = {}
+    for x in rows("formulas/paq8px-held-out.jsonl"):
+        paq.setdefault(x["table"], {})[x["arm"]] = x["size"]
+    full = {x["table"]: x for x in rows("full-length/held-out.jsonl") if x.get("ranks")}
+    for part, word in (("held-out", "H"), ("development", "D")):
+        h, old = by_table(f"hints/{part}.jsonl"), by_table(f"formulas/cm3-{part}.jsonl")
+        get = lambda d, k: {t: v[k] for t, v in d.items()}  # noqa: E731
+        parts = [(f"fam{word}ranks", get(old, "formula"), get(old, "original"), "ranks / table"), (f"fam{word}hints", get(h, "two hints"), get(h, "as it is"), "both hints / table"),
+                 (f"fam{word}gap", get(h, "two hints"), get(old, "formula"), "\\textbf{both hints / ranks}")]
+        if part == "held-out":
+            parts += [("famstronger", get(paq, "paq8px, formulas"), get(paq, "paq8px"), "paq8px, 256\\,KiB: ranks / table"),
+                      ("famfull", get(full, "two hints"), get(full, "ranks"), "full length: both hints / ranks")]
+        if body:
+            body.append("\\midrule")
+        body.append(f"\\multicolumn{{10}}{{@{{}}l}}{{\\emph{{{'Held-out' if part == 'held-out' else 'Development'}}}}}")
+        for key, new, base, label in parts:
+            g = R.stats(new, base, R.package)
+            R.note(f"families: {key}", g["p, families"])
+            body.append(f"\\quad {label} & {g['tables']} & {change(g['total %'])} & {pair(g['interval of the total, families'])} & {change(g['mean %'])} & {pair(g['interval of the mean, families'])} & "
+                        f"{change(g['quartiles %'][1])} & {pair([g['quartiles %'][0], g['quartiles %'][2]])} & {g['families smaller']}/{g['families']} & ${small(g['p, families'])}$")
+            number(**{f"{key}ci": pair(g["interval of the mean, families"]), f"{key}totalci": pair(g["interval of the total, families"]), f"{key}p": small(g["p, families"]),
+                      f"{key}mean": change(g["mean %"]) + "\\%", f"{key}total": change(g["total %"]) + "\\%", f"{key}median": change(g["quartiles %"][1]) + "\\%",
+                      f"{key}quartiles": pair([g["quartiles %"][0], g["quartiles %"][2]]), f"{key}out": pair(g["a family out, total %"]), f"{key}n": g["families"],
+                      f"{key}wins": g["families smaller"], f"{key}narrow": pair(g["90% interval of the mean, families"]), f"{key}level": "yes" if R.level(g) else "no",
+                      f"{key}outfive": change(g["total without the tables that save most %"][5]) + "\\%", f"{key}mover": g["family that moves the total most"].replace("_", "\\_"),
+                      f"{key}without": change(g["total without it %"]) + "\\%"})
+    table("families", "@{}lrrrrrrrrr@{}", "Comparison & $n$ & Total & 95\\% CI & Mean & 95\\% CI & Median & Quartiles & Packages & $p$", body)
+
+
+def whole_population():
+    """The saving of the formulas over all held-out tables that were searched, not only those where one was kept."""
+    name = "formulas/cm3-held-out-none.jsonl"
+    none, f = rows(name), by_table("formulas/held-out.jsonl")
+    assert not [x for x in none if "error" in x] and {x["table"] for x in none} == {t for t, x in f.items() if not x["packed"]}, "not the tables without a formula"
+    old, h = rows("formulas/cm3-held-out.jsonl"), by_table("hints/held-out.jsonl")
+    rest, rest_hints = sum(x["original"] for x in none), sum(x["as it is"] for x in none)
+    ranks = 100 * ((sum(x["formula"] for x in old) + rest) / (sum(x["original"] for x in old) + rest) - 1)
+    hints_ = 100 * ((sum(x["two hints"] for x in h.values()) + rest_hints) / (sum(x["as it is"] for x in h.values()) + rest_hints) - 1)
+    best = 100 * ((sum(min(h[x["table"]]["as it is"], h[x["table"]]["two hints"], x["formula"]) for x in old) + rest_hints) / (sum(x["as it is"] for x in h.values()) + rest_hints) - 1)
+    number(wholen=len(old) + len(none), wholenone=len(none), wholeranks=f"${ranks:+.1f}$\\%", wholehints=f"${hints_:+.1f}$\\%", wholebest=f"${best:+.1f}$\\%",
+           wholeshare=f"{100 * rest / (sum(x['original'] for x in old) + rest):.0f}\\%", wholebytes=num(sum(x["original"] for x in old) + rest))
+
+
+def proxy():
+    """The search accepts a formula by what it does to the xz archive. How well does that stand in for what it does under CM3? Computed afterwards."""
+    from scipy.stats import spearmanr
+    out = {}
+    for part, key in (("held-out", "H"), ("development", "D")):
+        f, c, h = by_table(f"formulas/{part}.jsonl"), by_table(f"formulas/cm3-{part}.jsonl"), by_table(f"hints/{part}.jsonl")
+        found = sorted(t for t, r in f.items() if r["packed"])
+        assert set(found) == set(c) == set(h)
+        xz = np.array([100 * (SF.size(f[t]["formula"]) / SF.size(f[t]["original"]) - 1) for t in found])
+        ranks = np.array([100 * (c[t]["formula"] / c[t]["original"] - 1) for t in found])
+        hint = np.array([100 * (h[t]["two hints"] / h[t]["as it is"] - 1) for t in found])
+        ex = np.array([exact(f[t]) for t in found])
+        out[key] = dict(rho=spearmanr(xz, ranks).statistic, rhohints=spearmanr(xz, hint).statistic, xzsmaller=int((xz < 0).sum()), rankslarger=int((ranks > 0).sum()),
+                        rankslargerestimates=int(((ranks > 0) & ~ex).sum()), hintslarger=int((hint > 0).sum()), bothlarger=int(((ranks > 0) & (hint > 0)).sum()),
+                        med={k: (np.median(v[ex]), np.median(v[~ex])) for k, v in (("xz", xz), ("ranks", ranks), ("hints", hint))})
+    g, d = out["H"], out["D"]
+    m = lambda v: f"${v:+.1f}$\\%"  # noqa: E731
+    number(proxyrho=f"{g['rho']:.2f}", proxyrhohints=f"{g['rhohints']:.2f}", proxyxzsmaller=g["xzsmaller"], proxyxzother=len(by_table("formulas/cm3-held-out.jsonl")) - g["xzsmaller"], proxyrankslarger=g["rankslarger"], proxyrankslargerestimates=g["rankslargerestimates"],
+           proxyhintslarger=g["hintslarger"], proxybothlarger=g["bothlarger"], proxyexactxz=m(g["med"]["xz"][0]), proxyexactranks=m(g["med"]["ranks"][0]), proxyexacthints=m(g["med"]["hints"][0]),
+           proxyestimatesxz=m(g["med"]["xz"][1]), proxyestimatesranks=m(g["med"]["ranks"][1]), proxyestimateshints=m(g["med"]["hints"][1]),
+           proxydevrho=f"{d['rho']:.2f}", proxydevrankslarger=d["rankslarger"], proxydevhintslarger=d["hintslarger"])
+    # what the search costs in time, over every table it read, with or without a formula at the end
+    held = rows("formulas/held-out.jsonl")
+    number(searchhours=f"{sum(r['seconds'] for r in held) / 3600:.1f}", searchpermb=f"{sum(r['seconds'] for r in held) / sum(r['bytes'] for r in held) * 1e6:.0f}",
+           searchmb=f"{sum(r['bytes'] for r in held) / 1e6:.0f}")
+
+
+def many_tests():
+    h = R.holm()
+    raw, kept = [x for x in h if x[1] < 0.05], [x for x in h if x[2] < 0.05]
+    print("tests that are below 0.05 only before the correction:", *[f"{x[0]}  p={x[1]:.4f}" for x in raw if x[2] >= 0.05], sep="\n  ")
+    number(tests=len(h), testsraw=len(raw), testskept=len(kept), testslost=len(raw) - len(kept))
+
+
 def replication():
     pairs = [(x[a], y[b]) for x in rows("replication/hints-held-out-sample.jsonl") for y, arms in (
         (by_table("hints/held-out.jsonl")[x["table"]], ("as it is", "moved", "formula hint", "lookup hint", "two hints", "wrong rows")),
@@ -492,6 +581,6 @@ def finish(name):
 
 
 if __name__ == "__main__":
-    for part in (columns, formulas, recurrences, hints, stronger, long_tables, full_length, limit, record, record_others, replication):
+    for part in (columns, formulas, recurrences, hints, stronger, long_tables, full_length, limit, record, record_others, replication, families, whole_population, proxy, many_tests):
         part()
     finish("numbers")

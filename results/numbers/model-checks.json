@@ -1,0 +1,34 @@
+{
+ "two decimals, padded": 8.88e-16,
+ "whole numbers": 1.44e-15,
+ "leak bits": 0.1665,
+ "leak share": 0.1825,
+ "three decimals, trimmed": 1.55e-15,
+ "second of two columns": 2.11e-10,
+ "origins, mass after a character / mass given to it": {
+  "least": 0.7831,
+  "median": 1.0,
+  "most": 2.3781,
+  "columns": {
+   "32-bit float": [
+    0.8941,
+    1.0,
+    2.3781
+   ],
+   "count / 365": [
+    0.7831,
+    1.0,
+    1.0
+   ],
+   "logarithm": [
+    0.8675,
+    1.0,
+    1.1292
+   ]
+  }
+ },
+ "32-bit float drawn by single(random())": {
+  "entropy, bits": 25.00000003455513,
+  "values": 260046849
+ }
+}

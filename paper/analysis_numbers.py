@@ -6,6 +6,7 @@
 import json
 import math
 import re
+import sys
 
 import numpy as np
 
@@ -15,8 +16,17 @@ import analysis as A                       # the helpers of the first paper
 from analysis import BLUE, INK, MUTED, ORANGE, num, number, plt, rows, table
 from experiments import numbers as N
 from experiments.frozen import summary_numbers as SN
+import robust as R                         # use 18: families, Holm
 
 GREY = "#c8c8c8"
+
+
+def compared(size, a, b):
+    """SN.compare, and its test entered in the list of all tests of this paper."""
+    c = SN.compare(size, a, b)
+    if c is not None:
+        R.note(f"{a} / {b}: {c['tables']} tables, {c['bytes'][1]} bytes", c["Wilcoxon p"])
+    return c
 
 
 def change(v, digits=1):
@@ -50,7 +60,7 @@ def population():
     for t, v in later.items():
         if len(v) == 2:
             size[t].update({"paq8px + values": v["paq8px + values"], "paq8px + numbers, again": v["paq8px + numbers"]})
-    of = lambda a, b: SN.compare(size, a, b)  # noqa: E731
+    of = lambda a, b: compared(size, a, b)  # noqa: E731
     interval = lambda c: "$[{:+.1f}, {:+.1f}]$".format(*c["95% interval of the mean"])  # noqa: E731
     line = lambda label, c: c and (f"{label} & {change(c['total %'])} & {change(c['mean %'])} & {interval(c)} & {c['smaller in']}/{c['tables']} & {change(c['largest loss %'])} & "  # noqa: E731
                              f"${small_p(c['Wilcoxon p'])}$")
@@ -79,7 +89,7 @@ def population():
     # post hoc: without one family of five tables (software metrics of NASA projects), and the best of CM3 against the best of paq8px
     family = [t for t in size if t.split("-")[0] in ("pc1", "pc3", "pc4", "kc1", "jm1")]
     rest = {t: v for t, v in size.items() if t not in family}
-    c, d = SN.compare(rest, "paq8px + numbers", "paq8px"), SN.compare(size, "numbers + formulas", "paq8px + numbers")
+    c, d = compared(rest, "paq8px + numbers", "paq8px"), compared(size, "numbers + formulas", "paq8px + numbers")
     number(familyn=len(family), resttotal=change(c["total %"]) + "\\%", restn=c["tables"], restwins=c["smaller in"], bestown=num(d["bytes"][0]), bestownwins=d["smaller in"],
            bestpaqwins=d["larger in"])
     number(openml=len(size), openmlmb=f"{sum({r['table']: r['bytes'] for r in raw}.values()) / 1e6:.1f}", openmlerrors=len(errors))
@@ -142,11 +152,11 @@ def two_mib(short):
     interval = lambda c: "$[{:+.1f}, {:+.1f}]$".format(*c["95% interval of the mean"])  # noqa: E731
     body = []
     for key, a, b, label in pairs:
-        if SN.compare(size, a, b) is None:                # the columnar file at 2 MiB is not there yet
+        if compared(size, a, b) is None:                # the columnar file at 2 MiB is not there yet
             continue
         body += ["\\midrule", f"\\multicolumn{{8}}{{@{{}}l}}{{\\emph{{{label}}}}}"]
         for where, cut, s in (("small", "256\\,KiB", small), ("big", "2\\,MiB", size)):
-            c = SN.compare(s, a, b)
+            c = compared(s, a, b)
             body.append(f"\\quad {cut} & {num(c['bytes'][1])} & {num(c['bytes'][0])} & {change(c['total %'])} & {change(c['mean %'])} & {interval(c)} & "
                         f"{c['smaller in']}/{c['tables']} & ${small_p(c['Wilcoxon p'])}$")
             number(**{f"{where}{key}total": change(c["total %"]) + "\\%", f"{where}{key}mean": change(c["mean %"]) + "\\%", f"{where}{key}wins": c["smaller in"], f"{where}{key}p": small_p(c["Wilcoxon p"]),
@@ -154,7 +164,12 @@ def two_mib(short):
                       f"{where}{key}old": num(c["bytes"][1]), f"{where}{key}new": num(c["bytes"][0])})
         # does the gain of a table change with its length?  log ratio at 2 MiB minus log ratio at 256 KiB
         d = [math.log(size[t][a] / size[t][b]) - math.log(small[t][a] / small[t][b]) for t in size]
-        number(**{f"{key}more": sum(x < 0 for x in d), f"{key}less": sum(x > 0 for x in d), f"{key}lengthp": small_p(float(wilcoxon(d).pvalue))})
+        number(**{f"{key}more": sum(x < 0 for x in d), f"{key}less": sum(x > 0 for x in d), f"{key}lengthp": small_p(R.note(f"gain at 2 MiB against 256 KiB, {key}", float(wilcoxon(d).pvalue)))})
+        if key in ("paq", "own"):                         # use 18: the difference of the two gains in points, with an interval over families
+            points = {t: 100 * (size[t][a] / size[t][b] - small[t][a] / small[t][b]) for t in size}
+            g = R.difference(points, R.second_population, sorted(size))
+            number(**{f"{key}lengthmean": change(g["mean"]), f"{key}lengthci": "$[{:+.1f}, {:+.1f}]$".format(*g["90%"]),
+                      f"{key}lengthlevel": "yes" if -1 < g["90%"][0] and g["90%"][1] < 1 else "no"})
     table("line-long", "@{}lrrrrrrr@{}", "Cut & Old bytes & New bytes & Total & Mean & 95\\% CI & Smaller & $p$", body[1:])
     sec = {a: sum(r.get("seconds", 0) for r in raw if r["arm"] == a and r["table"] in size) for a in ("paq8px", "paq8px + numbers", "cm3", "numbers")}
     number(bign=len(size), bigmb=f"{sum({r['table']: r['bytes'] for r in raw if r['table'] in size}.values()) / 1e6:.1f}", bigerrors=sum("error" in r for r in raw),
@@ -193,14 +208,14 @@ def columnar(size):
     for key, a, b, label in (("colxz", "columnar", "xz -9e", "columnar / xz"), ("colpaq", "paq8px", "columnar", "paq8px / columnar"),
                              ("colmain", "paq8px + numbers", "columnar", "\\textbf{paq8px + numbers / columnar}"),
                              ("colown", "numbers", "columnar", "CM3 + numbers / columnar")):
-        c = SN.compare(size, a, b)
+        c = compared(size, a, b)
         body.append(f"{label} & {change(c['total %'])} & {change(c['mean %'])} & {interval(c)} & {c['smaller in']}/{c['tables']} & "
                     f"{change(c['largest loss %'])} & ${small_p(c['Wilcoxon p'])}$")
         number(**{f"{key}total": change(c["total %"]) + "\\%", f"{key}mean": change(c["mean %"]) + "\\%", f"{key}wins": c["smaller in"], f"{key}losses": c["larger in"],
                   f"{key}p": small_p(c["Wilcoxon p"]), f"{key}ci": interval(c), f"{key}worst": change(c["largest loss %"]) + "\\%", f"{key}best": change(c["largest gain %"]) + "\\%",
                   f"{key}totalplain": f"{abs(c['total %']):.1f}\\%", f"{key}worstplain": f"{abs(c['largest loss %']):.1f}\\%"})
     table("line-columnar", "@{}lrrrrrr@{}", "New against old & Total & Mean & 95\\% CI & Smaller & Worst & $p$", body)
-    c = SN.compare(size, "columnar", "paq8px + numbers")   # the same comparison seen from the other side
+    c = compared(size, "columnar", "paq8px + numbers")   # the same comparison seen from the other side
     number(colmaingrowth=f"{c['total %']:.0f}\\%")
     done = [r for r in raw if "size" in r]
     # post hoc: the numbers alone, as pcodec codes them, against the whole archive of paq8px with the model, text included
@@ -234,12 +249,14 @@ def development():
     for key, (cut, level), label, only in (("dev", (75000, "-6"), "75\\,kB, level 6", None),
                                            ("longshort", (75000, "-6"), "75\\,kB, level 6", (262144, "-6")), ("long", (262144, "-6"), "256\\,KiB, level 6", None),
                                            ("lstmsix", (75000, "-6"), "75\\,kB, level 6", (75000, "-8L")), ("lstm", (75000, "-8L"), "75\\,kB, level 8 and LSTM", None)):
-        c = SN.compare({t: v for t, v in size[cut, level].items() if only is None or t in size[only]}, "paq8px + numbers", "paq8px")
+        c = compared({t: v for t, v in size[cut, level].items() if only is None or t in size[only]}, "paq8px + numbers", "paq8px")
         if only:
             body.append("\\midrule")
         body.append(f"{label} & {c['tables']} & {num(c['bytes'][1])} & {num(c['bytes'][0])} & {change(c['total %'])} & {change(c['mean %'])} & {c['smaller in']}/{c['tables']}")
         number(**{f"{key}total": change(c["total %"]) + "\\%", f"{key}mean": change(c["mean %"]) + "\\%", f"{key}wins": c["smaller in"], f"{key}n": c["tables"]})
     long = size[262144, "-6"]
+    g = R.difference({t: 100 * (gain(long[t]) - gain(same[t])) for t in long}, R.package, sorted(long))      # use 18
+    number(longlengthmean=change(g["mean"]), longlengthci="$[{:+.1f}, {:+.1f}]$".format(*g["90%"]))
     number(longmore=sum(gain(long[t]) < gain(same[t]) for t in long), longless=sum(gain(long[t]) > gain(same[t]) for t in long))
     both = [t for t in size[75000, "-8L"]]
     number(lstmalone=change(100 * (sum(size[75000, "-8L"][t]["paq8px"] for t in both) / sum(same[t]["paq8px"] for t in both) - 1)) + "\\%",
@@ -303,7 +320,7 @@ def third():
     assert all(len(v) == 6 for v in size.values())
     interval = lambda c: "$[{:+.1f}, {:+.1f}]$".format(*c["95% interval of the mean"])  # noqa: E731
     for key, a, b in (("third", "paq8px + numbers", "paq8px"), ("thirdranks", "paq8px + numbers, formulas", "paq8px + numbers"), ("thirdover", "paq8px + numbers", "paq8px, formulas")):
-        c = SN.compare(size, a, b)
+        c = compared(size, a, b)
         number(**{f"{key}total": change(c["total %"]) + "\\%", f"{key}mean": change(c["mean %"]) + "\\%", f"{key}wins": c["smaller in"], f"{key}losses": c["larger in"], f"{key}ci": interval(c),
                   f"{key}p": small_p(c["Wilcoxon p"]), f"{key}least": change(c["largest loss %"]) + "\\%", f"{key}old": num(c["bytes"][1]), f"{key}new": num(c["bytes"][0])})
     number(thirdn=len(size), thirdmib=f"{sum(length.values()) / 2 ** 20:.1f}")
@@ -317,7 +334,7 @@ def landscape(size):
         assert "error" not in r, "a failed archive"
         tools.setdefault(r["arm"], {})[r["table"]] = r["size"]
     tools["columnar"] = {r["table"]: r["size"] for r in rows("numbers/openml-columnar.jsonl")}
-    for arm in ("xz -9e", "cm3", "numbers", "paq8px", "paq8px + numbers"):
+    for arm in ("xz -9e", "cm3", "numbers", "formulas", "numbers + formulas", "paq8px", "paq8px + numbers"):
         tools[arm] = {t: v[arm] for t, v in size.items()}
     length = {r["table"]: r["bytes"] for r in rows("numbers/openml.jsonl")}
     slow = rows("numbers/openml-cmix-256k.jsonl")                                      # use 14, second part
@@ -329,28 +346,43 @@ def landscape(size):
     assert all(set(v) == set(size) for v in tools.values()), "not every table"
     names = (("zstd -19 --long=27", "zstd", "zstd, level 19, long window"), ("xz -9e", "xz", "xz, level 9 extreme"), ("brotli -q 11", "brotli", "brotli, quality 11"),
              ("bzip2 -9", "bzip", "bzip2, level 9"), ("PPMd (7z, order 16)", "ppmd", "PPMd, order 16 (7-Zip)"), ("columnar", "columnar", "columnar file with pcodec (\\cref{tab:columnar})"), None,
-             ("cm3", "cm", "CM3, told the columns"), ("numbers", "cmnumbers", "CM3 with the number model"), None,
+             ("cm3", "cm", "CM3, told the columns"), ("formulas", "cmformulas", "CM3 with formula hints$^\\ast$"), ("numbers", "cmnumbers", "CM3 with the number model"),
+             ("numbers + formulas", "cmboth", "CM3 with the model and formula hints$^\\ast$"), None,
              ("cmix", "mix", "cmix 21"), ("cmix + numbers", "mixnumbers", "cmix 21 with the number model"), None,
              ("paq8px", "paq", "paq8px, level 6"), ("paq8px + numbers", "paqnumbers", "\\textbf{paq8px with the number model}"))
     total = {a: sum(v.values()) for a, v in tools.items()}
     raw = sum({r["table"]: r["bytes"] for r in rows("numbers/openml.jsonl")}.values())
+    # where the search keeps no formula the arm with formulas is the archive of the arm without: that table counts for the arm without
+    twin = {"formulas": "cm3", "numbers + formulas": "numbers"}
+    least = lambda t, arms: [a for a in arms if tools[a][t] == min(tools[b][t] for b in arms) and not (a in twin and tools[twin[a]][t] == tools[a][t])]  # noqa: E731
+    first = {a: sum(a in least(t, tools) for t in size) for a in tools}
+    assert sum(first.values()) == len(size), "two programs with the same smallest archive of a table"
     body = []
     for x in names:
         if x is None:
             body.append("\\midrule")
             continue
         arm, key, label = x
-        best = sum(tools[arm][t] == min(v[t] for v in tools.values()) for t in size)
+        best = first[arm]
         body.append(f"{label} & {num(total[arm])} & {8 * total[arm] / raw:.3f} & {change(100 * (total[arm] / total['xz -9e'] - 1)) if arm != 'xz -9e' else ''} & {best or ''}")
         number(**{f"scale{key}": num(total[arm]), f"scale{key}bits": f"{8 * total[arm] / raw:.3f}"})
     table("line-scale", "@{}lrrrr@{}", "Program & Bytes & Bits per byte & Against xz (\\%) & Smallest in", body)
     general = [a for a, k, _ in filter(None, names[:5])]
     assert all(total[a] > total["paq8px"] for a in general) and min(general, key=total.get) == "PPMd (7z, order 16)"      # the expectations of use 13
     number(scaleraw=num(raw), scaleprograms=len(tools))
+    # three ways to be first, which the text keeps apart: the smallest total of all, the smallest total without a search for formulas, the most tables
+    plain = [a for a in tools if a not in twin]
+    assert min(total, key=total.get) == "numbers + formulas" and min(plain, key=total.get) == "paq8px + numbers" and max(first, key=first.get) == "paq8px + numbers"
+    number(scalebothunder=f"{100 * (1 - total['numbers + formulas'] / total['paq8px + numbers']):.1f}\\%", scalebothfirst=first["numbers + formulas"],
+           scalepaqfirst=first["paq8px + numbers"], scalemixfirst=first["cmix + numbers"], scaleformulasfound=sum(tools["formulas"][t] != tools["cm3"][t] for t in size),
+           scalenosearchfirst=sum("paq8px + numbers" in least(t, plain) for t in size), scaleownfirst=first["numbers"])
+    three = [total[a] for a in ("numbers + formulas", "paq8px + numbers", "cmix + numbers")]       # the three smallest totals, one for each mixer
+    assert sorted(total.values())[:3] == sorted(three)
+    number(scalespread=f"{100 * (max(three) / min(three) - 1):.1f}\\%")
     both = {t: {a: tools[a][t] for a in ("cmix", "cmix + numbers", "paq8px", "paq8px + numbers")} for t in size}
     for key, a, b in (("bigmixmodel", "paq8px + numbers", "cmix"), ("bigmix", "cmix", "paq8px"), ("bigmixin", "cmix + numbers", "cmix"),
                       ("bigmixinpaq", "cmix + numbers", "paq8px + numbers")):
-        c = SN.compare(both, a, b)
+        c = compared(both, a, b)
         number(**{f"{key}total": change(c["total %"]) + "\\%", f"{key}mean": change(c["mean %"]) + "\\%", f"{key}wins": c["smaller in"], f"{key}losses": c["larger in"],
                   f"{key}p": small_p(c["Wilcoxon p"]), f"{key}worst": change(c["largest loss %"]) + "\\%", f"{key}plain": f"{abs(c['total %']):.1f}\\%"})
     number(bigmixinless=sum(v["cmix + numbers"] / v["cmix"] > v["paq8px + numbers"] / v["paq8px"] for v in both.values()),
@@ -392,7 +424,7 @@ def ablation(size):
         if arm == "all predictors":
             body.append(f"{label} & {num(total[key])} & & & & &")
             continue
-        c = SN.compare(s, arm, "all predictors")
+        c = compared(s, arm, "all predictors")
         body.append(f"{label} & {num(total[key])} & {change(c['total %'], 2)} & {change(c['mean %'], 2)} & $[{c['95% interval of the mean'][0]:+.2f}, {c['95% interval of the mean'][1]:+.2f}]$ & "
                     f"{c['larger in']}/{c['tables']} & ${small_p(c['Wilcoxon p'])}$")
         number(**{f"cut{key}total": change(c["total %"], 2) + "\\%", f"cut{key}mean": change(c["mean %"], 2) + "\\%", f"cut{key}larger": c["larger in"], f"cut{key}smaller": c["smaller in"],
@@ -425,7 +457,7 @@ def lstm():
                              ("netalone", "LSTM", "paq8px", "LSTM without the model"),
                              ("netontop", "LSTM + numbers", "paq8px + numbers", "LSTM with the model"),
                              ("modelnet", "paq8px + numbers", "LSTM", "Model / LSTM")):
-        c = SN.compare(s, a, b)
+        c = compared(s, a, b)
         body.append(f"{label} & {num(c['bytes'][1])} & {num(c['bytes'][0])} & {change(c['total %'])} & {change(c['mean %'])} & {interval(c)} & {c['smaller in']}/{c['tables']} & ${small_p(c['Wilcoxon p'])}$")
         number(**{f"{key}total": change(c["total %"]) + "\\%", f"{key}mean": change(c["mean %"]) + "\\%", f"{key}wins": c["smaller in"], f"{key}losses": c["larger in"], f"{key}ci": interval(c),
                   f"{key}p": small_p(c["Wilcoxon p"]), f"{key}worst": change(c["largest loss %"]) + "\\%", f"{key}new": num(c["bytes"][0]), f"{key}old": num(c["bytes"][1])})
@@ -435,7 +467,7 @@ def lstm():
     d = [math.log(v["LSTM + numbers"] / v["LSTM"]) - math.log(v["paq8px + numbers"] / v["paq8px"]) for v in s.values()]
     mb = sum(length.values()) / 1e6
     sec = {a: sum(r["seconds"] for r in raw if r["arm"] == a and r["level"] == "-8L") for a in ("paq8px", "paq8px + numbers")}
-    number(netn=len(s), netkb=f"{mb * 1000 / len(s):.0f}", netmore=sum(x < 0 for x in d), netless=sum(x > 0 for x in d), netshiftp=small_p(float(wilcoxon(d).pvalue)), netpermb=f"{round(sec['paq8px'] / mb, -2):.0f}")
+    number(netn=len(s), netkb=f"{mb * 1000 / len(s):.0f}", netmore=sum(x < 0 for x in d), netless=sum(x > 0 for x in d), netshiftp=small_p(R.note("gain with the LSTM against without", float(wilcoxon(d).pvalue))), netpermb=f"{round(sec['paq8px'] / mb, -2):.0f}")
 
     A.style()
     fig, ax = plt.subplots(figsize=(3.3, 3.1))
@@ -475,7 +507,7 @@ def cmix():
             body.append("\\midrule")
             continue
         key, a, b, label = part
-        c = SN.compare(s, a, b)
+        c = compared(s, a, b)
         body.append(f"{label} & {num(c['bytes'][1])} & {num(c['bytes'][0])} & {change(c['total %'])} & {change(c['mean %'])} & {interval(c)} & {c['smaller in']}/{c['tables']} & ${small_p(c['Wilcoxon p'])}$")
         number(**{f"{key}total": change(c["total %"]) + "\\%", f"{key}mean": change(c["mean %"]) + "\\%", f"{key}wins": c["smaller in"], f"{key}losses": c["larger in"], f"{key}ci": interval(c),
                   f"{key}p": small_p(c["Wilcoxon p"]), f"{key}worst": change(c["largest loss %"]) + "\\%", f"{key}plain": f"{abs(c['total %']):.1f}\\%"})
@@ -582,6 +614,215 @@ def digits():
 
 # ---------------------------------------------------------------- figure: from a density to the next character
 
+# ---------------------------------------------------------------- use 18: tables of one source as one family; many tests
+
+def families(size):
+    """Every main comparison again with families resampled, with its spread and with each family left out. Computed after the runs."""
+    length = {r["table"]: r["bytes"] for r in rows("numbers/openml.jsonl")}
+    big = {t: dict(v) for t, v in size.items()}
+    for arm, name in (("cmix", "numbers/openml-cmix-256k.jsonl"), ("cmix + numbers", "numbers/openml-cmix-numbers-256k.jsonl")):
+        for r in rows(name):
+            assert r["bytes"] == length[r["table"]]
+            big[r["table"]][arm] = r["size"]
+    short = {}
+    for r in rows("numbers/openml-lstm.jsonl"):
+        short.setdefault(r["table"], {})[r["arm"] + (" " + r["level"] if r["level"] != "-6" else "")] = r["size"]
+    for r in rows("numbers/openml-cmix.jsonl"):
+        short[r["table"]][r["arm"]] = r["size"]
+    parts = (("fam", big, "paq8px + numbers", "paq8px", "\\textbf{paq8px: the model}"), ("famvalues", big, "paq8px + values", "paq8px", "\\quad values"),
+             ("famorigins", big, "paq8px + numbers, again", "paq8px + values", "\\quad origins"), ("famown", big, "numbers", "cm3", "CM3: the model"),
+             ("famboth", big, "numbers + formulas", "numbers", "CM3 with the model: formulas"), None,
+             ("fammixin", big, "cmix + numbers", "cmix", "cmix: the model"), ("fammixmodel", big, "paq8px + numbers", "cmix", "paq8px with the model / cmix"),
+             ("fammix", big, "cmix", "paq8px", "cmix / paq8px"), ("famcol", big, "paq8px + numbers", "columnar", "paq8px with the model / columnar"), None,
+             ("famnet", short, "paq8px + numbers -8L", "paq8px -8L", "75\\,kB, paq8px with LSTM: the model"), ("fammixsix", short, "cmix", "paq8px", "75\\,kB: cmix / paq8px"))
+    pair = lambda v, digits=1: "$[{:+.{d}f}, {:+.{d}f}]$".format(*v, d=digits)  # noqa: E731
+    body = []
+    for part in parts:
+        if part is None:
+            body.append("\\midrule")
+            continue
+        key, s, a, b, label = part
+        g = R.stats({t: v[a] for t, v in s.items() if a in v and b in v}, {t: v[b] for t, v in s.items() if a in v and b in v}, R.second_population)
+        assert g["tables"] == len(size), (key, g["tables"])
+        R.note(f"families: {a} / {b}, {key}", g["p, families"])
+        body.append(f"{label} & {change(g['total %'])} & {pair(g['interval of the total, families'])} & {change(g['mean %'])} & {pair(g['interval of the mean, families'])} & "
+                    f"{change(g['quartiles %'][1])} & {pair([g['quartiles %'][0], g['quartiles %'][2]])} & {g['families smaller']}/{g['families']} & ${small_p(g['p, families'])}$ & "
+                    f"{pair(g['a family out, total %'])}")
+        number(**{f"{key}ci": pair(g["interval of the mean, families"]), f"{key}totalci": pair(g["interval of the total, families"]), f"{key}p": small_p(g["p, families"]),
+                  f"{key}median": change(g["quartiles %"][1]) + "\\%", f"{key}quartiles": pair([g["quartiles %"][0], g["quartiles %"][2]]),
+                  f"{key}sd": f"{g['sd of the change, points']:.1f}", f"{key}out": pair(g["a family out, total %"]), f"{key}wins": g["families smaller"],
+                  f"{key}narrow": pair(g["90% interval of the mean, families"], 2), f"{key}level": "yes" if R.level(g) else "no"})
+        if key == "fam":
+            w = g["total without the tables that save most %"]
+            assert g["family that moves the total most"] == "NASA software metrics"
+            number(famn=g["families"], famoutone=change(w[1]) + "\\%", famoutthree=change(w[3]) + "\\%", famoutfive=change(w[5]) + "\\%",
+                   famtop=", ".join("\\texttt{" + clean(t).replace("_", "\\_") + "}" for t in g["most bytes saved by"][:3]))
+    table("line-families", "@{}lrrrrrrrrr@{}", "Comparison & Total & 95\\% CI & Mean & 95\\% CI & Median & Quartiles & Families & $p$ & One out", body)
+    # every table, for the appendix: bytes, the three mixers without and with the model, the columnar file
+    lines = []
+    for t in sorted(big, key=lambda t: big[t]["paq8px + numbers"] / big[t]["paq8px"]):
+        v = big[t]
+        lines.append(f"\\texttt{{{clean(t).replace('_', chr(92) + '_')}}} & {num(length[t])} & {num(v['xz -9e'])} & {num(v['columnar'])} & {num(v['paq8px'])} & {num(v['paq8px + numbers'])} & "
+                     f"{change(100 * (v['paq8px + numbers'] / v['paq8px'] - 1))} & {num(v['cm3'])} & {num(v['numbers'])} & {num(v['numbers + formulas'])} & {num(v['cmix'])} & {num(v['cmix + numbers'])}")
+    table("line-every", "@{}lrrrrrrrrrrr@{}", "Table & Bytes & xz & columnar & paq8px & + model & \\% & CM3 & + model & + formulas & cmix & + model", lines)
+
+
+def many_tests():
+    """Holm's correction over every test that the analysis of this paper makes (more than the text prints)."""
+    h = R.holm()
+    raw, kept = [x for x in h if x[1] < 0.05], [x for x in h if x[2] < 0.05]
+    lost = [x[0] for x in raw if x[2] >= 0.05]
+    print("tests that are below 0.05 only before the correction:", *lost, sep="\n  ")
+    primary = next(x for x in h if x[0].startswith("paq8px + numbers / paq8px: 59 tables"))
+    assert primary[2] < 1e-8
+    number(tests=len(h), testsraw=len(raw), testskept=len(kept), testslost=len(lost), testsprimary=small_p(primary[2]), testsbound=small_p(0.05 / len(h)))
+    return lost
+
+
+def model_checks():
+    """What tests/number_values.cpp and tests/test_entropy.py measure, as recorded by experiments/model_checks.py."""
+    c = json.loads((A.RES / "numbers/model-checks.json").read_text())
+    o = c["origins, mass after a character / mass given to it"]
+    f = c["32-bit float drawn by single(random())"]
+    assert max(c[k] for k in ("two decimals, padded", "whole numbers", "three decimals, trimmed", "second of two columns")) < 1e-9 and abs(o["median"] - 1) < 5e-3
+    assert abs(f["entropy, bits"] - 25) < 1e-6
+    number(leakbits=f"{c['leak bits']:.2f}", leakshare=f"{100 * c['leak share']:.0f}\\%", floatbits=f"{f['entropy, bits']:.2f}", floatvalues=num(f["values"]),
+           masskeptleast=f"{o['least']:.2f}", masskeptmost=f"{o['most']:.1f}")
+
+
+def timing():
+    """Use 20: coding and decoding timed apart on one processor, three tables, three repeats each."""
+    r = rows("numbers/timing.jsonl")
+    machine, r = r[0]["machine"], r[1:]
+    arms = (("cm3", "own", "CM3, told the columns"), ("numbers", "ownmodel", "CM3 with the number model"), ("paq8px", "paq", "paq8px, level 6"), ("paq8px + numbers", "paqmodel", "paq8px with the number model"))
+    tables = sorted({x["table"] for x in r})
+    assert all(sum(x["table"] == t and x["arm"] == a for x in r) == 3 for t in tables for a, _, _ in arms), "not three repeats of every arm"
+    mid = {(t, a, w): float(np.median([x[w]["processor"] for x in r if x["table"] == t and x["arm"] == a])) for t in tables for a, _, _ in arms for w in ("coding", "decoding")}
+    mb = sum(next(x["bytes"] for x in r if x["table"] == t) for t in tables) / 1e6
+    per = lambda a, w: sum(mid[t, a, w] for t in tables) / mb  # noqa: E731
+    memory = lambda a: max(max(x["coding"]["memory KiB"], x["decoding"]["memory KiB"]) for x in r if x["arm"] == a) / 1024  # noqa: E731
+    body = []
+    for a, key, label in arms:
+        body.append(f"{label} & {per(a, 'coding'):.1f} & {per(a, 'decoding'):.1f} & {memory(a):.0f}")
+        number(**{f"time{key}code": f"{per(a, 'coding'):.1f}", f"time{key}decode": f"{per(a, 'decoding'):.1f}", f"time{key}memory": f"{memory(a):.0f}"})
+    table("line-timing", "@{}lrrr@{}", "Program & Coding, s/MB & Decoding, s/MB & Memory, MiB", body)
+    both = lambda a: per(a, "coding") + per(a, "decoding")  # noqa: E731
+    spread = max(max(x[w]["processor"] for x in g) / min(x[w]["processor"] for x in g) - 1 for t in tables for a, _, _ in arms for w in ("coding", "decoding")
+                 for g in [[x for x in r if x["table"] == t and x["arm"] == a]])
+    clock = max(x[w]["clock"] / x[w]["processor"] for x in r for w in ("coding", "decoding"))
+    number(timeownslower=f"{100 * (both('numbers') / both('cm3') - 1):.0f}\\%", timepaqslower=f"{100 * (both('paq8px + numbers') / both('paq8px') - 1):.0f}\\%",
+           timetables=len(tables), timespread=f"{100 * spread:.0f}\\%", timeratio=f"{both('paq8px') / both('cm3'):.0f}", timemodelown=f"{(both('numbers') - both('cm3')) / 2:.1f}",
+           timemodelpaq=f"{(both('paq8px + numbers') - both('paq8px')) / 2:.1f}", timememoryown=f"{memory('numbers') - memory('cm3'):.0f}", timememorypaq=f"{memory('paq8px + numbers') - memory('paq8px'):.0f}",
+           timeprocessor=machine["processor"].replace("(R)", "").replace("(TM)", ""), timeload=f"{np.median([x['load'] for x in r]):.0f}", timeclock=f"{100 * (clock - 1):.0f}\\%")
+    assert all(x["size"] == y["size"] for x in r for y in r if (x["table"], x["arm"]) == (y["table"], y["arm"])), "an archive that differs between repeats"
+    # what the search for formulas adds for the encoder, from the main run (which timed whole arms, several processes at once)
+    raw = rows("numbers/openml.jsonl")
+    sec = {a: sum(x["seconds"] for x in raw if x["arm"] == a) for a in ("numbers", "numbers + formulas")}
+    number(timesearch=f"{sec['numbers + formulas'] / sec['numbers']:.1f}")
+
+
+FIELD = {"finance": "finance", "science": "science", "sensors": "sensors", "administration": "administration", "exports": "machine learning"}
+PLACES = ("first", "middle", "last", "shuffled", "2 MiB", "16 MiB")
+
+
+def external():
+    """Use 19: tables from sixteen publishers outside every collection used before. What the frozen summary computes, and only stages that ended; the totals with one table left out are added here."""
+    from experiments.frozen import summary_external as SE
+    manifest = json.loads((A.RES / "external/manifest.json").read_text())
+    ok = [t for t, m in manifest.items() if m["eligible"]]
+    size, length, errors = SE.load(A.RES / "external/tables.jsonl")
+    failed = {(e[0].split(" @ ")[1], e[0].split(" @ ")[0], e[1]) for e in errors}                  # a program that failed is reported, not dropped
+    five, three = ["xz -9e", "cm3", "numbers", "paq8px", "paq8px + numbers"], ["xz -9e", "cm3", "numbers"]
+    due = {"first": (ok, five), "shuffled": (ok, five), "middle": ([t for t in ok if manifest[t]["bytes"] >= 1 << 20], five),
+           "last": ([t for t in ok if manifest[t]["bytes"] >= 1 << 20], five), "2 MiB": ([t for t in ok if manifest[t]["bytes"] >= 2 << 20], five),
+           "16 MiB": ([t for t in ok if manifest[t]["bytes"] >= 16 << 20], three)}
+    # the same rule as tables() of experiments/external.py; a stage has ended when every archive of it is there or is recorded as failed
+    done = {p: all(a in size.get(p, {}).get(t, {}) or (p, t, a) in failed for t in due[p][0] for a in due[p][1]) for p in PLACES}
+    for p in PLACES:                                      # a stage that has not ended is not read at all
+        if not done[p]:
+            size.pop(p, None)
+            print("use 19: not ended, left out:", p)
+    out = SE.summary(size, length, errors)
+    if "--check" not in sys.argv and all(done.values()):          # the summary is kept beside the records once every stage has ended
+        (A.RES / "external/summary.json").write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    left = [t for t, m in manifest.items() if not m["eligible"]]
+    number(extcandidates=len(manifest), extn=len(ok), extleftout=len(left), extunread=len(SE.UNREAD), extdone=sum(done.values()), extmb=f"{sum(manifest[t]['bytes'] for t in ok) / 1e6:.0f}",
+           exterrors=len(errors), extarchives=sum(len(v) for s_ in size.values() for v in s_.values()))
+    if errors:
+        print("use 19, programs that failed:", *errors, sep="\n  ")
+    interval = lambda c: "$[{:+.1f}, {:+.1f}]$".format(*c["95% interval of the mean"])  # noqa: E731
+    key = {"first": "extfirst", "middle": "extmiddle", "last": "extlast", "shuffled": "extshuffled", "2 MiB": "extlong", "16 MiB": "extlarge"}
+    for p in PLACES:
+        if not done[p]:
+            continue
+        g = out["places"][p]
+        for arm, name in ((("paq8px + numbers / paq8px"), "paq"), (("numbers / cm3"), "own")):
+            c = g["all"][arm]
+            if c is None:
+                continue
+            number(**{f"{key[p]}{name}total": change(c["total %"]) + "\\%", f"{key[p]}{name}mean": change(c["mean %"]) + "\\%", f"{key[p]}{name}median": change(c["median %"]) + "\\%",
+                      f"{key[p]}{name}ci": interval(c), f"{key[p]}{name}wins": c["smaller in"], f"{key[p]}{name}losses": c["larger in"], f"{key[p]}{name}n": c["tables"],
+                      f"{key[p]}{name}p": small_p(c["Wilcoxon p"]), f"{key[p]}{name}worst": change(c["largest loss %"]) + "\\%", f"{key[p]}{name}best": change(c["largest gain %"]) + "\\%",
+                      f"{key[p]}{name}old": num(c["bytes"][1]), f"{key[p]}{name}new": num(c["bytes"][0])})
+            r = g["without the tables whose numbers the model does not read"][arm]
+            if r is not None and r["tables"] != c["tables"]:
+                number(**{f"{key[p]}{name}readtotal": change(r["total %"]) + "\\%", f"{key[p]}{name}readwins": r["smaller in"], f"{key[p]}{name}readn": r["tables"],
+                          f"{key[p]}{name}readmean": change(r["mean %"]) + "\\%"})
+        if p != "16 MiB":
+            x = g["all"]["paq8px / xz -9e"]
+            number(**{f"{key[p]}xz": change(x["total %"]) + "\\%", f"{key[p]}cross": change(g["all"]["cm3 / paq8px"]["total %"]) + "\\%"})
+    # every table: the change in paq8px at each place, and in CM3 at 16 MiB
+    cell = lambda p, t, a, b: change(100 * (size[p][t][a] / size[p][t][b] - 1)) if done[p] and t in size[p] and a in size[p][t] and b in size[p][t] else ("failed" if (p, t, a) in failed or (p, t, b) in failed else "" if done[p] else "--")  # noqa: E731
+    body, last = [], None
+    for t in sorted(ok, key=lambda t: (list(FIELD).index(manifest[t]["field"]), t)):
+        if last not in (None, manifest[t]["field"]):
+            body.append("\\midrule")
+        last = manifest[t]["field"]
+        mark = "$^\\dagger$" if t in SE.UNREAD else ""
+        body.append(f"\\texttt{{{t}}}{mark} & {FIELD[last]} & {manifest[t]['bytes'] / 1e6:.1f} & " + " & ".join(cell(p, t, "paq8px + numbers", "paq8px") for p in PLACES[:5])
+                    + " & " + cell("16 MiB", t, "numbers", "cm3"))
+    body.append("\\midrule")
+    tot = lambda p, a, b: change(out["places"][p]["all"][f"{a} / {b}"]["total %"]) if done[p] else "--"  # noqa: E731
+    body.append("Total & & & " + " & ".join(tot(p, "paq8px + numbers", "paq8px") for p in PLACES[:5]) + " & " + tot("16 MiB", "numbers", "cm3"))
+    won = lambda p, a, b: "{}/{}".format(out["places"][p]["all"][f"{a} / {b}"]["smaller in"], out["places"][p]["all"][f"{a} / {b}"]["tables"]) if done[p] else "--"  # noqa: E731
+    body.append("Tables smaller & & & " + " & ".join(won(p, "paq8px + numbers", "paq8px") for p in PLACES[:5]) + " & " + won("16 MiB", "numbers", "cm3"))
+    table("line-external", "@{}llrrrrrrr@{}", "& & & \\multicolumn{5}{c}{paq8px with the model / paq8px} & CM3 \\\\\n\\cmidrule(lr){4-8}\\cmidrule(l){9-9}\n"
+          "Table & Field & MB & first & middle & last & shuffled & 2\\,MiB & 16\\,MiB", body)
+    against = out.get("against the first 256 KiB", {})
+    for name, k in (("shuffled: paq8px + numbers / paq8px", "extshift"), ("middle: paq8px + numbers / paq8px", "extmidshift"), ("last: paq8px + numbers / paq8px", "extlastshift"),
+                    ("2 MiB: paq8px + numbers / paq8px", "extlongshift"), ("16 MiB: numbers / cm3", "extlargeshift")):
+        if name in against:
+            d = against[name]
+            number(**{f"{k}less": d["gains less in"], f"{k}more": d["gains more in"], f"{k}mean": change(d["mean difference, points"]), f"{k}n": d["tables"], f"{k}p": small_p(d["Wilcoxon p"])})
+    # the expectations of the protocol, as written there
+    held = {}
+    if done["first"]:
+        c, r = out["places"]["first"]["all"]["paq8px + numbers / paq8px"], out["places"]["first"]["without the tables whose numbers the model does not read"]["paq8px + numbers / paq8px"]
+        held["i"] = c["total %"] < 0 and r["smaller in"] >= 0.75 * r["tables"]
+        per = out["places"]["first"]["per table %"]
+        held["ii"] = all(abs(per[t]["paq8px + numbers / paq8px"]) < 1 for t in SE.UNREAD)
+        number(extunreadmost=f"{max(abs(per[t]['paq8px + numbers / paq8px']) for t in SE.UNREAD):.1f}\\%")
+        # computed afterwards, not by the frozen summary: the total when one table is left out, and the table that holds most of the saving
+        pair = {t: (v["paq8px + numbers"], v["paq8px"]) for t, v in size["first"].items() if "paq8px + numbers" in v and "paq8px" in v}
+        a, b = sum(x for x, _ in pair.values()), sum(y for _, y in pair.values())
+        assert (a, b) == tuple(c["bytes"]), "not the totals of the frozen summary"
+        out_one = {t: 100 * (1 - (a - x) / (b - y)) for t, (x, y) in pair.items()}
+        most = max(pair, key=lambda t: pair[t][1] - pair[t][0])
+        assert most == min(out_one, key=out_one.get), "the table that holds most of the saving is not the one whose absence lowers it most"
+        number(extleaveleast=f"{min(out_one.values()):.1f}\\%", extleavemost=f"{max(out_one.values()):.1f}\\%", extleavetable=f"\\texttt{{{most}}}",
+               extleaveshare=f"{100 * (pair[most][1] - pair[most][0]) / (b - a):.0f}\\%")
+    if done["shuffled"] and done["first"]:
+        a, b = out["places"]["shuffled"]["all"]["paq8px + numbers / paq8px"]["total %"], out["places"]["first"]["all"]["paq8px + numbers / paq8px"]["total %"]
+        held["iii"] = a < 0 and a > b
+    if done["middle"] and done["last"]:
+        held["iv"] = all(out["places"][p]["all"]["paq8px + numbers / paq8px"]["total %"] < 0 for p in ("middle", "last"))
+    if done["16 MiB"]:
+        held["v"] = out["places"]["16 MiB"]["all"]["numbers / cm3"]["total %"] < 0
+    print("use 19, expectations:", held)
+    number(**{"extheld" + k: "held" if v else "failed" for k, v in held.items()})
+    return done, held
+
+
 def principle():
     r"""A drawing, not a measurement: a density made of two guesses, 19 and 23.4, and the characters it implies after "2" and after "2" "3"."""
     def density(v):
@@ -616,7 +857,7 @@ def principle():
 
 
 if __name__ == "__main__":
-    for part in (principle, digits, known, development, plain_text, long_table, third):
+    for part in (principle, digits, known, model_checks, development, plain_text, long_table, third):
         part()
     size = population()
     columnar(size)
@@ -627,4 +868,8 @@ if __name__ == "__main__":
     lstm()
     cmix()
     squish()
+    families(size)
+    external()
+    many_tests()
+    timing()
     A.finish("line-numbers")
