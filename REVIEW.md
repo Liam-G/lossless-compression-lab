@@ -31,7 +31,7 @@ something a reader needs was missing. *Minor*: wording, presentation, metadata.
 | 12 | Discovery and hints-against-ranks not kept apart; costs not itemised | formulas | major | corrected |
 | 13 | Novelty claims broader than the search behind them | both | major | corrected |
 | 14 | Prior work missing | both | major | corrected |
-| 15 | Bibliography not checked against sources | both | minor | checked; one entry open |
+| 15 | Bibliography not checked against sources | both | minor | checked; the last entry by the author |
 | 16 | No test on data from outside the collections used | numbers | major | run, all stages; one expectation of five failed |
 | 17 | Time reported as a sum under load; no memory; no hardware | numbers | major | measured |
 | 18 | Portability stated too mildly | both | minor | corrected |
@@ -251,25 +251,28 @@ matches their abstract (equivalence up to an additive constant).
 *Remains.* XWRT's number model is described only by the line in its documentation; its source was not read. A reviewer who knows it
 may see a closer relation than the paper states.
 
-### 15. The bibliography (minor, checked; one entry open)
+### 15. The bibliography (minor, checked)
 
 Every entry was compared with a primary record: twelve DOIs with Crossref (title, authors, year, volume, pages), two dataset DOIs
 with DataCite, ten arXiv identifiers with the arXiv API, the technical report of Mahoney and the TMW paper with their PDFs, the
 commits of paq8px and Rdatasets with the local clones and the download script. All matched, with one exception.
 
-**Open: OpenML-CTR23.** The entry listed four authors (Fischer, Harutyunyan, Feurer, Bischl). The record of the venue at OpenReview
-lists three (Fischer, Feurer, Bischl). The PDF, which would settle it, could not be read by a script (the site asks for a browser
-check). The entry was left with the four authors it had, since a record that may be incomplete is not a reason to remove a name;
-venue and address were corrected. **The author should open the PDF once and set the list by its title page.**
+**OpenML-CTR23, settled by the author.** The entry listed four authors (Fischer, Harutyunyan, Feurer, Bischl). The record of the
+venue at OpenReview lists three (Fischer, Feurer, Bischl), and the PDF could not be read by a script (the site asks for a browser
+check), so the entry was left with the four authors it had and the question was passed to the author; venue and address were
+corrected. The author has since compared the entry with the original PDF and reports that the four authors are right. The entry
+stays as it is. This check was made by the author and not by the review.
 
 ### 20. Editorial (minor, corrected)
 
 - Abstracts: 245 words (formulas) and 248 (numbers), counted on the PDF text; they were 309 and 434. Both within 200 to 250.
 - Author "Liam Giannini" with ORCID 0009-0007-8328-3083 in both papers, in the PDF metadata, in the two self-citations and in
   `CITATION.cff`. No affiliation, no e-mail address. This replaces the alias used before; the author approved the name and the
-  ORCID on 1 January 2027, for the papers and not yet for any publication. The ORCID was copied from the brief and was not looked up.
+  ORCID on 1 January 2027. The ORCID was copied from the brief and was not looked up by the review; the author has since
+  verified it independently and reports that it is right.
 - Date "January 2027". PDF keywords added.
-- `CITATION.cff` describes the repository and lists both papers as unpublished, without DOIs.
+- `CITATION.cff` describes the repository and lists both papers as unpublished, without DOIs. The review only loaded it as YAML;
+  the author has since validated it against the official schema of version 1.2.0 and reports that it is valid.
 - Absolute or slogan-like wording removed where found ("neither grows nor wears off", "level", "thinks in values and speaks in digits").
 - Licences unchanged.
 
@@ -319,8 +322,9 @@ its first 256 KiB 26,105 of 53,397 cells are whole numbers, which the model read
 now speaks of cells the model does not read, not of tables.
 
 *Two departures from "fixed and untouched", both in the protocol.* (1) The hash check passes for every frozen file except the
-`Makefile`: two lines were changed during the run to make `paper/robust.py` a prerequisite of the generated files. They do not
-touch the build of the mixer, and `build/cm3` kept its SHA-256 (`8e4c9697…`). (2) The stages were read as each ended, not all at
+`Makefile`: two lines were changed during the run to make `paper/robust.py` a prerequisite of the generated files, and after the
+run the list of tests in it gained one name (`verify`, see issue 18). None of the three lines touches the build of the mixer, and
+`build/cm3` kept its SHA-256 (`8e4c9697…`). (2) The stages were read as each ended, not all at
 the end. No program, rule or script of the entry was changed after any stage was read, but the analysis script of the paper was
 written while the first stage was known.
 
@@ -365,9 +369,10 @@ pays, made the arm that uses it 4.7 times as slow as CM3 with the model in the m
 ### 18. Reproducibility and losslessness
 
 - Every size in both papers is an archive that was decoded and compared with its input, by the script that made it.
-- `make test` now has nine parts. New: the second derivation of the entropies; the equation against the code for every format;
+- `make test` now has ten parts. New: the second derivation of the entropies; the equation against the code for every format;
   six awkward tables (exponents and signs, decimal commas, separators of thousands, integers beyond 2^53, very small and very long
-  numbers, a column whose format changes), all of which round-trip.
+  numbers, a column whose format changes), all of which round-trip; and the check that a download of the external files is the
+  one that was measured (below).
 - The model is deterministic for a given binary: the timing run made every archive three times and the sizes agree.
 - Portability is now stated as it is: the build uses `-march=native` and lets the compiler reorder floating-point sums, so an
   archive is only known to decode with the binary that made it. The replication in the first paper already shows why: of 210
@@ -407,10 +412,52 @@ and the build log after the change has no overfull box and the same 23 pages.
 
 Abstract lengths were counted on the text of the PDF: 245 words (formulas) and 248 (numbers).
 
-*Not verified.* Nothing was built on a second machine or with a second compiler. The external files were downloaded once; whether
-the addresses in the manifest still serve the same bytes later is checked by `experiments/external.py fetch` against the recorded
-SHA-256 and was not tried a second time. The 351 external archives and the 36 timing archives were made once each (the timing
+*Not verified.* Nothing was built on a second machine or with a second compiler. The external files were downloaded once, and a
+second download was not tried.
+
+*A correction to this file, made after it was first committed.* It said here that `experiments/external.py fetch` checks a later
+download against the recorded SHA-256. It does not: it writes a new manifest and compares nothing, so a reader who downloads again
+could measure other bytes without being told. Several of the sixteen publishers update their files (rates, yields, earthquakes,
+daily counts), and one address (`intel-lab`) is served over http only in the script. The script of the run is among the frozen
+files and was left as it is. A separate check was added, [`experiments/verify_external.py`](experiments/verify_external.py): it
+compares the tables of a download with [`results/external/manifest.json`](results/external/manifest.json) and fails with the names
+of those that differ. A download that differs is a new measurement, not a reproduction.
+
+*A defect in that check, found by the author and corrected.* As first written, the check passed when it could not compare: with
+the manifest of the download missing or empty, or with a candidate that had no hash of the downloaded file in it, it skipped the
+comparison and reported no difference. It now requires a matching SHA-256 wherever the record has one: for each of the 14
+candidates whose downloaded file the record hashed, the manifest of the download must be there, be readable, name the candidate
+and give the same hash, and a downloaded file that was kept must have it too; a record that is missing, empty or names no table
+fails as well. [`tests/test_verify.py`](tests/test_verify.py), part of `make test`, makes up a small download and damages it in
+twenty ways, each of which must fail with the name of what is wrong; the first version passed in six of them and stopped with an
+error in four. On the files that were measured the corrected check finds no difference in the fifteen tables and fourteen hashes of
+downloads. The two files read as streams (`higgs`, `year-prediction`) were never hashed as downloaded, so for them only the table
+can be compared; that is a limit of the record and stays.
+
+The 351 external archives and the 36 timing archives were made once each (the timing
 sizes agree across three repeats); the older records were not made again in this review.
+
+#### After the first commit: the corrections, and the checks run on them
+
+The table above is the state of commit `89598e7`, where `make test` had nine parts. After it the check of downloads was added and
+then corrected (above), the three items that the review had left to the author were settled (issues 15 and 20), and nothing else
+was changed: no source of either paper, no generated file, no record and neither PDF differs from that commit. The limitation of
+issue 4 is unchanged. These were run last, on 1 January 2027, after the last change to any file other than this one:
+
+| Command | Where | Outcome |
+|---|---|---|
+| `make check` | tree | exit 0 |
+| `git diff` of `paper/*.tex`, `paper/references.bib`, `paper/generated/` and `results/` against the commit | tree | no difference; both PDFs are byte for byte those of the commit |
+| `make` | clean copy | exit 0; `build/cm3` has the SHA-256 `8e4c9697…` |
+| `make check` | clean copy | exit 0 |
+| `make paper`, after removing every product of an earlier build | clean copy | exit 0; 17 and 23 pages; no overfull box, no undefined reference or citation; the text of both PDFs (`pdftotext`) is identical to the committed ones |
+| `make -j2 test` (ten parts) | clean copy | exit 0, ten parts passed |
+| `python3 -I experiments/verify_external.py` on the files that were measured | tree | 15 tables and 14 downloaded files of the record, no difference |
+| `sha256sum -c experiments/frozen/external.sha256` | tree | every file OK except `Makefile` (issue 16) |
+
+So the PDFs in the repository are what the sources and the records give: the generated files are reproduced from the records
+(`make check`), and a build from nothing gives the same text. The PDF files themselves are not reproducible byte for byte (they
+carry the time of the build); the comparison is of their text.
 
 ### 19. The Wikipedia archives (minor)
 
@@ -494,12 +541,13 @@ probably ask for cmix or paq8px on files of tens of megabytes.
 
 ## F. For the author to decide before the preprints are deposited
 
-1. **Author name and ORCID.** Approved by the author on 1 January 2027. Two things follow from it: the check for personal data
-   that is run before every push must now allow the name, and the ORCID should be compared digit by digit with the author's record
-   once, since it was copied from the brief.
-2. **OpenML-CTR23 author list** (issue 15).
+1. **Author name and ORCID.** Approved by the author on 1 January 2027; the ORCID has been verified by the author. The check for
+   personal data that is run before every push allows the name.
+2. **OpenML-CTR23 author list** (issue 15). Settled: the author compared the entry with the original PDF; the four authors stay.
 3. **Zenodo.** Two records of type *Preprint*, each with its PDF; title, author and ORCID from the paper; licence CC BY 4.0; related
    identifier: the repository (and each record the other, as "is supplemented by" or "references"). After the DOIs exist: add them
    to `CITATION.cff`, to the README and to the two self-citations in `paper/references.bib`, and rebuild.
-4. **Commit and push.** The changes of this review were committed to branch `plain` and pushed once the review was complete, on
-   the author's go-ahead of 1 January 2027. No tag and no release were made.
+4. **Commit and push.** The changes of this review were committed to branch `plain` and pushed once the review was complete
+   (`89598e7`), and the corrections described under issue 18 in a second commit, both on the author's go-ahead of 1 January 2027.
+   No tag and no release were made, nothing was deposited and no DOI was assigned.
+5. **`CITATION.cff`.** Validated by the author against the schema of version 1.2.0.

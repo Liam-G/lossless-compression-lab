@@ -712,7 +712,7 @@ decoded to its input. The summary is [`results/external/summary.json`](results/e
 
 *Two departures from "fixed and untouched".* (1) `sha256sum -c experiments/frozen/external.sha256` passes for every file except the
 `Makefile`. Two lines of it were changed while the run was going, to make `paper/robust.py` a prerequisite of the generated files of
-the papers. They do not concern the build of the mixer, which was not rebuilt: `build/cm3` has the SHA-256 `8e4c9697…` named above
+the papers, and after the run its list of tests gained one name (`verify`). They do not concern the build of the mixer, which was not rebuilt: `build/cm3` has the SHA-256 `8e4c9697…` named above
 and the date of 30 December. (2) The stages were read as each ended and not all at the end: `first` at about 19:55, `places` at
 20:35, `large` at 22:10, `long` at 23:09. No program, rule or script of this entry was changed after any of them was read; the
 analysis script of the paper, which formats what the frozen summary computes, was written while the first stage was known.
@@ -739,6 +739,12 @@ the paper is about cells, not tables.
 2.6% smaller in CM3 on the first 256 KiB (4.1% at 16 MiB). Coding that cut with the four arms of CM3 gives 48,452 bytes for CM3,
 47,174 with the reader of cells alone, and 47,184 with the number model as well: the gain is the reader of cells, which the arm of
 CM3 includes and which here finds the spaces between the cells; the number model adds ten bytes.
+
+*A check added afterwards.* `experiments/external.py fetch` records the SHA-256 of what it downloads and does not compare it with
+an earlier record. `experiments/verify_external.py`, which is not among the frozen files, compares a download with the manifest of
+this run: the tables, and the downloaded files wherever the manifest has their hash (14 of the 16; the two read as streams have
+none). It fails when a hash differs and when one that the manifest has cannot be compared; `tests/test_verify.py` holds it to
+that. On the files that were measured it finds no difference.
 
 *A second figure computed afterwards.* Leaving one table out of the first stage moves the total saving in paq8px between 7.7% and
 10.5%; `census-counties` holds 29% of the bytes saved. The frozen summary does not compute this; `paper/analysis_numbers.py` does,

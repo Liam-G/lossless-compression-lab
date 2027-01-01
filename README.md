@@ -108,6 +108,7 @@ python3 -m experiments.record others-tools others-tools.jsonl 3 DIR...     # the
 python3 -m experiments.record others-search others-search.json 4 RECORDDIR DIR...   # and every file as one number (needs gmpy2)
 python3 -m experiments.whole_population CSVDIR formulas.jsonl none.jsonl 3   # the held-out tables without a formula, coded as they are
 python3 -I experiments/external.py fetch EXTDIR                 # sixteen files from sixteen publishers (use 19 of the protocol)
+python3 -I experiments/verify_external.py EXTDIR                # are they the files that were measured? (SHA-256 against results/external/manifest.json)
 python3 -I experiments/external.py run EXTDIR external.jsonl 3 first places large long
 python3 -m experiments.timing OPENMLDIR timing.jsonl 3 0 TABLE...   # coding and decoding timed apart on processor 0
 python3 -m experiments.model_checks model-checks.json          # the figures the papers quote from the tests
