@@ -8,7 +8,7 @@ build/cm3: cm3/cm3.cpp $(wildcard cm3/*.hpp)
 	mkdir -p build
 	$(CXX) $(CXXFLAGS) $< -o $@
 
-TESTS = cells mixer numbers formulas recurrences hints
+TESTS = cells mixer numbers formulas recurrences hints record columnar
 
 # independent of each other: make -j4 test
 test: $(TESTS:%=test-%)

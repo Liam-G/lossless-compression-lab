@@ -1,0 +1,217 @@
+{
+ "window bits": 2048,
+ "whole files as numbers": {
+  "cmix-max-flex 1.2, archive9": {
+   "bits": 702957936,
+   "saving as r^k + d, k up to 5": -64.8
+  },
+  "cmix-max-flex 1.2, comp9": {
+   "bits": 28497968,
+   "saving as r^k + d, k up to 5": -55.5
+  },
+  "eternal-sunshine 1.0, archive9": {
+   "bits": 703672768,
+   "saving as r^k + d, k up to 5": -63.8
+  },
+  "cmix-harbor 1.0, archive9": {
+   "bits": 705107312,
+   "saving as r^k + d, k up to 5": -64.8
+  },
+  "cmix-harbor 1.0, comp9": {
+   "bits": 28546336,
+   "saving as r^k + d, k up to 5": -54.5
+  },
+  "cmix-ma77e f3b, archive9": {
+   "bits": 710064520,
+   "saving as r^k + d, k up to 5": -62.8
+  },
+  "cmix-ma77e f3b, comp9": {
+   "bits": 28422696,
+   "saving as r^k + d, k up to 5": -55.5
+  },
+  "random bytes": {
+   "bits": 710064520,
+   "saving as r^k + d, k up to 5": -64.8
+  },
+  "planted": {
+   "bits": 710064520,
+   "saving as r^k + d, k up to 5": 532548312.2
+  }
+ },
+ "windows": {
+  "eternal-sunshine 1.0": 343590,
+  "cmix-harbor 1.0": 344290,
+  "cmix-ma77e f3b": 346711
+ },
+ "statistics": {
+  "eternal-sunshine 1.0": {
+   "bytes": 87959096,
+   "entropy of a byte": 7.9999979,
+   "expected": 7.9999979,
+   "chi-square of bytes, z": 0.31,
+   "chi-square of pairs, z": 1.36,
+   "share of one bits, z": -1.71
+  },
+  "cmix-harbor 1.0": {
+   "bytes": 88138414,
+   "entropy of a byte": 7.999998,
+   "expected": 7.9999979,
+   "chi-square of bytes, z": -0.34,
+   "chi-square of pairs, z": 2.17,
+   "share of one bits, z": -0.08
+  },
+  "cmix-ma77e f3b": {
+   "bytes": 88758065,
+   "entropy of a byte": 7.9999977,
+   "expected": 7.9999979,
+   "chi-square of bytes, z": 1.36,
+   "chi-square of pairs, z": 1.16,
+   "share of one bits, z": 0.05
+  }
+ },
+ "families": {
+  "seeds": {
+   "eternal-sunshine 1.0": {
+    "reproduced": 49,
+    "to name": 50.4,
+    "saving": -1.4,
+    "at byte": 61627392,
+    "saving of the next best": -1.4
+   },
+   "cmix-harbor 1.0": {
+    "reproduced": 52,
+    "to name": 50.4,
+    "saving": 1.6,
+    "at byte": 29578752,
+    "saving of the next best": -0.4
+   },
+   "cmix-ma77e f3b": {
+    "reproduced": 50,
+    "to name": 50.4,
+    "saving": -0.4,
+    "at byte": 69829632,
+    "saving of the next best": -1.4
+   },
+   "planted": {
+    "reproduced": 2048,
+    "to name": 32.0,
+    "saving": 2016.0
+   }
+  },
+  "roots": {
+   "eternal-sunshine 1.0": {
+    "reproduced": 42,
+    "to name": 42.4,
+    "saving": -0.4,
+    "at byte": 35759360,
+    "saving of the next best": -0.4
+   },
+   "cmix-harbor 1.0": {
+    "reproduced": 45,
+    "to name": 42.4,
+    "saving": 2.6,
+    "at byte": 77232896,
+    "saving of the next best": -2.4
+   },
+   "cmix-ma77e f3b": {
+    "reproduced": 42,
+    "to name": 42.4,
+    "saving": -0.4,
+    "at byte": 34760960,
+    "saving of the next best": -1.4
+   },
+   "planted": {
+    "reproduced": 2048,
+    "to name": 24.0,
+    "saving": 2024.0
+   }
+  },
+  "recurrence": {
+   "eternal-sunshine 1.0": {
+    "best": 5.0,
+    "to name": 18.4,
+    "saving": -13.4,
+    "mean": -11.44,
+    "at byte": 52546048,
+    "saving of the next best": -13.4
+   },
+   "cmix-harbor 1.0": {
+    "best": 7.0,
+    "to name": 18.4,
+    "saving": -11.4,
+    "mean": -11.45,
+    "at byte": 64547584,
+    "saving of the next best": -11.4
+   },
+   "cmix-ma77e f3b": {
+    "best": 7.0,
+    "to name": 18.4,
+    "saving": -11.4,
+    "mean": -11.44,
+    "at byte": 17710848,
+    "saving of the next best": -13.4
+   },
+   "planted": {
+    "saving": 1909.0
+   }
+  },
+  "fraction": {
+   "eternal-sunshine 1.0": {
+    "best": 45.0,
+    "to name": 18.4,
+    "saving": 26.6,
+    "mean": -2.8,
+    "at byte": 24064,
+    "saving of the next best": -2.4
+   },
+   "cmix-harbor 1.0": {
+    "best": 15.0,
+    "to name": 18.4,
+    "saving": -3.4,
+    "mean": -2.8,
+    "at byte": 7428352,
+    "saving of the next best": -5.4
+   },
+   "cmix-ma77e f3b": {
+    "best": 15.0,
+    "to name": 18.4,
+    "saving": -3.4,
+    "mean": -2.8,
+    "at byte": 17713664,
+    "saving of the next best": -3.4
+   },
+   "planted": {
+    "saving": 1909.0
+   }
+  },
+  "power": {
+   "eternal-sunshine 1.0": {
+    "best": -4.0,
+    "to name": 18.4,
+    "saving": -22.4,
+    "mean": -25.41,
+    "at byte": 37804032,
+    "saving of the next best": -28.4
+   },
+   "cmix-harbor 1.0": {
+    "best": -9.0,
+    "to name": 18.4,
+    "saving": -27.4,
+    "mean": -25.4,
+    "at byte": 27498752,
+    "saving of the next best": -28.4
+   },
+   "cmix-ma77e f3b": {
+    "best": -5.0,
+    "to name": 18.4,
+    "saving": -23.4,
+    "mean": -25.4,
+    "at byte": 32243200,
+    "saving of the next best": -24.4
+   },
+   "planted": {
+    "saving": 1495.0
+   }
+  }
+ }
+}

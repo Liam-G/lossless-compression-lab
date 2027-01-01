@@ -1,0 +1,69 @@
+{"part": "comp9 + archive9", "tool": "xz -9e", "bytes": 92310902, "size": 88869500, "entry": "cmix-ma77e f3b"}
+{"part": "comp9 + archive9", "tool": "zstd -19 --long=27", "bytes": 92310902, "size": 88865502, "entry": "cmix-ma77e f3b"}
+{"part": "comp9 + archive9", "tool": "xz -9e", "bytes": 91706706, "size": 88251752, "entry": "cmix-harbor 1.0"}
+{"part": "comp9 + archive9", "tool": "zstd -19 --long=27", "bytes": 91706706, "size": 88247547, "entry": "cmix-harbor 1.0"}
+{"part": "archive9", "tool": "xz -9e", "bytes": 88758065, "size": 88762524, "entry": "cmix-ma77e f3b"}
+{"part": "archive9", "tool": "zstd -19 --long=27", "bytes": 88758065, "size": 88760108, "entry": "cmix-ma77e f3b"}
+{"part": "archive9", "tool": "bzip2 -9", "bytes": 88758065, "size": 89150768, "entry": "cmix-ma77e f3b"}
+{"part": "archive9", "tool": "xz -9e", "bytes": 88138414, "size": 88142840, "entry": "cmix-harbor 1.0"}
+{"part": "archive9", "tool": "zstd -19 --long=27", "bytes": 88138414, "size": 88140442, "entry": "cmix-harbor 1.0"}
+{"part": "archive9", "tool": "bzip2 -9", "bytes": 88138414, "size": 88529969, "entry": "cmix-harbor 1.0"}
+{"part": "archive9", "tool": "brotli -q 11", "bytes": 88758065, "size": 88758218, "entry": "cmix-ma77e f3b"}
+{"part": "archive9", "tool": "PPMd (7z, order 16)", "bytes": 88758065, "size": 90554861, "entry": "cmix-ma77e f3b"}
+{"part": "archive9", "tool": "brotli -q 11", "bytes": 88138414, "size": 88138566, "entry": "cmix-harbor 1.0"}
+{"part": "archive9", "tool": "xz -9e", "bytes": 87959096, "size": 87963516, "entry": "eternal-sunshine 1.0"}
+{"part": "archive9", "tool": "bzip2 -9", "bytes": 87959096, "size": 88343668, "entry": "eternal-sunshine 1.0"}
+{"part": "archive9", "tool": "zstd -19 --long=27", "bytes": 87959096, "size": 87960311, "entry": "eternal-sunshine 1.0"}
+{"part": "archive9", "tool": "PPMd (7z, order 16)", "bytes": 88138414, "size": 89918745, "entry": "cmix-harbor 1.0"}
+{"part": "archive9", "tool": "brotli -q 11", "bytes": 87959096, "size": 87959248, "entry": "eternal-sunshine 1.0"}
+{"part": "archive9", "tool": "PPMd (7z, order 16)", "bytes": 87959096, "size": 89732079, "entry": "eternal-sunshine 1.0"}
+{"part": "archive9", "tool": "CM3", "bytes": 8388608, "size": 8394585, "entry": "eternal-sunshine 1.0", "piece": "middle 8 MiB"}
+{"part": "comp9", "tool": "xz -9e", "bytes": 3568292, "size": 3568532, "entry": "cmix-harbor 1.0"}
+{"part": "comp9", "tool": "zstd -19 --long=27", "bytes": 3568292, "size": 3568385, "entry": "cmix-harbor 1.0"}
+{"part": "comp9", "tool": "bzip2 -9", "bytes": 3568292, "size": 3583644, "entry": "cmix-harbor 1.0"}
+{"part": "comp9", "tool": "brotli -q 11", "bytes": 3568292, "size": 3568301, "entry": "cmix-harbor 1.0"}
+{"part": "comp9", "tool": "PPMd (7z, order 16)", "bytes": 3568292, "size": 3633976, "entry": "cmix-harbor 1.0"}
+{"part": "archive9", "tool": "CM3", "bytes": 8388608, "size": 8394592, "entry": "cmix-harbor 1.0", "piece": "middle 8 MiB"}
+{"part": "comp9", "tool": "xz -9e", "bytes": 3552837, "size": 3553076, "entry": "cmix-ma77e f3b"}
+{"part": "comp9", "tool": "zstd -19 --long=27", "bytes": 3552837, "size": 3552930, "entry": "cmix-ma77e f3b"}
+{"part": "comp9", "tool": "bzip2 -9", "bytes": 3552837, "size": 3568999, "entry": "cmix-ma77e f3b"}
+{"part": "comp9", "tool": "brotli -q 11", "bytes": 3552837, "size": 3552846, "entry": "cmix-ma77e f3b"}
+{"part": "comp9", "tool": "PPMd (7z, order 16)", "bytes": 3552837, "size": 3618368, "entry": "cmix-ma77e f3b"}
+{"part": "comp9", "tool": "CM3", "bytes": 3568292, "size": 3570461, "entry": "cmix-harbor 1.0"}
+{"part": "archive9", "tool": "xz -9e", "bytes": 936276, "size": 335928, "entry": "eternal-sunshine 1.0", "as": "table of numbers", "of bytes": 262144}
+{"part": "archive9", "tool": "CM3", "bytes": 936276, "size": 281117, "entry": "eternal-sunshine 1.0", "as": "table of numbers", "of bytes": 262144}
+{"part": "comp9", "tool": "CM3", "bytes": 3552837, "size": 3555143, "entry": "cmix-ma77e f3b"}
+{"part": "archive9", "tool": "CM3", "bytes": 8388608, "size": 8394610, "entry": "cmix-ma77e f3b", "piece": "middle 8 MiB"}
+{"part": "archive9", "tool": "CM3, told the columns", "bytes": 936276, "size": 264126, "entry": "eternal-sunshine 1.0", "as": "table of numbers", "of bytes": 262144}
+{"part": "archive9", "tool": "CM3 + formulas", "bytes": 936276, "size": 264126, "entry": "eternal-sunshine 1.0", "as": "table of numbers", "of bytes": 262144}
+{"part": "archive9", "tool": "CM3 + numbers", "bytes": 936276, "size": 263639, "entry": "eternal-sunshine 1.0", "as": "table of numbers", "of bytes": 262144}
+{"part": "archive9", "tool": "CM3 + numbers + formulas", "bytes": 936276, "size": 263639, "entry": "eternal-sunshine 1.0", "as": "table of numbers", "of bytes": 262144}
+{"part": "archive9", "tool": "xz -9e", "bytes": 936168, "size": 335636, "entry": "cmix-harbor 1.0", "as": "table of numbers", "of bytes": 262144}
+{"part": "archive9", "tool": "CM3", "bytes": 936168, "size": 281119, "entry": "cmix-harbor 1.0", "as": "table of numbers", "of bytes": 262144}
+{"part": "archive9", "tool": "CM3, told the columns", "bytes": 936168, "size": 264115, "entry": "cmix-harbor 1.0", "as": "table of numbers", "of bytes": 262144}
+{"part": "archive9", "tool": "CM3 + numbers", "bytes": 936168, "size": 263650, "entry": "cmix-harbor 1.0", "as": "table of numbers", "of bytes": 262144}
+{"part": "archive9", "tool": "paq8px -6", "bytes": 936276, "size": 263728, "entry": "eternal-sunshine 1.0", "as": "table of numbers", "of bytes": 262144}
+{"part": "archive9", "tool": "CM3 + formulas", "bytes": 936168, "size": 264115, "entry": "cmix-harbor 1.0", "as": "table of numbers", "of bytes": 262144}
+{"part": "archive9", "tool": "paq8px + numbers", "bytes": 936276, "size": 262615, "entry": "eternal-sunshine 1.0", "as": "table of numbers", "of bytes": 262144}
+{"part": "archive9", "tool": "CM3 + numbers + formulas", "bytes": 936168, "size": 263650, "entry": "cmix-harbor 1.0", "as": "table of numbers", "of bytes": 262144}
+{"part": "archive9", "tool": "xz -9e", "bytes": 935762, "size": 335600, "entry": "cmix-ma77e f3b", "as": "table of numbers", "of bytes": 262144}
+{"part": "archive9", "tool": "CM3", "bytes": 935762, "size": 281114, "entry": "cmix-ma77e f3b", "as": "table of numbers", "of bytes": 262144}
+{"part": "archive9", "tool": "CM3, told the columns", "bytes": 935762, "size": 264107, "entry": "cmix-ma77e f3b", "as": "table of numbers", "of bytes": 262144}
+{"part": "archive9", "tool": "CM3 + numbers", "bytes": 935762, "size": 263632, "entry": "cmix-ma77e f3b", "as": "table of numbers", "of bytes": 262144}
+{"part": "archive9", "tool": "paq8px -6", "bytes": 936168, "size": 263720, "entry": "cmix-harbor 1.0", "as": "table of numbers", "of bytes": 262144}
+{"part": "archive9", "tool": "CM3 + formulas", "bytes": 935762, "size": 264107, "entry": "cmix-ma77e f3b", "as": "table of numbers", "of bytes": 262144}
+{"part": "archive9", "tool": "paq8px + numbers", "bytes": 936168, "size": 262603, "entry": "cmix-harbor 1.0", "as": "table of numbers", "of bytes": 262144}
+{"part": "archive9", "tool": "CM3 + numbers + formulas", "bytes": 935762, "size": 263632, "entry": "cmix-ma77e f3b", "as": "table of numbers", "of bytes": 262144}
+{"part": "archive9", "tool": "paq8px -6", "bytes": 262144, "size": 251149, "entry": "eternal-sunshine 1.0", "piece": "first"}
+{"part": "archive9", "tool": "paq8px -6", "bytes": 935762, "size": 263713, "entry": "cmix-ma77e f3b", "as": "table of numbers", "of bytes": 262144}
+{"part": "archive9", "tool": "paq8px + numbers", "bytes": 935762, "size": 262600, "entry": "cmix-ma77e f3b", "as": "table of numbers", "of bytes": 262144}
+{"part": "archive9", "tool": "paq8px -6", "bytes": 262144, "size": 262211, "entry": "eternal-sunshine 1.0", "piece": "middle"}
+{"part": "archive9", "tool": "paq8px -6", "bytes": 262144, "size": 262111, "entry": "eternal-sunshine 1.0", "piece": "last"}
+{"part": "archive9", "tool": "paq8px -6", "bytes": 262144, "size": 261941, "entry": "cmix-harbor 1.0", "piece": "first"}
+{"part": "archive9", "tool": "paq8px -6", "bytes": 262144, "size": 262217, "entry": "cmix-harbor 1.0", "piece": "middle"}
+{"part": "archive9", "tool": "paq8px -6", "bytes": 262144, "size": 262207, "entry": "cmix-harbor 1.0", "piece": "last"}
+{"part": "comp9", "tool": "paq8px -6", "bytes": 262144, "size": 261946, "entry": "cmix-harbor 1.0", "piece": "first"}
+{"part": "archive9", "tool": "paq8px -6", "bytes": 262144, "size": 261940, "entry": "cmix-ma77e f3b", "piece": "first"}
+{"part": "archive9", "tool": "paq8px -6", "bytes": 262144, "size": 262226, "entry": "cmix-ma77e f3b", "piece": "middle"}
+{"part": "archive9", "tool": "paq8px -6", "bytes": 262144, "size": 262220, "entry": "cmix-ma77e f3b", "piece": "last"}
+{"part": "comp9", "tool": "paq8px -6", "bytes": 262144, "size": 261946, "entry": "cmix-ma77e f3b", "piece": "first"}

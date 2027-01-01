@@ -1,0 +1,66 @@
+{"part": "comp9 + archive9", "tool": "zstd -19 --long=27", "bytes": 91431988, "size": 87972005}
+{"part": "coded text", "tool": "xz -9e", "bytes": 84407346, "size": 84411588}
+{"part": "comp9 + archive9", "tool": "xz -9e", "bytes": 91431988, "size": 87976088}
+{"part": "coded text", "tool": "bzip2 -9", "bytes": 84407346, "size": 84780856}
+{"part": "coded text", "tool": "zstd -19 --long=27", "bytes": 84407346, "size": 84409287}
+{"part": "coded text", "tool": "brotli -q 11", "bytes": 84407346, "size": 84407491}
+{"part": "weights", "tool": "xz -9e", "bytes": 3253057, "size": 3253280}
+{"part": "weights", "tool": "zstd -19 --long=27", "bytes": 3253057, "size": 3253141}
+{"part": "weights", "tool": "bzip2 -9", "bytes": 3253057, "size": 3267578}
+{"part": "weights", "tool": "brotli -q 11", "bytes": 3253057, "size": 3253065}
+{"part": "weights", "tool": "PPMd (7z, order 16)", "bytes": 3253057, "size": 3314786}
+{"part": "coded text", "tool": "PPMd (7z, order 16)", "bytes": 84407346, "size": 86095658}
+{"part": "weights", "tool": "CM3", "bytes": 3253057, "size": 3255440}
+{"part": "coded text", "tool": "CM3", "bytes": 8388608, "size": 8394591, "piece": "first 8 MiB"}
+{"part": "random bytes", "tool": "zstd -19 --long=27", "bytes": 1048576, "size": 1048609}
+{"part": "random bytes", "tool": "xz -9e", "bytes": 1048576, "size": 1048688}
+{"part": "random bytes", "tool": "bzip2 -9", "bytes": 1048576, "size": 1053558}
+{"part": "random bytes", "tool": "brotli -q 11", "bytes": 1048576, "size": 1048581}
+{"part": "coded text", "tool": "xz -9e", "bytes": 936161, "size": 335716, "as": "table of numbers", "of bytes": 262144}
+{"part": "random bytes", "tool": "PPMd (7z, order 16)", "bytes": 1048576, "size": 1076192}
+{"part": "random bytes", "tool": "CM3", "bytes": 1048576, "size": 1049384}
+{"part": "coded text", "tool": "CM3", "bytes": 936161, "size": 281144, "as": "table of numbers", "of bytes": 262144}
+{"part": "coded text", "tool": "CM3, told the columns", "bytes": 936161, "size": 264109, "as": "table of numbers", "of bytes": 262144}
+{"part": "coded text", "tool": "CM3 + numbers", "bytes": 936161, "size": 263662, "as": "table of numbers", "of bytes": 262144}
+{"part": "coded text", "tool": "CM3 + formulas", "bytes": 936161, "size": 264109, "as": "table of numbers", "of bytes": 262144}
+{"part": "coded text", "tool": "CM3 + numbers + formulas", "bytes": 936161, "size": 263662, "as": "table of numbers", "of bytes": 262144}
+{"part": "weights", "tool": "xz -9e", "bytes": 935786, "size": 335860, "as": "table of numbers", "of bytes": 262144}
+{"part": "weights", "tool": "CM3", "bytes": 935786, "size": 281083, "as": "table of numbers", "of bytes": 262144}
+{"part": "weights", "tool": "CM3, told the columns", "bytes": 935786, "size": 264089, "as": "table of numbers", "of bytes": 262144}
+{"part": "weights", "tool": "CM3 + numbers", "bytes": 935786, "size": 263629, "as": "table of numbers", "of bytes": 262144}
+{"part": "weights", "tool": "CM3 + formulas", "bytes": 935786, "size": 264089, "as": "table of numbers", "of bytes": 262144}
+{"part": "coded text", "tool": "paq8px -6", "bytes": 936161, "size": 263739, "as": "table of numbers", "of bytes": 262144}
+{"part": "random bytes", "tool": "xz -9e", "bytes": 935513, "size": 335608, "as": "table of numbers", "of bytes": 262144}
+{"part": "random bytes", "tool": "CM3", "bytes": 935513, "size": 281093, "as": "table of numbers", "of bytes": 262144}
+{"part": "weights", "tool": "CM3 + numbers + formulas", "bytes": 935786, "size": 263629, "as": "table of numbers", "of bytes": 262144}
+{"part": "coded text", "tool": "paq8px + numbers", "bytes": 936161, "size": 262613, "as": "table of numbers", "of bytes": 262144}
+{"part": "random bytes", "tool": "CM3, told the columns", "bytes": 935513, "size": 264118, "as": "table of numbers", "of bytes": 262144}
+{"part": "random bytes", "tool": "CM3 + numbers", "bytes": 935513, "size": 263660, "as": "table of numbers", "of bytes": 262144}
+{"part": "random bytes", "tool": "CM3 + formulas", "bytes": 935513, "size": 264118, "as": "table of numbers", "of bytes": 262144}
+{"part": "random bytes", "tool": "CM3 + numbers + formulas", "bytes": 935513, "size": 263660, "as": "table of numbers", "of bytes": 262144}
+{"part": "weights", "tool": "paq8px -6", "bytes": 262144, "size": 262211, "piece": "first"}
+{"part": "coded text", "tool": "paq8px -6", "bytes": 262144, "size": 262215, "piece": "first"}
+{"part": "coded text", "tool": "paq8px -6", "bytes": 262144, "size": 262223, "piece": "middle"}
+{"part": "program", "tool": "xz -9e", "bytes": 209331, "size": 209400}
+{"part": "program", "tool": "zstd -19 --long=27", "bytes": 209331, "size": 209346}
+{"part": "program", "tool": "bzip2 -9", "bytes": 209331, "size": 210606}
+{"part": "program", "tool": "brotli -q 11", "bytes": 209331, "size": 209336}
+{"part": "program", "tool": "PPMd (7z, order 16)", "bytes": 209331, "size": 215376}
+{"part": "program", "tool": "CM3", "bytes": 209331, "size": 209401}
+{"part": "coded text", "tool": "paq8px -6", "bytes": 262144, "size": 262221, "piece": "last"}
+{"part": "hints and order", "tool": "xz -9e", "bytes": 65484, "size": 65548}
+{"part": "hints and order", "tool": "zstd -19 --long=27", "bytes": 65484, "size": 65494}
+{"part": "hints and order", "tool": "bzip2 -9", "bytes": 65484, "size": 66120}
+{"part": "hints and order", "tool": "brotli -q 11", "bytes": 65484, "size": 65488}
+{"part": "hints and order", "tool": "PPMd (7z, order 16)", "bytes": 65484, "size": 67032}
+{"part": "hints and order", "tool": "CM3", "bytes": 65484, "size": 65611}
+{"part": "random bytes", "tool": "paq8px -6", "bytes": 262144, "size": 262223, "piece": "first"}
+{"part": "program", "tool": "paq8px -6", "bytes": 209331, "size": 209223, "piece": "first"}
+{"part": "hints and order", "tool": "paq8px -6", "bytes": 65484, "size": 65527, "piece": "first"}
+{"part": "program of the compressor", "tool": "zstd -19 --long=27", "bytes": 243693, "size": 243708}
+{"part": "program of the compressor", "tool": "xz -9e", "bytes": 243693, "size": 243768}
+{"part": "program of the compressor", "tool": "bzip2 -9", "bytes": 243693, "size": 245162}
+{"part": "program of the compressor", "tool": "brotli -q 11", "bytes": 243693, "size": 243698}
+{"part": "program of the compressor", "tool": "PPMd (7z, order 16)", "bytes": 243693, "size": 250595}
+{"part": "program of the compressor", "tool": "CM3", "bytes": 243693, "size": 243792}
+{"part": "program of the compressor", "tool": "paq8px -6", "bytes": 243693, "size": 243591, "piece": "first"}
