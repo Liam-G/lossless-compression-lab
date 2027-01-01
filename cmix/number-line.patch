@@ -1,0 +1,107 @@
+--- a/src/predictor.h
++++ b/src/predictor.h
+@@ -37,6 +37,7 @@
+   void AddDirect();
+   void AddMatch();
+   void AddDoubleIndirect();
++  void AddNumberLine();
+   void AddMixers();
+ 
+   std::vector<std::unique_ptr<Model>> models_;
+@@ -50,6 +51,8 @@
+   Sigmoid sigmoid_;
+   std::vector<std::unique_ptr<ByteMixer>> byte_mixers_;
+   std::vector<bool> vocab_;
++  unsigned long long number_context_ = 0;
++  bool numbers_ = false;
+ };
+ 
+ #endif
+--- a/src/predictor.cpp
++++ b/src/predictor.cpp
+@@ -7,6 +7,7 @@
+ #include "models/bracket.h"
+ #include "models/paq8.h"
+ #include "models/fxcmv1.h"
++#include "models/number-line.h"
+ #include "mixer/lstm.h"
+ #include "contexts/context-hash.h"
+ #include "contexts/bracket-context.h"
+@@ -33,6 +34,7 @@
+   AddDirect();
+   AddMatch();
+   AddDoubleIndirect();
++  AddNumberLine();
+   AddMixers();
+ }
+ 
+@@ -97,6 +99,11 @@
+       manager_.bit_context_, 300, manager_.shared_map_));
+ }
+ 
++void Predictor::AddNumberLine() {
++  numbers_ = getenv("CMIX_WITHOUT_NUMBERS") == NULL;
++  if (numbers_) AddModel(new NumberLine(manager_.bit_context_, &number_context_));
++}
++
+ void Predictor::AddPPMD() {
+   AddByteModel(new PPMD::PPMD(25, 14000, manager_.bit_context_, vocab_));
+ }
+@@ -326,6 +333,7 @@
+       <Context>(new CombinedContext(manager_.recent_bytes_[2],
+       manager_.recent_bytes_[1], 256, 256)));
+   AddMixer(0, combined2.GetContext(), 0.003);
++  if (numbers_) AddMixer(0, number_context_, 0.005);
+ 
+   input_size = mixers_[0].size() + auxiliary_.size();
+   layers_[1]->SetNumModels(input_size);
+@@ -350,6 +358,7 @@
+   AddMixer(1, bit_context4.GetContext(), 0.001);
+   AddMixer(1, bit_context5.GetContext(), 0.001);
+   AddMixer(1, bit_context6.GetContext(), 0.001);
++  if (numbers_) AddMixer(1, number_context_, 0.005);
+ 
+   input_size = mixers_[0].size() + mixers_[1].size() + auxiliary_.size();
+   layers_[2]->SetNumModels(input_size);
+--- /dev/null
++++ b/src/models/number-line.h
+@@ -0,0 +1,39 @@
++#ifndef NUMBER_LINE_H
++#define NUMBER_LINE_H
++
++#include "model.h"
++#include "numbers.hpp"
++
++#include <memory>
++
++// Reads the cells of delimited text tables as numbers (see numbers.hpp). The mixers get the probability of the next bit according to
++// every predictor of the number model and to their mixture, and the place in the table as a context.
++class NumberLine : public Model {
++ public:
++  NumberLine(const unsigned int& bit_context, unsigned long long* context) : Model(NumberModel::ROWS_OF_M), byte_(bit_context),
++      context_(context), number_(new NumberModel) {
++    number_->begin();
++    number_->predict();
++  }
++  const std::valarray<float>& Predict() {
++    int done = 0;                                         // bits of this byte that are known
++    while ((byte_ >> (done + 1)) != 0) ++done;
++    for (int e = 0; e < NumberModel::ROWS_OF_M; ++e) {
++      const float q = number_->bit(e, byte_, done);
++      outputs_[e] = q < 0 ? 0.5f : q;
++    }
++    *context_ = (number_->alive[NumberModel::MIXTURE] > 0 ? 1 + number_->place() : 0) * 8 + done;
++    return outputs_;
++  }
++  void ByteUpdate() {
++    if (number_->observe(byte_)) number_->begin();
++    number_->predict();
++  }
++
++ private:
++  const unsigned int& byte_;
++  unsigned long long* context_;
++  std::unique_ptr<NumberModel> number_;
++};
++
++#endif
