@@ -1,14 +1,18 @@
 """Numbers predicted as numbers: CM3 and paq8px with and without the number model (second paper).
 
     python3 -m experiments.numbers tables DIR OUT.jsonl WORKERS [ARM ...]
+    python3 -m experiments.numbers long DIR OUT.jsonl WORKERS MIB [ARM ...]
     python3 -m experiments.numbers columns OUT.jsonl WORKERS
 
-"tables" takes the first 256 KiB, in whole lines, of every .csv file of DIR. "columns" makes single columns whose entropy is known. Every size is a
-real archive, decoded and compared with the input (xz: a real stream of the lzma module). Results are appended; a table and arm already in OUT is skipped.
+"tables" takes the first 256 KiB, in whole lines, of every .csv file of DIR. "long" (added after the run of December 24, see PROTOCOL.md) takes the
+first MIB MiB of the files that are longer than that. "columns" makes single columns whose entropy is known. Every size is a real archive, decoded and
+compared with the input (xz: a real stream of the lzma module). Results are appended; a table and arm already in OUT is skipped.
 
 Arms: xz -9e; cm3 (told the columns, the settings of the paper); cells (the same, and a delimiter in quotes does not end a cell); values (numbers as
 numbers, without the origins); numbers (with the origins); formulas (the arm cm3 and two hints per formula, or the arm cm3 where the search keeps none);
 numbers + formulas; paq8px (v217, -6); paq8px + numbers (../paq8px/number-line.patch). The binaries of paq8px are named by PAQ8PX and PAQ8PX_NUMBERS.
+One more arm runs only if it is named: paq8px + values, the patch with "new NumberModel(true, false)" in NumberLineModel.hpp, that is without the
+origins (binary: PAQ8PX_VALUES).
 """
 import json
 import lzma
@@ -28,8 +32,8 @@ from tabhints import mixer as M
 
 CAP = 256 << 10
 CM3 = {"cm3": M.TOLD, "cells": {**M.TOLD, "CM3_QUOTES": "1"}, "values": {**M.TOLD, "CM3_NUMBERS": "3"}, "numbers": M.NUMBERS}
-PAQ = {"paq8px": "PAQ8PX", "paq8px + numbers": "PAQ8PX_NUMBERS"}
-ARMS = ["xz -9e", *CM3, "formulas", "numbers + formulas", *PAQ]
+PAQ = {"paq8px": "PAQ8PX", "paq8px + numbers": "PAQ8PX_NUMBERS", "paq8px + values": "PAQ8PX_VALUES"}
+ARMS = ["xz -9e", *CM3, "formulas", "numbers + formulas", "paq8px", "paq8px + numbers"]
 
 
 def paq8px(binary, data, work):
@@ -119,17 +123,20 @@ def columns(rows=8000):
     return out
 
 
+def cut(data, cap):
+    return data if len(data) <= cap else data[:data.rfind(b"\n", 0, cap) + 1]
+
+
 def main():
     a = sys.argv
     if a[1:2] == ["tables"] and len(a) >= 5:
-        tables = {}
-        for f in sorted(Path(a[2]).glob("*.csv")):
-            data = f.read_bytes()
-            tables[f.stem] = data if len(data) <= CAP else data[:data.rfind(b"\n", 0, CAP) + 1]
-        run(tables, a[5:] or ARMS, a[3], a[4])
+        run({f.stem: cut(f.read_bytes(), CAP) for f in sorted(Path(a[2]).glob("*.csv"))}, a[5:] or ARMS, a[3], a[4])
+    elif a[1:2] == ["long"] and len(a) >= 6:
+        cap = int(a[5]) << 20
+        run({f.stem: cut(f.read_bytes(), cap) for f in sorted(Path(a[2]).glob("*.csv")) if f.stat().st_size > cap}, a[6:] or ARMS, a[3], a[4])
     elif a[1:2] == ["columns"] and len(a) == 4:
         made = columns()
-        run({f"{n} [{b}]": d for n, (d, b) in made.items()}, ["xz -9e", "cm3", "numbers", *PAQ], a[2], a[3])
+        run({f"{n} [{b}]": d for n, (d, b) in made.items()}, ["xz -9e", "cm3", "numbers", "paq8px", "paq8px + numbers"], a[2], a[3])
     else:
         sys.exit(__doc__)
 

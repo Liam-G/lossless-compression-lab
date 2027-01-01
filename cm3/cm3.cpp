@@ -313,6 +313,7 @@ int main(int argc, char** argv) {
     // the settings, for the check of the archive; a variable that means nothing is a mistake
     std::string settings;
     for (const char* name : {"CM3_ADD", "CM3_BITS", "CM3_COLMIX", "CM3_HINT", "CM3_LSTM", "CM3_NUMBERS", "CM3_QUOTES", "CM3_SIZES"}) settings += std::string(name) + "=" + env(name, "") + "\n";
+    if (!env("CM3_NUMBERS_WITHOUT", "").empty()) settings += "CM3_NUMBERS_WITHOUT=" + env("CM3_NUMBERS_WITHOUT", "") + "\n";   // only when set: the other archives stay as they were
     for (char** v = environ; *v; v++) {
         const std::string name(*v, std::strcspn(*v, "="));
         if (name.rfind("CM3_", 0) == 0 && name != "CM3_HINT_PATH" && settings.find(name + "=") == std::string::npos) fail("unknown setting " + name);
@@ -414,7 +415,9 @@ int main(int argc, char** argv) {
     Matches match(n);
     TextState text;
     ColumnState col;
-    NumberModel num(numbers & 2, numbers & 4);
+    const unsigned without = std::atoi(env("CM3_NUMBERS_WITHOUT", "0").c_str());      // ablation: 1 above, 2 trend, 4 mean, 8 fit, 32 fast, 64 nearest, 128 same, 256 group
+    if ((without & 47) == 47) fail("CM3_NUMBERS_WITHOUT leaves no predictor");
+    NumberModel num(numbers & 2, numbers & 4, without);
     col.quotes = numeric || env("CM3_QUOTES", "0") == "1";
     std::vector<uint64_t> hc(NC);
     std::vector<Bucket*> bucket(NC);

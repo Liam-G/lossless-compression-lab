@@ -3,12 +3,15 @@
     python3 -m experiments.long_tables fetch DIR                              forest cover and household electricity (UCI), checked by SHA-256
     python3 -m experiments.long_tables run TABLE OUT.jsonl [ARM ...]          2^20 buckets: about 2 GB of memory, 5 to 15 minutes per arm
 
-Every size is a real archive, decoded and compared, except "wrong rows". The arms with "numbers" add the number model (second paper).
+Every size is a real archive, decoded and compared, except "wrong rows". The arms with "numbers" add the number model (second paper). The arms
+"paq8px" and "paq8px + numbers" run the programs named by PAQ8PX and PAQ8PX_NUMBERS at level 6, about an hour each.
 """
 import gzip
 import hashlib
 import io
 import json
+import os
+import subprocess
 import sys
 import time
 import urllib.request
@@ -22,7 +25,8 @@ from tabhints import mixer as M
 
 SIZE = 24 << 20
 ARMS = {"as it is": None, "moved": "", "formula hint": "f", "lookup hint": "l", "two hints": "fl", "wrong rows": "fl", "ranks": None, "ranks, moved": None,
-        "numbers": None, "numbers, two hints": "fl"}
+        "numbers": None, "numbers, two hints": "fl", "paq8px": None, "paq8px + numbers": None}
+PAQ = {"paq8px": "PAQ8PX", "paq8px + numbers": "PAQ8PX_NUMBERS"}
 UCI = "https://archive.ics.uci.edu/static/public/"
 SOURCES = {"covertype-prefix": (UCI + "31/covertype.zip", "covtype.data.gz", "bf1f664919a72ae6f44ea81268e7085b9b6d09ce3f6c8743207df8723f06ee98"),
            "household_power_consumption.txt": (UCI + "235/individual+household+electric+power+consumption.zip", "household_power_consumption.txt", None)}
@@ -54,14 +58,22 @@ def run(src, out, arms):
         t0, kinds, settings = time.time(), ARMS[arm], M.NUMBERS if arm.startswith("numbers") else M.TOLD
         with TemporaryDirectory(dir=out.parent) as td:
             td = Path(td)
-            if arm.startswith("ranks"):
+            if arm in PAQ:
+                binary = Path(os.environ[PAQ[arm]]).resolve()
+                (td / "stream").write_bytes(data)
+                subprocess.run([binary, "-6", td / "stream", td / "archive"], cwd=td, check=True, capture_output=True)
+                a, packed = (td / "archive").read_bytes(), round(time.time() - t0)
+                subprocess.run([binary, "-d", td / "archive", td / "back"], cwd=td, check=True, capture_output=True)
+                assert (td / "back").read_bytes() == data
+            elif arm.startswith("ranks"):
                 a = H.pack_ranks(data, head, td, arm.endswith("moved"), settings)
             else:
                 h = H.Hinter(head, kinds or "", False)
                 lines = C.wrong_rows(h, H.layout(data, h.delim, h.k, h.order)) if arm == "wrong rows" else None
                 a = H.pack(data, None if kinds is None else head, kinds or "", td, lines, settings)
-            packed = round(time.time() - t0)
-            if arm != "wrong rows":
+            if arm not in PAQ:
+                packed = round(time.time() - t0)
+            if arm != "wrong rows" and arm not in PAQ:
                 assert H.decode(a, td) == data
         row = {"table": src.name, "mib": 24, "bytes": len(data), "sha256": hashlib.sha256(data).hexdigest()[:16], "arm": arm, "archive": len(a),
                "decoded": arm != "wrong rows", "seconds": [packed, round(time.time() - t0) - packed]}

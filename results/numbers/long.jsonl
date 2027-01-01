@@ -1,1 +1,8 @@
 {"table": "household_power_consumption.txt", "mib": 24, "bytes": 25165761, "sha256": "b8516d0fb93f8eae", "arm": "numbers", "archive": 909808, "decoded": true, "seconds": [3510, 1427]}
+{"table": "household_power_consumption.txt", "mib": 24, "bytes": 25165761, "sha256": "b8516d0fb93f8eae", "arm": "paq8px", "archive": 942413, "decoded": true, "seconds": [9875, 11296]}
+{"table": "household_power_consumption.txt", "mib": 24, "bytes": 25165761, "sha256": "b8516d0fb93f8eae", "arm": "paq8px + numbers", "archive": 877470, "decoded": true, "seconds": [10793, 12888]}
+{"table": "covertype-prefix", "mib": 24, "bytes": 25165824, "sha256": "bf1f664919a72ae6", "arm": "paq8px", "archive": 1229694, "decoded": true, "seconds": [8546, 8401]}
+{"table": "covertype-prefix", "mib": 24, "bytes": 25165824, "sha256": "bf1f664919a72ae6", "arm": "paq8px + numbers", "archive": 827340, "decoded": true, "seconds": [12614, 14414]}
+{"table": "covertype-prefix", "mib": 24, "bytes": 25165824, "sha256": "bf1f664919a72ae6", "arm": "numbers", "archive": 835598, "decoded": true, "seconds": [6029, 7304]}
+{"table": "covertype-prefix", "mib": 24, "bytes": 25165824, "sha256": "bf1f664919a72ae6", "arm": "numbers, two hints", "archive": 665699, "decoded": true, "seconds": [3981, 6628]}
+{"table": "household_power_consumption.txt", "mib": 24, "bytes": 25165761, "sha256": "b8516d0fb93f8eae", "arm": "numbers, two hints", "archive": 909134, "decoded": true, "seconds": [662, 435]}

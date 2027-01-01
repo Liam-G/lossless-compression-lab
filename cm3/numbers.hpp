@@ -206,7 +206,8 @@ struct NumberModel {
     bool on[EXPERTS];
     double same = NONE, group = NONE;
     const bool use_groups, use_origins;
-    explicit NumberModel(bool g = true, bool o = true) : use_groups(g), use_origins(o) {}
+    const unsigned without;                               // predictors left out of the mixture, one bit each, for the ablation
+    explicit NumberModel(bool g = true, bool o = true, unsigned w = 0) : use_groups(g), use_origins(o), without(w) {}
 
     // the characters of this cell so far
     bool valid = true, negative = false, dot = false, led = false;
@@ -248,6 +249,7 @@ struct NumberModel {
         center[GROUP] = is(group) ? to_line(group * unit) : 0;
         std::fill(on, on + EXPERTS, true);
         on[HINT] = given; on[NEAREST] = near; on[SAME] = is(same); on[GROUP] = is(group);
+        for (int e = 0; without && e < EXPERTS; e++) if (without >> e & 1) on[e] = false;
         double best = -1e300, s = 0;
         for (int e = 0; e < EXPERTS; e++) if (on[e]) best = std::max(best, c.score[e]);
         for (int e = 0; e < EXPERTS; e++) s += weight[e] = on[e] ? std::exp2(c.score[e] - best) : 0;

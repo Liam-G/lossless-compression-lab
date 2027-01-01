@@ -1,0 +1,236 @@
+{"table": "GesturePhaseSegmentationProcessed-4538", "arm": "bzip2 -9", "bytes": 262082, "size": 75972, "seconds": 0.2}
+{"table": "GesturePhaseSegmentationProcessed-4538", "arm": "zstd -19 --long=27", "bytes": 262082, "size": 82855, "seconds": 0.8}
+{"table": "GesturePhaseSegmentationProcessed-4538", "arm": "PPMd (7z, order 16)", "bytes": 262082, "size": 73690, "seconds": 0.5}
+{"table": "MiceProtein-40966", "arm": "zstd -19 --long=27", "bytes": 261249, "size": 93206, "seconds": 0.5}
+{"table": "MiceProtein-40966", "arm": "bzip2 -9", "bytes": 261249, "size": 95058, "seconds": 0.2}
+{"table": "GesturePhaseSegmentationProcessed-4538", "arm": "brotli -q 11", "bytes": 262082, "size": 79137, "seconds": 2.8}
+{"table": "MiceProtein-40966", "arm": "PPMd (7z, order 16)", "bytes": 261249, "size": 94970, "seconds": 0.4}
+{"table": "abalone-44956", "arm": "zstd -19 --long=27", "bytes": 200225, "size": 48278, "seconds": 0.4}
+{"table": "abalone-44956", "arm": "bzip2 -9", "bytes": 200225, "size": 40214, "seconds": 0.0}
+{"table": "MiceProtein-40966", "arm": "brotli -q 11", "bytes": 261249, "size": 87009, "seconds": 2.7}
+{"table": "abalone-44956", "arm": "PPMd (7z, order 16)", "bytes": 200225, "size": 39195, "seconds": 0.5}
+{"table": "abalone-44956", "arm": "brotli -q 11", "bytes": 200225, "size": 46339, "seconds": 1.8}
+{"table": "adult-1590", "arm": "bzip2 -9", "bytes": 262058, "size": 17417, "seconds": 0.2}
+{"table": "adult-1590", "arm": "zstd -19 --long=27", "bytes": 262058, "size": 23553, "seconds": 0.8}
+{"table": "adult-1590", "arm": "PPMd (7z, order 16)", "bytes": 262058, "size": 15934, "seconds": 0.2}
+{"table": "analcatdata_authorship-458", "arm": "zstd -19 --long=27", "bytes": 142296, "size": 43067, "seconds": 0.5}
+{"table": "analcatdata_authorship-458", "arm": "bzip2 -9", "bytes": 142296, "size": 40866, "seconds": 0.0}
+{"table": "adult-1590", "arm": "brotli -q 11", "bytes": 262058, "size": 22749, "seconds": 2.9}
+{"table": "analcatdata_authorship-458", "arm": "PPMd (7z, order 16)", "bytes": 142296, "size": 38824, "seconds": 0.2}
+{"table": "analcatdata_authorship-458", "arm": "brotli -q 11", "bytes": 142296, "size": 41523, "seconds": 2.4}
+{"table": "bank-marketing-1461", "arm": "bzip2 -9", "bytes": 262106, "size": 19970, "seconds": 0.1}
+{"table": "bank-marketing-1461", "arm": "zstd -19 --long=27", "bytes": 262106, "size": 26829, "seconds": 0.6}
+{"table": "bank-marketing-1461", "arm": "PPMd (7z, order 16)", "bytes": 262106, "size": 17435, "seconds": 0.1}
+{"table": "brazilian_houses-44990", "arm": "zstd -19 --long=27", "bytes": 262122, "size": 47984, "seconds": 0.5}
+{"table": "brazilian_houses-44990", "arm": "bzip2 -9", "bytes": 262122, "size": 39466, "seconds": 0.1}
+{"table": "bank-marketing-1461", "arm": "brotli -q 11", "bytes": 262106, "size": 26158, "seconds": 1.6}
+{"table": "brazilian_houses-44990", "arm": "PPMd (7z, order 16)", "bytes": 262122, "size": 36790, "seconds": 0.3}
+{"table": "california_housing-44977", "arm": "zstd -19 --long=27", "bytes": 262110, "size": 89522, "seconds": 0.3}
+{"table": "california_housing-44977", "arm": "bzip2 -9", "bytes": 262110, "size": 81589, "seconds": 0.0}
+{"table": "brazilian_houses-44990", "arm": "brotli -q 11", "bytes": 262122, "size": 45145, "seconds": 2.4}
+{"table": "california_housing-44977", "arm": "PPMd (7z, order 16)", "bytes": 262110, "size": 80822, "seconds": 0.4}
+{"table": "churn-40701", "arm": "zstd -19 --long=27", "bytes": 262106, "size": 89715, "seconds": 0.6}
+{"table": "churn-40701", "arm": "bzip2 -9", "bytes": 262106, "size": 73939, "seconds": 0.1}
+{"table": "california_housing-44977", "arm": "brotli -q 11", "bytes": 262110, "size": 82314, "seconds": 2.8}
+{"table": "churn-40701", "arm": "PPMd (7z, order 16)", "bytes": 262106, "size": 74880, "seconds": 0.2}
+{"table": "cps88wages-44984", "arm": "zstd -19 --long=27", "bytes": 262103, "size": 26951, "seconds": 0.6}
+{"table": "cps88wages-44984", "arm": "bzip2 -9", "bytes": 262103, "size": 19463, "seconds": 0.1}
+{"table": "churn-40701", "arm": "brotli -q 11", "bytes": 262106, "size": 82654, "seconds": 2.3}
+{"table": "cps88wages-44984", "arm": "PPMd (7z, order 16)", "bytes": 262103, "size": 18216, "seconds": 0.2}
+{"table": "cps88wages-44984", "arm": "brotli -q 11", "bytes": 262103, "size": 26516, "seconds": 1.3}
+{"table": "cpu_activity-44978", "arm": "bzip2 -9", "bytes": 262071, "size": 91881, "seconds": 0.1}
+{"table": "cpu_activity-44978", "arm": "zstd -19 --long=27", "bytes": 262071, "size": 98792, "seconds": 0.5}
+{"table": "cpu_activity-44978", "arm": "PPMd (7z, order 16)", "bytes": 262071, "size": 88383, "seconds": 0.4}
+{"table": "credit-g-31", "arm": "zstd -19 --long=27", "bytes": 151685, "size": 13452, "seconds": 0.6}
+{"table": "credit-g-31", "arm": "bzip2 -9", "bytes": 151685, "size": 9076, "seconds": 0.1}
+{"table": "credit-g-31", "arm": "brotli -q 11", "bytes": 151685, "size": 13108, "seconds": 1.3}
+{"table": "credit-g-31", "arm": "PPMd (7z, order 16)", "bytes": 151685, "size": 8192, "seconds": 0.1}
+{"table": "cpu_activity-44978", "arm": "brotli -q 11", "bytes": 262071, "size": 95108, "seconds": 2.8}
+{"table": "cylinder-bands-6332", "arm": "bzip2 -9", "bytes": 103299, "size": 13268, "seconds": 0.0}
+{"table": "cylinder-bands-6332", "arm": "zstd -19 --long=27", "bytes": 103299, "size": 15402, "seconds": 0.4}
+{"table": "cylinder-bands-6332", "arm": "PPMd (7z, order 16)", "bytes": 103299, "size": 12264, "seconds": 0.1}
+{"table": "cylinder-bands-6332", "arm": "brotli -q 11", "bytes": 103299, "size": 14561, "seconds": 0.8}
+{"table": "diamonds-44979", "arm": "zstd -19 --long=27", "bytes": 262137, "size": 48881, "seconds": 0.5}
+{"table": "diamonds-44979", "arm": "bzip2 -9", "bytes": 262137, "size": 37518, "seconds": 0.1}
+{"table": "diamonds-44979", "arm": "PPMd (7z, order 16)", "bytes": 262137, "size": 38312, "seconds": 0.3}
+{"table": "electricity-151", "arm": "zstd -19 --long=27", "bytes": 262087, "size": 27066, "seconds": 0.8}
+{"table": "electricity-151", "arm": "bzip2 -9", "bytes": 262087, "size": 25725, "seconds": 0.1}
+{"table": "diamonds-44979", "arm": "brotli -q 11", "bytes": 262137, "size": 46814, "seconds": 2.3}
+{"table": "electricity-151", "arm": "PPMd (7z, order 16)", "bytes": 262087, "size": 22021, "seconds": 0.2}
+{"table": "fifa-45012", "arm": "zstd -19 --long=27", "bytes": 262106, "size": 76158, "seconds": 0.7}
+{"table": "fifa-45012", "arm": "bzip2 -9", "bytes": 262106, "size": 61849, "seconds": 0.1}
+{"table": "electricity-151", "arm": "brotli -q 11", "bytes": 262087, "size": 23810, "seconds": 2.2}
+{"table": "fifa-45012", "arm": "PPMd (7z, order 16)", "bytes": 262106, "size": 61715, "seconds": 0.3}
+{"table": "first-order-theorem-proving-1475", "arm": "zstd -19 --long=27", "bytes": 262113, "size": 48341, "seconds": 0.5}
+{"table": "first-order-theorem-proving-1475", "arm": "bzip2 -9", "bytes": 262113, "size": 53359, "seconds": 0.1}
+{"table": "fifa-45012", "arm": "brotli -q 11", "bytes": 262106, "size": 74106, "seconds": 3.9}
+{"table": "first-order-theorem-proving-1475", "arm": "brotli -q 11", "bytes": 262113, "size": 45882, "seconds": 2.9}
+{"table": "first-order-theorem-proving-1475", "arm": "PPMd (7z, order 16)", "bytes": 262113, "size": 47648, "seconds": 0.6}
+{"table": "fps_benchmark-44992", "arm": "bzip2 -9", "bytes": 261995, "size": 6606, "seconds": 0.3}
+{"table": "fps_benchmark-44992", "arm": "zstd -19 --long=27", "bytes": 261995, "size": 7397, "seconds": 1.0}
+{"table": "fps_benchmark-44992", "arm": "PPMd (7z, order 16)", "bytes": 261995, "size": 5753, "seconds": 0.2}
+{"table": "geographical_origin_of_music-44965", "arm": "zstd -19 --long=27", "bytes": 261683, "size": 64103, "seconds": 0.6}
+{"table": "geographical_origin_of_music-44965", "arm": "bzip2 -9", "bytes": 261683, "size": 67901, "seconds": 0.2}
+{"table": "fps_benchmark-44992", "arm": "brotli -q 11", "bytes": 261995, "size": 5852, "seconds": 3.3}
+{"table": "geographical_origin_of_music-44965", "arm": "brotli -q 11", "bytes": 261683, "size": 62080, "seconds": 2.3}
+{"table": "geographical_origin_of_music-44965", "arm": "PPMd (7z, order 16)", "bytes": 261683, "size": 60167, "seconds": 0.3}
+{"table": "grid_stability-44973", "arm": "bzip2 -9", "bytes": 261921, "size": 105116, "seconds": 0.2}
+{"table": "grid_stability-44973", "arm": "zstd -19 --long=27", "bytes": 261921, "size": 108236, "seconds": 0.5}
+{"table": "grid_stability-44973", "arm": "PPMd (7z, order 16)", "bytes": 261921, "size": 105561, "seconds": 0.4}
+{"table": "health_insurance-44993", "arm": "zstd -19 --long=27", "bytes": 262144, "size": 32965, "seconds": 0.8}
+{"table": "health_insurance-44993", "arm": "bzip2 -9", "bytes": 262144, "size": 25806, "seconds": 0.2}
+{"table": "grid_stability-44973", "arm": "brotli -q 11", "bytes": 261921, "size": 106353, "seconds": 2.0}
+{"table": "health_insurance-44993", "arm": "PPMd (7z, order 16)", "bytes": 262144, "size": 24136, "seconds": 0.2}
+{"table": "jm1-1053", "arm": "zstd -19 --long=27", "bytes": 262093, "size": 84159, "seconds": 0.6}
+{"table": "jm1-1053", "arm": "bzip2 -9", "bytes": 262093, "size": 76893, "seconds": 0.2}
+{"table": "health_insurance-44993", "arm": "brotli -q 11", "bytes": 262144, "size": 31892, "seconds": 1.7}
+{"table": "jm1-1053", "arm": "PPMd (7z, order 16)", "bytes": 262093, "size": 73111, "seconds": 0.3}
+{"table": "jungle_chess_2pcs_raw_endgame_complete-41027", "arm": "zstd -19 --long=27", "bytes": 262136, "size": 14526, "seconds": 0.5}
+{"table": "jungle_chess_2pcs_raw_endgame_complete-41027", "arm": "bzip2 -9", "bytes": 262136, "size": 35941, "seconds": 0.1}
+{"table": "jm1-1053", "arm": "brotli -q 11", "bytes": 262093, "size": 78133, "seconds": 2.3}
+{"table": "jungle_chess_2pcs_raw_endgame_complete-41027", "arm": "PPMd (7z, order 16)", "bytes": 262136, "size": 34810, "seconds": 0.4}
+{"table": "jungle_chess_2pcs_raw_endgame_complete-41027", "arm": "brotli -q 11", "bytes": 262136, "size": 13953, "seconds": 1.7}
+{"table": "kc1-1067", "arm": "bzip2 -9", "bytes": 151392, "size": 29658, "seconds": 0.1}
+{"table": "kc1-1067", "arm": "zstd -19 --long=27", "bytes": 151392, "size": 30623, "seconds": 0.5}
+{"table": "kc1-1067", "arm": "PPMd (7z, order 16)", "bytes": 151392, "size": 25689, "seconds": 0.2}
+{"table": "kin8nm-44980", "arm": "zstd -19 --long=27", "bytes": 262092, "size": 103257, "seconds": 0.5}
+{"table": "kin8nm-44980", "arm": "bzip2 -9", "bytes": 262092, "size": 98475, "seconds": 0.1}
+{"table": "kc1-1067", "arm": "brotli -q 11", "bytes": 151392, "size": 28328, "seconds": 1.1}
+{"table": "kin8nm-44980", "arm": "PPMd (7z, order 16)", "bytes": 262092, "size": 98437, "seconds": 0.5}
+{"table": "kings_county-44989", "arm": "zstd -19 --long=27", "bytes": 262080, "size": 64479, "seconds": 0.6}
+{"table": "kings_county-44989", "arm": "bzip2 -9", "bytes": 262080, "size": 53699, "seconds": 0.1}
+{"table": "kin8nm-44980", "arm": "brotli -q 11", "bytes": 262092, "size": 101870, "seconds": 2.1}
+{"table": "kings_county-44989", "arm": "PPMd (7z, order 16)", "bytes": 262080, "size": 53877, "seconds": 0.3}
+{"table": "letter-6", "arm": "zstd -19 --long=27", "bytes": 262112, "size": 58914, "seconds": 0.6}
+{"table": "letter-6", "arm": "bzip2 -9", "bytes": 262112, "size": 49530, "seconds": 0.1}
+{"table": "kings_county-44989", "arm": "brotli -q 11", "bytes": 262080, "size": 61209, "seconds": 2.6}
+{"table": "letter-6", "arm": "PPMd (7z, order 16)", "bytes": 262112, "size": 50499, "seconds": 0.3}
+{"table": "mfeat-fourier-14", "arm": "zstd -19 --long=27", "bytes": 261456, "size": 82019, "seconds": 0.5}
+{"table": "mfeat-fourier-14", "arm": "bzip2 -9", "bytes": 261456, "size": 91362, "seconds": 0.2}
+{"table": "letter-6", "arm": "brotli -q 11", "bytes": 262112, "size": 57017, "seconds": 2.3}
+{"table": "mfeat-fourier-14", "arm": "PPMd (7z, order 16)", "bytes": 261456, "size": 90125, "seconds": 0.3}
+{"table": "mfeat-karhunen-16", "arm": "zstd -19 --long=27", "bytes": 261508, "size": 107110, "seconds": 0.5}
+{"table": "mfeat-karhunen-16", "arm": "bzip2 -9", "bytes": 261508, "size": 101991, "seconds": 0.2}
+{"table": "mfeat-fourier-14", "arm": "brotli -q 11", "bytes": 261456, "size": 84868, "seconds": 2.4}
+{"table": "mfeat-karhunen-16", "arm": "PPMd (7z, order 16)", "bytes": 261508, "size": 102308, "seconds": 0.5}
+{"table": "mfeat-karhunen-16", "arm": "brotli -q 11", "bytes": 261508, "size": 105926, "seconds": 1.9}
+{"table": "mfeat-zernike-22", "arm": "zstd -19 --long=27", "bytes": 261759, "size": 119972, "seconds": 0.6}
+{"table": "mfeat-zernike-22", "arm": "bzip2 -9", "bytes": 261759, "size": 112085, "seconds": 0.1}
+{"table": "mfeat-zernike-22", "arm": "PPMd (7z, order 16)", "bytes": 261759, "size": 111433, "seconds": 0.6}
+{"table": "miami_housing-44983", "arm": "zstd -19 --long=27", "bytes": 262069, "size": 91788, "seconds": 0.7}
+{"table": "miami_housing-44983", "arm": "bzip2 -9", "bytes": 262069, "size": 91054, "seconds": 0.1}
+{"table": "mfeat-zernike-22", "arm": "brotli -q 11", "bytes": 261759, "size": 115774, "seconds": 2.2}
+{"table": "miami_housing-44983", "arm": "PPMd (7z, order 16)", "bytes": 262069, "size": 87873, "seconds": 1.2}
+{"table": "naval_propulsion_plant-44969", "arm": "zstd -19 --long=27", "bytes": 262128, "size": 62087, "seconds": 0.9}
+{"table": "miami_housing-44983", "arm": "brotli -q 11", "bytes": 262069, "size": 86586, "seconds": 3.0}
+{"table": "naval_propulsion_plant-44969", "arm": "bzip2 -9", "bytes": 262128, "size": 62711, "seconds": 0.1}
+{"table": "naval_propulsion_plant-44969", "arm": "PPMd (7z, order 16)", "bytes": 262128, "size": 62162, "seconds": 0.6}
+{"table": "nomao-1486", "arm": "zstd -19 --long=27", "bytes": 262099, "size": 9269, "seconds": 0.6}
+{"table": "nomao-1486", "arm": "bzip2 -9", "bytes": 262099, "size": 8621, "seconds": 0.2}
+{"table": "nomao-1486", "arm": "brotli -q 11", "bytes": 262099, "size": 9196, "seconds": 1.0}
+{"table": "nomao-1486", "arm": "PPMd (7z, order 16)", "bytes": 262099, "size": 7099, "seconds": 0.2}
+{"table": "naval_propulsion_plant-44969", "arm": "brotli -q 11", "bytes": 262128, "size": 54999, "seconds": 2.8}
+{"table": "numerai28.6-23517", "arm": "bzip2 -9", "bytes": 261830, "size": 97513, "seconds": 0.2}
+{"table": "numerai28.6-23517", "arm": "zstd -19 --long=27", "bytes": 261830, "size": 88252, "seconds": 0.5}
+{"table": "numerai28.6-23517", "arm": "PPMd (7z, order 16)", "bytes": 261830, "size": 95530, "seconds": 0.6}
+{"table": "optdigits-28", "arm": "zstd -19 --long=27", "bytes": 262062, "size": 47837, "seconds": 1.1}
+{"table": "optdigits-28", "arm": "bzip2 -9", "bytes": 262062, "size": 42583, "seconds": 0.2}
+{"table": "numerai28.6-23517", "arm": "brotli -q 11", "bytes": 261830, "size": 87762, "seconds": 2.3}
+{"table": "optdigits-28", "arm": "PPMd (7z, order 16)", "bytes": 262062, "size": 40336, "seconds": 0.3}
+{"table": "ozone-level-8hr-1487", "arm": "zstd -19 --long=27", "bytes": 261886, "size": 71575, "seconds": 0.9}
+{"table": "ozone-level-8hr-1487", "arm": "bzip2 -9", "bytes": 261886, "size": 59815, "seconds": 0.1}
+{"table": "optdigits-28", "arm": "brotli -q 11", "bytes": 262062, "size": 47741, "seconds": 2.4}
+{"table": "ozone-level-8hr-1487", "arm": "PPMd (7z, order 16)", "bytes": 261886, "size": 59078, "seconds": 0.4}
+{"table": "pc1-1068", "arm": "zstd -19 --long=27", "bytes": 89891, "size": 27494, "seconds": 0.3}
+{"table": "pc1-1068", "arm": "bzip2 -9", "bytes": 89891, "size": 26331, "seconds": 0.1}
+{"table": "pc1-1068", "arm": "brotli -q 11", "bytes": 89891, "size": 25562, "seconds": 2.0}
+{"table": "pc1-1068", "arm": "PPMd (7z, order 16)", "bytes": 89891, "size": 24339, "seconds": 0.1}
+{"table": "ozone-level-8hr-1487", "arm": "brotli -q 11", "bytes": 261886, "size": 69894, "seconds": 3.8}
+{"table": "pc3-1050", "arm": "bzip2 -9", "bytes": 200986, "size": 53868, "seconds": 0.1}
+{"table": "pc3-1050", "arm": "zstd -19 --long=27", "bytes": 200986, "size": 58219, "seconds": 0.5}
+{"table": "pc3-1050", "arm": "PPMd (7z, order 16)", "bytes": 200986, "size": 50220, "seconds": 0.3}
+{"table": "pc4-1049", "arm": "zstd -19 --long=27", "bytes": 181184, "size": 51406, "seconds": 0.5}
+{"table": "pc4-1049", "arm": "bzip2 -9", "bytes": 181184, "size": 48088, "seconds": 0.1}
+{"table": "pc3-1050", "arm": "brotli -q 11", "bytes": 200986, "size": 53495, "seconds": 1.7}
+{"table": "pc4-1049", "arm": "PPMd (7z, order 16)", "bytes": 181184, "size": 43540, "seconds": 0.3}
+{"table": "pc4-1049", "arm": "brotli -q 11", "bytes": 181184, "size": 47581, "seconds": 1.5}
+{"table": "pendigits-32", "arm": "bzip2 -9", "bytes": 262104, "size": 52963, "seconds": 0.1}
+{"table": "pendigits-32", "arm": "zstd -19 --long=27", "bytes": 262104, "size": 65552, "seconds": 0.8}
+{"table": "pendigits-32", "arm": "PPMd (7z, order 16)", "bytes": 262104, "size": 52732, "seconds": 0.5}
+{"table": "phoneme-1489", "arm": "zstd -19 --long=27", "bytes": 262102, "size": 95508, "seconds": 0.7}
+{"table": "phoneme-1489", "arm": "bzip2 -9", "bytes": 262102, "size": 89322, "seconds": 0.1}
+{"table": "pendigits-32", "arm": "brotli -q 11", "bytes": 262104, "size": 62484, "seconds": 2.3}
+{"table": "phoneme-1489", "arm": "PPMd (7z, order 16)", "bytes": 262102, "size": 88040, "seconds": 0.3}
+{"table": "physiochemical_protein-44963", "arm": "zstd -19 --long=27", "bytes": 262080, "size": 118016, "seconds": 0.4}
+{"table": "physiochemical_protein-44963", "arm": "bzip2 -9", "bytes": 262080, "size": 109816, "seconds": 0.1}
+{"table": "phoneme-1489", "arm": "brotli -q 11", "bytes": 262102, "size": 92126, "seconds": 2.4}
+{"table": "physiochemical_protein-44963", "arm": "PPMd (7z, order 16)", "bytes": 262080, "size": 108199, "seconds": 0.5}
+{"table": "pumadyn32nh-44981", "arm": "zstd -19 --long=27", "bytes": 261847, "size": 115082, "seconds": 0.4}
+{"table": "physiochemical_protein-44963", "arm": "brotli -q 11", "bytes": 262080, "size": 111011, "seconds": 1.6}
+{"table": "pumadyn32nh-44981", "arm": "bzip2 -9", "bytes": 261847, "size": 104639, "seconds": 0.2}
+{"table": "pumadyn32nh-44981", "arm": "PPMd (7z, order 16)", "bytes": 261847, "size": 102486, "seconds": 0.4}
+{"table": "qsar-biodeg-1494", "arm": "zstd -19 --long=27", "bytes": 153178, "size": 38368, "seconds": 0.2}
+{"table": "qsar-biodeg-1494", "arm": "bzip2 -9", "bytes": 153178, "size": 35860, "seconds": 0.1}
+{"table": "pumadyn32nh-44981", "arm": "brotli -q 11", "bytes": 261847, "size": 108303, "seconds": 1.1}
+{"table": "qsar-biodeg-1494", "arm": "PPMd (7z, order 16)", "bytes": 153178, "size": 33947, "seconds": 0.3}
+{"table": "sarcos-44976", "arm": "zstd -19 --long=27", "bytes": 262087, "size": 110143, "seconds": 0.5}
+{"table": "sarcos-44976", "arm": "bzip2 -9", "bytes": 262087, "size": 98707, "seconds": 0.1}
+{"table": "qsar-biodeg-1494", "arm": "brotli -q 11", "bytes": 153178, "size": 36109, "seconds": 1.4}
+{"table": "sarcos-44976", "arm": "PPMd (7z, order 16)", "bytes": 262087, "size": 96596, "seconds": 0.3}
+{"table": "satimage-182", "arm": "zstd -19 --long=27", "bytes": 262086, "size": 43357, "seconds": 0.7}
+{"table": "satimage-182", "arm": "bzip2 -9", "bytes": 262086, "size": 43385, "seconds": 0.2}
+{"table": "sarcos-44976", "arm": "brotli -q 11", "bytes": 262087, "size": 101554, "seconds": 1.9}
+{"table": "satimage-182", "arm": "PPMd (7z, order 16)", "bytes": 262086, "size": 48290, "seconds": 0.4}
+{"table": "segment-40984", "arm": "zstd -19 --long=27", "bytes": 262087, "size": 65778, "seconds": 0.6}
+{"table": "segment-40984", "arm": "bzip2 -9", "bytes": 262087, "size": 57356, "seconds": 0.1}
+{"table": "satimage-182", "arm": "brotli -q 11", "bytes": 262086, "size": 42081, "seconds": 1.9}
+{"table": "segment-40984", "arm": "PPMd (7z, order 16)", "bytes": 262087, "size": 57513, "seconds": 0.4}
+{"table": "sick-38", "arm": "zstd -19 --long=27", "bytes": 262100, "size": 32371, "seconds": 0.5}
+{"table": "sick-38", "arm": "bzip2 -9", "bytes": 262100, "size": 22385, "seconds": 0.2}
+{"table": "segment-40984", "arm": "brotli -q 11", "bytes": 262087, "size": 64078, "seconds": 2.1}
+{"table": "sick-38", "arm": "PPMd (7z, order 16)", "bytes": 262100, "size": 23081, "seconds": 0.2}
+{"table": "space_ga-45402", "arm": "zstd -19 --long=27", "bytes": 262059, "size": 105997, "seconds": 0.4}
+{"table": "space_ga-45402", "arm": "bzip2 -9", "bytes": 262059, "size": 108411, "seconds": 0.1}
+{"table": "sick-38", "arm": "brotli -q 11", "bytes": 262100, "size": 31515, "seconds": 2.1}
+{"table": "space_ga-45402", "arm": "PPMd (7z, order 16)", "bytes": 262059, "size": 107207, "seconds": 0.5}
+{"table": "space_ga-45402", "arm": "brotli -q 11", "bytes": 262059, "size": 103106, "seconds": 2.1}
+{"table": "spambase-44", "arm": "zstd -19 --long=27", "bytes": 262039, "size": 39948, "seconds": 0.8}
+{"table": "spambase-44", "arm": "bzip2 -9", "bytes": 262039, "size": 40394, "seconds": 0.3}
+{"table": "spambase-44", "arm": "PPMd (7z, order 16)", "bytes": 262039, "size": 36687, "seconds": 0.3}
+{"table": "steel-plates-fault-40982", "arm": "zstd -19 --long=27", "bytes": 262056, "size": 77893, "seconds": 0.5}
+{"table": "steel-plates-fault-40982", "arm": "bzip2 -9", "bytes": 262056, "size": 74063, "seconds": 0.1}
+{"table": "spambase-44", "arm": "brotli -q 11", "bytes": 262039, "size": 38055, "seconds": 1.7}
+{"table": "steel-plates-fault-40982", "arm": "PPMd (7z, order 16)", "bytes": 262056, "size": 72531, "seconds": 0.3}
+{"table": "student_performance_por-44967", "arm": "zstd -19 --long=27", "bytes": 90396, "size": 9079, "seconds": 0.3}
+{"table": "student_performance_por-44967", "arm": "bzip2 -9", "bytes": 90396, "size": 6062, "seconds": 0.1}
+{"table": "student_performance_por-44967", "arm": "brotli -q 11", "bytes": 90396, "size": 8961, "seconds": 0.6}
+{"table": "student_performance_por-44967", "arm": "PPMd (7z, order 16)", "bytes": 90396, "size": 5907, "seconds": 0.1}
+{"table": "steel-plates-fault-40982", "arm": "brotli -q 11", "bytes": 262056, "size": 72903, "seconds": 2.0}
+{"table": "superconductivity-44964", "arm": "bzip2 -9", "bytes": 261566, "size": 72089, "seconds": 0.2}
+{"table": "superconductivity-44964", "arm": "zstd -19 --long=27", "bytes": 261566, "size": 56611, "seconds": 0.3}
+{"table": "superconductivity-44964", "arm": "PPMd (7z, order 16)", "bytes": 261566, "size": 65584, "seconds": 0.2}
+{"table": "texture-40499", "arm": "zstd -19 --long=27", "bytes": 262094, "size": 61103, "seconds": 0.5}
+{"table": "texture-40499", "arm": "bzip2 -9", "bytes": 262094, "size": 50025, "seconds": 0.1}
+{"table": "superconductivity-44964", "arm": "brotli -q 11", "bytes": 261566, "size": 55189, "seconds": 1.6}
+{"table": "texture-40499", "arm": "PPMd (7z, order 16)", "bytes": 262094, "size": 51153, "seconds": 0.3}
+{"table": "texture-40499", "arm": "brotli -q 11", "bytes": 262094, "size": 57081, "seconds": 1.8}
+{"table": "video_transcoding-44974", "arm": "zstd -19 --long=27", "bytes": 262106, "size": 14737, "seconds": 0.7}
+{"table": "video_transcoding-44974", "arm": "bzip2 -9", "bytes": 262106, "size": 13600, "seconds": 0.1}
+{"table": "video_transcoding-44974", "arm": "PPMd (7z, order 16)", "bytes": 262106, "size": 12369, "seconds": 0.1}
+{"table": "wall-robot-navigation-1497", "arm": "zstd -19 --long=27", "bytes": 262063, "size": 67024, "seconds": 0.5}
+{"table": "wall-robot-navigation-1497", "arm": "bzip2 -9", "bytes": 262063, "size": 64758, "seconds": 0.1}
+{"table": "video_transcoding-44974", "arm": "brotli -q 11", "bytes": 262106, "size": 13086, "seconds": 2.7}
+{"table": "wall-robot-navigation-1497", "arm": "PPMd (7z, order 16)", "bytes": 262063, "size": 64519, "seconds": 0.3}
+{"table": "wave_energy-44975", "arm": "zstd -19 --long=27", "bytes": 261881, "size": 118401, "seconds": 0.4}
+{"table": "wave_energy-44975", "arm": "bzip2 -9", "bytes": 261881, "size": 105873, "seconds": 0.1}
+{"table": "wall-robot-navigation-1497", "arm": "brotli -q 11", "bytes": 262063, "size": 60741, "seconds": 2.7}
+{"table": "wave_energy-44975", "arm": "PPMd (7z, order 16)", "bytes": 261881, "size": 104545, "seconds": 0.5}
+{"table": "white_wine-44971", "arm": "zstd -19 --long=27", "bytes": 262113, "size": 62943, "seconds": 0.5}
+{"table": "white_wine-44971", "arm": "bzip2 -9", "bytes": 262113, "size": 51468, "seconds": 0.1}
+{"table": "wave_energy-44975", "arm": "brotli -q 11", "bytes": 261881, "size": 111505, "seconds": 1.9}
+{"table": "white_wine-44971", "arm": "PPMd (7z, order 16)", "bytes": 262113, "size": 47878, "seconds": 0.2}
+{"table": "wilt-40983", "arm": "zstd -19 --long=27", "bytes": 256325, "size": 96019, "seconds": 0.3}
+{"table": "wilt-40983", "arm": "bzip2 -9", "bytes": 256325, "size": 87510, "seconds": 0.1}
+{"table": "white_wine-44971", "arm": "brotli -q 11", "bytes": 262113, "size": 57727, "seconds": 2.0}
+{"table": "wilt-40983", "arm": "PPMd (7z, order 16)", "bytes": 256325, "size": 85772, "seconds": 0.3}
+{"table": "wilt-40983", "arm": "brotli -q 11", "bytes": 256325, "size": 92632, "seconds": 1.8}

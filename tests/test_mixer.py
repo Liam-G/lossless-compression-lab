@@ -21,4 +21,15 @@ with TemporaryDirectory() as td:
         assert L.decode(stream) == data
     told, plain = M.archive(table, 12, work), M.archive(table, 12, work, M.PLAIN)
     assert told < plain, (told, plain)
+    # predictors left out of the number model (experiments/ablation.py): every setting decodes, and a linear relation needs the regressions
+    from experiments import ablation as AB
+    pairs = ((rng.randint(0, 999), rng.randint(0, 9)) for _ in range(3000))
+    linear = "".join(f"{x},{3 * x + e}\n" for x, e in pairs).encode()
+    size = {name: M.archive(linear, 12, work, arm) for name, arm in AB.ARMS.items()}
+    assert size["all predictors"] < size["without both regressions"] and size["all predictors"] < size["no number model"], size
+    try:
+        M.archive(linear, 12, work, {**M.NUMBERS, "CM3_NUMBERS_WITHOUT": "47"})
+        raise AssertionError("a model without predictors was accepted")
+    except ValueError:
+        pass
 print("mixer: round trips OK")

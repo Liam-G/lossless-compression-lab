@@ -1,0 +1,90 @@
+{"table": "satimage-182", "arm": "paq8px", "bytes": 2097151, "size": 100792, "seconds": 5315.9}
+{"table": "GesturePhaseSegmentationProcessed-4538", "arm": "paq8px", "bytes": 2097137, "size": 436965, "seconds": 5350.5}
+{"table": "sarcos-44976", "arm": "paq8px", "bytes": 2097152, "size": 516418, "seconds": 5381.8}
+{"table": "GesturePhaseSegmentationProcessed-4538", "arm": "paq8px + numbers", "bytes": 2097137, "size": 411531, "seconds": 5629.2}
+{"table": "satimage-182", "arm": "paq8px + numbers", "bytes": 2097151, "size": 89081, "seconds": 5755.2}
+{"table": "sarcos-44976", "arm": "paq8px + numbers", "bytes": 2097152, "size": 443624, "seconds": 6045.0}
+{"table": "physiochemical_protein-44963", "arm": "paq8px", "bytes": 2097127, "size": 580541, "seconds": 4599.8}
+{"table": "physiochemical_protein-44963", "arm": "paq8px + numbers", "bytes": 2097127, "size": 547385, "seconds": 5137.9}
+{"table": "diamonds-44979", "arm": "paq8px", "bytes": 2097122, "size": 169446, "seconds": 5538.4}
+{"table": "bank-marketing-1461", "arm": "paq8px", "bytes": 2097112, "size": 115456, "seconds": 5292.9}
+{"table": "diamonds-44979", "arm": "paq8px + numbers", "bytes": 2097122, "size": 142356, "seconds": 5642.3}
+{"table": "bank-marketing-1461", "arm": "paq8px + numbers", "bytes": 2097112, "size": 114988, "seconds": 5440.4}
+{"table": "adult-1590", "arm": "paq8px", "bytes": 2097111, "size": 90702, "seconds": 3549.5}
+{"table": "adult-1590", "arm": "paq8px + numbers", "bytes": 2097111, "size": 90289, "seconds": 3374.8}
+{"table": "pumadyn32nh-44981", "arm": "paq8px", "bytes": 2097110, "size": 667088, "seconds": 2963.7}
+{"table": "wave_energy-44975", "arm": "paq8px", "bytes": 2097110, "size": 659924, "seconds": 2761.5}
+{"table": "pumadyn32nh-44981", "arm": "paq8px + numbers", "bytes": 2097110, "size": 663816, "seconds": 3150.9}
+{"table": "wave_energy-44975", "arm": "paq8px + numbers", "bytes": 2097110, "size": 643415, "seconds": 2898.6}
+{"table": "video_transcoding-44974", "arm": "paq8px", "bytes": 2097108, "size": 26297, "seconds": 1762.0}
+{"table": "kings_county-44989", "arm": "paq8px", "bytes": 2097100, "size": 279228, "seconds": 1747.0}
+{"table": "video_transcoding-44974", "arm": "paq8px + numbers", "bytes": 2097108, "size": 24186, "seconds": 1808.3}
+{"table": "electricity-151", "arm": "paq8px", "bytes": 2097095, "size": 132049, "seconds": 1650.4}
+{"table": "kings_county-44989", "arm": "paq8px + numbers", "bytes": 2097100, "size": 259506, "seconds": 1923.6}
+{"table": "electricity-151", "arm": "paq8px + numbers", "bytes": 2097095, "size": 118766, "seconds": 1738.0}
+{"table": "grid_stability-44973", "arm": "paq8px", "bytes": 2096926, "size": 703952, "seconds": 1494.1}
+{"table": "nomao-1486", "arm": "paq8px", "bytes": 2096919, "size": 44189, "seconds": 1304.5}
+{"table": "grid_stability-44973", "arm": "paq8px + numbers", "bytes": 2096926, "size": 681815, "seconds": 1571.2}
+{"table": "nomao-1486", "arm": "paq8px + numbers", "bytes": 2096919, "size": 36753, "seconds": 1478.0}
+{"table": "fps_benchmark-44992", "arm": "paq8px", "bytes": 2096914, "size": 8550, "seconds": 1449.9}
+{"table": "fps_benchmark-44992", "arm": "paq8px + numbers", "bytes": 2096914, "size": 7323, "seconds": 1586.6}
+{"table": "numerai28.6-23517", "arm": "paq8px", "bytes": 2096889, "size": 304224, "seconds": 1422.1}
+{"table": "sarcos-44976", "arm": "xz -9e", "bytes": 2097152, "size": 734152, "seconds": 3.6}
+{"table": "sarcos-44976", "arm": "cm3", "bytes": 2097152, "size": 503347, "seconds": 180.9}
+{"table": "numerai28.6-23517", "arm": "paq8px + numbers", "bytes": 2096889, "size": 297072, "seconds": 1520.0}
+{"table": "satimage-182", "arm": "xz -9e", "bytes": 2097151, "size": 222640, "seconds": 2.8}
+{"table": "sarcos-44976", "arm": "numbers", "bytes": 2097152, "size": 440656, "seconds": 273.7}
+{"table": "first-order-theorem-proving-1475", "arm": "paq8px", "bytes": 2096731, "size": 211194, "seconds": 1417.3}
+{"table": "GesturePhaseSegmentationProcessed-4538", "arm": "xz -9e", "bytes": 2097137, "size": 620884, "seconds": 2.9}
+{"table": "satimage-182", "arm": "cm3", "bytes": 2097151, "size": 108839, "seconds": 216.0}
+{"table": "superconductivity-44964", "arm": "paq8px", "bytes": 2096369, "size": 262231, "seconds": 1332.4}
+{"table": "physiochemical_protein-44963", "arm": "xz -9e", "bytes": 2097127, "size": 833936, "seconds": 2.8}
+{"table": "GesturePhaseSegmentationProcessed-4538", "arm": "cm3", "bytes": 2097137, "size": 431369, "seconds": 159.2}
+{"table": "first-order-theorem-proving-1475", "arm": "paq8px + numbers", "bytes": 2096731, "size": 176095, "seconds": 1529.5}
+{"table": "diamonds-44979", "arm": "xz -9e", "bytes": 2097122, "size": 340708, "seconds": 3.8}
+{"table": "satimage-182", "arm": "numbers", "bytes": 2097151, "size": 92298, "seconds": 310.4}
+{"table": "physiochemical_protein-44963", "arm": "cm3", "bytes": 2097127, "size": 609992, "seconds": 174.5}
+{"table": "bank-marketing-1461", "arm": "xz -9e", "bytes": 2097112, "size": 206804, "seconds": 2.5}
+{"table": "GesturePhaseSegmentationProcessed-4538", "arm": "numbers", "bytes": 2097137, "size": 416126, "seconds": 234.6}
+{"table": "diamonds-44979", "arm": "cm3", "bytes": 2097122, "size": 185677, "seconds": 159.0}
+{"table": "adult-1590", "arm": "xz -9e", "bytes": 2097111, "size": 159196, "seconds": 3.1}
+{"table": "physiochemical_protein-44963", "arm": "numbers", "bytes": 2097127, "size": 553331, "seconds": 271.7}
+{"table": "bank-marketing-1461", "arm": "cm3", "bytes": 2097112, "size": 117984, "seconds": 173.5}
+{"table": "pumadyn32nh-44981", "arm": "xz -9e", "bytes": 2097110, "size": 845528, "seconds": 3.5}
+{"table": "superconductivity-44964", "arm": "paq8px + numbers", "bytes": 2096369, "size": 229657, "seconds": 1402.4}
+{"table": "diamonds-44979", "arm": "numbers", "bytes": 2097122, "size": 149892, "seconds": 238.2}
+{"table": "wave_energy-44975", "arm": "xz -9e", "bytes": 2097110, "size": 869616, "seconds": 3.1}
+{"table": "bank-marketing-1461", "arm": "numbers", "bytes": 2097112, "size": 116709, "seconds": 225.5}
+{"table": "adult-1590", "arm": "cm3", "bytes": 2097111, "size": 95535, "seconds": 178.7}
+{"table": "video_transcoding-44974", "arm": "xz -9e", "bytes": 2097108, "size": 84564, "seconds": 2.2}
+{"table": "adult-1590", "arm": "numbers", "bytes": 2097111, "size": 94327, "seconds": 220.7}
+{"table": "pumadyn32nh-44981", "arm": "cm3", "bytes": 2097110, "size": 683779, "seconds": 186.9}
+{"table": "kings_county-44989", "arm": "xz -9e", "bytes": 2097100, "size": 453948, "seconds": 3.2}
+{"table": "wave_energy-44975", "arm": "cm3", "bytes": 2097110, "size": 654853, "seconds": 184.7}
+{"table": "video_transcoding-44974", "arm": "cm3", "bytes": 2097108, "size": 33954, "seconds": 143.3}
+{"table": "electricity-151", "arm": "xz -9e", "bytes": 2097095, "size": 306044, "seconds": 3.9}
+{"table": "wave_energy-44975", "arm": "numbers", "bytes": 2097110, "size": 645199, "seconds": 228.8}
+{"table": "pumadyn32nh-44981", "arm": "numbers", "bytes": 2097110, "size": 677061, "seconds": 311.1}
+{"table": "grid_stability-44973", "arm": "xz -9e", "bytes": 2096926, "size": 889756, "seconds": 2.1}
+{"table": "kings_county-44989", "arm": "cm3", "bytes": 2097100, "size": 299653, "seconds": 149.4}
+{"table": "video_transcoding-44974", "arm": "numbers", "bytes": 2097108, "size": 28287, "seconds": 208.9}
+{"table": "nomao-1486", "arm": "xz -9e", "bytes": 2096919, "size": 84700, "seconds": 1.3}
+{"table": "electricity-151", "arm": "cm3", "bytes": 2097095, "size": 136351, "seconds": 138.7}
+{"table": "grid_stability-44973", "arm": "cm3", "bytes": 2096926, "size": 711330, "seconds": 128.0}
+{"table": "fps_benchmark-44992", "arm": "xz -9e", "bytes": 2096914, "size": 38240, "seconds": 2.0}
+{"table": "electricity-151", "arm": "numbers", "bytes": 2097095, "size": 119392, "seconds": 181.4}
+{"table": "grid_stability-44973", "arm": "numbers", "bytes": 2096926, "size": 686645, "seconds": 150.7}
+{"table": "numerai28.6-23517", "arm": "xz -9e", "bytes": 2096889, "size": 404692, "seconds": 1.5}
+{"table": "kings_county-44989", "arm": "numbers", "bytes": 2097100, "size": 268579, "seconds": 286.2}
+{"table": "nomao-1486", "arm": "cm3", "bytes": 2096919, "size": 45849, "seconds": 144.3}
+{"table": "first-order-theorem-proving-1475", "arm": "xz -9e", "bytes": 2096731, "size": 303260, "seconds": 1.6}
+{"table": "fps_benchmark-44992", "arm": "cm3", "bytes": 2096914, "size": 11646, "seconds": 147.6}
+{"table": "numerai28.6-23517", "arm": "cm3", "bytes": 2096889, "size": 289241, "seconds": 117.7}
+{"table": "superconductivity-44964", "arm": "xz -9e", "bytes": 2096369, "size": 351568, "seconds": 1.3}
+{"table": "nomao-1486", "arm": "numbers", "bytes": 2096919, "size": 40377, "seconds": 226.9}
+{"table": "first-order-theorem-proving-1475", "arm": "cm3", "bytes": 2096731, "size": 207872, "seconds": 130.4}
+{"table": "numerai28.6-23517", "arm": "numbers", "bytes": 2096889, "size": 278847, "seconds": 148.2}
+{"table": "fps_benchmark-44992", "arm": "numbers", "bytes": 2096914, "size": 8385, "seconds": 200.7}
+{"table": "superconductivity-44964", "arm": "cm3", "bytes": 2096369, "size": 286137, "seconds": 94.9}
+{"table": "superconductivity-44964", "arm": "numbers", "bytes": 2096369, "size": 238327, "seconds": 118.6}
+{"table": "first-order-theorem-proving-1475", "arm": "numbers", "bytes": 2096731, "size": 176711, "seconds": 144.8}

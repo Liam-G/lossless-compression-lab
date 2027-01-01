@@ -1,0 +1,16 @@
+{"table": "covertype-prefix", "arm": "no number model", "bytes": 2097091, "size": 164007, "seconds": 145.9}
+{"table": "covertype-prefix", "arm": "without the origins", "bytes": 2097091, "size": 140076, "seconds": 482.8}
+{"table": "covertype-prefix", "arm": "all predictors", "bytes": 2097091, "size": 140076, "seconds": 766.8}
+{"table": "covertype-prefix", "arm": "without the cell above", "bytes": 2097091, "size": 140480, "seconds": 608.4}
+{"table": "covertype-prefix", "arm": "without the trend", "bytes": 2097091, "size": 140707, "seconds": 401.3}
+{"table": "covertype-prefix", "arm": "without the mean", "bytes": 2097091, "size": 140178, "seconds": 257.0}
+{"table": "covertype-prefix", "arm": "without the slow regression", "bytes": 2097091, "size": 140318, "seconds": 239.2}
+{"table": "covertype-prefix", "arm": "without the fast regression", "bytes": 2097091, "size": 141002, "seconds": 247.8}
+{"table": "covertype-prefix", "arm": "without the nearest row", "bytes": 2097091, "size": 144900, "seconds": 248.5}
+{"table": "covertype-prefix", "arm": "without the last of the group", "bytes": 2097091, "size": 140195, "seconds": 269.3}
+{"table": "covertype-prefix", "arm": "without the mean of the group", "bytes": 2097091, "size": 140237, "seconds": 317.6}
+{"table": "covertype-prefix", "arm": "without both regressions", "bytes": 2097091, "size": 143211, "seconds": 327.4}
+{"table": "covertype-prefix", "arm": "without regressions and nearest row", "bytes": 2097091, "size": 153069, "seconds": 251.1}
+{"table": "covertype-prefix", "arm": "without both groups", "bytes": 2097091, "size": 140546, "seconds": 203.1}
+{"table": "covertype-prefix", "arm": "only the cell above", "bytes": 2097091, "size": 158264, "seconds": 211.7}
+{"table": "covertype-prefix", "arm": "only the two regressions", "bytes": 2097091, "size": 149353, "seconds": 251.2}

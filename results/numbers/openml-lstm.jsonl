@@ -1,0 +1,236 @@
+{"table": "segment-40984", "arm": "paq8px", "level": "-8L", "bytes": 75000, "size": 12374, "seconds": 231.9}
+{"table": "segment-40984", "arm": "paq8px + numbers", "level": "-8L", "bytes": 75000, "size": 9447, "seconds": 239.2}
+{"table": "jungle_chess_2pcs_raw_endgame_complete-41027", "arm": "paq8px", "level": "-8L", "bytes": 74998, "size": 452, "seconds": 204.0}
+{"table": "jungle_chess_2pcs_raw_endgame_complete-41027", "arm": "paq8px + numbers", "level": "-8L", "bytes": 74998, "size": 425, "seconds": 228.3}
+{"table": "letter-6", "arm": "paq8px", "level": "-8L", "bytes": 74996, "size": 12078, "seconds": 223.0}
+{"table": "letter-6", "arm": "paq8px + numbers", "level": "-8L", "bytes": 74996, "size": 11129, "seconds": 220.4}
+{"table": "cylinder-bands-6332", "arm": "paq8px", "level": "-8L", "bytes": 74995, "size": 5684, "seconds": 232.2}
+{"table": "cylinder-bands-6332", "arm": "paq8px + numbers", "level": "-8L", "bytes": 74995, "size": 5322, "seconds": 250.1}
+{"table": "optdigits-28", "arm": "paq8px", "level": "-8L", "bytes": 74991, "size": 9789, "seconds": 224.3}
+{"table": "optdigits-28", "arm": "paq8px + numbers", "level": "-8L", "bytes": 74991, "size": 8763, "seconds": 232.5}
+{"table": "brazilian_houses-44990", "arm": "paq8px", "level": "-8L", "bytes": 74987, "size": 8156, "seconds": 226.5}
+{"table": "brazilian_houses-44990", "arm": "paq8px + numbers", "level": "-8L", "bytes": 74987, "size": 6474, "seconds": 246.7}
+{"table": "electricity-151", "arm": "paq8px", "level": "-8L", "bytes": 74986, "size": 3640, "seconds": 225.3}
+{"table": "electricity-151", "arm": "paq8px + numbers", "level": "-8L", "bytes": 74986, "size": 3235, "seconds": 231.3}
+{"table": "wilt-40983", "arm": "paq8px", "level": "-8L", "bytes": 74978, "size": 18776, "seconds": 205.4}
+{"table": "wilt-40983", "arm": "paq8px + numbers", "level": "-8L", "bytes": 74978, "size": 17949, "seconds": 245.4}
+{"table": "wave_energy-44975", "arm": "paq8px", "level": "-8L", "bytes": 74975, "size": 23939, "seconds": 229.8}
+{"table": "wave_energy-44975", "arm": "paq8px + numbers", "level": "-8L", "bytes": 74975, "size": 23597, "seconds": 248.0}
+{"table": "first-order-theorem-proving-1475", "arm": "paq8px", "level": "-8L", "bytes": 74974, "size": 10193, "seconds": 236.7}
+{"table": "first-order-theorem-proving-1475", "arm": "paq8px + numbers", "level": "-8L", "bytes": 74974, "size": 8810, "seconds": 230.4}
+{"table": "phoneme-1489", "arm": "paq8px", "level": "-8L", "bytes": 74971, "size": 20266, "seconds": 231.4}
+{"table": "phoneme-1489", "arm": "paq8px + numbers", "level": "-8L", "bytes": 74971, "size": 20097, "seconds": 244.2}
+{"table": "churn-40701", "arm": "paq8px", "level": "-8L", "bytes": 74964, "size": 14742, "seconds": 226.6}
+{"table": "churn-40701", "arm": "paq8px + numbers", "level": "-8L", "bytes": 74964, "size": 11381, "seconds": 244.2}
+{"table": "abalone-44956", "arm": "paq8px", "level": "-8L", "bytes": 74959, "size": 10216, "seconds": 239.0}
+{"table": "abalone-44956", "arm": "paq8px + numbers", "level": "-8L", "bytes": 74959, "size": 9408, "seconds": 247.3}
+{"table": "GesturePhaseSegmentationProcessed-4538", "arm": "paq8px", "level": "-8L", "bytes": 74957, "size": 15733, "seconds": 242.7}
+{"table": "GesturePhaseSegmentationProcessed-4538", "arm": "paq8px + numbers", "level": "-8L", "bytes": 74957, "size": 15216, "seconds": 249.7}
+{"table": "pc1-1068", "arm": "paq8px", "level": "-8L", "bytes": 74955, "size": 14194, "seconds": 227.2}
+{"table": "pc1-1068", "arm": "paq8px + numbers", "level": "-8L", "bytes": 74955, "size": 10651, "seconds": 246.3}
+{"table": "health_insurance-44993", "arm": "paq8px", "level": "-8L", "bytes": 74944, "size": 5187, "seconds": 251.8}
+{"table": "health_insurance-44993", "arm": "paq8px + numbers", "level": "-8L", "bytes": 74944, "size": 5097, "seconds": 246.1}
+{"table": "video_transcoding-44974", "arm": "paq8px", "level": "-8L", "bytes": 74939, "size": 1479, "seconds": 234.4}
+{"table": "video_transcoding-44974", "arm": "paq8px + numbers", "level": "-8L", "bytes": 74939, "size": 1328, "seconds": 236.2}
+{"table": "kin8nm-44980", "arm": "paq8px", "level": "-8L", "bytes": 74931, "size": 23427, "seconds": 243.4}
+{"table": "kin8nm-44980", "arm": "paq8px + numbers", "level": "-8L", "bytes": 74931, "size": 23345, "seconds": 233.2}
+{"table": "cpu_activity-44978", "arm": "paq8px", "level": "-8L", "bytes": 74930, "size": 19617, "seconds": 226.1}
+{"table": "cpu_activity-44978", "arm": "paq8px + numbers", "level": "-8L", "bytes": 74930, "size": 18241, "seconds": 243.1}
+{"table": "space_ga-45402", "arm": "paq8px", "level": "-8L", "bytes": 74925, "size": 24839, "seconds": 231.4}
+{"table": "space_ga-45402", "arm": "paq8px + numbers", "level": "-8L", "bytes": 74925, "size": 13640, "seconds": 230.5}
+{"table": "sarcos-44976", "arm": "paq8px", "level": "-8L", "bytes": 74923, "size": 21807, "seconds": 237.7}
+{"table": "sarcos-44976", "arm": "paq8px + numbers", "level": "-8L", "bytes": 74923, "size": 19943, "seconds": 229.9}
+{"table": "pc4-1049", "arm": "paq8px", "level": "-8L", "bytes": 74894, "size": 14447, "seconds": 228.2}
+{"table": "pc4-1049", "arm": "paq8px + numbers", "level": "-8L", "bytes": 74894, "size": 10498, "seconds": 244.0}
+{"table": "miami_housing-44983", "arm": "paq8px", "level": "-8L", "bytes": 74890, "size": 17186, "seconds": 233.6}
+{"table": "miami_housing-44983", "arm": "paq8px + numbers", "level": "-8L", "bytes": 74890, "size": 15810, "seconds": 248.5}
+{"table": "steel-plates-fault-40982", "arm": "paq8px", "level": "-8L", "bytes": 74872, "size": 14429, "seconds": 231.0}
+{"table": "steel-plates-fault-40982", "arm": "paq8px + numbers", "level": "-8L", "bytes": 74872, "size": 12221, "seconds": 255.1}
+{"table": "analcatdata_authorship-458", "arm": "paq8px", "level": "-8L", "bytes": 74846, "size": 16373, "seconds": 247.4}
+{"table": "pumadyn32nh-44981", "arm": "paq8px", "level": "-8L", "bytes": 74834, "size": 24240, "seconds": 236.4}
+{"table": "analcatdata_authorship-458", "arm": "paq8px + numbers", "level": "-8L", "bytes": 74846, "size": 14302, "seconds": 245.3}
+{"table": "pumadyn32nh-44981", "arm": "paq8px + numbers", "level": "-8L", "bytes": 74834, "size": 24042, "seconds": 237.6}
+{"table": "mfeat-karhunen-16", "arm": "paq8px", "level": "-8L", "bytes": 74739, "size": 23913, "seconds": 237.4}
+{"table": "mfeat-karhunen-16", "arm": "paq8px + numbers", "level": "-8L", "bytes": 74739, "size": 21444, "seconds": 237.4}
+{"table": "superconductivity-44964", "arm": "paq8px", "level": "-8L", "bytes": 74551, "size": 12761, "seconds": 232.2}
+{"table": "nomao-1486", "arm": "paq8px", "level": "-8L", "bytes": 74419, "size": 2135, "seconds": 219.8}
+{"table": "superconductivity-44964", "arm": "paq8px + numbers", "level": "-8L", "bytes": 74551, "size": 11592, "seconds": 238.2}
+{"table": "nomao-1486", "arm": "paq8px + numbers", "level": "-8L", "bytes": 74419, "size": 1809, "seconds": 233.9}
+{"table": "geographical_origin_of_music-44965", "arm": "paq8px", "level": "-8L", "bytes": 74411, "size": 13927, "seconds": 231.3}
+{"table": "segment-40984", "arm": "paq8px", "level": "-6", "bytes": 75000, "size": 12535, "seconds": 65.4}
+{"table": "segment-40984", "arm": "paq8px + numbers", "level": "-6", "bytes": 75000, "size": 9501, "seconds": 72.8}
+{"table": "jungle_chess_2pcs_raw_endgame_complete-41027", "arm": "paq8px", "level": "-6", "bytes": 74998, "size": 482, "seconds": 53.3}
+{"table": "geographical_origin_of_music-44965", "arm": "paq8px + numbers", "level": "-8L", "bytes": 74411, "size": 13680, "seconds": 220.2}
+{"table": "jungle_chess_2pcs_raw_endgame_complete-41027", "arm": "paq8px + numbers", "level": "-6", "bytes": 74998, "size": 453, "seconds": 49.3}
+{"table": "letter-6", "arm": "paq8px", "level": "-6", "bytes": 74996, "size": 12339, "seconds": 52.6}
+{"table": "letter-6", "arm": "paq8px + numbers", "level": "-6", "bytes": 74996, "size": 11156, "seconds": 62.6}
+{"table": "cylinder-bands-6332", "arm": "paq8px", "level": "-6", "bytes": 74995, "size": 5755, "seconds": 47.7}
+{"table": "optdigits-28", "arm": "paq8px", "level": "-6", "bytes": 74991, "size": 10127, "seconds": 48.4}
+{"table": "cylinder-bands-6332", "arm": "paq8px + numbers", "level": "-6", "bytes": 74995, "size": 5326, "seconds": 58.7}
+{"table": "optdigits-28", "arm": "paq8px + numbers", "level": "-6", "bytes": 74991, "size": 8814, "seconds": 72.3}
+{"table": "brazilian_houses-44990", "arm": "paq8px", "level": "-6", "bytes": 74987, "size": 8257, "seconds": 73.3}
+{"table": "electricity-151", "arm": "paq8px", "level": "-6", "bytes": 74986, "size": 3639, "seconds": 75.1}
+{"table": "brazilian_houses-44990", "arm": "paq8px + numbers", "level": "-6", "bytes": 74987, "size": 6476, "seconds": 90.5}
+{"table": "electricity-151", "arm": "paq8px + numbers", "level": "-6", "bytes": 74986, "size": 3232, "seconds": 77.9}
+{"table": "wilt-40983", "arm": "paq8px", "level": "-6", "bytes": 74978, "size": 18971, "seconds": 82.9}
+{"table": "qsar-biodeg-1494", "arm": "paq8px", "level": "-8L", "bytes": 74997, "size": 11743, "seconds": 261.9}
+{"table": "qsar-biodeg-1494", "arm": "paq8px + numbers", "level": "-8L", "bytes": 74997, "size": 9769, "seconds": 280.7}
+{"table": "wilt-40983", "arm": "paq8px + numbers", "level": "-6", "bytes": 74978, "size": 18012, "seconds": 91.2}
+{"table": "wave_energy-44975", "arm": "paq8px", "level": "-6", "bytes": 74975, "size": 24073, "seconds": 81.0}
+{"table": "first-order-theorem-proving-1475", "arm": "paq8px", "level": "-6", "bytes": 74974, "size": 10378, "seconds": 78.4}
+{"table": "wave_energy-44975", "arm": "paq8px + numbers", "level": "-6", "bytes": 74975, "size": 23617, "seconds": 84.6}
+{"table": "phoneme-1489", "arm": "paq8px", "level": "-6", "bytes": 74971, "size": 20288, "seconds": 80.7}
+{"table": "first-order-theorem-proving-1475", "arm": "paq8px + numbers", "level": "-6", "bytes": 74974, "size": 8960, "seconds": 85.2}
+{"table": "churn-40701", "arm": "paq8px", "level": "-6", "bytes": 74964, "size": 14992, "seconds": 79.5}
+{"table": "fifa-45012", "arm": "paq8px", "level": "-8L", "bytes": 74996, "size": 14173, "seconds": 268.6}
+{"table": "phoneme-1489", "arm": "paq8px + numbers", "level": "-6", "bytes": 74971, "size": 20105, "seconds": 89.8}
+{"table": "fifa-45012", "arm": "paq8px + numbers", "level": "-8L", "bytes": 74996, "size": 12728, "seconds": 294.6}
+{"table": "abalone-44956", "arm": "paq8px", "level": "-6", "bytes": 74959, "size": 10347, "seconds": 76.9}
+{"table": "churn-40701", "arm": "paq8px + numbers", "level": "-6", "bytes": 74964, "size": 11383, "seconds": 88.8}
+{"table": "GesturePhaseSegmentationProcessed-4538", "arm": "paq8px", "level": "-6", "bytes": 74957, "size": 15749, "seconds": 76.9}
+{"table": "abalone-44956", "arm": "paq8px + numbers", "level": "-6", "bytes": 74959, "size": 9429, "seconds": 84.9}
+{"table": "pc1-1068", "arm": "paq8px", "level": "-6", "bytes": 74955, "size": 14612, "seconds": 80.2}
+{"table": "GesturePhaseSegmentationProcessed-4538", "arm": "paq8px + numbers", "level": "-6", "bytes": 74957, "size": 15224, "seconds": 88.5}
+{"table": "cps88wages-44984", "arm": "paq8px", "level": "-8L", "bytes": 74995, "size": 4825, "seconds": 264.7}
+{"table": "cps88wages-44984", "arm": "paq8px + numbers", "level": "-8L", "bytes": 74995, "size": 4779, "seconds": 276.0}
+{"table": "health_insurance-44993", "arm": "paq8px", "level": "-6", "bytes": 74944, "size": 5205, "seconds": 79.6}
+{"table": "pc1-1068", "arm": "paq8px + numbers", "level": "-6", "bytes": 74955, "size": 10656, "seconds": 83.6}
+{"table": "video_transcoding-44974", "arm": "paq8px", "level": "-6", "bytes": 74939, "size": 1486, "seconds": 75.4}
+{"table": "health_insurance-44993", "arm": "paq8px + numbers", "level": "-6", "bytes": 74944, "size": 5101, "seconds": 90.5}
+{"table": "video_transcoding-44974", "arm": "paq8px + numbers", "level": "-6", "bytes": 74939, "size": 1330, "seconds": 83.1}
+{"table": "kin8nm-44980", "arm": "paq8px", "level": "-6", "bytes": 74931, "size": 23694, "seconds": 78.3}
+{"table": "bank-marketing-1461", "arm": "paq8px", "level": "-8L", "bytes": 74991, "size": 4185, "seconds": 268.8}
+{"table": "kin8nm-44980", "arm": "paq8px + numbers", "level": "-6", "bytes": 74931, "size": 23620, "seconds": 83.5}
+{"table": "cpu_activity-44978", "arm": "paq8px", "level": "-6", "bytes": 74930, "size": 20044, "seconds": 78.6}
+{"table": "bank-marketing-1461", "arm": "paq8px + numbers", "level": "-8L", "bytes": 74991, "size": 4160, "seconds": 272.9}
+{"table": "space_ga-45402", "arm": "paq8px", "level": "-6", "bytes": 74925, "size": 24854, "seconds": 84.7}
+{"table": "cpu_activity-44978", "arm": "paq8px + numbers", "level": "-6", "bytes": 74930, "size": 18265, "seconds": 96.3}
+{"table": "sarcos-44976", "arm": "paq8px", "level": "-6", "bytes": 74923, "size": 21814, "seconds": 78.3}
+{"table": "space_ga-45402", "arm": "paq8px + numbers", "level": "-6", "bytes": 74925, "size": 13639, "seconds": 86.3}
+{"table": "kings_county-44989", "arm": "paq8px", "level": "-8L", "bytes": 74989, "size": 11158, "seconds": 274.7}
+{"table": "pc4-1049", "arm": "paq8px", "level": "-6", "bytes": 74894, "size": 15037, "seconds": 75.3}
+{"table": "sarcos-44976", "arm": "paq8px + numbers", "level": "-6", "bytes": 74923, "size": 19941, "seconds": 84.7}
+{"table": "kings_county-44989", "arm": "paq8px + numbers", "level": "-8L", "bytes": 74989, "size": 10354, "seconds": 285.2}
+{"table": "pc4-1049", "arm": "paq8px + numbers", "level": "-6", "bytes": 74894, "size": 10508, "seconds": 81.8}
+{"table": "miami_housing-44983", "arm": "paq8px", "level": "-6", "bytes": 74890, "size": 17395, "seconds": 81.0}
+{"table": "miami_housing-44983", "arm": "paq8px + numbers", "level": "-6", "bytes": 74890, "size": 15831, "seconds": 88.2}
+{"table": "steel-plates-fault-40982", "arm": "paq8px", "level": "-6", "bytes": 74872, "size": 14541, "seconds": 82.0}
+{"table": "mfeat-zernike-22", "arm": "paq8px", "level": "-8L", "bytes": 74985, "size": 25488, "seconds": 258.2}
+{"table": "analcatdata_authorship-458", "arm": "paq8px", "level": "-6", "bytes": 74846, "size": 16488, "seconds": 70.7}
+{"table": "steel-plates-fault-40982", "arm": "paq8px + numbers", "level": "-6", "bytes": 74872, "size": 12221, "seconds": 87.1}
+{"table": "analcatdata_authorship-458", "arm": "paq8px + numbers", "level": "-6", "bytes": 74846, "size": 14301, "seconds": 96.8}
+{"table": "mfeat-zernike-22", "arm": "paq8px + numbers", "level": "-8L", "bytes": 74985, "size": 24117, "seconds": 286.4}
+{"table": "pumadyn32nh-44981", "arm": "paq8px", "level": "-6", "bytes": 74834, "size": 24385, "seconds": 93.0}
+{"table": "mfeat-karhunen-16", "arm": "paq8px", "level": "-6", "bytes": 74739, "size": 23913, "seconds": 82.8}
+{"table": "pumadyn32nh-44981", "arm": "paq8px + numbers", "level": "-6", "bytes": 74834, "size": 24197, "seconds": 96.9}
+{"table": "superconductivity-44964", "arm": "paq8px", "level": "-6", "bytes": 74551, "size": 12829, "seconds": 81.8}
+{"table": "mfeat-karhunen-16", "arm": "paq8px + numbers", "level": "-6", "bytes": 74739, "size": 21439, "seconds": 94.7}
+{"table": "kc1-1067", "arm": "paq8px", "level": "-8L", "bytes": 74983, "size": 11160, "seconds": 292.1}
+{"table": "superconductivity-44964", "arm": "paq8px + numbers", "level": "-6", "bytes": 74551, "size": 11608, "seconds": 85.5}
+{"table": "nomao-1486", "arm": "paq8px", "level": "-6", "bytes": 74419, "size": 2133, "seconds": 74.9}
+{"table": "kc1-1067", "arm": "paq8px + numbers", "level": "-8L", "bytes": 74983, "size": 8160, "seconds": 313.6}
+{"table": "nomao-1486", "arm": "paq8px + numbers", "level": "-6", "bytes": 74419, "size": 1805, "seconds": 111.7}
+{"table": "geographical_origin_of_music-44965", "arm": "paq8px", "level": "-6", "bytes": 74411, "size": 13920, "seconds": 111.9}
+{"table": "geographical_origin_of_music-44965", "arm": "paq8px + numbers", "level": "-6", "bytes": 74411, "size": 13678, "seconds": 107.5}
+{"table": "physiochemical_protein-44963", "arm": "paq8px", "level": "-8L", "bytes": 74982, "size": 22220, "seconds": 392.8}
+{"table": "physiochemical_protein-44963", "arm": "paq8px + numbers", "level": "-8L", "bytes": 74982, "size": 20909, "seconds": 489.9}
+{"table": "white_wine-44971", "arm": "paq8px", "level": "-8L", "bytes": 74980, "size": 10707, "seconds": 334.7}
+{"table": "white_wine-44971", "arm": "paq8px + numbers", "level": "-8L", "bytes": 74980, "size": 10120, "seconds": 463.9}
+{"table": "pendigits-32", "arm": "paq8px", "level": "-8L", "bytes": 74973, "size": 12295, "seconds": 535.6}
+{"table": "pendigits-32", "arm": "paq8px + numbers", "level": "-8L", "bytes": 74973, "size": 11364, "seconds": 495.8}
+{"table": "diamonds-44979", "arm": "paq8px", "level": "-8L", "bytes": 74961, "size": 6983, "seconds": 439.2}
+{"table": "diamonds-44979", "arm": "paq8px + numbers", "level": "-8L", "bytes": 74961, "size": 5675, "seconds": 427.0}
+{"table": "california_housing-44977", "arm": "paq8px", "level": "-8L", "bytes": 74960, "size": 15388, "seconds": 412.1}
+{"table": "california_housing-44977", "arm": "paq8px + numbers", "level": "-8L", "bytes": 74960, "size": 14370, "seconds": 355.1}
+{"table": "naval_propulsion_plant-44969", "arm": "paq8px", "level": "-8L", "bytes": 74960, "size": 8844, "seconds": 298.9}
+{"table": "naval_propulsion_plant-44969", "arm": "paq8px + numbers", "level": "-8L", "bytes": 74960, "size": 7092, "seconds": 316.9}
+{"table": "sick-38", "arm": "paq8px", "level": "-8L", "bytes": 74941, "size": 5180, "seconds": 296.8}
+{"table": "sick-38", "arm": "paq8px + numbers", "level": "-8L", "bytes": 74941, "size": 5084, "seconds": 293.3}
+{"table": "adult-1590", "arm": "paq8px", "level": "-8L", "bytes": 74940, "size": 4030, "seconds": 284.1}
+{"table": "adult-1590", "arm": "paq8px + numbers", "level": "-8L", "bytes": 74940, "size": 3983, "seconds": 285.7}
+{"table": "jm1-1053", "arm": "paq8px", "level": "-8L", "bytes": 74936, "size": 15380, "seconds": 269.9}
+{"table": "credit-g-31", "arm": "paq8px", "level": "-8L", "bytes": 74918, "size": 3444, "seconds": 286.1}
+{"table": "jm1-1053", "arm": "paq8px + numbers", "level": "-8L", "bytes": 74936, "size": 11877, "seconds": 305.3}
+{"table": "student_performance_por-44967", "arm": "paq8px", "level": "-8L", "bytes": 74914, "size": 3426, "seconds": 273.7}
+{"table": "credit-g-31", "arm": "paq8px + numbers", "level": "-8L", "bytes": 74918, "size": 3377, "seconds": 289.8}
+{"table": "student_performance_por-44967", "arm": "paq8px + numbers", "level": "-8L", "bytes": 74914, "size": 3344, "seconds": 277.0}
+{"table": "pc3-1050", "arm": "paq8px", "level": "-8L", "bytes": 74897, "size": 14726, "seconds": 273.4}
+{"table": "pc3-1050", "arm": "paq8px + numbers", "level": "-8L", "bytes": 74897, "size": 10455, "seconds": 270.0}
+{"table": "wall-robot-navigation-1497", "arm": "paq8px", "level": "-8L", "bytes": 74897, "size": 11625, "seconds": 272.1}
+{"table": "fps_benchmark-44992", "arm": "paq8px", "level": "-8L", "bytes": 74881, "size": 1037, "seconds": 293.3}
+{"table": "wall-robot-navigation-1497", "arm": "paq8px + numbers", "level": "-8L", "bytes": 74897, "size": 8942, "seconds": 501.2}
+{"table": "fps_benchmark-44992", "arm": "paq8px + numbers", "level": "-8L", "bytes": 74881, "size": 929, "seconds": 295.8}
+{"table": "spambase-44", "arm": "paq8px", "level": "-8L", "bytes": 74880, "size": 7608, "seconds": 269.9}
+{"table": "spambase-44", "arm": "paq8px + numbers", "level": "-8L", "bytes": 74880, "size": 6729, "seconds": 197.9}
+{"table": "satimage-182", "arm": "paq8px", "level": "-8L", "bytes": 74852, "size": 10620, "seconds": 240.6}
+{"table": "satimage-182", "arm": "paq8px + numbers", "level": "-8L", "bytes": 74852, "size": 9621, "seconds": 260.0}
+{"table": "grid_stability-44973", "arm": "paq8px", "level": "-8L", "bytes": 74831, "size": 25437, "seconds": 139.7}
+{"table": "grid_stability-44973", "arm": "paq8px + numbers", "level": "-8L", "bytes": 74831, "size": 24883, "seconds": 190.5}
+{"table": "numerai28.6-23517", "arm": "paq8px", "level": "-8L", "bytes": 74804, "size": 24664, "seconds": 185.9}
+{"table": "numerai28.6-23517", "arm": "paq8px + numbers", "level": "-8L", "bytes": 74804, "size": 24530, "seconds": 187.7}
+{"table": "ozone-level-8hr-1487", "arm": "paq8px", "level": "-8L", "bytes": 74780, "size": 13124, "seconds": 152.4}
+{"table": "ozone-level-8hr-1487", "arm": "paq8px + numbers", "level": "-8L", "bytes": 74780, "size": 11363, "seconds": 203.2}
+{"table": "texture-40499", "arm": "paq8px", "level": "-8L", "bytes": 74769, "size": 10944, "seconds": 157.0}
+{"table": "mfeat-fourier-14", "arm": "paq8px", "level": "-8L", "bytes": 74582, "size": 20338, "seconds": 254.2}
+{"table": "texture-40499", "arm": "paq8px + numbers", "level": "-8L", "bytes": 74769, "size": 8375, "seconds": 269.5}
+{"table": "MiceProtein-40966", "arm": "paq8px", "level": "-8L", "bytes": 74381, "size": 21105, "seconds": 164.2}
+{"table": "mfeat-fourier-14", "arm": "paq8px + numbers", "level": "-8L", "bytes": 74582, "size": 19944, "seconds": 174.5}
+{"table": "qsar-biodeg-1494", "arm": "paq8px", "level": "-6", "bytes": 74997, "size": 12158, "seconds": 46.7}
+{"table": "qsar-biodeg-1494", "arm": "paq8px + numbers", "level": "-6", "bytes": 74997, "size": 9774, "seconds": 75.9}
+{"table": "fifa-45012", "arm": "paq8px", "level": "-6", "bytes": 74996, "size": 14234, "seconds": 46.0}
+{"table": "MiceProtein-40966", "arm": "paq8px + numbers", "level": "-8L", "bytes": 74381, "size": 18867, "seconds": 204.3}
+{"table": "fifa-45012", "arm": "paq8px + numbers", "level": "-6", "bytes": 74996, "size": 12731, "seconds": 57.9}
+{"table": "cps88wages-44984", "arm": "paq8px", "level": "-6", "bytes": 74995, "size": 4824, "seconds": 48.4}
+{"table": "cps88wages-44984", "arm": "paq8px + numbers", "level": "-6", "bytes": 74995, "size": 4777, "seconds": 46.8}
+{"table": "bank-marketing-1461", "arm": "paq8px", "level": "-6", "bytes": 74991, "size": 4192, "seconds": 47.3}
+{"table": "bank-marketing-1461", "arm": "paq8px + numbers", "level": "-6", "bytes": 74991, "size": 4160, "seconds": 65.0}
+{"table": "kings_county-44989", "arm": "paq8px", "level": "-6", "bytes": 74989, "size": 11306, "seconds": 64.1}
+{"table": "kings_county-44989", "arm": "paq8px + numbers", "level": "-6", "bytes": 74989, "size": 10370, "seconds": 55.5}
+{"table": "mfeat-zernike-22", "arm": "paq8px", "level": "-6", "bytes": 74985, "size": 25508, "seconds": 51.2}
+{"table": "mfeat-zernike-22", "arm": "paq8px + numbers", "level": "-6", "bytes": 74985, "size": 24114, "seconds": 57.0}
+{"table": "kc1-1067", "arm": "paq8px", "level": "-6", "bytes": 74983, "size": 11468, "seconds": 60.5}
+{"table": "kc1-1067", "arm": "paq8px + numbers", "level": "-6", "bytes": 74983, "size": 8163, "seconds": 107.2}
+{"table": "physiochemical_protein-44963", "arm": "paq8px", "level": "-6", "bytes": 74982, "size": 22448, "seconds": 113.3}
+{"table": "physiochemical_protein-44963", "arm": "paq8px + numbers", "level": "-6", "bytes": 74982, "size": 20907, "seconds": 117.4}
+{"table": "white_wine-44971", "arm": "paq8px", "level": "-6", "bytes": 74980, "size": 10771, "seconds": 95.8}
+{"table": "pendigits-32", "arm": "paq8px", "level": "-6", "bytes": 74973, "size": 12470, "seconds": 91.8}
+{"table": "white_wine-44971", "arm": "paq8px + numbers", "level": "-6", "bytes": 74980, "size": 10122, "seconds": 102.0}
+{"table": "diamonds-44979", "arm": "paq8px", "level": "-6", "bytes": 74961, "size": 7020, "seconds": 89.3}
+{"table": "pendigits-32", "arm": "paq8px + numbers", "level": "-6", "bytes": 74973, "size": 11432, "seconds": 95.3}
+{"table": "california_housing-44977", "arm": "paq8px", "level": "-6", "bytes": 74960, "size": 15623, "seconds": 118.4}
+{"table": "diamonds-44979", "arm": "paq8px + numbers", "level": "-6", "bytes": 74961, "size": 5675, "seconds": 124.5}
+{"table": "naval_propulsion_plant-44969", "arm": "paq8px", "level": "-6", "bytes": 74960, "size": 8948, "seconds": 48.2}
+{"table": "california_housing-44977", "arm": "paq8px + numbers", "level": "-6", "bytes": 74960, "size": 14401, "seconds": 59.2}
+{"table": "naval_propulsion_plant-44969", "arm": "paq8px + numbers", "level": "-6", "bytes": 74960, "size": 7090, "seconds": 62.7}
+{"table": "sick-38", "arm": "paq8px", "level": "-6", "bytes": 74941, "size": 5192, "seconds": 55.5}
+{"table": "sick-38", "arm": "paq8px + numbers", "level": "-6", "bytes": 74941, "size": 5082, "seconds": 69.8}
+{"table": "adult-1590", "arm": "paq8px", "level": "-6", "bytes": 74940, "size": 4037, "seconds": 69.1}
+{"table": "jm1-1053", "arm": "paq8px", "level": "-6", "bytes": 74936, "size": 15882, "seconds": 86.4}
+{"table": "adult-1590", "arm": "paq8px + numbers", "level": "-6", "bytes": 74940, "size": 3983, "seconds": 93.5}
+{"table": "credit-g-31", "arm": "paq8px", "level": "-6", "bytes": 74918, "size": 3444, "seconds": 79.9}
+{"table": "jm1-1053", "arm": "paq8px + numbers", "level": "-6", "bytes": 74936, "size": 11883, "seconds": 87.7}
+{"table": "student_performance_por-44967", "arm": "paq8px", "level": "-6", "bytes": 74914, "size": 3448, "seconds": 64.4}
+{"table": "credit-g-31", "arm": "paq8px + numbers", "level": "-6", "bytes": 74918, "size": 3373, "seconds": 71.0}
+{"table": "student_performance_por-44967", "arm": "paq8px + numbers", "level": "-6", "bytes": 74914, "size": 3347, "seconds": 65.3}
+{"table": "pc3-1050", "arm": "paq8px", "level": "-6", "bytes": 74897, "size": 15357, "seconds": 60.2}
+{"table": "wall-robot-navigation-1497", "arm": "paq8px", "level": "-6", "bytes": 74897, "size": 11829, "seconds": 50.6}
+{"table": "pc3-1050", "arm": "paq8px + numbers", "level": "-6", "bytes": 74897, "size": 10456, "seconds": 58.7}
+{"table": "wall-robot-navigation-1497", "arm": "paq8px + numbers", "level": "-6", "bytes": 74897, "size": 8953, "seconds": 57.7}
+{"table": "fps_benchmark-44992", "arm": "paq8px", "level": "-6", "bytes": 74881, "size": 1036, "seconds": 54.7}
+{"table": "spambase-44", "arm": "paq8px", "level": "-6", "bytes": 74880, "size": 7665, "seconds": 33.2}
+{"table": "fps_benchmark-44992", "arm": "paq8px + numbers", "level": "-6", "bytes": 74881, "size": 928, "seconds": 47.2}
+{"table": "spambase-44", "arm": "paq8px + numbers", "level": "-6", "bytes": 74880, "size": 6733, "seconds": 36.5}
+{"table": "satimage-182", "arm": "paq8px", "level": "-6", "bytes": 74852, "size": 10617, "seconds": 35.3}
+{"table": "satimage-182", "arm": "paq8px + numbers", "level": "-6", "bytes": 74852, "size": 9617, "seconds": 45.5}
+{"table": "grid_stability-44973", "arm": "paq8px", "level": "-6", "bytes": 74831, "size": 25483, "seconds": 39.4}
+{"table": "numerai28.6-23517", "arm": "paq8px", "level": "-6", "bytes": 74804, "size": 24667, "seconds": 52.7}
+{"table": "grid_stability-44973", "arm": "paq8px + numbers", "level": "-6", "bytes": 74831, "size": 24910, "seconds": 56.7}
+{"table": "ozone-level-8hr-1487", "arm": "paq8px", "level": "-6", "bytes": 74780, "size": 13387, "seconds": 53.1}
+{"table": "numerai28.6-23517", "arm": "paq8px + numbers", "level": "-6", "bytes": 74804, "size": 24541, "seconds": 57.5}
+{"table": "ozone-level-8hr-1487", "arm": "paq8px + numbers", "level": "-6", "bytes": 74780, "size": 11382, "seconds": 96.4}
+{"table": "texture-40499", "arm": "paq8px", "level": "-6", "bytes": 74769, "size": 10946, "seconds": 94.0}
+{"table": "mfeat-fourier-14", "arm": "paq8px", "level": "-6", "bytes": 74582, "size": 20334, "seconds": 80.6}
+{"table": "texture-40499", "arm": "paq8px + numbers", "level": "-6", "bytes": 74769, "size": 8373, "seconds": 85.5}
+{"table": "mfeat-fourier-14", "arm": "paq8px + numbers", "level": "-6", "bytes": 74582, "size": 19940, "seconds": 71.9}
+{"table": "MiceProtein-40966", "arm": "paq8px", "level": "-6", "bytes": 74381, "size": 21103, "seconds": 67.4}
+{"table": "MiceProtein-40966", "arm": "paq8px + numbers", "level": "-6", "bytes": 74381, "size": 18865, "seconds": 60.1}

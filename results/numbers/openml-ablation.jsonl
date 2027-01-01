@@ -1,0 +1,944 @@
+{"table": "GesturePhaseSegmentationProcessed-4538", "arm": "no number model", "bytes": 262082, "size": 57678, "seconds": 15.8}
+{"table": "GesturePhaseSegmentationProcessed-4538", "arm": "without the cell above", "bytes": 262082, "size": 56206, "seconds": 21.1}
+{"table": "GesturePhaseSegmentationProcessed-4538", "arm": "without the origins", "bytes": 262082, "size": 56190, "seconds": 27.8}
+{"table": "GesturePhaseSegmentationProcessed-4538", "arm": "all predictors", "bytes": 262082, "size": 56196, "seconds": 28.1}
+{"table": "GesturePhaseSegmentationProcessed-4538", "arm": "without the trend", "bytes": 262082, "size": 56210, "seconds": 20.5}
+{"table": "GesturePhaseSegmentationProcessed-4538", "arm": "without the mean", "bytes": 262082, "size": 56201, "seconds": 23.7}
+{"table": "GesturePhaseSegmentationProcessed-4538", "arm": "without the slow regression", "bytes": 262082, "size": 56214, "seconds": 18.9}
+{"table": "GesturePhaseSegmentationProcessed-4538", "arm": "without the fast regression", "bytes": 262082, "size": 56227, "seconds": 27.5}
+{"table": "GesturePhaseSegmentationProcessed-4538", "arm": "without the nearest row", "bytes": 262082, "size": 56203, "seconds": 21.6}
+{"table": "GesturePhaseSegmentationProcessed-4538", "arm": "without the last of the group", "bytes": 262082, "size": 56196, "seconds": 17.9}
+{"table": "GesturePhaseSegmentationProcessed-4538", "arm": "without the mean of the group", "bytes": 262082, "size": 56196, "seconds": 19.9}
+{"table": "GesturePhaseSegmentationProcessed-4538", "arm": "without both regressions", "bytes": 262082, "size": 56751, "seconds": 26.1}
+{"table": "GesturePhaseSegmentationProcessed-4538", "arm": "without both groups", "bytes": 262082, "size": 56194, "seconds": 24.1}
+{"table": "GesturePhaseSegmentationProcessed-4538", "arm": "without regressions and nearest row", "bytes": 262082, "size": 56893, "seconds": 29.5}
+{"table": "GesturePhaseSegmentationProcessed-4538", "arm": "only the cell above", "bytes": 262082, "size": 57057, "seconds": 22.7}
+{"table": "MiceProtein-40966", "arm": "no number model", "bytes": 261249, "size": 72320, "seconds": 21.9}
+{"table": "GesturePhaseSegmentationProcessed-4538", "arm": "only the two regressions", "bytes": 262082, "size": 56289, "seconds": 27.9}
+{"table": "MiceProtein-40966", "arm": "without the origins", "bytes": 261249, "size": 69869, "seconds": 29.9}
+{"table": "MiceProtein-40966", "arm": "all predictors", "bytes": 261249, "size": 65390, "seconds": 33.7}
+{"table": "MiceProtein-40966", "arm": "without the cell above", "bytes": 261249, "size": 65453, "seconds": 32.1}
+{"table": "MiceProtein-40966", "arm": "without the trend", "bytes": 261249, "size": 65386, "seconds": 31.5}
+{"table": "MiceProtein-40966", "arm": "without the mean", "bytes": 261249, "size": 65420, "seconds": 31.3}
+{"table": "MiceProtein-40966", "arm": "without the slow regression", "bytes": 261249, "size": 65448, "seconds": 26.8}
+{"table": "MiceProtein-40966", "arm": "without the nearest row", "bytes": 261249, "size": 65478, "seconds": 27.1}
+{"table": "MiceProtein-40966", "arm": "without the fast regression", "bytes": 261249, "size": 65484, "seconds": 27.7}
+{"table": "MiceProtein-40966", "arm": "without the last of the group", "bytes": 261249, "size": 65389, "seconds": 26.9}
+{"table": "MiceProtein-40966", "arm": "without the mean of the group", "bytes": 261249, "size": 65390, "seconds": 27.7}
+{"table": "MiceProtein-40966", "arm": "without regressions and nearest row", "bytes": 261249, "size": 66516, "seconds": 21.0}
+{"table": "MiceProtein-40966", "arm": "only the cell above", "bytes": 261249, "size": 66532, "seconds": 20.8}
+{"table": "MiceProtein-40966", "arm": "without both regressions", "bytes": 261249, "size": 66116, "seconds": 30.4}
+{"table": "MiceProtein-40966", "arm": "without both groups", "bytes": 261249, "size": 65389, "seconds": 24.0}
+{"table": "abalone-44956", "arm": "no number model", "bytes": 200225, "size": 29091, "seconds": 8.6}
+{"table": "MiceProtein-40966", "arm": "only the two regressions", "bytes": 261249, "size": 65686, "seconds": 18.3}
+{"table": "abalone-44956", "arm": "without the origins", "bytes": 200225, "size": 25476, "seconds": 26.3}
+{"table": "abalone-44956", "arm": "all predictors", "bytes": 200225, "size": 25476, "seconds": 25.4}
+{"table": "abalone-44956", "arm": "without the trend", "bytes": 200225, "size": 25474, "seconds": 27.5}
+{"table": "abalone-44956", "arm": "without the cell above", "bytes": 200225, "size": 25533, "seconds": 29.3}
+{"table": "abalone-44956", "arm": "without the mean", "bytes": 200225, "size": 25480, "seconds": 28.1}
+{"table": "abalone-44956", "arm": "without the slow regression", "bytes": 200225, "size": 25595, "seconds": 31.7}
+{"table": "abalone-44956", "arm": "without the nearest row", "bytes": 200225, "size": 25484, "seconds": 29.8}
+{"table": "abalone-44956", "arm": "without the fast regression", "bytes": 200225, "size": 25588, "seconds": 31.2}
+{"table": "abalone-44956", "arm": "without the last of the group", "bytes": 200225, "size": 25474, "seconds": 31.8}
+{"table": "abalone-44956", "arm": "without the mean of the group", "bytes": 200225, "size": 25532, "seconds": 28.9}
+{"table": "abalone-44956", "arm": "without both regressions", "bytes": 200225, "size": 26320, "seconds": 24.2}
+{"table": "abalone-44956", "arm": "without regressions and nearest row", "bytes": 200225, "size": 26785, "seconds": 32.9}
+{"table": "abalone-44956", "arm": "without both groups", "bytes": 200225, "size": 25550, "seconds": 24.8}
+{"table": "abalone-44956", "arm": "only the cell above", "bytes": 200225, "size": 27858, "seconds": 28.0}
+{"table": "adult-1590", "arm": "no number model", "bytes": 262058, "size": 13465, "seconds": 19.4}
+{"table": "abalone-44956", "arm": "only the two regressions", "bytes": 200225, "size": 25697, "seconds": 29.4}
+{"table": "adult-1590", "arm": "without the origins", "bytes": 262058, "size": 12995, "seconds": 28.8}
+{"table": "adult-1590", "arm": "all predictors", "bytes": 262058, "size": 12995, "seconds": 28.5}
+{"table": "adult-1590", "arm": "without the cell above", "bytes": 262058, "size": 12993, "seconds": 34.1}
+{"table": "adult-1590", "arm": "without the trend", "bytes": 262058, "size": 12996, "seconds": 33.5}
+{"table": "adult-1590", "arm": "without the slow regression", "bytes": 262058, "size": 12996, "seconds": 28.1}
+{"table": "adult-1590", "arm": "without the mean", "bytes": 262058, "size": 12999, "seconds": 34.8}
+{"table": "adult-1590", "arm": "without the fast regression", "bytes": 262058, "size": 12996, "seconds": 30.5}
+{"table": "adult-1590", "arm": "without the nearest row", "bytes": 262058, "size": 12996, "seconds": 32.1}
+{"table": "adult-1590", "arm": "without the last of the group", "bytes": 262058, "size": 12996, "seconds": 25.2}
+{"table": "adult-1590", "arm": "without the mean of the group", "bytes": 262058, "size": 12997, "seconds": 31.8}
+{"table": "adult-1590", "arm": "without both regressions", "bytes": 262058, "size": 13000, "seconds": 30.6}
+{"table": "adult-1590", "arm": "without regressions and nearest row", "bytes": 262058, "size": 13001, "seconds": 30.9}
+{"table": "analcatdata_authorship-458", "arm": "no number model", "bytes": 142296, "size": 28006, "seconds": 8.2}
+{"table": "adult-1590", "arm": "without both groups", "bytes": 262058, "size": 13012, "seconds": 31.5}
+{"table": "adult-1590", "arm": "only the cell above", "bytes": 262058, "size": 13107, "seconds": 26.5}
+{"table": "adult-1590", "arm": "only the two regressions", "bytes": 262058, "size": 13024, "seconds": 23.6}
+{"table": "analcatdata_authorship-458", "arm": "without the origins", "bytes": 142296, "size": 26660, "seconds": 22.5}
+{"table": "analcatdata_authorship-458", "arm": "all predictors", "bytes": 142296, "size": 26660, "seconds": 23.8}
+{"table": "analcatdata_authorship-458", "arm": "without the cell above", "bytes": 142296, "size": 26667, "seconds": 23.4}
+{"table": "analcatdata_authorship-458", "arm": "without the trend", "bytes": 142296, "size": 26660, "seconds": 22.3}
+{"table": "analcatdata_authorship-458", "arm": "without the mean", "bytes": 142296, "size": 26681, "seconds": 21.0}
+{"table": "analcatdata_authorship-458", "arm": "without the slow regression", "bytes": 142296, "size": 26699, "seconds": 20.2}
+{"table": "analcatdata_authorship-458", "arm": "without the fast regression", "bytes": 142296, "size": 26720, "seconds": 24.9}
+{"table": "analcatdata_authorship-458", "arm": "without the nearest row", "bytes": 142296, "size": 26667, "seconds": 25.3}
+{"table": "analcatdata_authorship-458", "arm": "without the last of the group", "bytes": 142296, "size": 26660, "seconds": 22.7}
+{"table": "analcatdata_authorship-458", "arm": "without the mean of the group", "bytes": 142296, "size": 26662, "seconds": 23.3}
+{"table": "analcatdata_authorship-458", "arm": "without both regressions", "bytes": 142296, "size": 27019, "seconds": 19.2}
+{"table": "analcatdata_authorship-458", "arm": "without regressions and nearest row", "bytes": 142296, "size": 27076, "seconds": 22.0}
+{"table": "analcatdata_authorship-458", "arm": "without both groups", "bytes": 142296, "size": 26665, "seconds": 18.2}
+{"table": "analcatdata_authorship-458", "arm": "only the cell above", "bytes": 142296, "size": 27451, "seconds": 19.1}
+{"table": "analcatdata_authorship-458", "arm": "only the two regressions", "bytes": 142296, "size": 26779, "seconds": 17.8}
+{"table": "bank-marketing-1461", "arm": "no number model", "bytes": 262106, "size": 14977, "seconds": 14.1}
+{"table": "bank-marketing-1461", "arm": "without the origins", "bytes": 262106, "size": 14504, "seconds": 21.4}
+{"table": "bank-marketing-1461", "arm": "all predictors", "bytes": 262106, "size": 14504, "seconds": 27.8}
+{"table": "bank-marketing-1461", "arm": "without the cell above", "bytes": 262106, "size": 14503, "seconds": 27.6}
+{"table": "bank-marketing-1461", "arm": "without the trend", "bytes": 262106, "size": 14502, "seconds": 23.7}
+{"table": "bank-marketing-1461", "arm": "without the slow regression", "bytes": 262106, "size": 14510, "seconds": 19.6}
+{"table": "bank-marketing-1461", "arm": "without the mean", "bytes": 262106, "size": 14516, "seconds": 30.5}
+{"table": "bank-marketing-1461", "arm": "without the fast regression", "bytes": 262106, "size": 14507, "seconds": 22.2}
+{"table": "bank-marketing-1461", "arm": "without the nearest row", "bytes": 262106, "size": 14504, "seconds": 23.9}
+{"table": "bank-marketing-1461", "arm": "without the mean of the group", "bytes": 262106, "size": 14504, "seconds": 18.4}
+{"table": "bank-marketing-1461", "arm": "without the last of the group", "bytes": 262106, "size": 14503, "seconds": 25.5}
+{"table": "bank-marketing-1461", "arm": "without both regressions", "bytes": 262106, "size": 14519, "seconds": 25.6}
+{"table": "bank-marketing-1461", "arm": "without regressions and nearest row", "bytes": 262106, "size": 14519, "seconds": 23.3}
+{"table": "bank-marketing-1461", "arm": "only the cell above", "bytes": 262106, "size": 14682, "seconds": 19.1}
+{"table": "bank-marketing-1461", "arm": "without both groups", "bytes": 262106, "size": 14502, "seconds": 27.4}
+{"table": "brazilian_houses-44990", "arm": "no number model", "bytes": 262122, "size": 30142, "seconds": 16.6}
+{"table": "bank-marketing-1461", "arm": "only the two regressions", "bytes": 262106, "size": 14526, "seconds": 18.9}
+{"table": "brazilian_houses-44990", "arm": "all predictors", "bytes": 262122, "size": 22130, "seconds": 21.8}
+{"table": "brazilian_houses-44990", "arm": "without the cell above", "bytes": 262122, "size": 22125, "seconds": 24.2}
+{"table": "brazilian_houses-44990", "arm": "without the origins", "bytes": 262122, "size": 22130, "seconds": 28.4}
+{"table": "brazilian_houses-44990", "arm": "without the trend", "bytes": 262122, "size": 22122, "seconds": 24.8}
+{"table": "brazilian_houses-44990", "arm": "without the slow regression", "bytes": 262122, "size": 24062, "seconds": 28.3}
+{"table": "brazilian_houses-44990", "arm": "without the mean", "bytes": 262122, "size": 22139, "seconds": 33.6}
+{"table": "brazilian_houses-44990", "arm": "without the fast regression", "bytes": 262122, "size": 22175, "seconds": 32.5}
+{"table": "brazilian_houses-44990", "arm": "without the nearest row", "bytes": 262122, "size": 22259, "seconds": 35.5}
+{"table": "brazilian_houses-44990", "arm": "without the last of the group", "bytes": 262122, "size": 22180, "seconds": 28.2}
+{"table": "brazilian_houses-44990", "arm": "without both regressions", "bytes": 262122, "size": 26903, "seconds": 23.7}
+{"table": "brazilian_houses-44990", "arm": "without the mean of the group", "bytes": 262122, "size": 22189, "seconds": 38.5}
+{"table": "brazilian_houses-44990", "arm": "without regressions and nearest row", "bytes": 262122, "size": 27748, "seconds": 36.5}
+{"table": "brazilian_houses-44990", "arm": "only the cell above", "bytes": 262122, "size": 29436, "seconds": 31.6}
+{"table": "brazilian_houses-44990", "arm": "without both groups", "bytes": 262122, "size": 22255, "seconds": 35.4}
+{"table": "california_housing-44977", "arm": "no number model", "bytes": 262110, "size": 56750, "seconds": 20.9}
+{"table": "brazilian_houses-44990", "arm": "only the two regressions", "bytes": 262122, "size": 22435, "seconds": 33.1}
+{"table": "california_housing-44977", "arm": "without the cell above", "bytes": 262110, "size": 50557, "seconds": 25.9}
+{"table": "california_housing-44977", "arm": "all predictors", "bytes": 262110, "size": 50475, "seconds": 29.7}
+{"table": "california_housing-44977", "arm": "without the origins", "bytes": 262110, "size": 50458, "seconds": 35.1}
+{"table": "california_housing-44977", "arm": "without the trend", "bytes": 262110, "size": 50476, "seconds": 37.9}
+{"table": "california_housing-44977", "arm": "without the slow regression", "bytes": 262110, "size": 50565, "seconds": 31.7}
+{"table": "california_housing-44977", "arm": "without the mean", "bytes": 262110, "size": 50479, "seconds": 39.1}
+{"table": "california_housing-44977", "arm": "without the fast regression", "bytes": 262110, "size": 50755, "seconds": 37.9}
+{"table": "california_housing-44977", "arm": "without the nearest row", "bytes": 262110, "size": 50525, "seconds": 28.1}
+{"table": "california_housing-44977", "arm": "without the last of the group", "bytes": 262110, "size": 50502, "seconds": 28.4}
+{"table": "california_housing-44977", "arm": "without the mean of the group", "bytes": 262110, "size": 50488, "seconds": 25.7}
+{"table": "california_housing-44977", "arm": "without both regressions", "bytes": 262110, "size": 51883, "seconds": 34.6}
+{"table": "california_housing-44977", "arm": "without regressions and nearest row", "bytes": 262110, "size": 53177, "seconds": 31.4}
+{"table": "california_housing-44977", "arm": "only the cell above", "bytes": 262110, "size": 54192, "seconds": 20.8}
+{"table": "california_housing-44977", "arm": "without both groups", "bytes": 262110, "size": 50529, "seconds": 29.0}
+{"table": "churn-40701", "arm": "no number model", "bytes": 262106, "size": 54173, "seconds": 18.8}
+{"table": "california_housing-44977", "arm": "only the two regressions", "bytes": 262110, "size": 50734, "seconds": 22.5}
+{"table": "churn-40701", "arm": "without the origins", "bytes": 262106, "size": 38642, "seconds": 45.9}
+{"table": "churn-40701", "arm": "all predictors", "bytes": 262106, "size": 38642, "seconds": 44.2}
+{"table": "churn-40701", "arm": "without the cell above", "bytes": 262106, "size": 38641, "seconds": 43.8}
+{"table": "churn-40701", "arm": "without the trend", "bytes": 262106, "size": 38642, "seconds": 42.1}
+{"table": "churn-40701", "arm": "without the mean", "bytes": 262106, "size": 38689, "seconds": 47.3}
+{"table": "churn-40701", "arm": "without the slow regression", "bytes": 262106, "size": 38872, "seconds": 51.6}
+{"table": "churn-40701", "arm": "without the fast regression", "bytes": 262106, "size": 38673, "seconds": 51.9}
+{"table": "churn-40701", "arm": "without the nearest row", "bytes": 262106, "size": 38649, "seconds": 55.1}
+{"table": "churn-40701", "arm": "without the last of the group", "bytes": 262106, "size": 38650, "seconds": 56.1}
+{"table": "churn-40701", "arm": "without the mean of the group", "bytes": 262106, "size": 38654, "seconds": 63.0}
+{"table": "churn-40701", "arm": "without both regressions", "bytes": 262106, "size": 43247, "seconds": 59.4}
+{"table": "churn-40701", "arm": "without regressions and nearest row", "bytes": 262106, "size": 47377, "seconds": 62.5}
+{"table": "cps88wages-44984", "arm": "no number model", "bytes": 262103, "size": 16289, "seconds": 38.9}
+{"table": "churn-40701", "arm": "without both groups", "bytes": 262106, "size": 38682, "seconds": 69.8}
+{"table": "churn-40701", "arm": "only the cell above", "bytes": 262106, "size": 52880, "seconds": 59.9}
+{"table": "churn-40701", "arm": "only the two regressions", "bytes": 262106, "size": 38788, "seconds": 63.1}
+{"table": "cps88wages-44984", "arm": "without the origins", "bytes": 262103, "size": 15813, "seconds": 37.0}
+{"table": "cps88wages-44984", "arm": "all predictors", "bytes": 262103, "size": 15813, "seconds": 33.7}
+{"table": "cps88wages-44984", "arm": "without the cell above", "bytes": 262103, "size": 15811, "seconds": 36.7}
+{"table": "cps88wages-44984", "arm": "without the trend", "bytes": 262103, "size": 15812, "seconds": 42.0}
+{"table": "cps88wages-44984", "arm": "without the mean", "bytes": 262103, "size": 15824, "seconds": 30.5}
+{"table": "cps88wages-44984", "arm": "without the slow regression", "bytes": 262103, "size": 15828, "seconds": 35.0}
+{"table": "cps88wages-44984", "arm": "without the fast regression", "bytes": 262103, "size": 15818, "seconds": 35.7}
+{"table": "cps88wages-44984", "arm": "without the nearest row", "bytes": 262103, "size": 15815, "seconds": 42.8}
+{"table": "cps88wages-44984", "arm": "without the last of the group", "bytes": 262103, "size": 15813, "seconds": 43.4}
+{"table": "cps88wages-44984", "arm": "without the mean of the group", "bytes": 262103, "size": 15814, "seconds": 41.8}
+{"table": "cps88wages-44984", "arm": "without both regressions", "bytes": 262103, "size": 15867, "seconds": 40.3}
+{"table": "cps88wages-44984", "arm": "without regressions and nearest row", "bytes": 262103, "size": 15876, "seconds": 35.2}
+{"table": "cps88wages-44984", "arm": "without both groups", "bytes": 262103, "size": 15814, "seconds": 39.0}
+{"table": "cps88wages-44984", "arm": "only the cell above", "bytes": 262103, "size": 15999, "seconds": 33.3}
+{"table": "cps88wages-44984", "arm": "only the two regressions", "bytes": 262103, "size": 15825, "seconds": 34.2}
+{"table": "cpu_activity-44978", "arm": "no number model", "bytes": 262071, "size": 69078, "seconds": 30.3}
+{"table": "cpu_activity-44978", "arm": "without the origins", "bytes": 262071, "size": 63205, "seconds": 61.4}
+{"table": "cpu_activity-44978", "arm": "all predictors", "bytes": 262071, "size": 63205, "seconds": 61.8}
+{"table": "cpu_activity-44978", "arm": "without the cell above", "bytes": 262071, "size": 63188, "seconds": 64.6}
+{"table": "cpu_activity-44978", "arm": "without the trend", "bytes": 262071, "size": 63192, "seconds": 62.9}
+{"table": "cpu_activity-44978", "arm": "without the mean", "bytes": 262071, "size": 63221, "seconds": 57.9}
+{"table": "cpu_activity-44978", "arm": "without the slow regression", "bytes": 262071, "size": 63357, "seconds": 59.9}
+{"table": "cpu_activity-44978", "arm": "without the fast regression", "bytes": 262071, "size": 63219, "seconds": 52.1}
+{"table": "cpu_activity-44978", "arm": "without the nearest row", "bytes": 262071, "size": 63629, "seconds": 59.2}
+{"table": "cpu_activity-44978", "arm": "without the last of the group", "bytes": 262071, "size": 63200, "seconds": 61.2}
+{"table": "cpu_activity-44978", "arm": "without both regressions", "bytes": 262071, "size": 63890, "seconds": 60.1}
+{"table": "cpu_activity-44978", "arm": "without the mean of the group", "bytes": 262071, "size": 63287, "seconds": 66.6}
+{"table": "cpu_activity-44978", "arm": "without regressions and nearest row", "bytes": 262071, "size": 65379, "seconds": 62.7}
+{"table": "credit-g-31", "arm": "no number model", "bytes": 151685, "size": 6910, "seconds": 10.8}
+{"table": "credit-g-31", "arm": "without the origins", "bytes": 151685, "size": 6567, "seconds": 16.5}
+{"table": "cpu_activity-44978", "arm": "only the cell above", "bytes": 262071, "size": 66884, "seconds": 46.7}
+{"table": "cpu_activity-44978", "arm": "only the two regressions", "bytes": 262071, "size": 63798, "seconds": 44.3}
+{"table": "cpu_activity-44978", "arm": "without both groups", "bytes": 262071, "size": 63334, "seconds": 55.7}
+{"table": "credit-g-31", "arm": "all predictors", "bytes": 151685, "size": 6567, "seconds": 16.1}
+{"table": "credit-g-31", "arm": "without the cell above", "bytes": 151685, "size": 6565, "seconds": 13.9}
+{"table": "credit-g-31", "arm": "without the mean", "bytes": 151685, "size": 6567, "seconds": 15.1}
+{"table": "credit-g-31", "arm": "without the trend", "bytes": 151685, "size": 6566, "seconds": 19.6}
+{"table": "credit-g-31", "arm": "without the slow regression", "bytes": 151685, "size": 6569, "seconds": 11.9}
+{"table": "credit-g-31", "arm": "without the fast regression", "bytes": 151685, "size": 6567, "seconds": 19.6}
+{"table": "credit-g-31", "arm": "without the nearest row", "bytes": 151685, "size": 6566, "seconds": 15.2}
+{"table": "credit-g-31", "arm": "without the last of the group", "bytes": 151685, "size": 6566, "seconds": 18.6}
+{"table": "credit-g-31", "arm": "without the mean of the group", "bytes": 151685, "size": 6594, "seconds": 16.6}
+{"table": "credit-g-31", "arm": "without both regressions", "bytes": 151685, "size": 6576, "seconds": 18.4}
+{"table": "credit-g-31", "arm": "without regressions and nearest row", "bytes": 151685, "size": 6578, "seconds": 18.2}
+{"table": "credit-g-31", "arm": "without both groups", "bytes": 151685, "size": 6599, "seconds": 20.7}
+{"table": "cylinder-bands-6332", "arm": "no number model", "bytes": 103299, "size": 8496, "seconds": 10.5}
+{"table": "credit-g-31", "arm": "only the cell above", "bytes": 151685, "size": 6714, "seconds": 21.7}
+{"table": "credit-g-31", "arm": "only the two regressions", "bytes": 151685, "size": 6610, "seconds": 20.6}
+{"table": "cylinder-bands-6332", "arm": "without the cell above", "bytes": 103299, "size": 7828, "seconds": 12.5}
+{"table": "cylinder-bands-6332", "arm": "without the origins", "bytes": 103299, "size": 7812, "seconds": 15.9}
+{"table": "cylinder-bands-6332", "arm": "all predictors", "bytes": 103299, "size": 7813, "seconds": 15.7}
+{"table": "cylinder-bands-6332", "arm": "without the trend", "bytes": 103299, "size": 7808, "seconds": 16.4}
+{"table": "cylinder-bands-6332", "arm": "without the mean", "bytes": 103299, "size": 7816, "seconds": 15.7}
+{"table": "cylinder-bands-6332", "arm": "without the slow regression", "bytes": 103299, "size": 7815, "seconds": 16.4}
+{"table": "cylinder-bands-6332", "arm": "without the fast regression", "bytes": 103299, "size": 7820, "seconds": 16.4}
+{"table": "cylinder-bands-6332", "arm": "without the nearest row", "bytes": 103299, "size": 7819, "seconds": 13.3}
+{"table": "cylinder-bands-6332", "arm": "without the mean of the group", "bytes": 103299, "size": 7815, "seconds": 13.6}
+{"table": "cylinder-bands-6332", "arm": "without the last of the group", "bytes": 103299, "size": 7894, "seconds": 16.1}
+{"table": "cylinder-bands-6332", "arm": "without both regressions", "bytes": 103299, "size": 7869, "seconds": 14.6}
+{"table": "cylinder-bands-6332", "arm": "without regressions and nearest row", "bytes": 103299, "size": 7923, "seconds": 14.6}
+{"table": "cylinder-bands-6332", "arm": "only the cell above", "bytes": 103299, "size": 8079, "seconds": 10.5}
+{"table": "cylinder-bands-6332", "arm": "without both groups", "bytes": 103299, "size": 7893, "seconds": 13.5}
+{"table": "cylinder-bands-6332", "arm": "only the two regressions", "bytes": 103299, "size": 8012, "seconds": 12.6}
+{"table": "diamonds-44979", "arm": "no number model", "bytes": 262137, "size": 25850, "seconds": 26.2}
+{"table": "diamonds-44979", "arm": "without the origins", "bytes": 262137, "size": 20273, "seconds": 33.9}
+{"table": "diamonds-44979", "arm": "without the cell above", "bytes": 262137, "size": 20557, "seconds": 35.4}
+{"table": "diamonds-44979", "arm": "all predictors", "bytes": 262137, "size": 20273, "seconds": 41.3}
+{"table": "diamonds-44979", "arm": "without the trend", "bytes": 262137, "size": 20272, "seconds": 43.7}
+{"table": "diamonds-44979", "arm": "without the mean", "bytes": 262137, "size": 20275, "seconds": 46.7}
+{"table": "diamonds-44979", "arm": "without the slow regression", "bytes": 262137, "size": 20449, "seconds": 42.9}
+{"table": "diamonds-44979", "arm": "without the fast regression", "bytes": 262137, "size": 20428, "seconds": 45.0}
+{"table": "diamonds-44979", "arm": "without the nearest row", "bytes": 262137, "size": 20328, "seconds": 39.1}
+{"table": "diamonds-44979", "arm": "without the last of the group", "bytes": 262137, "size": 20294, "seconds": 33.2}
+{"table": "diamonds-44979", "arm": "without the mean of the group", "bytes": 262137, "size": 20415, "seconds": 39.6}
+{"table": "diamonds-44979", "arm": "without both regressions", "bytes": 262137, "size": 21721, "seconds": 41.5}
+{"table": "diamonds-44979", "arm": "without regressions and nearest row", "bytes": 262137, "size": 22973, "seconds": 36.8}
+{"table": "diamonds-44979", "arm": "without both groups", "bytes": 262137, "size": 20483, "seconds": 32.9}
+{"table": "diamonds-44979", "arm": "only the cell above", "bytes": 262137, "size": 24610, "seconds": 31.7}
+{"table": "diamonds-44979", "arm": "only the two regressions", "bytes": 262137, "size": 21096, "seconds": 31.8}
+{"table": "electricity-151", "arm": "no number model", "bytes": 262087, "size": 12114, "seconds": 24.8}
+{"table": "electricity-151", "arm": "without the origins", "bytes": 262087, "size": 10534, "seconds": 39.8}
+{"table": "electricity-151", "arm": "all predictors", "bytes": 262087, "size": 10635, "seconds": 40.0}
+{"table": "electricity-151", "arm": "without the cell above", "bytes": 262087, "size": 10637, "seconds": 40.8}
+{"table": "electricity-151", "arm": "without the trend", "bytes": 262087, "size": 10666, "seconds": 41.8}
+{"table": "electricity-151", "arm": "without the mean", "bytes": 262087, "size": 10633, "seconds": 37.3}
+{"table": "electricity-151", "arm": "without the fast regression", "bytes": 262087, "size": 10641, "seconds": 29.9}
+{"table": "electricity-151", "arm": "without the slow regression", "bytes": 262087, "size": 10641, "seconds": 40.7}
+{"table": "electricity-151", "arm": "without the nearest row", "bytes": 262087, "size": 10652, "seconds": 32.3}
+{"table": "electricity-151", "arm": "without the last of the group", "bytes": 262087, "size": 10645, "seconds": 35.0}
+{"table": "electricity-151", "arm": "without both regressions", "bytes": 262087, "size": 10688, "seconds": 28.5}
+{"table": "electricity-151", "arm": "without the mean of the group", "bytes": 262087, "size": 10639, "seconds": 38.4}
+{"table": "electricity-151", "arm": "without regressions and nearest row", "bytes": 262087, "size": 10715, "seconds": 38.0}
+{"table": "electricity-151", "arm": "only the cell above", "bytes": 262087, "size": 11015, "seconds": 31.6}
+{"table": "electricity-151", "arm": "without both groups", "bytes": 262087, "size": 10649, "seconds": 37.8}
+{"table": "fifa-45012", "arm": "no number model", "bytes": 262106, "size": 47107, "seconds": 26.1}
+{"table": "electricity-151", "arm": "only the two regressions", "bytes": 262087, "size": 10787, "seconds": 39.0}
+{"table": "fifa-45012", "arm": "without the origins", "bytes": 262106, "size": 43308, "seconds": 51.6}
+{"table": "fifa-45012", "arm": "all predictors", "bytes": 262106, "size": 43308, "seconds": 52.1}
+{"table": "fifa-45012", "arm": "without the cell above", "bytes": 262106, "size": 43302, "seconds": 54.2}
+{"table": "fifa-45012", "arm": "without the trend", "bytes": 262106, "size": 43304, "seconds": 54.4}
+{"table": "fifa-45012", "arm": "without the mean", "bytes": 262106, "size": 43323, "seconds": 51.5}
+{"table": "fifa-45012", "arm": "without the slow regression", "bytes": 262106, "size": 43484, "seconds": 49.4}
+{"table": "fifa-45012", "arm": "without the nearest row", "bytes": 262106, "size": 43466, "seconds": 49.9}
+{"table": "fifa-45012", "arm": "without the fast regression", "bytes": 262106, "size": 43323, "seconds": 54.7}
+{"table": "fifa-45012", "arm": "without the last of the group", "bytes": 262106, "size": 43326, "seconds": 52.3}
+{"table": "fifa-45012", "arm": "without the mean of the group", "bytes": 262106, "size": 43363, "seconds": 53.3}
+{"table": "fifa-45012", "arm": "without both regressions", "bytes": 262106, "size": 44157, "seconds": 46.2}
+{"table": "fifa-45012", "arm": "without regressions and nearest row", "bytes": 262106, "size": 44840, "seconds": 51.6}
+{"table": "fifa-45012", "arm": "only the cell above", "bytes": 262106, "size": 46644, "seconds": 41.9}
+{"table": "first-order-theorem-proving-1475", "arm": "no number model", "bytes": 262113, "size": 33037, "seconds": 30.3}
+{"table": "fifa-45012", "arm": "without both groups", "bytes": 262106, "size": 43399, "seconds": 50.2}
+{"table": "fifa-45012", "arm": "only the two regressions", "bytes": 262106, "size": 43660, "seconds": 47.7}
+{"table": "first-order-theorem-proving-1475", "arm": "without the origins", "bytes": 262113, "size": 29401, "seconds": 40.1}
+{"table": "first-order-theorem-proving-1475", "arm": "all predictors", "bytes": 262113, "size": 29401, "seconds": 40.2}
+{"table": "first-order-theorem-proving-1475", "arm": "without the cell above", "bytes": 262113, "size": 29420, "seconds": 40.8}
+{"table": "first-order-theorem-proving-1475", "arm": "without the trend", "bytes": 262113, "size": 29407, "seconds": 44.9}
+{"table": "first-order-theorem-proving-1475", "arm": "without the slow regression", "bytes": 262113, "size": 29564, "seconds": 39.4}
+{"table": "first-order-theorem-proving-1475", "arm": "without the fast regression", "bytes": 262113, "size": 29505, "seconds": 38.2}
+{"table": "first-order-theorem-proving-1475", "arm": "without the mean", "bytes": 262113, "size": 29411, "seconds": 46.9}
+{"table": "first-order-theorem-proving-1475", "arm": "without the nearest row", "bytes": 262113, "size": 29720, "seconds": 34.1}
+{"table": "first-order-theorem-proving-1475", "arm": "without the mean of the group", "bytes": 262113, "size": 29435, "seconds": 37.2}
+{"table": "first-order-theorem-proving-1475", "arm": "without regressions and nearest row", "bytes": 262113, "size": 31845, "seconds": 33.0}
+{"table": "first-order-theorem-proving-1475", "arm": "without the last of the group", "bytes": 262113, "size": 29509, "seconds": 45.7}
+{"table": "first-order-theorem-proving-1475", "arm": "without both regressions", "bytes": 262113, "size": 30927, "seconds": 44.6}
+{"table": "first-order-theorem-proving-1475", "arm": "only the cell above", "bytes": 262113, "size": 32559, "seconds": 31.5}
+{"table": "fps_benchmark-44992", "arm": "no number model", "bytes": 261995, "size": 2904, "seconds": 29.8}
+{"table": "first-order-theorem-proving-1475", "arm": "without both groups", "bytes": 262113, "size": 29650, "seconds": 40.2}
+{"table": "first-order-theorem-proving-1475", "arm": "only the two regressions", "bytes": 262113, "size": 30235, "seconds": 39.8}
+{"table": "fps_benchmark-44992", "arm": "all predictors", "bytes": 261995, "size": 2091, "seconds": 38.1}
+{"table": "fps_benchmark-44992", "arm": "without the cell above", "bytes": 261995, "size": 2091, "seconds": 37.2}
+{"table": "fps_benchmark-44992", "arm": "without the origins", "bytes": 261995, "size": 2091, "seconds": 41.1}
+{"table": "fps_benchmark-44992", "arm": "without the trend", "bytes": 261995, "size": 2090, "seconds": 39.1}
+{"table": "fps_benchmark-44992", "arm": "without the fast regression", "bytes": 261995, "size": 2097, "seconds": 38.0}
+{"table": "fps_benchmark-44992", "arm": "without the slow regression", "bytes": 261995, "size": 2100, "seconds": 38.9}
+{"table": "fps_benchmark-44992", "arm": "without the mean", "bytes": 261995, "size": 2091, "seconds": 45.0}
+{"table": "fps_benchmark-44992", "arm": "without the nearest row", "bytes": 261995, "size": 2123, "seconds": 45.3}
+{"table": "fps_benchmark-44992", "arm": "without the last of the group", "bytes": 261995, "size": 2101, "seconds": 35.4}
+{"table": "fps_benchmark-44992", "arm": "without the mean of the group", "bytes": 261995, "size": 2090, "seconds": 39.5}
+{"table": "fps_benchmark-44992", "arm": "without both regressions", "bytes": 261995, "size": 2128, "seconds": 40.0}
+{"table": "fps_benchmark-44992", "arm": "without regressions and nearest row", "bytes": 261995, "size": 2183, "seconds": 41.9}
+{"table": "fps_benchmark-44992", "arm": "without both groups", "bytes": 261995, "size": 2126, "seconds": 42.0}
+{"table": "geographical_origin_of_music-44965", "arm": "no number model", "bytes": 261683, "size": 48757, "seconds": 22.2}
+{"table": "fps_benchmark-44992", "arm": "only the two regressions", "bytes": 261995, "size": 2272, "seconds": 34.3}
+{"table": "fps_benchmark-44992", "arm": "only the cell above", "bytes": 261995, "size": 2296, "seconds": 41.6}
+{"table": "geographical_origin_of_music-44965", "arm": "without the origins", "bytes": 261683, "size": 46981, "seconds": 41.9}
+{"table": "geographical_origin_of_music-44965", "arm": "all predictors", "bytes": 261683, "size": 47006, "seconds": 39.0}
+{"table": "geographical_origin_of_music-44965", "arm": "without the cell above", "bytes": 261683, "size": 47039, "seconds": 38.7}
+{"table": "geographical_origin_of_music-44965", "arm": "without the trend", "bytes": 261683, "size": 47013, "seconds": 38.5}
+{"table": "geographical_origin_of_music-44965", "arm": "without the mean", "bytes": 261683, "size": 47024, "seconds": 32.2}
+{"table": "geographical_origin_of_music-44965", "arm": "without the slow regression", "bytes": 261683, "size": 47088, "seconds": 32.1}
+{"table": "geographical_origin_of_music-44965", "arm": "without the fast regression", "bytes": 261683, "size": 47048, "seconds": 33.4}
+{"table": "geographical_origin_of_music-44965", "arm": "without the nearest row", "bytes": 261683, "size": 47056, "seconds": 39.9}
+{"table": "geographical_origin_of_music-44965", "arm": "without the mean of the group", "bytes": 261683, "size": 47004, "seconds": 36.3}
+{"table": "geographical_origin_of_music-44965", "arm": "without the last of the group", "bytes": 261683, "size": 47005, "seconds": 36.7}
+{"table": "geographical_origin_of_music-44965", "arm": "without both regressions", "bytes": 261683, "size": 47956, "seconds": 37.0}
+{"table": "geographical_origin_of_music-44965", "arm": "without regressions and nearest row", "bytes": 261683, "size": 48408, "seconds": 38.0}
+{"table": "geographical_origin_of_music-44965", "arm": "only the cell above", "bytes": 261683, "size": 48623, "seconds": 32.7}
+{"table": "grid_stability-44973", "arm": "no number model", "bytes": 261921, "size": 89908, "seconds": 26.1}
+{"table": "geographical_origin_of_music-44965", "arm": "only the two regressions", "bytes": 261683, "size": 47173, "seconds": 38.0}
+{"table": "geographical_origin_of_music-44965", "arm": "without both groups", "bytes": 261683, "size": 47016, "seconds": 42.0}
+{"table": "grid_stability-44973", "arm": "without the origins", "bytes": 261921, "size": 86934, "seconds": 39.3}
+{"table": "grid_stability-44973", "arm": "all predictors", "bytes": 261921, "size": 86934, "seconds": 36.8}
+{"table": "grid_stability-44973", "arm": "without the cell above", "bytes": 261921, "size": 86930, "seconds": 37.2}
+{"table": "grid_stability-44973", "arm": "without the trend", "bytes": 261921, "size": 86930, "seconds": 36.6}
+{"table": "grid_stability-44973", "arm": "without the mean", "bytes": 261921, "size": 86946, "seconds": 32.1}
+{"table": "grid_stability-44973", "arm": "without the slow regression", "bytes": 261921, "size": 87219, "seconds": 34.1}
+{"table": "grid_stability-44973", "arm": "without the fast regression", "bytes": 261921, "size": 86937, "seconds": 37.3}
+{"table": "grid_stability-44973", "arm": "without the nearest row", "bytes": 261921, "size": 86940, "seconds": 36.4}
+{"table": "grid_stability-44973", "arm": "without the last of the group", "bytes": 261921, "size": 86934, "seconds": 30.0}
+{"table": "grid_stability-44973", "arm": "without the mean of the group", "bytes": 261921, "size": 86934, "seconds": 33.7}
+{"table": "grid_stability-44973", "arm": "without both regressions", "bytes": 261921, "size": 88859, "seconds": 38.3}
+{"table": "grid_stability-44973", "arm": "without regressions and nearest row", "bytes": 261921, "size": 89153, "seconds": 38.4}
+{"table": "grid_stability-44973", "arm": "without both groups", "bytes": 261921, "size": 86934, "seconds": 41.6}
+{"table": "grid_stability-44973", "arm": "only the cell above", "bytes": 261921, "size": 89210, "seconds": 38.5}
+{"table": "health_insurance-44993", "arm": "no number model", "bytes": 262144, "size": 19332, "seconds": 27.7}
+{"table": "grid_stability-44973", "arm": "only the two regressions", "bytes": 261921, "size": 86948, "seconds": 37.8}
+{"table": "health_insurance-44993", "arm": "without the origins", "bytes": 262144, "size": 18545, "seconds": 29.1}
+{"table": "health_insurance-44993", "arm": "without the cell above", "bytes": 262144, "size": 18538, "seconds": 29.8}
+{"table": "health_insurance-44993", "arm": "all predictors", "bytes": 262144, "size": 18545, "seconds": 35.6}
+{"table": "health_insurance-44993", "arm": "without the trend", "bytes": 262144, "size": 18538, "seconds": 32.4}
+{"table": "health_insurance-44993", "arm": "without the slow regression", "bytes": 262144, "size": 18542, "seconds": 23.8}
+{"table": "health_insurance-44993", "arm": "without the mean", "bytes": 262144, "size": 18537, "seconds": 33.6}
+{"table": "health_insurance-44993", "arm": "without the fast regression", "bytes": 262144, "size": 18537, "seconds": 27.3}
+{"table": "health_insurance-44993", "arm": "without the nearest row", "bytes": 262144, "size": 18543, "seconds": 33.1}
+{"table": "health_insurance-44993", "arm": "without the last of the group", "bytes": 262144, "size": 18570, "seconds": 32.1}
+{"table": "health_insurance-44993", "arm": "without the mean of the group", "bytes": 262144, "size": 18558, "seconds": 35.1}
+{"table": "health_insurance-44993", "arm": "without both regressions", "bytes": 262144, "size": 18540, "seconds": 33.1}
+{"table": "health_insurance-44993", "arm": "without regressions and nearest row", "bytes": 262144, "size": 18541, "seconds": 30.4}
+{"table": "health_insurance-44993", "arm": "without both groups", "bytes": 262144, "size": 18587, "seconds": 37.7}
+{"table": "health_insurance-44993", "arm": "only the cell above", "bytes": 262144, "size": 18636, "seconds": 35.6}
+{"table": "jm1-1053", "arm": "no number model", "bytes": 262093, "size": 55381, "seconds": 24.3}
+{"table": "health_insurance-44993", "arm": "only the two regressions", "bytes": 262144, "size": 18693, "seconds": 38.5}
+{"table": "jm1-1053", "arm": "without the cell above", "bytes": 262093, "size": 38881, "seconds": 44.7}
+{"table": "jm1-1053", "arm": "without the origins", "bytes": 262093, "size": 38879, "seconds": 54.5}
+{"table": "jm1-1053", "arm": "all predictors", "bytes": 262093, "size": 38888, "seconds": 51.5}
+{"table": "jm1-1053", "arm": "without the trend", "bytes": 262093, "size": 38882, "seconds": 53.5}
+{"table": "jm1-1053", "arm": "without the mean", "bytes": 262093, "size": 38932, "seconds": 56.4}
+{"table": "jm1-1053", "arm": "without the slow regression", "bytes": 262093, "size": 40233, "seconds": 57.3}
+{"table": "jm1-1053", "arm": "without the fast regression", "bytes": 262093, "size": 39174, "seconds": 61.3}
+{"table": "jm1-1053", "arm": "without the nearest row", "bytes": 262093, "size": 39905, "seconds": 57.7}
+{"table": "jm1-1053", "arm": "without the last of the group", "bytes": 262093, "size": 38909, "seconds": 44.4}
+{"table": "jm1-1053", "arm": "without the mean of the group", "bytes": 262093, "size": 38940, "seconds": 48.6}
+{"table": "jm1-1053", "arm": "without regressions and nearest row", "bytes": 262093, "size": 49870, "seconds": 47.8}
+{"table": "jm1-1053", "arm": "without both regressions", "bytes": 262093, "size": 45300, "seconds": 51.2}
+{"table": "jm1-1053", "arm": "without both groups", "bytes": 262093, "size": 39032, "seconds": 41.8}
+{"table": "jungle_chess_2pcs_raw_endgame_complete-41027", "arm": "no number model", "bytes": 262136, "size": 2706, "seconds": 28.2}
+{"table": "jm1-1053", "arm": "only the cell above", "bytes": 262093, "size": 53670, "seconds": 44.7}
+{"table": "jm1-1053", "arm": "only the two regressions", "bytes": 262093, "size": 40322, "seconds": 50.4}
+{"table": "jungle_chess_2pcs_raw_endgame_complete-41027", "arm": "without the origins", "bytes": 262136, "size": 2413, "seconds": 46.7}
+{"table": "jungle_chess_2pcs_raw_endgame_complete-41027", "arm": "all predictors", "bytes": 262136, "size": 2413, "seconds": 46.0}
+{"table": "jungle_chess_2pcs_raw_endgame_complete-41027", "arm": "without the cell above", "bytes": 262136, "size": 2410, "seconds": 48.6}
+{"table": "jungle_chess_2pcs_raw_endgame_complete-41027", "arm": "without the trend", "bytes": 262136, "size": 2411, "seconds": 43.5}
+{"table": "jungle_chess_2pcs_raw_endgame_complete-41027", "arm": "without the mean", "bytes": 262136, "size": 2412, "seconds": 32.3}
+{"table": "jungle_chess_2pcs_raw_endgame_complete-41027", "arm": "without the slow regression", "bytes": 262136, "size": 2415, "seconds": 34.2}
+{"table": "jungle_chess_2pcs_raw_endgame_complete-41027", "arm": "without the nearest row", "bytes": 262136, "size": 2570, "seconds": 34.4}
+{"table": "jungle_chess_2pcs_raw_endgame_complete-41027", "arm": "without the fast regression", "bytes": 262136, "size": 2441, "seconds": 47.0}
+{"table": "jungle_chess_2pcs_raw_endgame_complete-41027", "arm": "without the last of the group", "bytes": 262136, "size": 2410, "seconds": 35.4}
+{"table": "jungle_chess_2pcs_raw_endgame_complete-41027", "arm": "without the mean of the group", "bytes": 262136, "size": 2412, "seconds": 45.6}
+{"table": "jungle_chess_2pcs_raw_endgame_complete-41027", "arm": "without both regressions", "bytes": 262136, "size": 2451, "seconds": 35.1}
+{"table": "jungle_chess_2pcs_raw_endgame_complete-41027", "arm": "without regressions and nearest row", "bytes": 262136, "size": 2629, "seconds": 42.0}
+{"table": "jungle_chess_2pcs_raw_endgame_complete-41027", "arm": "without both groups", "bytes": 262136, "size": 2408, "seconds": 37.4}
+{"table": "kc1-1067", "arm": "no number model", "bytes": 151392, "size": 19947, "seconds": 14.4}
+{"table": "jungle_chess_2pcs_raw_endgame_complete-41027", "arm": "only the cell above", "bytes": 262136, "size": 2622, "seconds": 46.1}
+{"table": "kc1-1067", "arm": "without the origins", "bytes": 151392, "size": 13444, "seconds": 25.5}
+{"table": "jungle_chess_2pcs_raw_endgame_complete-41027", "arm": "only the two regressions", "bytes": 262136, "size": 2568, "seconds": 41.7}
+{"table": "kc1-1067", "arm": "all predictors", "bytes": 151392, "size": 13444, "seconds": 20.1}
+{"table": "kc1-1067", "arm": "without the cell above", "bytes": 151392, "size": 13450, "seconds": 29.7}
+{"table": "kc1-1067", "arm": "without the trend", "bytes": 151392, "size": 13444, "seconds": 30.0}
+{"table": "kc1-1067", "arm": "without the mean", "bytes": 151392, "size": 13455, "seconds": 31.8}
+{"table": "kc1-1067", "arm": "without the slow regression", "bytes": 151392, "size": 13990, "seconds": 30.1}
+{"table": "kc1-1067", "arm": "without the fast regression", "bytes": 151392, "size": 13515, "seconds": 25.0}
+{"table": "kc1-1067", "arm": "without the nearest row", "bytes": 151392, "size": 13620, "seconds": 27.5}
+{"table": "kc1-1067", "arm": "without the last of the group", "bytes": 151392, "size": 13465, "seconds": 27.5}
+{"table": "kc1-1067", "arm": "without the mean of the group", "bytes": 151392, "size": 13458, "seconds": 29.1}
+{"table": "kc1-1067", "arm": "without both regressions", "bytes": 151392, "size": 15818, "seconds": 30.3}
+{"table": "kc1-1067", "arm": "without regressions and nearest row", "bytes": 151392, "size": 17357, "seconds": 27.0}
+{"table": "kc1-1067", "arm": "only the cell above", "bytes": 151392, "size": 19114, "seconds": 22.3}
+{"table": "kc1-1067", "arm": "without both groups", "bytes": 151392, "size": 13496, "seconds": 28.7}
+{"table": "kc1-1067", "arm": "only the two regressions", "bytes": 151392, "size": 13770, "seconds": 27.5}
+{"table": "kin8nm-44980", "arm": "no number model", "bytes": 262092, "size": 84389, "seconds": 30.6}
+{"table": "kin8nm-44980", "arm": "without the origins", "bytes": 262092, "size": 83907, "seconds": 36.2}
+{"table": "kin8nm-44980", "arm": "all predictors", "bytes": 262092, "size": 83026, "seconds": 49.8}
+{"table": "kin8nm-44980", "arm": "without the cell above", "bytes": 262092, "size": 83016, "seconds": 43.2}
+{"table": "kin8nm-44980", "arm": "without the trend", "bytes": 262092, "size": 83018, "seconds": 42.7}
+{"table": "kin8nm-44980", "arm": "without the mean", "bytes": 262092, "size": 83031, "seconds": 39.4}
+{"table": "kin8nm-44980", "arm": "without the slow regression", "bytes": 262092, "size": 83028, "seconds": 37.3}
+{"table": "kin8nm-44980", "arm": "without the nearest row", "bytes": 262092, "size": 83039, "seconds": 40.1}
+{"table": "kin8nm-44980", "arm": "without the last of the group", "bytes": 262092, "size": 83025, "seconds": 36.6}
+{"table": "kin8nm-44980", "arm": "without the fast regression", "bytes": 262092, "size": 83018, "seconds": 47.4}
+{"table": "kin8nm-44980", "arm": "without the mean of the group", "bytes": 262092, "size": 83025, "seconds": 47.5}
+{"table": "kin8nm-44980", "arm": "without both regressions", "bytes": 262092, "size": 83048, "seconds": 41.5}
+{"table": "kin8nm-44980", "arm": "without regressions and nearest row", "bytes": 262092, "size": 83166, "seconds": 42.6}
+{"table": "kin8nm-44980", "arm": "without both groups", "bytes": 262092, "size": 83026, "seconds": 45.9}
+{"table": "kin8nm-44980", "arm": "only the cell above", "bytes": 262092, "size": 83236, "seconds": 40.5}
+{"table": "kings_county-44989", "arm": "no number model", "bytes": 262080, "size": 40622, "seconds": 30.7}
+{"table": "kin8nm-44980", "arm": "only the two regressions", "bytes": 262092, "size": 83024, "seconds": 39.6}
+{"table": "kings_county-44989", "arm": "without the origins", "bytes": 262080, "size": 35468, "seconds": 54.0}
+{"table": "kings_county-44989", "arm": "all predictors", "bytes": 262080, "size": 35487, "seconds": 43.5}
+{"table": "kings_county-44989", "arm": "without the cell above", "bytes": 262080, "size": 35489, "seconds": 54.0}
+{"table": "kings_county-44989", "arm": "without the trend", "bytes": 262080, "size": 35484, "seconds": 57.5}
+{"table": "kings_county-44989", "arm": "without the mean", "bytes": 262080, "size": 35543, "seconds": 57.4}
+{"table": "kings_county-44989", "arm": "without the slow regression", "bytes": 262080, "size": 35560, "seconds": 53.8}
+{"table": "kings_county-44989", "arm": "without the fast regression", "bytes": 262080, "size": 35494, "seconds": 49.3}
+{"table": "kings_county-44989", "arm": "without the nearest row", "bytes": 262080, "size": 35658, "seconds": 53.7}
+{"table": "kings_county-44989", "arm": "without the last of the group", "bytes": 262080, "size": 35707, "seconds": 49.9}
+{"table": "kings_county-44989", "arm": "without the mean of the group", "bytes": 262080, "size": 35644, "seconds": 51.9}
+{"table": "kings_county-44989", "arm": "without both regressions", "bytes": 262080, "size": 36600, "seconds": 49.4}
+{"table": "kings_county-44989", "arm": "without regressions and nearest row", "bytes": 262080, "size": 37622, "seconds": 47.5}
+{"table": "kings_county-44989", "arm": "only the cell above", "bytes": 262080, "size": 39491, "seconds": 45.4}
+{"table": "kings_county-44989", "arm": "without both groups", "bytes": 262080, "size": 36286, "seconds": 53.9}
+{"table": "letter-6", "arm": "no number model", "bytes": 262112, "size": 40986, "seconds": 31.6}
+{"table": "kings_county-44989", "arm": "only the two regressions", "bytes": 262080, "size": 36667, "seconds": 47.3}
+{"table": "letter-6", "arm": "without the origins", "bytes": 262112, "size": 37608, "seconds": 69.9}
+{"table": "letter-6", "arm": "all predictors", "bytes": 262112, "size": 37608, "seconds": 71.3}
+{"table": "letter-6", "arm": "without the cell above", "bytes": 262112, "size": 37598, "seconds": 69.0}
+{"table": "letter-6", "arm": "without the trend", "bytes": 262112, "size": 37595, "seconds": 69.5}
+{"table": "letter-6", "arm": "without the slow regression", "bytes": 262112, "size": 37700, "seconds": 65.3}
+{"table": "letter-6", "arm": "without the mean", "bytes": 262112, "size": 37608, "seconds": 71.7}
+{"table": "letter-6", "arm": "without the fast regression", "bytes": 262112, "size": 37610, "seconds": 70.8}
+{"table": "letter-6", "arm": "without the nearest row", "bytes": 262112, "size": 38773, "seconds": 73.6}
+{"table": "letter-6", "arm": "without the last of the group", "bytes": 262112, "size": 37603, "seconds": 64.5}
+{"table": "letter-6", "arm": "without the mean of the group", "bytes": 262112, "size": 37657, "seconds": 70.5}
+{"table": "letter-6", "arm": "without both regressions", "bytes": 262112, "size": 37958, "seconds": 66.6}
+{"table": "letter-6", "arm": "without regressions and nearest row", "bytes": 262112, "size": 39597, "seconds": 67.2}
+{"table": "mfeat-fourier-14", "arm": "no number model", "bytes": 261456, "size": 71902, "seconds": 31.4}
+{"table": "letter-6", "arm": "without both groups", "bytes": 262112, "size": 37658, "seconds": 62.3}
+{"table": "letter-6", "arm": "only the cell above", "bytes": 262112, "size": 40670, "seconds": 62.2}
+{"table": "letter-6", "arm": "only the two regressions", "bytes": 262112, "size": 38842, "seconds": 64.0}
+{"table": "mfeat-fourier-14", "arm": "without the origins", "bytes": 261456, "size": 70476, "seconds": 35.8}
+{"table": "mfeat-fourier-14", "arm": "all predictors", "bytes": 261456, "size": 70501, "seconds": 40.0}
+{"table": "mfeat-fourier-14", "arm": "without the trend", "bytes": 261456, "size": 70499, "seconds": 35.1}
+{"table": "mfeat-fourier-14", "arm": "without the cell above", "bytes": 261456, "size": 70503, "seconds": 45.8}
+{"table": "mfeat-fourier-14", "arm": "without the mean", "bytes": 261456, "size": 70519, "seconds": 38.9}
+{"table": "mfeat-fourier-14", "arm": "without the slow regression", "bytes": 261456, "size": 70564, "seconds": 40.5}
+{"table": "mfeat-fourier-14", "arm": "without the fast regression", "bytes": 261456, "size": 70558, "seconds": 40.4}
+{"table": "mfeat-fourier-14", "arm": "without the nearest row", "bytes": 261456, "size": 70648, "seconds": 39.2}
+{"table": "mfeat-fourier-14", "arm": "without the last of the group", "bytes": 261456, "size": 70500, "seconds": 42.2}
+{"table": "mfeat-fourier-14", "arm": "without the mean of the group", "bytes": 261456, "size": 70500, "seconds": 41.7}
+{"table": "mfeat-fourier-14", "arm": "without both regressions", "bytes": 261456, "size": 70982, "seconds": 34.6}
+{"table": "mfeat-fourier-14", "arm": "without regressions and nearest row", "bytes": 261456, "size": 71780, "seconds": 37.3}
+{"table": "mfeat-fourier-14", "arm": "without both groups", "bytes": 261456, "size": 70500, "seconds": 48.9}
+{"table": "mfeat-karhunen-16", "arm": "no number model", "bytes": 261508, "size": 83943, "seconds": 29.2}
+{"table": "mfeat-fourier-14", "arm": "only the cell above", "bytes": 261456, "size": 72010, "seconds": 40.1}
+{"table": "mfeat-fourier-14", "arm": "only the two regressions", "bytes": 261456, "size": 70680, "seconds": 40.2}
+{"table": "mfeat-karhunen-16", "arm": "without the origins", "bytes": 261508, "size": 83060, "seconds": 34.0}
+{"table": "mfeat-karhunen-16", "arm": "without the cell above", "bytes": 261508, "size": 74621, "seconds": 29.8}
+{"table": "mfeat-karhunen-16", "arm": "all predictors", "bytes": 261508, "size": 74619, "seconds": 36.6}
+{"table": "mfeat-karhunen-16", "arm": "without the trend", "bytes": 261508, "size": 74618, "seconds": 40.9}
+{"table": "mfeat-karhunen-16", "arm": "without the slow regression", "bytes": 261508, "size": 74652, "seconds": 35.3}
+{"table": "mfeat-karhunen-16", "arm": "without the mean", "bytes": 261508, "size": 74639, "seconds": 38.5}
+{"table": "mfeat-karhunen-16", "arm": "without the fast regression", "bytes": 261508, "size": 74681, "seconds": 38.3}
+{"table": "mfeat-karhunen-16", "arm": "without the nearest row", "bytes": 261508, "size": 74701, "seconds": 43.2}
+{"table": "mfeat-karhunen-16", "arm": "without the mean of the group", "bytes": 261508, "size": 74619, "seconds": 42.2}
+{"table": "mfeat-karhunen-16", "arm": "without the last of the group", "bytes": 261508, "size": 74619, "seconds": 45.5}
+{"table": "mfeat-karhunen-16", "arm": "without both regressions", "bytes": 261508, "size": 74896, "seconds": 40.6}
+{"table": "mfeat-karhunen-16", "arm": "without regressions and nearest row", "bytes": 261508, "size": 75188, "seconds": 41.7}
+{"table": "mfeat-karhunen-16", "arm": "only the two regressions", "bytes": 261508, "size": 74726, "seconds": 30.8}
+{"table": "mfeat-karhunen-16", "arm": "only the cell above", "bytes": 261508, "size": 75409, "seconds": 38.9}
+{"table": "mfeat-karhunen-16", "arm": "without both groups", "bytes": 261508, "size": 74619, "seconds": 42.9}
+{"table": "mfeat-zernike-22", "arm": "no number model", "bytes": 261759, "size": 88660, "seconds": 27.5}
+{"table": "mfeat-zernike-22", "arm": "without the origins", "bytes": 261759, "size": 82346, "seconds": 34.5}
+{"table": "mfeat-zernike-22", "arm": "without the cell above", "bytes": 261759, "size": 82371, "seconds": 38.7}
+{"table": "mfeat-zernike-22", "arm": "all predictors", "bytes": 261759, "size": 82373, "seconds": 44.1}
+{"table": "mfeat-zernike-22", "arm": "without the trend", "bytes": 261759, "size": 82371, "seconds": 40.8}
+{"table": "mfeat-zernike-22", "arm": "without the mean", "bytes": 261759, "size": 82385, "seconds": 42.0}
+{"table": "mfeat-zernike-22", "arm": "without the slow regression", "bytes": 261759, "size": 82467, "seconds": 39.8}
+{"table": "mfeat-zernike-22", "arm": "without the fast regression", "bytes": 261759, "size": 82598, "seconds": 47.5}
+{"table": "mfeat-zernike-22", "arm": "without the nearest row", "bytes": 261759, "size": 82446, "seconds": 46.4}
+{"table": "mfeat-zernike-22", "arm": "without the last of the group", "bytes": 261759, "size": 82373, "seconds": 52.3}
+{"table": "mfeat-zernike-22", "arm": "without the mean of the group", "bytes": 261759, "size": 82373, "seconds": 49.7}
+{"table": "mfeat-zernike-22", "arm": "without regressions and nearest row", "bytes": 261759, "size": 87930, "seconds": 38.3}
+{"table": "mfeat-zernike-22", "arm": "without both regressions", "bytes": 261759, "size": 84910, "seconds": 44.8}
+{"table": "miami_housing-44983", "arm": "no number model", "bytes": 262069, "size": 61585, "seconds": 20.3}
+{"table": "mfeat-zernike-22", "arm": "only the two regressions", "bytes": 261759, "size": 82472, "seconds": 36.2}
+{"table": "mfeat-zernike-22", "arm": "only the cell above", "bytes": 261759, "size": 88260, "seconds": 42.6}
+{"table": "mfeat-zernike-22", "arm": "without both groups", "bytes": 261759, "size": 82373, "seconds": 49.5}
+{"table": "miami_housing-44983", "arm": "without the origins", "bytes": 262069, "size": 55178, "seconds": 45.9}
+{"table": "miami_housing-44983", "arm": "all predictors", "bytes": 262069, "size": 55181, "seconds": 45.2}
+{"table": "miami_housing-44983", "arm": "without the cell above", "bytes": 262069, "size": 55432, "seconds": 43.7}
+{"table": "miami_housing-44983", "arm": "without the trend", "bytes": 262069, "size": 55181, "seconds": 42.5}
+{"table": "miami_housing-44983", "arm": "without the mean", "bytes": 262069, "size": 55198, "seconds": 34.3}
+{"table": "miami_housing-44983", "arm": "without the fast regression", "bytes": 262069, "size": 55717, "seconds": 35.9}
+{"table": "miami_housing-44983", "arm": "without the slow regression", "bytes": 262069, "size": 55185, "seconds": 40.6}
+{"table": "miami_housing-44983", "arm": "without the nearest row", "bytes": 262069, "size": 55449, "seconds": 39.1}
+{"table": "miami_housing-44983", "arm": "without the last of the group", "bytes": 262069, "size": 55200, "seconds": 33.6}
+{"table": "miami_housing-44983", "arm": "without both regressions", "bytes": 262069, "size": 56066, "seconds": 31.6}
+{"table": "miami_housing-44983", "arm": "without regressions and nearest row", "bytes": 262069, "size": 57481, "seconds": 32.7}
+{"table": "miami_housing-44983", "arm": "without the mean of the group", "bytes": 262069, "size": 55181, "seconds": 36.7}
+{"table": "miami_housing-44983", "arm": "without both groups", "bytes": 262069, "size": 55222, "seconds": 35.1}
+{"table": "naval_propulsion_plant-44969", "arm": "no number model", "bytes": 262128, "size": 32149, "seconds": 29.3}
+{"table": "miami_housing-44983", "arm": "only the cell above", "bytes": 262069, "size": 57765, "seconds": 37.6}
+{"table": "miami_housing-44983", "arm": "only the two regressions", "bytes": 262069, "size": 55963, "seconds": 37.3}
+{"table": "naval_propulsion_plant-44969", "arm": "without the origins", "bytes": 262128, "size": 23955, "seconds": 42.0}
+{"table": "naval_propulsion_plant-44969", "arm": "without the cell above", "bytes": 262128, "size": 24004, "seconds": 40.8}
+{"table": "naval_propulsion_plant-44969", "arm": "all predictors", "bytes": 262128, "size": 24004, "seconds": 46.4}
+{"table": "naval_propulsion_plant-44969", "arm": "without the trend", "bytes": 262128, "size": 24022, "seconds": 44.4}
+{"table": "naval_propulsion_plant-44969", "arm": "without the mean", "bytes": 262128, "size": 24002, "seconds": 37.0}
+{"table": "naval_propulsion_plant-44969", "arm": "without the slow regression", "bytes": 262128, "size": 24163, "seconds": 34.8}
+{"table": "naval_propulsion_plant-44969", "arm": "without the fast regression", "bytes": 262128, "size": 24046, "seconds": 39.1}
+{"table": "naval_propulsion_plant-44969", "arm": "without the nearest row", "bytes": 262128, "size": 25401, "seconds": 38.3}
+{"table": "naval_propulsion_plant-44969", "arm": "without the last of the group", "bytes": 262128, "size": 24525, "seconds": 39.1}
+{"table": "naval_propulsion_plant-44969", "arm": "without the mean of the group", "bytes": 262128, "size": 24027, "seconds": 46.3}
+{"table": "naval_propulsion_plant-44969", "arm": "without both regressions", "bytes": 262128, "size": 24431, "seconds": 42.3}
+{"table": "naval_propulsion_plant-44969", "arm": "without regressions and nearest row", "bytes": 262128, "size": 26652, "seconds": 48.5}
+{"table": "naval_propulsion_plant-44969", "arm": "without both groups", "bytes": 262128, "size": 24604, "seconds": 43.6}
+{"table": "nomao-1486", "arm": "no number model", "bytes": 262099, "size": 5267, "seconds": 27.5}
+{"table": "naval_propulsion_plant-44969", "arm": "only the two regressions", "bytes": 262128, "size": 27814, "seconds": 40.1}
+{"table": "naval_propulsion_plant-44969", "arm": "only the cell above", "bytes": 262128, "size": 30327, "seconds": 42.2}
+{"table": "nomao-1486", "arm": "without the origins", "bytes": 262099, "size": 5022, "seconds": 48.1}
+{"table": "nomao-1486", "arm": "without the cell above", "bytes": 262099, "size": 4775, "seconds": 40.1}
+{"table": "nomao-1486", "arm": "all predictors", "bytes": 262099, "size": 4779, "seconds": 44.6}
+{"table": "nomao-1486", "arm": "without the trend", "bytes": 262099, "size": 4773, "seconds": 52.0}
+{"table": "nomao-1486", "arm": "without the mean", "bytes": 262099, "size": 4777, "seconds": 38.9}
+{"table": "nomao-1486", "arm": "without the slow regression", "bytes": 262099, "size": 4779, "seconds": 49.1}
+{"table": "nomao-1486", "arm": "without the fast regression", "bytes": 262099, "size": 4782, "seconds": 50.0}
+{"table": "nomao-1486", "arm": "without the nearest row", "bytes": 262099, "size": 4816, "seconds": 48.9}
+{"table": "nomao-1486", "arm": "without the last of the group", "bytes": 262099, "size": 4830, "seconds": 43.9}
+{"table": "nomao-1486", "arm": "without the mean of the group", "bytes": 262099, "size": 4787, "seconds": 41.1}
+{"table": "nomao-1486", "arm": "without both regressions", "bytes": 262099, "size": 4813, "seconds": 45.8}
+{"table": "nomao-1486", "arm": "without regressions and nearest row", "bytes": 262099, "size": 4870, "seconds": 41.9}
+{"table": "nomao-1486", "arm": "without both groups", "bytes": 262099, "size": 4883, "seconds": 46.5}
+{"table": "numerai28.6-23517", "arm": "no number model", "bytes": 261830, "size": 73946, "seconds": 23.0}
+{"table": "nomao-1486", "arm": "only the cell above", "bytes": 262099, "size": 5184, "seconds": 44.8}
+{"table": "nomao-1486", "arm": "only the two regressions", "bytes": 262099, "size": 5080, "seconds": 39.8}
+{"table": "numerai28.6-23517", "arm": "without the origins", "bytes": 261830, "size": 73289, "seconds": 34.8}
+{"table": "numerai28.6-23517", "arm": "without the cell above", "bytes": 261830, "size": 73291, "seconds": 30.0}
+{"table": "numerai28.6-23517", "arm": "all predictors", "bytes": 261830, "size": 73295, "seconds": 40.2}
+{"table": "numerai28.6-23517", "arm": "without the trend", "bytes": 261830, "size": 73289, "seconds": 30.5}
+{"table": "numerai28.6-23517", "arm": "without the mean", "bytes": 261830, "size": 73290, "seconds": 31.0}
+{"table": "numerai28.6-23517", "arm": "without the slow regression", "bytes": 261830, "size": 73329, "seconds": 36.4}
+{"table": "numerai28.6-23517", "arm": "without the fast regression", "bytes": 261830, "size": 73304, "seconds": 37.9}
+{"table": "numerai28.6-23517", "arm": "without the nearest row", "bytes": 261830, "size": 73291, "seconds": 38.2}
+{"table": "numerai28.6-23517", "arm": "without the last of the group", "bytes": 261830, "size": 73288, "seconds": 40.5}
+{"table": "numerai28.6-23517", "arm": "without the mean of the group", "bytes": 261830, "size": 73288, "seconds": 32.9}
+{"table": "numerai28.6-23517", "arm": "without regressions and nearest row", "bytes": 261830, "size": 74037, "seconds": 27.8}
+{"table": "numerai28.6-23517", "arm": "without both regressions", "bytes": 261830, "size": 73599, "seconds": 30.1}
+{"table": "numerai28.6-23517", "arm": "without both groups", "bytes": 261830, "size": 73280, "seconds": 31.3}
+{"table": "numerai28.6-23517", "arm": "only the two regressions", "bytes": 261830, "size": 73250, "seconds": 33.8}
+{"table": "optdigits-28", "arm": "no number model", "bytes": 262062, "size": 33478, "seconds": 35.5}
+{"table": "numerai28.6-23517", "arm": "only the cell above", "bytes": 261830, "size": 74055, "seconds": 36.5}
+{"table": "optdigits-28", "arm": "without the origins", "bytes": 262062, "size": 29813, "seconds": 78.7}
+{"table": "optdigits-28", "arm": "all predictors", "bytes": 262062, "size": 29813, "seconds": 73.9}
+{"table": "optdigits-28", "arm": "without the trend", "bytes": 262062, "size": 29806, "seconds": 73.1}
+{"table": "optdigits-28", "arm": "without the cell above", "bytes": 262062, "size": 29809, "seconds": 75.1}
+{"table": "optdigits-28", "arm": "without the mean", "bytes": 262062, "size": 29788, "seconds": 77.5}
+{"table": "optdigits-28", "arm": "without the fast regression", "bytes": 262062, "size": 29898, "seconds": 74.2}
+{"table": "optdigits-28", "arm": "without the slow regression", "bytes": 262062, "size": 29900, "seconds": 77.5}
+{"table": "optdigits-28", "arm": "without the nearest row", "bytes": 262062, "size": 30743, "seconds": 75.8}
+{"table": "optdigits-28", "arm": "without the last of the group", "bytes": 262062, "size": 29809, "seconds": 69.7}
+{"table": "optdigits-28", "arm": "without regressions and nearest row", "bytes": 262062, "size": 32464, "seconds": 73.6}
+{"table": "optdigits-28", "arm": "without both regressions", "bytes": 262062, "size": 30471, "seconds": 75.6}
+{"table": "optdigits-28", "arm": "without the mean of the group", "bytes": 262062, "size": 29833, "seconds": 78.1}
+{"table": "ozone-level-8hr-1487", "arm": "no number model", "bytes": 261886, "size": 43071, "seconds": 25.7}
+{"table": "optdigits-28", "arm": "without both groups", "bytes": 262062, "size": 29833, "seconds": 70.3}
+{"table": "ozone-level-8hr-1487", "arm": "without the origins", "bytes": 261886, "size": 37925, "seconds": 42.4}
+{"table": "optdigits-28", "arm": "only the two regressions", "bytes": 262062, "size": 30684, "seconds": 74.5}
+{"table": "optdigits-28", "arm": "only the cell above", "bytes": 262062, "size": 33356, "seconds": 75.5}
+{"table": "ozone-level-8hr-1487", "arm": "all predictors", "bytes": 261886, "size": 37925, "seconds": 43.9}
+{"table": "ozone-level-8hr-1487", "arm": "without the cell above", "bytes": 261886, "size": 37916, "seconds": 45.5}
+{"table": "ozone-level-8hr-1487", "arm": "without the mean", "bytes": 261886, "size": 37936, "seconds": 44.2}
+{"table": "ozone-level-8hr-1487", "arm": "without the trend", "bytes": 261886, "size": 37917, "seconds": 46.1}
+{"table": "ozone-level-8hr-1487", "arm": "without the slow regression", "bytes": 261886, "size": 38165, "seconds": 50.7}
+{"table": "ozone-level-8hr-1487", "arm": "without the fast regression", "bytes": 261886, "size": 38015, "seconds": 46.0}
+{"table": "ozone-level-8hr-1487", "arm": "without the last of the group", "bytes": 261886, "size": 37904, "seconds": 42.9}
+{"table": "ozone-level-8hr-1487", "arm": "without the nearest row", "bytes": 261886, "size": 37983, "seconds": 50.4}
+{"table": "ozone-level-8hr-1487", "arm": "without the mean of the group", "bytes": 261886, "size": 37911, "seconds": 43.2}
+{"table": "ozone-level-8hr-1487", "arm": "without both regressions", "bytes": 261886, "size": 40019, "seconds": 48.7}
+{"table": "ozone-level-8hr-1487", "arm": "without regressions and nearest row", "bytes": 261886, "size": 41651, "seconds": 45.6}
+{"table": "pc1-1068", "arm": "no number model", "bytes": 89891, "size": 18605, "seconds": 6.9}
+{"table": "ozone-level-8hr-1487", "arm": "without both groups", "bytes": 261886, "size": 37882, "seconds": 48.8}
+{"table": "pc1-1068", "arm": "without the origins", "bytes": 89891, "size": 12898, "seconds": 13.6}
+{"table": "ozone-level-8hr-1487", "arm": "only the cell above", "bytes": 261886, "size": 42032, "seconds": 35.6}
+{"table": "pc1-1068", "arm": "all predictors", "bytes": 89891, "size": 12900, "seconds": 17.7}
+{"table": "pc1-1068", "arm": "without the cell above", "bytes": 89891, "size": 12901, "seconds": 14.1}
+{"table": "pc1-1068", "arm": "without the trend", "bytes": 89891, "size": 12899, "seconds": 15.4}
+{"table": "pc1-1068", "arm": "without the mean", "bytes": 89891, "size": 12907, "seconds": 17.6}
+{"table": "ozone-level-8hr-1487", "arm": "only the two regressions", "bytes": 261886, "size": 37776, "seconds": 45.3}
+{"table": "pc1-1068", "arm": "without the slow regression", "bytes": 89891, "size": 13286, "seconds": 15.8}
+{"table": "pc1-1068", "arm": "without the fast regression", "bytes": 89891, "size": 12946, "seconds": 17.3}
+{"table": "pc1-1068", "arm": "without the nearest row", "bytes": 89891, "size": 13232, "seconds": 17.4}
+{"table": "pc1-1068", "arm": "without the last of the group", "bytes": 89891, "size": 12913, "seconds": 17.7}
+{"table": "pc1-1068", "arm": "without both regressions", "bytes": 89891, "size": 14774, "seconds": 12.1}
+{"table": "pc1-1068", "arm": "without the mean of the group", "bytes": 89891, "size": 12918, "seconds": 16.9}
+{"table": "pc1-1068", "arm": "without regressions and nearest row", "bytes": 89891, "size": 16182, "seconds": 14.1}
+{"table": "pc1-1068", "arm": "only the two regressions", "bytes": 89891, "size": 13429, "seconds": 10.8}
+{"table": "pc1-1068", "arm": "without both groups", "bytes": 89891, "size": 12963, "seconds": 18.0}
+{"table": "pc1-1068", "arm": "only the cell above", "bytes": 89891, "size": 17987, "seconds": 14.9}
+{"table": "pc3-1050", "arm": "no number model", "bytes": 200986, "size": 37952, "seconds": 20.5}
+{"table": "pc3-1050", "arm": "without the origins", "bytes": 200986, "size": 25331, "seconds": 43.3}
+{"table": "pc3-1050", "arm": "all predictors", "bytes": 200986, "size": 25334, "seconds": 41.0}
+{"table": "pc3-1050", "arm": "without the cell above", "bytes": 200986, "size": 25330, "seconds": 40.9}
+{"table": "pc3-1050", "arm": "without the trend", "bytes": 200986, "size": 25329, "seconds": 38.0}
+{"table": "pc3-1050", "arm": "without the fast regression", "bytes": 200986, "size": 25445, "seconds": 26.5}
+{"table": "pc3-1050", "arm": "without the slow regression", "bytes": 200986, "size": 25892, "seconds": 27.5}
+{"table": "pc3-1050", "arm": "without the mean", "bytes": 200986, "size": 25377, "seconds": 28.4}
+{"table": "pc3-1050", "arm": "without the nearest row", "bytes": 200986, "size": 26101, "seconds": 27.3}
+{"table": "pc3-1050", "arm": "without both regressions", "bytes": 200986, "size": 29842, "seconds": 27.3}
+{"table": "pc3-1050", "arm": "without the last of the group", "bytes": 200986, "size": 25378, "seconds": 33.3}
+{"table": "pc3-1050", "arm": "without the mean of the group", "bytes": 200986, "size": 25395, "seconds": 32.7}
+{"table": "pc3-1050", "arm": "without regressions and nearest row", "bytes": 200986, "size": 33677, "seconds": 30.6}
+{"table": "pc4-1049", "arm": "no number model", "bytes": 181184, "size": 33973, "seconds": 9.9}
+{"table": "pc3-1050", "arm": "without both groups", "bytes": 200986, "size": 25550, "seconds": 25.7}
+{"table": "pc3-1050", "arm": "only the cell above", "bytes": 200986, "size": 36941, "seconds": 33.1}
+{"table": "pc3-1050", "arm": "only the two regressions", "bytes": 200986, "size": 26623, "seconds": 44.0}
+{"table": "pc4-1049", "arm": "all predictors", "bytes": 181184, "size": 23216, "seconds": 55.3}
+{"table": "pc4-1049", "arm": "without the origins", "bytes": 181184, "size": 23212, "seconds": 56.7}
+{"table": "pc4-1049", "arm": "without the cell above", "bytes": 181184, "size": 23217, "seconds": 46.5}
+{"table": "pc4-1049", "arm": "without the trend", "bytes": 181184, "size": 23212, "seconds": 42.2}
+{"table": "pc4-1049", "arm": "without the fast regression", "bytes": 181184, "size": 23356, "seconds": 30.6}
+{"table": "pc4-1049", "arm": "without the slow regression", "bytes": 181184, "size": 23684, "seconds": 35.9}
+{"table": "pc4-1049", "arm": "without the mean", "bytes": 181184, "size": 23267, "seconds": 36.9}
+{"table": "pc4-1049", "arm": "without the nearest row", "bytes": 181184, "size": 24045, "seconds": 34.3}
+{"table": "pc4-1049", "arm": "without the last of the group", "bytes": 181184, "size": 23272, "seconds": 37.7}
+{"table": "pc4-1049", "arm": "without regressions and nearest row", "bytes": 181184, "size": 30302, "seconds": 30.8}
+{"table": "pc4-1049", "arm": "without the mean of the group", "bytes": 181184, "size": 23255, "seconds": 39.3}
+{"table": "pc4-1049", "arm": "without both regressions", "bytes": 181184, "size": 26891, "seconds": 39.5}
+{"table": "pc4-1049", "arm": "without both groups", "bytes": 181184, "size": 23401, "seconds": 35.3}
+{"table": "pc4-1049", "arm": "only the cell above", "bytes": 181184, "size": 33087, "seconds": 32.2}
+{"table": "pc4-1049", "arm": "only the two regressions", "bytes": 181184, "size": 24512, "seconds": 33.7}
+{"table": "pendigits-32", "arm": "no number model", "bytes": 262104, "size": 44800, "seconds": 37.0}
+{"table": "pendigits-32", "arm": "all predictors", "bytes": 262104, "size": 40078, "seconds": 59.6}
+{"table": "pendigits-32", "arm": "without the origins", "bytes": 262104, "size": 40078, "seconds": 60.3}
+{"table": "pendigits-32", "arm": "without the cell above", "bytes": 262104, "size": 40075, "seconds": 68.0}
+{"table": "pendigits-32", "arm": "without the trend", "bytes": 262104, "size": 40072, "seconds": 64.4}
+{"table": "pendigits-32", "arm": "without the fast regression", "bytes": 262104, "size": 40082, "seconds": 54.2}
+{"table": "pendigits-32", "arm": "without the slow regression", "bytes": 262104, "size": 40143, "seconds": 64.6}
+{"table": "pendigits-32", "arm": "without the nearest row", "bytes": 262104, "size": 42299, "seconds": 56.1}
+{"table": "pendigits-32", "arm": "without the mean", "bytes": 262104, "size": 40111, "seconds": 68.2}
+{"table": "pendigits-32", "arm": "without the mean of the group", "bytes": 262104, "size": 40076, "seconds": 52.7}
+{"table": "pendigits-32", "arm": "without both regressions", "bytes": 262104, "size": 40415, "seconds": 56.9}
+{"table": "pendigits-32", "arm": "without the last of the group", "bytes": 262104, "size": 40072, "seconds": 60.1}
+{"table": "pendigits-32", "arm": "without regressions and nearest row", "bytes": 262104, "size": 43896, "seconds": 57.6}
+{"table": "phoneme-1489", "arm": "no number model", "bytes": 262102, "size": 71298, "seconds": 23.8}
+{"table": "pendigits-32", "arm": "without both groups", "bytes": 262104, "size": 40072, "seconds": 64.6}
+{"table": "pendigits-32", "arm": "only the two regressions", "bytes": 262104, "size": 42352, "seconds": 58.8}
+{"table": "pendigits-32", "arm": "only the cell above", "bytes": 262104, "size": 44628, "seconds": 63.8}
+{"table": "phoneme-1489", "arm": "without the origins", "bytes": 262102, "size": 69904, "seconds": 42.6}
+{"table": "phoneme-1489", "arm": "without the trend", "bytes": 262102, "size": 69919, "seconds": 41.5}
+{"table": "phoneme-1489", "arm": "without the cell above", "bytes": 262102, "size": 69918, "seconds": 47.5}
+{"table": "phoneme-1489", "arm": "all predictors", "bytes": 262102, "size": 69921, "seconds": 49.6}
+{"table": "phoneme-1489", "arm": "without the mean", "bytes": 262102, "size": 69928, "seconds": 43.3}
+{"table": "phoneme-1489", "arm": "without the nearest row", "bytes": 262102, "size": 70452, "seconds": 41.5}
+{"table": "phoneme-1489", "arm": "without the slow regression", "bytes": 262102, "size": 69951, "seconds": 51.2}
+{"table": "phoneme-1489", "arm": "without the fast regression", "bytes": 262102, "size": 69929, "seconds": 49.8}
+{"table": "phoneme-1489", "arm": "without the last of the group", "bytes": 262102, "size": 69924, "seconds": 53.3}
+{"table": "phoneme-1489", "arm": "without regressions and nearest row", "bytes": 262102, "size": 70655, "seconds": 36.8}
+{"table": "phoneme-1489", "arm": "without the mean of the group", "bytes": 262102, "size": 69928, "seconds": 51.0}
+{"table": "phoneme-1489", "arm": "without both regressions", "bytes": 262102, "size": 69996, "seconds": 47.2}
+{"table": "phoneme-1489", "arm": "without both groups", "bytes": 262102, "size": 70193, "seconds": 46.0}
+{"table": "physiochemical_protein-44963", "arm": "no number model", "bytes": 262080, "size": 81906, "seconds": 21.6}
+{"table": "phoneme-1489", "arm": "only the cell above", "bytes": 262102, "size": 71076, "seconds": 40.5}
+{"table": "phoneme-1489", "arm": "only the two regressions", "bytes": 262102, "size": 70751, "seconds": 41.8}
+{"table": "physiochemical_protein-44963", "arm": "without the origins", "bytes": 262080, "size": 72545, "seconds": 39.4}
+{"table": "physiochemical_protein-44963", "arm": "all predictors", "bytes": 262080, "size": 72683, "seconds": 38.7}
+{"table": "physiochemical_protein-44963", "arm": "without the cell above", "bytes": 262080, "size": 72678, "seconds": 51.3}
+{"table": "physiochemical_protein-44963", "arm": "without the trend", "bytes": 262080, "size": 72677, "seconds": 46.7}
+{"table": "physiochemical_protein-44963", "arm": "without the mean", "bytes": 262080, "size": 72686, "seconds": 49.0}
+{"table": "physiochemical_protein-44963", "arm": "without the slow regression", "bytes": 262080, "size": 72787, "seconds": 41.8}
+{"table": "physiochemical_protein-44963", "arm": "without the nearest row", "bytes": 262080, "size": 73333, "seconds": 38.2}
+{"table": "physiochemical_protein-44963", "arm": "without the fast regression", "bytes": 262080, "size": 72714, "seconds": 43.3}
+{"table": "physiochemical_protein-44963", "arm": "without the last of the group", "bytes": 262080, "size": 72687, "seconds": 46.4}
+{"table": "physiochemical_protein-44963", "arm": "without the mean of the group", "bytes": 262080, "size": 72685, "seconds": 50.5}
+{"table": "physiochemical_protein-44963", "arm": "without regressions and nearest row", "bytes": 262080, "size": 77733, "seconds": 36.6}
+{"table": "physiochemical_protein-44963", "arm": "without both regressions", "bytes": 262080, "size": 73675, "seconds": 41.9}
+{"table": "physiochemical_protein-44963", "arm": "without both groups", "bytes": 262080, "size": 72709, "seconds": 37.3}
+{"table": "pumadyn32nh-44981", "arm": "no number model", "bytes": 261847, "size": 86512, "seconds": 28.4}
+{"table": "physiochemical_protein-44963", "arm": "only the cell above", "bytes": 262080, "size": 78108, "seconds": 42.3}
+{"table": "physiochemical_protein-44963", "arm": "only the two regressions", "bytes": 262080, "size": 73367, "seconds": 33.9}
+{"table": "pumadyn32nh-44981", "arm": "without the origins", "bytes": 261847, "size": 85999, "seconds": 40.9}
+{"table": "pumadyn32nh-44981", "arm": "without the trend", "bytes": 261847, "size": 85490, "seconds": 40.3}
+{"table": "pumadyn32nh-44981", "arm": "all predictors", "bytes": 261847, "size": 85495, "seconds": 42.5}
+{"table": "pumadyn32nh-44981", "arm": "without the cell above", "bytes": 261847, "size": 85488, "seconds": 45.1}
+{"table": "pumadyn32nh-44981", "arm": "without the mean", "bytes": 261847, "size": 85541, "seconds": 41.3}
+{"table": "pumadyn32nh-44981", "arm": "without the slow regression", "bytes": 261847, "size": 85497, "seconds": 39.3}
+{"table": "pumadyn32nh-44981", "arm": "without the fast regression", "bytes": 261847, "size": 85490, "seconds": 41.0}
+{"table": "pumadyn32nh-44981", "arm": "without the nearest row", "bytes": 261847, "size": 85491, "seconds": 39.2}
+{"table": "pumadyn32nh-44981", "arm": "without the last of the group", "bytes": 261847, "size": 85495, "seconds": 43.3}
+{"table": "pumadyn32nh-44981", "arm": "without regressions and nearest row", "bytes": 261847, "size": 85501, "seconds": 37.9}
+{"table": "pumadyn32nh-44981", "arm": "without the mean of the group", "bytes": 261847, "size": 85495, "seconds": 43.4}
+{"table": "pumadyn32nh-44981", "arm": "without both regressions", "bytes": 261847, "size": 85502, "seconds": 42.4}
+{"table": "qsar-biodeg-1494", "arm": "no number model", "bytes": 153178, "size": 24556, "seconds": 10.0}
+{"table": "pumadyn32nh-44981", "arm": "without both groups", "bytes": 261847, "size": 85495, "seconds": 42.7}
+{"table": "pumadyn32nh-44981", "arm": "only the two regressions", "bytes": 261847, "size": 85547, "seconds": 34.2}
+{"table": "pumadyn32nh-44981", "arm": "only the cell above", "bytes": 261847, "size": 85686, "seconds": 36.8}
+{"table": "qsar-biodeg-1494", "arm": "without the origins", "bytes": 153178, "size": 20125, "seconds": 25.9}
+{"table": "qsar-biodeg-1494", "arm": "all predictors", "bytes": 153178, "size": 20125, "seconds": 32.3}
+{"table": "qsar-biodeg-1494", "arm": "without the cell above", "bytes": 153178, "size": 20126, "seconds": 31.7}
+{"table": "qsar-biodeg-1494", "arm": "without the trend", "bytes": 153178, "size": 20129, "seconds": 32.1}
+{"table": "qsar-biodeg-1494", "arm": "without the mean", "bytes": 153178, "size": 20137, "seconds": 34.3}
+{"table": "qsar-biodeg-1494", "arm": "without the slow regression", "bytes": 153178, "size": 20191, "seconds": 28.1}
+{"table": "qsar-biodeg-1494", "arm": "without the nearest row", "bytes": 153178, "size": 20810, "seconds": 23.6}
+{"table": "qsar-biodeg-1494", "arm": "without the fast regression", "bytes": 153178, "size": 20169, "seconds": 24.6}
+{"table": "qsar-biodeg-1494", "arm": "without the last of the group", "bytes": 153178, "size": 20263, "seconds": 32.3}
+{"table": "qsar-biodeg-1494", "arm": "without the mean of the group", "bytes": 153178, "size": 20170, "seconds": 31.4}
+{"table": "qsar-biodeg-1494", "arm": "without both regressions", "bytes": 153178, "size": 20643, "seconds": 30.3}
+{"table": "qsar-biodeg-1494", "arm": "without regressions and nearest row", "bytes": 153178, "size": 22456, "seconds": 33.0}
+{"table": "qsar-biodeg-1494", "arm": "without both groups", "bytes": 153178, "size": 20468, "seconds": 31.2}
+{"table": "sarcos-44976", "arm": "no number model", "bytes": 262087, "size": 74471, "seconds": 19.6}
+{"table": "qsar-biodeg-1494", "arm": "only the cell above", "bytes": 153178, "size": 23742, "seconds": 24.0}
+{"table": "qsar-biodeg-1494", "arm": "only the two regressions", "bytes": 153178, "size": 21389, "seconds": 24.2}
+{"table": "sarcos-44976", "arm": "without the origins", "bytes": 262087, "size": 67726, "seconds": 38.3}
+{"table": "sarcos-44976", "arm": "without the cell above", "bytes": 262087, "size": 67591, "seconds": 42.7}
+{"table": "sarcos-44976", "arm": "all predictors", "bytes": 262087, "size": 67578, "seconds": 44.4}
+{"table": "sarcos-44976", "arm": "without the trend", "bytes": 262087, "size": 67619, "seconds": 43.1}
+{"table": "sarcos-44976", "arm": "without the mean", "bytes": 262087, "size": 67582, "seconds": 35.2}
+{"table": "sarcos-44976", "arm": "without the nearest row", "bytes": 262087, "size": 68022, "seconds": 38.3}
+{"table": "sarcos-44976", "arm": "without the fast regression", "bytes": 262087, "size": 67802, "seconds": 44.6}
+{"table": "sarcos-44976", "arm": "without the slow regression", "bytes": 262087, "size": 67649, "seconds": 45.2}
+{"table": "sarcos-44976", "arm": "without the last of the group", "bytes": 262087, "size": 67574, "seconds": 42.8}
+{"table": "sarcos-44976", "arm": "without the mean of the group", "bytes": 262087, "size": 67575, "seconds": 41.7}
+{"table": "sarcos-44976", "arm": "without both regressions", "bytes": 262087, "size": 69004, "seconds": 37.2}
+{"table": "sarcos-44976", "arm": "without regressions and nearest row", "bytes": 262087, "size": 72001, "seconds": 38.6}
+{"table": "sarcos-44976", "arm": "without both groups", "bytes": 262087, "size": 67572, "seconds": 37.6}
+{"table": "satimage-182", "arm": "no number model", "bytes": 262086, "size": 21170, "seconds": 34.7}
+{"table": "sarcos-44976", "arm": "only the cell above", "bytes": 262087, "size": 72614, "seconds": 37.8}
+{"table": "sarcos-44976", "arm": "only the two regressions", "bytes": 262087, "size": 68110, "seconds": 41.3}
+{"table": "satimage-182", "arm": "without the origins", "bytes": 262086, "size": 18679, "seconds": 46.8}
+{"table": "satimage-182", "arm": "all predictors", "bytes": 262086, "size": 18680, "seconds": 37.8}
+{"table": "satimage-182", "arm": "without the trend", "bytes": 262086, "size": 18701, "seconds": 36.2}
+{"table": "satimage-182", "arm": "without the cell above", "bytes": 262086, "size": 18675, "seconds": 43.0}
+{"table": "satimage-182", "arm": "without the mean", "bytes": 262086, "size": 18688, "seconds": 42.1}
+{"table": "satimage-182", "arm": "without the slow regression", "bytes": 262086, "size": 18747, "seconds": 45.1}
+{"table": "satimage-182", "arm": "without the fast regression", "bytes": 262086, "size": 18712, "seconds": 44.3}
+{"table": "satimage-182", "arm": "without the nearest row", "bytes": 262086, "size": 18789, "seconds": 49.8}
+{"table": "satimage-182", "arm": "without the last of the group", "bytes": 262086, "size": 18936, "seconds": 43.1}
+{"table": "satimage-182", "arm": "without the mean of the group", "bytes": 262086, "size": 18700, "seconds": 44.9}
+{"table": "satimage-182", "arm": "without both regressions", "bytes": 262086, "size": 19238, "seconds": 48.6}
+{"table": "satimage-182", "arm": "without regressions and nearest row", "bytes": 262086, "size": 19828, "seconds": 44.5}
+{"table": "satimage-182", "arm": "without both groups", "bytes": 262086, "size": 18990, "seconds": 47.1}
+{"table": "segment-40984", "arm": "no number model", "bytes": 262087, "size": 42272, "seconds": 27.3}
+{"table": "satimage-182", "arm": "only the cell above", "bytes": 262086, "size": 21444, "seconds": 38.3}
+{"table": "satimage-182", "arm": "only the two regressions", "bytes": 262086, "size": 18998, "seconds": 42.0}
+{"table": "segment-40984", "arm": "without the origins", "bytes": 262087, "size": 30342, "seconds": 50.1}
+{"table": "segment-40984", "arm": "without the cell above", "bytes": 262087, "size": 30489, "seconds": 46.2}
+{"table": "segment-40984", "arm": "all predictors", "bytes": 262087, "size": 30500, "seconds": 54.7}
+{"table": "segment-40984", "arm": "without the trend", "bytes": 262087, "size": 30481, "seconds": 53.3}
+{"table": "segment-40984", "arm": "without the mean", "bytes": 262087, "size": 30512, "seconds": 52.3}
+{"table": "segment-40984", "arm": "without the slow regression", "bytes": 262087, "size": 30840, "seconds": 53.3}
+{"table": "segment-40984", "arm": "without the fast regression", "bytes": 262087, "size": 30495, "seconds": 52.6}
+{"table": "segment-40984", "arm": "without the nearest row", "bytes": 262087, "size": 31234, "seconds": 47.5}
+{"table": "segment-40984", "arm": "without the last of the group", "bytes": 262087, "size": 30501, "seconds": 37.3}
+{"table": "segment-40984", "arm": "without the mean of the group", "bytes": 262087, "size": 30495, "seconds": 40.4}
+{"table": "segment-40984", "arm": "without both regressions", "bytes": 262087, "size": 35274, "seconds": 41.6}
+{"table": "segment-40984", "arm": "without regressions and nearest row", "bytes": 262087, "size": 38844, "seconds": 44.6}
+{"table": "segment-40984", "arm": "without both groups", "bytes": 262087, "size": 30591, "seconds": 44.3}
+{"table": "segment-40984", "arm": "only the cell above", "bytes": 262087, "size": 39940, "seconds": 45.3}
+{"table": "sick-38", "arm": "no number model", "bytes": 262100, "size": 18066, "seconds": 36.4}
+{"table": "segment-40984", "arm": "only the two regressions", "bytes": 262087, "size": 31497, "seconds": 47.5}
+{"table": "sick-38", "arm": "without the origins", "bytes": 262100, "size": 17453, "seconds": 37.1}
+{"table": "sick-38", "arm": "all predictors", "bytes": 262100, "size": 17453, "seconds": 32.6}
+{"table": "sick-38", "arm": "without the cell above", "bytes": 262100, "size": 17450, "seconds": 31.9}
+{"table": "sick-38", "arm": "without the trend", "bytes": 262100, "size": 17449, "seconds": 33.2}
+{"table": "sick-38", "arm": "without the slow regression", "bytes": 262100, "size": 17477, "seconds": 29.4}
+{"table": "sick-38", "arm": "without the mean", "bytes": 262100, "size": 17462, "seconds": 36.0}
+{"table": "sick-38", "arm": "without the fast regression", "bytes": 262100, "size": 17454, "seconds": 36.0}
+{"table": "sick-38", "arm": "without the nearest row", "bytes": 262100, "size": 17456, "seconds": 36.8}
+{"table": "sick-38", "arm": "without the mean of the group", "bytes": 262100, "size": 17460, "seconds": 21.3}
+{"table": "sick-38", "arm": "without the last of the group", "bytes": 262100, "size": 17451, "seconds": 41.6}
+{"table": "sick-38", "arm": "without both regressions", "bytes": 262100, "size": 17562, "seconds": 33.5}
+{"table": "sick-38", "arm": "without regressions and nearest row", "bytes": 262100, "size": 17595, "seconds": 33.5}
+{"table": "sick-38", "arm": "without both groups", "bytes": 262100, "size": 17459, "seconds": 42.9}
+{"table": "sick-38", "arm": "only the two regressions", "bytes": 262100, "size": 17471, "seconds": 34.8}
+{"table": "sick-38", "arm": "only the cell above", "bytes": 262100, "size": 17795, "seconds": 40.1}
+{"table": "space_ga-45402", "arm": "no number model", "bytes": 262059, "size": 86364, "seconds": 31.2}
+{"table": "space_ga-45402", "arm": "without the origins", "bytes": 262059, "size": 82551, "seconds": 37.4}
+{"table": "space_ga-45402", "arm": "without the cell above", "bytes": 262059, "size": 46928, "seconds": 32.4}
+{"table": "space_ga-45402", "arm": "without the trend", "bytes": 262059, "size": 46923, "seconds": 35.0}
+{"table": "space_ga-45402", "arm": "all predictors", "bytes": 262059, "size": 46923, "seconds": 37.2}
+{"table": "space_ga-45402", "arm": "without the mean", "bytes": 262059, "size": 46929, "seconds": 39.5}
+{"table": "space_ga-45402", "arm": "without the nearest row", "bytes": 262059, "size": 46937, "seconds": 30.5}
+{"table": "space_ga-45402", "arm": "without the slow regression", "bytes": 262059, "size": 46952, "seconds": 37.4}
+{"table": "space_ga-45402", "arm": "without the fast regression", "bytes": 262059, "size": 47023, "seconds": 34.9}
+{"table": "space_ga-45402", "arm": "without the last of the group", "bytes": 262059, "size": 46922, "seconds": 37.1}
+{"table": "space_ga-45402", "arm": "without regressions and nearest row", "bytes": 262059, "size": 49299, "seconds": 35.5}
+{"table": "space_ga-45402", "arm": "without both regressions", "bytes": 262059, "size": 47792, "seconds": 39.2}
+{"table": "space_ga-45402", "arm": "without the mean of the group", "bytes": 262059, "size": 46922, "seconds": 44.9}
+{"table": "space_ga-45402", "arm": "only the cell above", "bytes": 262059, "size": 49380, "seconds": 30.7}
+{"table": "spambase-44", "arm": "no number model", "bytes": 262039, "size": 27309, "seconds": 26.6}
+{"table": "space_ga-45402", "arm": "only the two regressions", "bytes": 262059, "size": 46949, "seconds": 33.6}
+{"table": "space_ga-45402", "arm": "without both groups", "bytes": 262059, "size": 46920, "seconds": 42.7}
+{"table": "spambase-44", "arm": "all predictors", "bytes": 262039, "size": 25064, "seconds": 57.3}
+{"table": "spambase-44", "arm": "without the origins", "bytes": 262039, "size": 25064, "seconds": 61.0}
+{"table": "spambase-44", "arm": "without the trend", "bytes": 262039, "size": 25053, "seconds": 58.7}
+{"table": "spambase-44", "arm": "without the cell above", "bytes": 262039, "size": 25046, "seconds": 63.4}
+{"table": "spambase-44", "arm": "without the slow regression", "bytes": 262039, "size": 25064, "seconds": 57.3}
+{"table": "spambase-44", "arm": "without the mean", "bytes": 262039, "size": 25052, "seconds": 64.3}
+{"table": "spambase-44", "arm": "without the fast regression", "bytes": 262039, "size": 25058, "seconds": 64.5}
+{"table": "spambase-44", "arm": "without the nearest row", "bytes": 262039, "size": 25888, "seconds": 64.3}
+{"table": "spambase-44", "arm": "without the last of the group", "bytes": 262039, "size": 25118, "seconds": 48.4}
+{"table": "spambase-44", "arm": "without the mean of the group", "bytes": 262039, "size": 25062, "seconds": 58.3}
+{"table": "spambase-44", "arm": "without regressions and nearest row", "bytes": 262039, "size": 25998, "seconds": 55.4}
+{"table": "spambase-44", "arm": "without both regressions", "bytes": 262039, "size": 25081, "seconds": 59.5}
+{"table": "steel-plates-fault-40982", "arm": "no number model", "bytes": 262056, "size": 50365, "seconds": 27.9}
+{"table": "spambase-44", "arm": "without both groups", "bytes": 262039, "size": 25143, "seconds": 64.9}
+{"table": "spambase-44", "arm": "only the cell above", "bytes": 262039, "size": 26427, "seconds": 58.8}
+{"table": "spambase-44", "arm": "only the two regressions", "bytes": 262039, "size": 26093, "seconds": 52.8}
+{"table": "steel-plates-fault-40982", "arm": "without the origins", "bytes": 262056, "size": 40261, "seconds": 47.2}
+{"table": "steel-plates-fault-40982", "arm": "all predictors", "bytes": 262056, "size": 40261, "seconds": 45.4}
+{"table": "steel-plates-fault-40982", "arm": "without the trend", "bytes": 262056, "size": 40319, "seconds": 36.7}
+{"table": "steel-plates-fault-40982", "arm": "without the cell above", "bytes": 262056, "size": 40441, "seconds": 42.5}
+{"table": "steel-plates-fault-40982", "arm": "without the mean", "bytes": 262056, "size": 40289, "seconds": 43.8}
+{"table": "steel-plates-fault-40982", "arm": "without the slow regression", "bytes": 262056, "size": 40413, "seconds": 43.3}
+{"table": "steel-plates-fault-40982", "arm": "without the fast regression", "bytes": 262056, "size": 40731, "seconds": 42.2}
+{"table": "steel-plates-fault-40982", "arm": "without the nearest row", "bytes": 262056, "size": 40578, "seconds": 44.5}
+{"table": "steel-plates-fault-40982", "arm": "without the last of the group", "bytes": 262056, "size": 40565, "seconds": 43.5}
+{"table": "steel-plates-fault-40982", "arm": "without both regressions", "bytes": 262056, "size": 42956, "seconds": 42.0}
+{"table": "steel-plates-fault-40982", "arm": "without the mean of the group", "bytes": 262056, "size": 40313, "seconds": 43.5}
+{"table": "steel-plates-fault-40982", "arm": "without regressions and nearest row", "bytes": 262056, "size": 45129, "seconds": 43.2}
+{"table": "student_performance_por-44967", "arm": "no number model", "bytes": 90396, "size": 4394, "seconds": 9.2}
+{"table": "student_performance_por-44967", "arm": "without the origins", "bytes": 90396, "size": 4189, "seconds": 12.9}
+{"table": "steel-plates-fault-40982", "arm": "only the cell above", "bytes": 262056, "size": 46942, "seconds": 34.0}
+{"table": "steel-plates-fault-40982", "arm": "without both groups", "bytes": 262056, "size": 41031, "seconds": 43.6}
+{"table": "steel-plates-fault-40982", "arm": "only the two regressions", "bytes": 262056, "size": 42080, "seconds": 38.5}
+{"table": "student_performance_por-44967", "arm": "all predictors", "bytes": 90396, "size": 4189, "seconds": 13.9}
+{"table": "student_performance_por-44967", "arm": "without the cell above", "bytes": 90396, "size": 4188, "seconds": 10.2}
+{"table": "student_performance_por-44967", "arm": "without the trend", "bytes": 90396, "size": 4188, "seconds": 12.2}
+{"table": "student_performance_por-44967", "arm": "without the mean", "bytes": 90396, "size": 4197, "seconds": 12.6}
+{"table": "student_performance_por-44967", "arm": "without the slow regression", "bytes": 90396, "size": 4194, "seconds": 11.8}
+{"table": "student_performance_por-44967", "arm": "without the fast regression", "bytes": 90396, "size": 4190, "seconds": 12.4}
+{"table": "student_performance_por-44967", "arm": "without the nearest row", "bytes": 90396, "size": 4191, "seconds": 13.4}
+{"table": "student_performance_por-44967", "arm": "without the last of the group", "bytes": 90396, "size": 4188, "seconds": 14.8}
+{"table": "student_performance_por-44967", "arm": "without both regressions", "bytes": 90396, "size": 4210, "seconds": 12.0}
+{"table": "student_performance_por-44967", "arm": "without the mean of the group", "bytes": 90396, "size": 4193, "seconds": 13.5}
+{"table": "student_performance_por-44967", "arm": "without regressions and nearest row", "bytes": 90396, "size": 4220, "seconds": 13.0}
+{"table": "student_performance_por-44967", "arm": "without both groups", "bytes": 90396, "size": 4191, "seconds": 10.7}
+{"table": "student_performance_por-44967", "arm": "only the two regressions", "bytes": 90396, "size": 4208, "seconds": 9.3}
+{"table": "student_performance_por-44967", "arm": "only the cell above", "bytes": 90396, "size": 4317, "seconds": 11.0}
+{"table": "superconductivity-44964", "arm": "no number model", "bytes": 261566, "size": 46463, "seconds": 25.3}
+{"table": "superconductivity-44964", "arm": "without the cell above", "bytes": 261566, "size": 39725, "seconds": 37.4}
+{"table": "superconductivity-44964", "arm": "without the origins", "bytes": 261566, "size": 41135, "seconds": 40.7}
+{"table": "superconductivity-44964", "arm": "all predictors", "bytes": 261566, "size": 39730, "seconds": 42.6}
+{"table": "superconductivity-44964", "arm": "without the trend", "bytes": 261566, "size": 40013, "seconds": 40.8}
+{"table": "superconductivity-44964", "arm": "without the mean", "bytes": 261566, "size": 39727, "seconds": 38.5}
+{"table": "superconductivity-44964", "arm": "without the slow regression", "bytes": 261566, "size": 39785, "seconds": 37.1}
+{"table": "superconductivity-44964", "arm": "without the fast regression", "bytes": 261566, "size": 39795, "seconds": 35.4}
+{"table": "superconductivity-44964", "arm": "without the nearest row", "bytes": 261566, "size": 39907, "seconds": 33.6}
+{"table": "superconductivity-44964", "arm": "without both regressions", "bytes": 261566, "size": 40217, "seconds": 41.6}
+{"table": "superconductivity-44964", "arm": "without the last of the group", "bytes": 261566, "size": 39777, "seconds": 44.3}
+{"table": "superconductivity-44964", "arm": "without the mean of the group", "bytes": 261566, "size": 39840, "seconds": 46.1}
+{"table": "superconductivity-44964", "arm": "without regressions and nearest row", "bytes": 261566, "size": 40674, "seconds": 40.2}
+{"table": "superconductivity-44964", "arm": "only the two regressions", "bytes": 261566, "size": 41951, "seconds": 28.6}
+{"table": "texture-40499", "arm": "no number model", "bytes": 262094, "size": 38556, "seconds": 22.1}
+{"table": "superconductivity-44964", "arm": "only the cell above", "bytes": 261566, "size": 43040, "seconds": 37.6}
+{"table": "superconductivity-44964", "arm": "without both groups", "bytes": 261566, "size": 40514, "seconds": 40.0}
+{"table": "texture-40499", "arm": "all predictors", "bytes": 262094, "size": 27821, "seconds": 37.9}
+{"table": "texture-40499", "arm": "without the origins", "bytes": 262094, "size": 27821, "seconds": 46.6}
+{"table": "texture-40499", "arm": "without the trend", "bytes": 262094, "size": 27819, "seconds": 40.4}
+{"table": "texture-40499", "arm": "without the cell above", "bytes": 262094, "size": 27818, "seconds": 51.1}
+{"table": "texture-40499", "arm": "without the mean", "bytes": 262094, "size": 27822, "seconds": 50.2}
+{"table": "texture-40499", "arm": "without the fast regression", "bytes": 262094, "size": 28072, "seconds": 51.1}
+{"table": "texture-40499", "arm": "without the slow regression", "bytes": 262094, "size": 27908, "seconds": 55.3}
+{"table": "texture-40499", "arm": "without the nearest row", "bytes": 262094, "size": 27879, "seconds": 50.4}
+{"table": "texture-40499", "arm": "without the mean of the group", "bytes": 262094, "size": 27818, "seconds": 43.4}
+{"table": "texture-40499", "arm": "without the last of the group", "bytes": 262094, "size": 27818, "seconds": 49.7}
+{"table": "texture-40499", "arm": "without both regressions", "bytes": 262094, "size": 32158, "seconds": 48.5}
+{"table": "texture-40499", "arm": "without regressions and nearest row", "bytes": 262094, "size": 36007, "seconds": 46.6}
+{"table": "video_transcoding-44974", "arm": "no number model", "bytes": 262106, "size": 6268, "seconds": 21.5}
+{"table": "texture-40499", "arm": "without both groups", "bytes": 262094, "size": 27820, "seconds": 36.7}
+{"table": "texture-40499", "arm": "only the cell above", "bytes": 262094, "size": 37671, "seconds": 40.3}
+{"table": "texture-40499", "arm": "only the two regressions", "bytes": 262094, "size": 27866, "seconds": 38.5}
+{"table": "video_transcoding-44974", "arm": "without the origins", "bytes": 262106, "size": 4873, "seconds": 41.4}
+{"table": "video_transcoding-44974", "arm": "all predictors", "bytes": 262106, "size": 4875, "seconds": 39.4}
+{"table": "video_transcoding-44974", "arm": "without the cell above", "bytes": 262106, "size": 4983, "seconds": 41.9}
+{"table": "video_transcoding-44974", "arm": "without the trend", "bytes": 262106, "size": 4895, "seconds": 37.9}
+{"table": "video_transcoding-44974", "arm": "without the slow regression", "bytes": 262106, "size": 4873, "seconds": 34.8}
+{"table": "video_transcoding-44974", "arm": "without the mean", "bytes": 262106, "size": 4872, "seconds": 40.1}
+{"table": "video_transcoding-44974", "arm": "without the nearest row", "bytes": 262106, "size": 4987, "seconds": 36.7}
+{"table": "video_transcoding-44974", "arm": "without the fast regression", "bytes": 262106, "size": 4872, "seconds": 39.5}
+{"table": "video_transcoding-44974", "arm": "without the mean of the group", "bytes": 262106, "size": 4874, "seconds": 31.4}
+{"table": "video_transcoding-44974", "arm": "without regressions and nearest row", "bytes": 262106, "size": 4994, "seconds": 27.8}
+{"table": "video_transcoding-44974", "arm": "without the last of the group", "bytes": 262106, "size": 4907, "seconds": 39.2}
+{"table": "video_transcoding-44974", "arm": "without both regressions", "bytes": 262106, "size": 4873, "seconds": 38.4}
+{"table": "video_transcoding-44974", "arm": "only the cell above", "bytes": 262106, "size": 5244, "seconds": 30.5}
+{"table": "video_transcoding-44974", "arm": "only the two regressions", "bytes": 262106, "size": 5524, "seconds": 33.5}
+{"table": "video_transcoding-44974", "arm": "without both groups", "bytes": 262106, "size": 4907, "seconds": 38.4}
+{"table": "wall-robot-navigation-1497", "arm": "no number model", "bytes": 262063, "size": 38569, "seconds": 35.1}
+{"table": "wall-robot-navigation-1497", "arm": "without the origins", "bytes": 262063, "size": 31861, "seconds": 44.3}
+{"table": "wall-robot-navigation-1497", "arm": "all predictors", "bytes": 262063, "size": 31861, "seconds": 50.5}
+{"table": "wall-robot-navigation-1497", "arm": "without the cell above", "bytes": 262063, "size": 32297, "seconds": 49.7}
+{"table": "wall-robot-navigation-1497", "arm": "without the trend", "bytes": 262063, "size": 33942, "seconds": 43.0}
+{"table": "wall-robot-navigation-1497", "arm": "without the mean", "bytes": 262063, "size": 31863, "seconds": 49.1}
+{"table": "wall-robot-navigation-1497", "arm": "without the fast regression", "bytes": 262063, "size": 31858, "seconds": 42.2}
+{"table": "wall-robot-navigation-1497", "arm": "without the slow regression", "bytes": 262063, "size": 31858, "seconds": 45.7}
+{"table": "wall-robot-navigation-1497", "arm": "without the nearest row", "bytes": 262063, "size": 31866, "seconds": 45.7}
+{"table": "wall-robot-navigation-1497", "arm": "without the last of the group", "bytes": 262063, "size": 31858, "seconds": 46.4}
+{"table": "wall-robot-navigation-1497", "arm": "without both regressions", "bytes": 262063, "size": 31861, "seconds": 43.1}
+{"table": "wall-robot-navigation-1497", "arm": "without regressions and nearest row", "bytes": 262063, "size": 31868, "seconds": 43.9}
+{"table": "wall-robot-navigation-1497", "arm": "without the mean of the group", "bytes": 262063, "size": 31858, "seconds": 50.5}
+{"table": "wave_energy-44975", "arm": "no number model", "bytes": 261881, "size": 83756, "seconds": 23.5}
+{"table": "wall-robot-navigation-1497", "arm": "only the cell above", "bytes": 262063, "size": 33994, "seconds": 36.0}
+{"table": "wall-robot-navigation-1497", "arm": "only the two regressions", "bytes": 262063, "size": 37979, "seconds": 35.4}
+{"table": "wall-robot-navigation-1497", "arm": "without both groups", "bytes": 262063, "size": 31860, "seconds": 44.1}
+{"table": "wave_energy-44975", "arm": "without the origins", "bytes": 261881, "size": 82014, "seconds": 33.4}
+{"table": "wave_energy-44975", "arm": "without the cell above", "bytes": 261881, "size": 82034, "seconds": 27.1}
+{"table": "wave_energy-44975", "arm": "all predictors", "bytes": 261881, "size": 82031, "seconds": 33.8}
+{"table": "wave_energy-44975", "arm": "without the trend", "bytes": 261881, "size": 82025, "seconds": 34.5}
+{"table": "wave_energy-44975", "arm": "without the mean", "bytes": 261881, "size": 82065, "seconds": 30.6}
+{"table": "wave_energy-44975", "arm": "without the fast regression", "bytes": 261881, "size": 82045, "seconds": 26.7}
+{"table": "wave_energy-44975", "arm": "without the nearest row", "bytes": 261881, "size": 82061, "seconds": 27.3}
+{"table": "wave_energy-44975", "arm": "without the slow regression", "bytes": 261881, "size": 82059, "seconds": 35.5}
+{"table": "wave_energy-44975", "arm": "without the last of the group", "bytes": 261881, "size": 82023, "seconds": 29.3}
+{"table": "wave_energy-44975", "arm": "without both regressions", "bytes": 261881, "size": 82286, "seconds": 21.2}
+{"table": "wave_energy-44975", "arm": "without the mean of the group", "bytes": 261881, "size": 82026, "seconds": 31.8}
+{"table": "wave_energy-44975", "arm": "without regressions and nearest row", "bytes": 261881, "size": 82550, "seconds": 26.2}
+{"table": "wave_energy-44975", "arm": "without both groups", "bytes": 261881, "size": 82019, "seconds": 23.5}
+{"table": "white_wine-44971", "arm": "no number model", "bytes": 262113, "size": 37252, "seconds": 21.8}
+{"table": "wave_energy-44975", "arm": "only the cell above", "bytes": 261881, "size": 82756, "seconds": 29.0}
+{"table": "wave_energy-44975", "arm": "only the two regressions", "bytes": 261881, "size": 82116, "seconds": 36.1}
+{"table": "white_wine-44971", "arm": "without the origins", "bytes": 262113, "size": 34674, "seconds": 46.6}
+{"table": "white_wine-44971", "arm": "without the cell above", "bytes": 262113, "size": 34656, "seconds": 48.7}
+{"table": "white_wine-44971", "arm": "all predictors", "bytes": 262113, "size": 34655, "seconds": 52.0}
+{"table": "white_wine-44971", "arm": "without the trend", "bytes": 262113, "size": 34651, "seconds": 46.6}
+{"table": "white_wine-44971", "arm": "without the mean", "bytes": 262113, "size": 34659, "seconds": 51.2}
+{"table": "white_wine-44971", "arm": "without the slow regression", "bytes": 262113, "size": 34748, "seconds": 45.9}
+{"table": "white_wine-44971", "arm": "without the fast regression", "bytes": 262113, "size": 34711, "seconds": 46.8}
+{"table": "white_wine-44971", "arm": "without the nearest row", "bytes": 262113, "size": 34823, "seconds": 45.2}
+{"table": "white_wine-44971", "arm": "without the last of the group", "bytes": 262113, "size": 34740, "seconds": 53.9}
+{"table": "white_wine-44971", "arm": "without both regressions", "bytes": 262113, "size": 35181, "seconds": 51.0}
+{"table": "white_wine-44971", "arm": "without the mean of the group", "bytes": 262113, "size": 34656, "seconds": 54.5}
+{"table": "white_wine-44971", "arm": "without regressions and nearest row", "bytes": 262113, "size": 35952, "seconds": 51.8}
+{"table": "wilt-40983", "arm": "no number model", "bytes": 256325, "size": 67218, "seconds": 29.7}
+{"table": "white_wine-44971", "arm": "only the two regressions", "bytes": 262113, "size": 34915, "seconds": 36.9}
+{"table": "white_wine-44971", "arm": "only the cell above", "bytes": 262113, "size": 36696, "seconds": 38.9}
+{"table": "white_wine-44971", "arm": "without both groups", "bytes": 262113, "size": 34749, "seconds": 43.3}
+{"table": "wilt-40983", "arm": "all predictors", "bytes": 256325, "size": 63319, "seconds": 41.3}
+{"table": "wilt-40983", "arm": "without the origins", "bytes": 256325, "size": 64027, "seconds": 43.0}
+{"table": "wilt-40983", "arm": "without the trend", "bytes": 256325, "size": 63310, "seconds": 42.0}
+{"table": "wilt-40983", "arm": "without the cell above", "bytes": 256325, "size": 63311, "seconds": 46.1}
+{"table": "wilt-40983", "arm": "without the fast regression", "bytes": 256325, "size": 63425, "seconds": 44.2}
+{"table": "wilt-40983", "arm": "without the mean", "bytes": 256325, "size": 63322, "seconds": 48.0}
+{"table": "wilt-40983", "arm": "without the slow regression", "bytes": 256325, "size": 63326, "seconds": 49.3}
+{"table": "wilt-40983", "arm": "without the nearest row", "bytes": 256325, "size": 63354, "seconds": 47.4}
+{"table": "wilt-40983", "arm": "without the last of the group", "bytes": 256325, "size": 63317, "seconds": 34.1}
+{"table": "wilt-40983", "arm": "without both regressions", "bytes": 256325, "size": 63648, "seconds": 37.6}
+{"table": "wilt-40983", "arm": "without regressions and nearest row", "bytes": 256325, "size": 64154, "seconds": 38.4}
+{"table": "wilt-40983", "arm": "without the mean of the group", "bytes": 256325, "size": 63318, "seconds": 43.0}
+{"table": "wilt-40983", "arm": "only the cell above", "bytes": 256325, "size": 64301, "seconds": 33.4}
+{"table": "wilt-40983", "arm": "without both groups", "bytes": 256325, "size": 63364, "seconds": 41.4}
+{"table": "wilt-40983", "arm": "only the two regressions", "bytes": 256325, "size": 63387, "seconds": 34.7}

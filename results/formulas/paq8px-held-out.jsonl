@@ -1,0 +1,798 @@
+{"table": "pharmaverseadam/adbcva_ophtha", "arm": "paq8px", "bytes": 262051, "size": 4940, "seconds": 248.4}
+{"table": "pharmaverseadam/advfq_ophtha", "arm": "paq8px", "bytes": 261850, "size": 2470, "seconds": 250.3}
+{"table": "openintro/loans_full_schema", "arm": "paq8px", "bytes": 261972, "size": 38478, "seconds": 265.7}
+{"table": "pharmaversesdtm/oe_ophtha", "arm": "paq8px", "bytes": 261897, "size": 2279, "seconds": 235.6}
+{"table": "pharmaversesdtm/tr_onco", "arm": "paq8px", "bytes": 262057, "size": 1317, "seconds": 248.3}
+{"table": "pharmaversesdtm/eg", "arm": "paq8px", "bytes": 262093, "size": 2428, "seconds": 246.1}
+{"table": "pharmaversesdtm/lb", "arm": "paq8px", "bytes": 261979, "size": 4601, "seconds": 256.5}
+{"table": "wooldridge/mathpnl", "arm": "paq8px", "bytes": 261795, "size": 43353, "seconds": 236.7}
+{"table": "Lahman/People", "arm": "paq8px", "bytes": 262085, "size": 36306, "seconds": 278.1}
+{"table": "crimedatasets/vehiclethefts_tbl_df", "arm": "paq8px", "bytes": 262039, "size": 26100, "seconds": 247.3}
+{"table": "nycflights13/flights", "arm": "paq8px", "bytes": 262082, "size": 25574, "seconds": 251.7}
+{"table": "ggplot2movies/movies", "arm": "paq8px", "bytes": 262139, "size": 34481, "seconds": 240.6}
+{"table": "wooldridge/labsup", "arm": "paq8px", "bytes": 262142, "size": 28640, "seconds": 206.2}
+{"table": "Lahman/Pitching", "arm": "paq8px", "bytes": 262133, "size": 43477, "seconds": 232.6}
+{"table": "nycflights13/weather", "arm": "paq8px", "bytes": 262097, "size": 12379, "seconds": 225.1}
+{"table": "fivethirtyeight/senate_seat_forecast", "arm": "paq8px", "bytes": 262076, "size": 11043, "seconds": 227.5}
+{"table": "ratdat/complete", "arm": "paq8px", "bytes": 262101, "size": 8375, "seconds": 241.6}
+{"table": "openintro/nycflights", "arm": "paq8px", "bytes": 262121, "size": 43529, "seconds": 264.9}
+{"table": "Lahman/Appearances", "arm": "paq8px", "bytes": 262131, "size": 23109, "seconds": 196.7}
+{"table": "Lahman/Fielding", "arm": "paq8px", "bytes": 262110, "size": 27592, "seconds": 227.6}
+{"table": "ggplot2/diamonds", "arm": "paq8px", "bytes": 262129, "size": 26101, "seconds": 224.9}
+{"table": "mlmRev/star", "arm": "paq8px", "bytes": 262143, "size": 19063, "seconds": 260.6}
+{"table": "modeldata/cells", "arm": "paq8px", "bytes": 261912, "size": 90852, "seconds": 235.4}
+{"table": "stevedata/anes_partytherms", "arm": "paq8px", "bytes": 262143, "size": 22160, "seconds": 223.8}
+{"table": "pharmaverseadam/adrs_onco", "arm": "paq8px", "bytes": 261783, "size": 1912, "seconds": 236.7}
+{"table": "camerondata/vietnam_ind", "arm": "paq8px", "bytes": 262127, "size": 24104, "seconds": 215.7}
+{"table": "pharmaverseadam/adppk", "arm": "paq8px", "bytes": 261976, "size": 7673, "seconds": 224.9}
+{"table": "wooldridge/alcohol", "arm": "paq8px", "bytes": 262008, "size": 8150, "seconds": 212.2}
+{"table": "mlmRev/Chem97", "arm": "paq8px", "bytes": 262132, "size": 11589, "seconds": 225.0}
+{"table": "Ecdat/VietNamI", "arm": "paq8px", "bytes": 262109, "size": 18730, "seconds": 232.2}
+{"table": "openintro/labor_market_discrimination", "arm": "paq8px", "bytes": 262076, "size": 11020, "seconds": 206.6}
+{"table": "modeldata/ames", "arm": "paq8px", "bytes": 261782, "size": 14515, "seconds": 250.4}
+{"table": "openintro/sp500_1950_2018", "arm": "paq8px", "bytes": 262111, "size": 12401, "seconds": 222.3}
+{"table": "pharmaversesdtm/cm", "arm": "paq8px", "bytes": 262058, "size": 4705, "seconds": 241.6}
+{"table": "COUNT/rwm5yr", "arm": "paq8px", "bytes": 262141, "size": 15002, "seconds": 215.2}
+{"table": "modeldata/check_times", "arm": "paq8px", "bytes": 262111, "size": 51744, "seconds": 234.9}
+{"table": "ratdat/surveys", "arm": "paq8px", "bytes": 262129, "size": 17441, "seconds": 250.7}
+{"table": "openintro/ames", "arm": "paq8px", "bytes": 262121, "size": 19117, "seconds": 250.2}
+{"table": "crimedatasets/crimOffenders_df", "arm": "paq8px", "bytes": 262113, "size": 14788, "seconds": 242.5}
+{"table": "Ecdat/BudgetFood", "arm": "paq8px", "bytes": 262143, "size": 72995, "seconds": 245.5}
+{"table": "Lahman/FieldingPost", "arm": "paq8px", "bytes": 262117, "size": 18940, "seconds": 236.5}
+{"table": "survival/nafld1", "arm": "paq8px", "bytes": 262121, "size": 67373, "seconds": 254.9}
+{"table": "openintro/yrbss", "arm": "paq8px", "bytes": 262089, "size": 16697, "seconds": 240.3}
+{"table": "modeldata/wa_churn", "arm": "paq8px", "bytes": 262035, "size": 13471, "seconds": 236.2}
+{"table": "pharmaversesdtm/rs_onco", "arm": "paq8px", "bytes": 262101, "size": 1239, "seconds": 228.8}
+{"table": "pharmaversesdtm/pc", "arm": "paq8px", "bytes": 262121, "size": 6489, "seconds": 233.4}
+{"table": "wooldridge/twoyear", "arm": "paq8px", "bytes": 262131, "size": 30740, "seconds": 219.0}
+{"table": "Lahman/Teams", "arm": "paq8px", "bytes": 262036, "size": 42438, "seconds": 252.4}
+{"table": "wooldridge/k401ksubs", "arm": "paq8px", "bytes": 262082, "size": 41687, "seconds": 246.6}
+{"table": "DAAG/cps1", "arm": "paq8px", "bytes": 262110, "size": 45872, "seconds": 247.0}
+{"table": "wooldridge/airfare", "arm": "paq8px", "bytes": 262120, "size": 27467, "seconds": 239.1}
+{"table": "Lahman/PitchingPost", "arm": "paq8px", "bytes": 262106, "size": 27668, "seconds": 239.8}
+{"table": "pharmaverseadam/adcoeq_metabolic", "arm": "paq8px", "bytes": 261841, "size": 4083, "seconds": 238.8}
+{"table": "wooldridge/crime4", "arm": "paq8px", "bytes": 261610, "size": 72073, "seconds": 226.8}
+{"table": "OncoDataSets/ProstateMethylation_df", "arm": "paq8px", "bytes": 262098, "size": 76568, "seconds": 242.2}
+{"table": "causaldata/black_politicians", "arm": "paq8px", "bytes": 262068, "size": 52113, "seconds": 226.6}
+{"table": "mlmRev/Hsb82", "arm": "paq8px", "bytes": 262122, "size": 17730, "seconds": 243.0}
+{"table": "Ecdat/Tuna", "arm": "paq8px", "bytes": 262135, "size": 7862, "seconds": 234.2}
+{"table": "wooldridge/cps91", "arm": "paq8px", "bytes": 262105, "size": 34853, "seconds": 232.5}
+{"table": "fivethirtyeight/governor_state_forecast", "arm": "paq8px", "bytes": 262136, "size": 13188, "seconds": 254.0}
+{"table": "modeldata/mlc_churn", "arm": "paq8px", "bytes": 262061, "size": 38943, "seconds": 255.0}
+{"table": "wooldridge/benefits", "arm": "paq8px", "bytes": 262029, "size": 42088, "seconds": 246.3}
+{"table": "Stat2Data/Kershaw", "arm": "paq8px", "bytes": 262044, "size": 24047, "seconds": 257.3}
+{"table": "causaldata/nhefs", "arm": "paq8px", "bytes": 262012, "size": 22198, "seconds": 212.5}
+{"table": "fivethirtyeight/generic_polllist", "arm": "paq8px", "bytes": 262051, "size": 15228, "seconds": 237.2}
+{"table": "causaldata/nhefs_complete", "arm": "paq8px", "bytes": 262130, "size": 22133, "seconds": 208.0}
+{"table": "plm/Males", "arm": "paq8px", "bytes": 262091, "size": 14438, "seconds": 237.5}
+{"table": "dslabs/polls_us_election_2016", "arm": "paq8px", "bytes": 262083, "size": 35130, "seconds": 254.6}
+{"table": "CardioDataSets/scottish_CVD_df", "arm": "paq8px", "bytes": 262115, "size": 9924, "seconds": 247.7}
+{"table": "gt/nuclides", "arm": "paq8px", "bytes": 262112, "size": 37011, "seconds": 250.3}
+{"table": "plm/Snmesp", "arm": "paq8px", "bytes": 262083, "size": 62519, "seconds": 247.7}
+{"table": "causaldata/castle", "arm": "paq8px", "bytes": 261688, "size": 50746, "seconds": 208.4}
+{"table": "Ecdat/Benefits", "arm": "paq8px", "bytes": 262124, "size": 21089, "seconds": 231.9}
+{"table": "wooldridge/catholic", "arm": "paq8px", "bytes": 262132, "size": 28105, "seconds": 245.2}
+{"table": "mosaicData/Weather", "arm": "paq8px", "bytes": 262069, "size": 23478, "seconds": 235.6}
+{"table": "Ecdat/VietNamH", "arm": "paq8px", "bytes": 262099, "size": 40715, "seconds": 239.2}
+{"table": "wooldridge/elem94_95", "arm": "paq8px", "bytes": 262083, "size": 50364, "seconds": 236.5}
+{"table": "usdatasets/county_tbl_df", "arm": "paq8px", "bytes": 262114, "size": 47987, "seconds": 253.9}
+{"table": "camerondata/laborpanelprec", "arm": "paq8px", "bytes": 262144, "size": 28251, "seconds": 228.1}
+{"table": "stevedata/ESS10NO", "arm": "paq8px", "bytes": 261999, "size": 17374, "seconds": 231.0}
+{"table": "AER/GSS7402", "arm": "paq8px", "bytes": 262114, "size": 20308, "seconds": 239.1}
+{"table": "Ecdat/Schooling", "arm": "paq8px", "bytes": 262084, "size": 18429, "seconds": 247.2}
+{"table": "MLDataR/thyroid_disease", "arm": "paq8px", "bytes": 262093, "size": 18514, "seconds": 218.5}
+{"table": "stevedata/USFAHR", "arm": "paq8px", "bytes": 262132, "size": 56129, "seconds": 249.0}
+{"table": "mediation/student", "arm": "paq8px", "bytes": 262144, "size": 18053, "seconds": 224.4}
+{"table": "wooldridge/jtrain3", "arm": "paq8px", "bytes": 262126, "size": 27630, "seconds": 227.1}
+{"table": "crimedatasets/homicides15_tbl_df", "arm": "paq8px", "bytes": 262093, "size": 18896, "seconds": 240.3}
+{"table": "modeldata/attrition", "arm": "paq8px", "bytes": 262094, "size": 19573, "seconds": 249.5}
+{"table": "CardioDataSets/muscatine_coronary_risk_df", "arm": "paq8px", "bytes": 262141, "size": 531, "seconds": 228.1}
+{"table": "mosaicData/Births", "arm": "paq8px", "bytes": 262110, "size": 10117, "seconds": 239.0}
+{"table": "stevedata/fakeTSCS", "arm": "paq8px", "bytes": 259916, "size": 33149, "seconds": 223.3}
+{"table": "wooldridge/fertil2", "arm": "paq8px", "bytes": 254848, "size": 23897, "seconds": 203.5}
+{"table": "bayesrules/coffee_ratings", "arm": "paq8px", "bytes": 259064, "size": 19606, "seconds": 248.8}
+{"table": "openintro/epa2021", "arm": "paq8px", "bytes": 251013, "size": 7495, "seconds": 238.7}
+{"table": "DAAG/dengue", "arm": "paq8px", "bytes": 250687, "size": 49058, "seconds": 223.7}
+{"table": "openintro/epa2012", "arm": "paq8px", "bytes": 240946, "size": 7243, "seconds": 230.3}
+{"table": "AER/PSID7682", "arm": "paq8px", "bytes": 233106, "size": 8804, "seconds": 213.3}
+{"table": "Ecdat/DoctorAUS", "arm": "paq8px", "bytes": 226239, "size": 10844, "seconds": 196.9}
+{"table": "folio/intcal20", "arm": "paq8px", "bytes": 216926, "size": 15006, "seconds": 218.9}
+{"table": "causaldata/adult_services", "arm": "paq8px", "bytes": 207997, "size": 12732, "seconds": 154.7}
+{"table": "wooldridge/charity", "arm": "paq8px", "bytes": 216921, "size": 8196, "seconds": 181.3}
+{"table": "fivethirtyeight/bechdel", "arm": "paq8px", "bytes": 207071, "size": 41863, "seconds": 195.9}
+{"table": "Stat2Data/YouthRisk", "arm": "paq8px", "bytes": 182784, "size": 8575, "seconds": 139.8}
+{"table": "mosaicData/BirthsSSA", "arm": "paq8px", "bytes": 199251, "size": 8083, "seconds": 165.1}
+{"table": "modeldata/cat_adoption", "arm": "paq8px", "bytes": 182063, "size": 12342, "seconds": 127.0}
+{"table": "wooldridge/htv", "arm": "paq8px", "bytes": 171151, "size": 28774, "seconds": 117.6}
+{"table": "mstate/ebmt4", "arm": "paq8px", "bytes": 173673, "size": 9584, "seconds": 127.1}
+{"table": "wooldridge/fringe", "arm": "paq8px", "bytes": 166493, "size": 27617, "seconds": 104.8}
+{"table": "COUNT/rwm1984", "arm": "paq8px", "bytes": 164119, "size": 12866, "seconds": 142.4}
+{"table": "mosaicData/TenMileRace", "arm": "paq8px", "bytes": 155617, "size": 20456, "seconds": 151.0}
+{"table": "bayesrules/hotel_bookings", "arm": "paq8px", "bytes": 141859, "size": 8952, "seconds": 144.8}
+{"table": "wooldridge/bwght2", "arm": "paq8px", "bytes": 134677, "size": 14239, "seconds": 121.8}
+{"table": "folio/intcal13", "arm": "paq8px", "bytes": 122769, "size": 9689, "seconds": 132.9}
+{"table": "Ecdat/Tobacco", "arm": "paq8px", "bytes": 132184, "size": 17127, "seconds": 141.1}
+{"table": "carData/CES11", "arm": "paq8px", "bytes": 116567, "size": 5526, "seconds": 127.4}
+{"table": "DAAG/nsw74psid1", "arm": "paq8px", "bytes": 113443, "size": 12760, "seconds": 116.0}
+{"table": "nlme/Remifentanil", "arm": "paq8px", "bytes": 114961, "size": 6280, "seconds": 118.2}
+{"table": "Stat2Data/MathPlacement", "arm": "paq8px", "bytes": 112955, "size": 14197, "seconds": 126.7}
+{"table": "wooldridge/big9salary", "arm": "paq8px", "bytes": 103807, "size": 17134, "seconds": 102.8}
+{"table": "Ecdat/Workinghours", "arm": "paq8px", "bytes": 110507, "size": 15410, "seconds": 111.5}
+{"table": "DAAG/cps2", "arm": "paq8px", "bytes": 91476, "size": 16719, "seconds": 93.5}
+{"table": "plm/RiceFarms", "arm": "paq8px", "bytes": 89514, "size": 12609, "seconds": 99.5}
+{"table": "MLDataR/PreDiabetes", "arm": "paq8px", "bytes": 101661, "size": 16689, "seconds": 111.6}
+{"table": "openintro/email_test", "arm": "paq8px", "bytes": 89051, "size": 8131, "seconds": 94.5}
+{"table": "wooldridge/beauty", "arm": "paq8px", "bytes": 87408, "size": 8928, "seconds": 84.7}
+{"table": "openintro/mlb_players_18", "arm": "paq8px", "bytes": 83265, "size": 13808, "seconds": 84.9}
+{"table": "crimedatasets/NCAdata_tbl_df", "arm": "paq8px", "bytes": 74085, "size": 5137, "seconds": 59.5}
+{"table": "OncoDataSets/ColonCancerChemo_df", "arm": "paq8px", "bytes": 75916, "size": 4698, "seconds": 74.9}
+{"table": "bayesrules/weather_perth", "arm": "paq8px", "bytes": 79176, "size": 12575, "seconds": 95.4}
+{"table": "crimedatasets/NVCAdata_tbl_df", "arm": "paq8px", "bytes": 74085, "size": 5009, "seconds": 65.7}
+{"table": "Stat2Data/NCbirths", "arm": "paq8px", "bytes": 67816, "size": 5033, "seconds": 73.0}
+{"table": "mlmRev/ScotsSec", "arm": "paq8px", "bytes": 52846, "size": 5410, "seconds": 58.6}
+{"table": "KMsurv/std", "arm": "paq8px", "bytes": 47037, "size": 3564, "seconds": 39.0}
+{"table": "pharmaverseadam/adbcva_ophtha", "arm": "paq8px, formulas", "bytes": 262051, "size": 3283, "seconds": 254.8}
+{"table": "pharmaverseadam/advfq_ophtha", "arm": "paq8px, formulas", "bytes": 261850, "size": 2108, "seconds": 261.4}
+{"table": "openintro/loans_full_schema", "arm": "paq8px, formulas", "bytes": 261972, "size": 33149, "seconds": 272.2}
+{"table": "pharmaversesdtm/oe_ophtha", "arm": "paq8px, formulas", "bytes": 261897, "size": 2277, "seconds": 271.3}
+{"table": "pharmaversesdtm/tr_onco", "arm": "paq8px, formulas", "bytes": 262057, "size": 1363, "seconds": 278.5}
+{"table": "pharmaversesdtm/eg", "arm": "paq8px, formulas", "bytes": 262093, "size": 2437, "seconds": 271.0}
+{"table": "wooldridge/mathpnl", "arm": "paq8px, formulas", "bytes": 261795, "size": 31744, "seconds": 198.4}
+{"table": "pharmaversesdtm/lb", "arm": "paq8px, formulas", "bytes": 261979, "size": 4325, "seconds": 270.8}
+{"table": "Lahman/People", "arm": "paq8px, formulas", "bytes": 262085, "size": 33236, "seconds": 286.0}
+{"table": "crimedatasets/vehiclethefts_tbl_df", "arm": "paq8px, formulas", "bytes": 262039, "size": 26029, "seconds": 282.7}
+{"table": "nycflights13/flights", "arm": "paq8px, formulas", "bytes": 262082, "size": 19430, "seconds": 282.8}
+{"table": "ggplot2movies/movies", "arm": "paq8px, formulas", "bytes": 262139, "size": 34124, "seconds": 292.0}
+{"table": "wooldridge/labsup", "arm": "paq8px, formulas", "bytes": 262142, "size": 22745, "seconds": 276.5}
+{"table": "Lahman/Pitching", "arm": "paq8px, formulas", "bytes": 262133, "size": 36846, "seconds": 322.6}
+{"table": "nycflights13/weather", "arm": "paq8px, formulas", "bytes": 262097, "size": 12483, "seconds": 364.2}
+{"table": "fivethirtyeight/senate_seat_forecast", "arm": "paq8px, formulas", "bytes": 262076, "size": 10778, "seconds": 359.2}
+{"table": "ratdat/complete", "arm": "paq8px, formulas", "bytes": 262101, "size": 8890, "seconds": 393.5}
+{"table": "openintro/nycflights", "arm": "paq8px, formulas", "bytes": 262121, "size": 38272, "seconds": 345.3}
+{"table": "Lahman/Appearances", "arm": "paq8px, formulas", "bytes": 262131, "size": 22210, "seconds": 384.6}
+{"table": "ggplot2/diamonds", "arm": "paq8px, formulas", "bytes": 262129, "size": 21195, "seconds": 484.9}
+{"table": "Lahman/Fielding", "arm": "paq8px, formulas", "bytes": 262110, "size": 27689, "seconds": 525.7}
+{"table": "mlmRev/star", "arm": "paq8px, formulas", "bytes": 262143, "size": 19361, "seconds": 513.8}
+{"table": "modeldata/cells", "arm": "paq8px, formulas", "bytes": 261912, "size": 78652, "seconds": 411.7}
+{"table": "stevedata/anes_partytherms", "arm": "paq8px, formulas", "bytes": 262143, "size": 21609, "seconds": 421.7}
+{"table": "pharmaverseadam/adrs_onco", "arm": "paq8px, formulas", "bytes": 261783, "size": 1941, "seconds": 422.0}
+{"table": "camerondata/vietnam_ind", "arm": "paq8px, formulas", "bytes": 262127, "size": 24198, "seconds": 409.2}
+{"table": "pharmaverseadam/adppk", "arm": "paq8px, formulas", "bytes": 261976, "size": 4899, "seconds": 392.5}
+{"table": "wooldridge/alcohol", "arm": "paq8px, formulas", "bytes": 262008, "size": 5273, "seconds": 254.9}
+{"table": "mlmRev/Chem97", "arm": "paq8px, formulas", "bytes": 262132, "size": 11373, "seconds": 312.1}
+{"table": "Ecdat/VietNamI", "arm": "paq8px, formulas", "bytes": 262109, "size": 22090, "seconds": 311.3}
+{"table": "openintro/labor_market_discrimination", "arm": "paq8px, formulas", "bytes": 262076, "size": 10963, "seconds": 280.6}
+{"table": "openintro/sp500_1950_2018", "arm": "paq8px, formulas", "bytes": 262111, "size": 12034, "seconds": 268.5}
+{"table": "modeldata/ames", "arm": "paq8px, formulas", "bytes": 261782, "size": 14070, "seconds": 318.4}
+{"table": "pharmaversesdtm/cm", "arm": "paq8px, formulas", "bytes": 262058, "size": 4798, "seconds": 315.0}
+{"table": "modeldata/check_times", "arm": "paq8px, formulas", "bytes": 262111, "size": 51781, "seconds": 299.2}
+{"table": "COUNT/rwm5yr", "arm": "paq8px, formulas", "bytes": 262141, "size": 15071, "seconds": 265.6}
+{"table": "ratdat/surveys", "arm": "paq8px, formulas", "bytes": 262129, "size": 17845, "seconds": 289.2}
+{"table": "crimedatasets/crimOffenders_df", "arm": "paq8px, formulas", "bytes": 262113, "size": 17682, "seconds": 174.8}
+{"table": "openintro/ames", "arm": "paq8px, formulas", "bytes": 262121, "size": 17325, "seconds": 287.6}
+{"table": "Ecdat/BudgetFood", "arm": "paq8px, formulas", "bytes": 262143, "size": 72688, "seconds": 299.2}
+{"table": "Lahman/FieldingPost", "arm": "paq8px, formulas", "bytes": 262117, "size": 19134, "seconds": 300.4}
+{"table": "survival/nafld1", "arm": "paq8px, formulas", "bytes": 262121, "size": 64374, "seconds": 309.5}
+{"table": "openintro/yrbss", "arm": "paq8px, formulas", "bytes": 262089, "size": 16654, "seconds": 290.2}
+{"table": "modeldata/wa_churn", "arm": "paq8px, formulas", "bytes": 262035, "size": 12345, "seconds": 273.2}
+{"table": "pharmaversesdtm/rs_onco", "arm": "paq8px, formulas", "bytes": 262101, "size": 1253, "seconds": 277.2}
+{"table": "pharmaversesdtm/pc", "arm": "paq8px, formulas", "bytes": 262121, "size": 6221, "seconds": 262.6}
+{"table": "wooldridge/twoyear", "arm": "paq8px, formulas", "bytes": 262131, "size": 28965, "seconds": 236.2}
+{"table": "Lahman/Teams", "arm": "paq8px, formulas", "bytes": 262036, "size": 39641, "seconds": 286.4}
+{"table": "wooldridge/k401ksubs", "arm": "paq8px, formulas", "bytes": 262082, "size": 29997, "seconds": 212.3}
+{"table": "DAAG/cps1", "arm": "paq8px, formulas", "bytes": 262110, "size": 46272, "seconds": 259.2}
+{"table": "wooldridge/airfare", "arm": "paq8px, formulas", "bytes": 262120, "size": 12584, "seconds": 96.8}
+{"table": "wooldridge/crime4", "arm": "paq8px, formulas", "bytes": 261610, "size": 43443, "seconds": 174.0}
+{"table": "Lahman/PitchingPost", "arm": "paq8px, formulas", "bytes": 262106, "size": 22847, "seconds": 248.0}
+{"table": "pharmaverseadam/adcoeq_metabolic", "arm": "paq8px, formulas", "bytes": 261841, "size": 2348, "seconds": 287.1}
+{"table": "causaldata/black_politicians", "arm": "paq8px, formulas", "bytes": 262068, "size": 52047, "seconds": 301.5}
+{"table": "OncoDataSets/ProstateMethylation_df", "arm": "paq8px, formulas", "bytes": 262098, "size": 76969, "seconds": 311.6}
+{"table": "mlmRev/Hsb82", "arm": "paq8px, formulas", "bytes": 262122, "size": 12972, "seconds": 228.6}
+{"table": "wooldridge/cps91", "arm": "paq8px, formulas", "bytes": 262105, "size": 22734, "seconds": 258.5}
+{"table": "Ecdat/Tuna", "arm": "paq8px, formulas", "bytes": 262135, "size": 7845, "seconds": 340.1}
+{"table": "fivethirtyeight/governor_state_forecast", "arm": "paq8px, formulas", "bytes": 262136, "size": 12239, "seconds": 340.1}
+{"table": "wooldridge/benefits", "arm": "paq8px, formulas", "bytes": 262029, "size": 23339, "seconds": 140.3}
+{"table": "modeldata/mlc_churn", "arm": "paq8px, formulas", "bytes": 262061, "size": 31209, "seconds": 222.5}
+{"table": "Stat2Data/Kershaw", "arm": "paq8px, formulas", "bytes": 262044, "size": 23818, "seconds": 223.8}
+{"table": "causaldata/nhefs", "arm": "paq8px, formulas", "bytes": 262012, "size": 19830, "seconds": 207.2}
+{"table": "fivethirtyeight/generic_polllist", "arm": "paq8px, formulas", "bytes": 262051, "size": 14681, "seconds": 257.6}
+{"table": "causaldata/nhefs_complete", "arm": "paq8px, formulas", "bytes": 262130, "size": 19499, "seconds": 185.8}
+{"table": "plm/Males", "arm": "paq8px, formulas", "bytes": 262091, "size": 14450, "seconds": 177.7}
+{"table": "dslabs/polls_us_election_2016", "arm": "paq8px, formulas", "bytes": 262083, "size": 35347, "seconds": 164.0}
+{"table": "CardioDataSets/scottish_CVD_df", "arm": "paq8px, formulas", "bytes": 262115, "size": 11628, "seconds": 170.5}
+{"table": "gt/nuclides", "arm": "paq8px, formulas", "bytes": 262112, "size": 28873, "seconds": 208.9}
+{"table": "plm/Snmesp", "arm": "paq8px, formulas", "bytes": 262083, "size": 62301, "seconds": 194.4}
+{"table": "causaldata/castle", "arm": "paq8px, formulas", "bytes": 261688, "size": 40502, "seconds": 144.0}
+{"table": "mosaicData/Weather", "arm": "paq8px, formulas", "bytes": 262069, "size": 22524, "seconds": 199.3}
+{"table": "Ecdat/Benefits", "arm": "paq8px, formulas", "bytes": 262124, "size": 21208, "seconds": 216.7}
+{"table": "wooldridge/catholic", "arm": "paq8px, formulas", "bytes": 262132, "size": 28198, "seconds": 213.3}
+{"table": "wooldridge/elem94_95", "arm": "paq8px, formulas", "bytes": 262083, "size": 20866, "seconds": 165.5}
+{"table": "Ecdat/VietNamH", "arm": "paq8px, formulas", "bytes": 262099, "size": 39475, "seconds": 223.7}
+{"table": "usdatasets/county_tbl_df", "arm": "paq8px, formulas", "bytes": 262114, "size": 46406, "seconds": 270.6}
+{"table": "camerondata/laborpanelprec", "arm": "paq8px, formulas", "bytes": 262144, "size": 28003, "seconds": 162.0}
+{"table": "stevedata/ESS10NO", "arm": "paq8px, formulas", "bytes": 261999, "size": 16416, "seconds": 166.3}
+{"table": "AER/GSS7402", "arm": "paq8px, formulas", "bytes": 262114, "size": 20392, "seconds": 155.0}
+{"table": "Ecdat/Schooling", "arm": "paq8px, formulas", "bytes": 262084, "size": 14704, "seconds": 172.8}
+{"table": "stevedata/USFAHR", "arm": "paq8px, formulas", "bytes": 262132, "size": 55099, "seconds": 200.0}
+{"table": "MLDataR/thyroid_disease", "arm": "paq8px, formulas", "bytes": 262093, "size": 16849, "seconds": 175.5}
+{"table": "mediation/student", "arm": "paq8px, formulas", "bytes": 262144, "size": 17833, "seconds": 178.2}
+{"table": "wooldridge/jtrain3", "arm": "paq8px, formulas", "bytes": 262126, "size": 17438, "seconds": 134.9}
+{"table": "crimedatasets/homicides15_tbl_df", "arm": "paq8px, formulas", "bytes": 262093, "size": 19000, "seconds": 173.1}
+{"table": "modeldata/attrition", "arm": "paq8px, formulas", "bytes": 262094, "size": 19768, "seconds": 200.1}
+{"table": "CardioDataSets/muscatine_coronary_risk_df", "arm": "paq8px, formulas", "bytes": 262141, "size": 526, "seconds": 167.9}
+{"table": "mosaicData/Births", "arm": "paq8px, formulas", "bytes": 262110, "size": 9888, "seconds": 168.0}
+{"table": "stevedata/fakeTSCS", "arm": "paq8px, formulas", "bytes": 259916, "size": 32584, "seconds": 254.1}
+{"table": "bayesrules/coffee_ratings", "arm": "paq8px, formulas", "bytes": 259064, "size": 19396, "seconds": 308.4}
+{"table": "wooldridge/fertil2", "arm": "paq8px, formulas", "bytes": 254848, "size": 21259, "seconds": 281.1}
+{"table": "openintro/epa2021", "arm": "paq8px, formulas", "bytes": 251013, "size": 7437, "seconds": 342.6}
+{"table": "DAAG/dengue", "arm": "paq8px, formulas", "bytes": 250687, "size": 49666, "seconds": 302.0}
+{"table": "openintro/epa2012", "arm": "paq8px, formulas", "bytes": 240946, "size": 7209, "seconds": 290.4}
+{"table": "Ecdat/DoctorAUS", "arm": "paq8px, formulas", "bytes": 226239, "size": 10717, "seconds": 170.9}
+{"table": "folio/intcal20", "arm": "paq8px, formulas", "bytes": 216926, "size": 11946, "seconds": 184.6}
+{"table": "AER/PSID7682", "arm": "paq8px, formulas", "bytes": 233106, "size": 8915, "seconds": 216.5}
+{"table": "causaldata/adult_services", "arm": "paq8px, formulas", "bytes": 207997, "size": 11678, "seconds": 179.8}
+{"table": "wooldridge/charity", "arm": "paq8px, formulas", "bytes": 216921, "size": 8156, "seconds": 212.9}
+{"table": "fivethirtyeight/bechdel", "arm": "paq8px, formulas", "bytes": 207071, "size": 32003, "seconds": 199.7}
+{"table": "Stat2Data/YouthRisk", "arm": "paq8px, formulas", "bytes": 182784, "size": 8590, "seconds": 114.2}
+{"table": "mosaicData/BirthsSSA", "arm": "paq8px, formulas", "bytes": 199251, "size": 7738, "seconds": 134.3}
+{"table": "modeldata/cat_adoption", "arm": "paq8px, formulas", "bytes": 182063, "size": 12387, "seconds": 132.6}
+{"table": "wooldridge/htv", "arm": "paq8px, formulas", "bytes": 171151, "size": 21025, "seconds": 88.2}
+{"table": "wooldridge/fringe", "arm": "paq8px, formulas", "bytes": 166493, "size": 13423, "seconds": 71.5}
+{"table": "mstate/ebmt4", "arm": "paq8px, formulas", "bytes": 173673, "size": 9679, "seconds": 111.6}
+{"table": "COUNT/rwm1984", "arm": "paq8px, formulas", "bytes": 164119, "size": 12526, "seconds": 74.6}
+{"table": "bayesrules/hotel_bookings", "arm": "paq8px, formulas", "bytes": 141859, "size": 9133, "seconds": 72.4}
+{"table": "mosaicData/TenMileRace", "arm": "paq8px, formulas", "bytes": 155617, "size": 20877, "seconds": 84.1}
+{"table": "wooldridge/bwght2", "arm": "paq8px, formulas", "bytes": 134677, "size": 10715, "seconds": 67.8}
+{"table": "folio/intcal13", "arm": "paq8px, formulas", "bytes": 122769, "size": 7592, "seconds": 75.4}
+{"table": "Ecdat/Tobacco", "arm": "paq8px, formulas", "bytes": 132184, "size": 17281, "seconds": 92.9}
+{"table": "carData/CES11", "arm": "paq8px, formulas", "bytes": 116567, "size": 5883, "seconds": 116.7}
+{"table": "nlme/Remifentanil", "arm": "paq8px, formulas", "bytes": 114961, "size": 6241, "seconds": 114.2}
+{"table": "DAAG/nsw74psid1", "arm": "paq8px, formulas", "bytes": 113443, "size": 12727, "seconds": 124.9}
+{"table": "wooldridge/big9salary", "arm": "paq8px, formulas", "bytes": 103807, "size": 11413, "seconds": 86.0}
+{"table": "Stat2Data/MathPlacement", "arm": "paq8px, formulas", "bytes": 112955, "size": 14110, "seconds": 143.7}
+{"table": "Ecdat/Workinghours", "arm": "paq8px, formulas", "bytes": 110507, "size": 15589, "seconds": 125.1}
+{"table": "MLDataR/PreDiabetes", "arm": "paq8px, formulas", "bytes": 101661, "size": 15565, "seconds": 76.9}
+{"table": "DAAG/cps2", "arm": "paq8px, formulas", "bytes": 91476, "size": 16665, "seconds": 64.7}
+{"table": "plm/RiceFarms", "arm": "paq8px, formulas", "bytes": 89514, "size": 11739, "seconds": 69.2}
+{"table": "wooldridge/beauty", "arm": "paq8px, formulas", "bytes": 87408, "size": 4882, "seconds": 44.1}
+{"table": "openintro/email_test", "arm": "paq8px, formulas", "bytes": 89051, "size": 8042, "seconds": 57.9}
+{"table": "openintro/mlb_players_18", "arm": "paq8px, formulas", "bytes": 83265, "size": 12490, "seconds": 56.8}
+{"table": "bayesrules/weather_perth", "arm": "paq8px, formulas", "bytes": 79176, "size": 11787, "seconds": 51.0}
+{"table": "OncoDataSets/ColonCancerChemo_df", "arm": "paq8px, formulas", "bytes": 75916, "size": 4703, "seconds": 55.2}
+{"table": "crimedatasets/NCAdata_tbl_df", "arm": "paq8px, formulas", "bytes": 74085, "size": 5193, "seconds": 51.8}
+{"table": "crimedatasets/NVCAdata_tbl_df", "arm": "paq8px, formulas", "bytes": 74085, "size": 5059, "seconds": 52.8}
+{"table": "Stat2Data/NCbirths", "arm": "paq8px, formulas", "bytes": 67816, "size": 4702, "seconds": 56.4}
+{"table": "mlmRev/ScotsSec", "arm": "paq8px, formulas", "bytes": 52846, "size": 5387, "seconds": 54.8}
+{"table": "KMsurv/std", "arm": "paq8px, formulas", "bytes": 47037, "size": 3582, "seconds": 45.7}
+{"table": "pharmaverseadam/advfq_ophtha", "arm": "CM3", "bytes": 261850, "size": 3070, "seconds": 31.2}
+{"table": "pharmaverseadam/adbcva_ophtha", "arm": "CM3", "bytes": 262051, "size": 6709, "seconds": 31.3}
+{"table": "openintro/loans_full_schema", "arm": "CM3", "bytes": 261972, "size": 40849, "seconds": 35.8}
+{"table": "pharmaversesdtm/oe_ophtha", "arm": "CM3", "bytes": 261897, "size": 3193, "seconds": 37.5}
+{"table": "pharmaversesdtm/tr_onco", "arm": "CM3", "bytes": 262057, "size": 1987, "seconds": 35.9}
+{"table": "pharmaversesdtm/eg", "arm": "CM3", "bytes": 262093, "size": 3334, "seconds": 35.3}
+{"table": "Lahman/People", "arm": "CM3", "bytes": 262085, "size": 44170, "seconds": 30.5}
+{"table": "pharmaversesdtm/lb", "arm": "CM3", "bytes": 261979, "size": 6695, "seconds": 36.3}
+{"table": "crimedatasets/vehiclethefts_tbl_df", "arm": "CM3", "bytes": 262039, "size": 28344, "seconds": 40.8}
+{"table": "wooldridge/mathpnl", "arm": "CM3", "bytes": 261795, "size": 46151, "seconds": 49.1}
+{"table": "nycflights13/flights", "arm": "CM3", "bytes": 262082, "size": 31067, "seconds": 42.6}
+{"table": "ggplot2movies/movies", "arm": "CM3", "bytes": 262139, "size": 37880, "seconds": 35.8}
+{"table": "wooldridge/labsup", "arm": "CM3", "bytes": 262142, "size": 31384, "seconds": 36.4}
+{"table": "pharmaverseadam/advfq_ophtha", "arm": "paq8px + numbers", "bytes": 261850, "size": 2013, "seconds": 281.5}
+{"table": "Lahman/Pitching", "arm": "CM3", "bytes": 262133, "size": 45738, "seconds": 39.9}
+{"table": "pharmaverseadam/adbcva_ophtha", "arm": "paq8px + numbers", "bytes": 262051, "size": 3406, "seconds": 292.4}
+{"table": "pharmaversesdtm/oe_ophtha", "arm": "paq8px + numbers", "bytes": 261897, "size": 2028, "seconds": 295.9}
+{"table": "nycflights13/weather", "arm": "CM3", "bytes": 262097, "size": 13068, "seconds": 31.6}
+{"table": "fivethirtyeight/senate_seat_forecast", "arm": "CM3", "bytes": 262076, "size": 13668, "seconds": 31.8}
+{"table": "ratdat/complete", "arm": "CM3", "bytes": 262101, "size": 10195, "seconds": 30.6}
+{"table": "openintro/loans_full_schema", "arm": "paq8px + numbers", "bytes": 261972, "size": 33297, "seconds": 326.1}
+{"table": "openintro/nycflights", "arm": "CM3", "bytes": 262121, "size": 48586, "seconds": 28.0}
+{"table": "Lahman/Appearances", "arm": "CM3", "bytes": 262131, "size": 25814, "seconds": 30.0}
+{"table": "Lahman/Fielding", "arm": "CM3", "bytes": 262110, "size": 31385, "seconds": 29.6}
+{"table": "ggplot2/diamonds", "arm": "CM3", "bytes": 262129, "size": 29071, "seconds": 42.9}
+{"table": "mlmRev/star", "arm": "CM3", "bytes": 262143, "size": 22211, "seconds": 37.5}
+{"table": "modeldata/cells", "arm": "CM3", "bytes": 261912, "size": 92888, "seconds": 43.5}
+{"table": "pharmaverseadam/adrs_onco", "arm": "CM3", "bytes": 261783, "size": 2480, "seconds": 27.5}
+{"table": "stevedata/anes_partytherms", "arm": "CM3", "bytes": 262143, "size": 24038, "seconds": 28.2}
+{"table": "camerondata/vietnam_ind", "arm": "CM3", "bytes": 262127, "size": 25721, "seconds": 33.7}
+{"table": "pharmaverseadam/adppk", "arm": "CM3", "bytes": 261976, "size": 9340, "seconds": 31.8}
+{"table": "wooldridge/alcohol", "arm": "CM3", "bytes": 262008, "size": 8845, "seconds": 33.1}
+{"table": "mlmRev/Chem97", "arm": "CM3", "bytes": 262132, "size": 14071, "seconds": 33.4}
+{"table": "openintro/labor_market_discrimination", "arm": "CM3", "bytes": 262076, "size": 12062, "seconds": 31.2}
+{"table": "Ecdat/VietNamI", "arm": "CM3", "bytes": 262109, "size": 22032, "seconds": 33.3}
+{"table": "modeldata/ames", "arm": "CM3", "bytes": 261782, "size": 16453, "seconds": 28.1}
+{"table": "pharmaversesdtm/cm", "arm": "CM3", "bytes": 262058, "size": 5811, "seconds": 26.6}
+{"table": "openintro/sp500_1950_2018", "arm": "CM3", "bytes": 262111, "size": 14612, "seconds": 29.0}
+{"table": "modeldata/check_times", "arm": "CM3", "bytes": 262111, "size": 51659, "seconds": 27.6}
+{"table": "ratdat/surveys", "arm": "CM3", "bytes": 262129, "size": 19915, "seconds": 23.1}
+{"table": "COUNT/rwm5yr", "arm": "CM3", "bytes": 262141, "size": 17027, "seconds": 26.8}
+{"table": "openintro/ames", "arm": "CM3", "bytes": 262121, "size": 21814, "seconds": 19.3}
+{"table": "crimedatasets/crimOffenders_df", "arm": "CM3", "bytes": 262113, "size": 18684, "seconds": 26.6}
+{"table": "Lahman/FieldingPost", "arm": "CM3", "bytes": 262117, "size": 21438, "seconds": 20.5}
+{"table": "pharmaversesdtm/tr_onco", "arm": "paq8px + numbers", "bytes": 262057, "size": 1163, "seconds": 273.1}
+{"table": "Ecdat/BudgetFood", "arm": "CM3", "bytes": 262143, "size": 74578, "seconds": 31.1}
+{"table": "pharmaversesdtm/eg", "arm": "paq8px + numbers", "bytes": 262093, "size": 2287, "seconds": 275.6}
+{"table": "openintro/yrbss", "arm": "CM3", "bytes": 262089, "size": 17535, "seconds": 27.9}
+{"table": "pharmaversesdtm/lb", "arm": "paq8px + numbers", "bytes": 261979, "size": 4117, "seconds": 286.7}
+{"table": "survival/nafld1", "arm": "CM3", "bytes": 262121, "size": 71144, "seconds": 39.0}
+{"table": "modeldata/wa_churn", "arm": "CM3", "bytes": 262035, "size": 14729, "seconds": 37.4}
+{"table": "pharmaversesdtm/rs_onco", "arm": "CM3", "bytes": 262101, "size": 1834, "seconds": 34.9}
+{"table": "Lahman/People", "arm": "paq8px + numbers", "bytes": 262085, "size": 36039, "seconds": 300.8}
+{"table": "pharmaversesdtm/pc", "arm": "CM3", "bytes": 262121, "size": 8343, "seconds": 39.6}
+{"table": "wooldridge/twoyear", "arm": "CM3", "bytes": 262131, "size": 33991, "seconds": 38.5}
+{"table": "Lahman/Teams", "arm": "CM3", "bytes": 262036, "size": 46868, "seconds": 44.2}
+{"table": "wooldridge/k401ksubs", "arm": "CM3", "bytes": 262082, "size": 46252, "seconds": 38.6}
+{"table": "DAAG/cps1", "arm": "CM3", "bytes": 262110, "size": 49917, "seconds": 35.5}
+{"table": "wooldridge/airfare", "arm": "CM3", "bytes": 262120, "size": 31018, "seconds": 30.1}
+{"table": "Lahman/PitchingPost", "arm": "CM3", "bytes": 262106, "size": 29384, "seconds": 29.4}
+{"table": "pharmaverseadam/adcoeq_metabolic", "arm": "CM3", "bytes": 261841, "size": 5371, "seconds": 29.3}
+{"table": "wooldridge/crime4", "arm": "CM3", "bytes": 261610, "size": 75615, "seconds": 29.4}
+{"table": "causaldata/black_politicians", "arm": "CM3", "bytes": 262068, "size": 54042, "seconds": 39.9}
+{"table": "OncoDataSets/ProstateMethylation_df", "arm": "CM3", "bytes": 262098, "size": 78098, "seconds": 42.2}
+{"table": "mlmRev/Hsb82", "arm": "CM3", "bytes": 262122, "size": 21463, "seconds": 39.5}
+{"table": "Ecdat/Tuna", "arm": "CM3", "bytes": 262135, "size": 9448, "seconds": 42.9}
+{"table": "wooldridge/cps91", "arm": "CM3", "bytes": 262105, "size": 37656, "seconds": 45.6}
+{"table": "fivethirtyeight/governor_state_forecast", "arm": "CM3", "bytes": 262136, "size": 16917, "seconds": 40.8}
+{"table": "modeldata/mlc_churn", "arm": "CM3", "bytes": 262061, "size": 45102, "seconds": 35.5}
+{"table": "wooldridge/benefits", "arm": "CM3", "bytes": 262029, "size": 44785, "seconds": 40.2}
+{"table": "Stat2Data/Kershaw", "arm": "CM3", "bytes": 262044, "size": 27239, "seconds": 33.4}
+{"table": "fivethirtyeight/generic_polllist", "arm": "CM3", "bytes": 262051, "size": 19895, "seconds": 28.7}
+{"table": "causaldata/nhefs", "arm": "CM3", "bytes": 262012, "size": 24394, "seconds": 36.9}
+{"table": "wooldridge/mathpnl", "arm": "paq8px + numbers", "bytes": 261795, "size": 22557, "seconds": 309.5}
+{"table": "causaldata/nhefs_complete", "arm": "CM3", "bytes": 262130, "size": 24429, "seconds": 34.1}
+{"table": "plm/Males", "arm": "CM3", "bytes": 262091, "size": 15658, "seconds": 34.8}
+{"table": "dslabs/polls_us_election_2016", "arm": "CM3", "bytes": 262083, "size": 40218, "seconds": 32.3}
+{"table": "crimedatasets/vehiclethefts_tbl_df", "arm": "paq8px + numbers", "bytes": 262039, "size": 25459, "seconds": 328.1}
+{"table": "CardioDataSets/scottish_CVD_df", "arm": "CM3", "bytes": 262115, "size": 11969, "seconds": 39.3}
+{"table": "gt/nuclides", "arm": "CM3", "bytes": 262112, "size": 41352, "seconds": 29.1}
+{"table": "nycflights13/flights", "arm": "paq8px + numbers", "bytes": 262082, "size": 22692, "seconds": 341.1}
+{"table": "plm/Snmesp", "arm": "CM3", "bytes": 262083, "size": 65342, "seconds": 47.0}
+{"table": "causaldata/castle", "arm": "CM3", "bytes": 261688, "size": 52361, "seconds": 39.4}
+{"table": "Ecdat/Benefits", "arm": "CM3", "bytes": 262124, "size": 22283, "seconds": 41.3}
+{"table": "ggplot2movies/movies", "arm": "paq8px + numbers", "bytes": 262139, "size": 33527, "seconds": 364.1}
+{"table": "mosaicData/Weather", "arm": "CM3", "bytes": 262069, "size": 24336, "seconds": 44.6}
+{"table": "wooldridge/catholic", "arm": "CM3", "bytes": 262132, "size": 30064, "seconds": 50.9}
+{"table": "Ecdat/VietNamH", "arm": "CM3", "bytes": 262099, "size": 42901, "seconds": 51.7}
+{"table": "wooldridge/elem94_95", "arm": "CM3", "bytes": 262083, "size": 53537, "seconds": 45.9}
+{"table": "camerondata/laborpanelprec", "arm": "CM3", "bytes": 262144, "size": 30150, "seconds": 38.7}
+{"table": "usdatasets/county_tbl_df", "arm": "CM3", "bytes": 262114, "size": 51156, "seconds": 55.5}
+{"table": "stevedata/ESS10NO", "arm": "CM3", "bytes": 261999, "size": 20482, "seconds": 31.5}
+{"table": "AER/GSS7402", "arm": "CM3", "bytes": 262114, "size": 21250, "seconds": 40.1}
+{"table": "Ecdat/Schooling", "arm": "CM3", "bytes": 262084, "size": 21045, "seconds": 41.2}
+{"table": "stevedata/USFAHR", "arm": "CM3", "bytes": 262132, "size": 59623, "seconds": 28.8}
+{"table": "MLDataR/thyroid_disease", "arm": "CM3", "bytes": 262093, "size": 19628, "seconds": 35.1}
+{"table": "mediation/student", "arm": "CM3", "bytes": 262144, "size": 18516, "seconds": 50.5}
+{"table": "wooldridge/jtrain3", "arm": "CM3", "bytes": 262126, "size": 29764, "seconds": 43.7}
+{"table": "crimedatasets/homicides15_tbl_df", "arm": "CM3", "bytes": 262093, "size": 21274, "seconds": 38.7}
+{"table": "modeldata/attrition", "arm": "CM3", "bytes": 262094, "size": 21427, "seconds": 30.4}
+{"table": "CardioDataSets/muscatine_coronary_risk_df", "arm": "CM3", "bytes": 262141, "size": 1335, "seconds": 30.2}
+{"table": "mosaicData/Births", "arm": "CM3", "bytes": 262110, "size": 11768, "seconds": 28.7}
+{"table": "bayesrules/coffee_ratings", "arm": "CM3", "bytes": 259064, "size": 22327, "seconds": 19.4}
+{"table": "stevedata/fakeTSCS", "arm": "CM3", "bytes": 259916, "size": 34292, "seconds": 24.6}
+{"table": "wooldridge/fertil2", "arm": "CM3", "bytes": 254848, "size": 25180, "seconds": 22.2}
+{"table": "openintro/epa2021", "arm": "CM3", "bytes": 251013, "size": 9342, "seconds": 13.8}
+{"table": "DAAG/dengue", "arm": "CM3", "bytes": 250687, "size": 54770, "seconds": 16.2}
+{"table": "openintro/epa2012", "arm": "CM3", "bytes": 240946, "size": 8953, "seconds": 16.2}
+{"table": "AER/PSID7682", "arm": "CM3", "bytes": 233106, "size": 9967, "seconds": 18.7}
+{"table": "Ecdat/DoctorAUS", "arm": "CM3", "bytes": 226239, "size": 11522, "seconds": 20.2}
+{"table": "wooldridge/charity", "arm": "CM3", "bytes": 216921, "size": 9245, "seconds": 10.5}
+{"table": "causaldata/adult_services", "arm": "CM3", "bytes": 207997, "size": 15216, "seconds": 10.7}
+{"table": "folio/intcal20", "arm": "CM3", "bytes": 216926, "size": 20074, "seconds": 21.2}
+{"table": "fivethirtyeight/bechdel", "arm": "CM3", "bytes": 207071, "size": 46080, "seconds": 11.5}
+{"table": "mosaicData/BirthsSSA", "arm": "CM3", "bytes": 199251, "size": 9522, "seconds": 13.9}
+{"table": "modeldata/cat_adoption", "arm": "CM3", "bytes": 182063, "size": 13376, "seconds": 13.1}
+{"table": "Stat2Data/YouthRisk", "arm": "CM3", "bytes": 182784, "size": 9031, "seconds": 21.7}
+{"table": "mstate/ebmt4", "arm": "CM3", "bytes": 173673, "size": 12115, "seconds": 13.8}
+{"table": "wooldridge/htv", "arm": "CM3", "bytes": 171151, "size": 30421, "seconds": 14.7}
+{"table": "wooldridge/fringe", "arm": "CM3", "bytes": 166493, "size": 29528, "seconds": 12.1}
+{"table": "COUNT/rwm1984", "arm": "CM3", "bytes": 164119, "size": 13892, "seconds": 9.5}
+{"table": "bayesrules/hotel_bookings", "arm": "CM3", "bytes": 141859, "size": 10027, "seconds": 10.9}
+{"table": "mosaicData/TenMileRace", "arm": "CM3", "bytes": 155617, "size": 22665, "seconds": 14.3}
+{"table": "wooldridge/bwght2", "arm": "CM3", "bytes": 134677, "size": 15925, "seconds": 13.2}
+{"table": "Ecdat/Tobacco", "arm": "CM3", "bytes": 132184, "size": 18049, "seconds": 12.5}
+{"table": "carData/CES11", "arm": "CM3", "bytes": 116567, "size": 6553, "seconds": 11.8}
+{"table": "folio/intcal13", "arm": "CM3", "bytes": 122769, "size": 13540, "seconds": 18.0}
+{"table": "nlme/Remifentanil", "arm": "CM3", "bytes": 114961, "size": 7122, "seconds": 11.4}
+{"table": "DAAG/nsw74psid1", "arm": "CM3", "bytes": 113443, "size": 13847, "seconds": 12.1}
+{"table": "Stat2Data/MathPlacement", "arm": "CM3", "bytes": 112955, "size": 15283, "seconds": 12.2}
+{"table": "Ecdat/Workinghours", "arm": "CM3", "bytes": 110507, "size": 16085, "seconds": 14.9}
+{"table": "wooldridge/big9salary", "arm": "CM3", "bytes": 103807, "size": 18648, "seconds": 13.9}
+{"table": "MLDataR/PreDiabetes", "arm": "CM3", "bytes": 101661, "size": 19590, "seconds": 13.3}
+{"table": "DAAG/cps2", "arm": "CM3", "bytes": 91476, "size": 18394, "seconds": 11.1}
+{"table": "plm/RiceFarms", "arm": "CM3", "bytes": 89514, "size": 13216, "seconds": 11.2}
+{"table": "openintro/email_test", "arm": "CM3", "bytes": 89051, "size": 9069, "seconds": 8.3}
+{"table": "wooldridge/beauty", "arm": "CM3", "bytes": 87408, "size": 10166, "seconds": 9.9}
+{"table": "openintro/mlb_players_18", "arm": "CM3", "bytes": 83265, "size": 14964, "seconds": 9.6}
+{"table": "bayesrules/weather_perth", "arm": "CM3", "bytes": 79176, "size": 13345, "seconds": 10.7}
+{"table": "OncoDataSets/ColonCancerChemo_df", "arm": "CM3", "bytes": 75916, "size": 5741, "seconds": 9.5}
+{"table": "crimedatasets/NCAdata_tbl_df", "arm": "CM3", "bytes": 74085, "size": 5547, "seconds": 12.5}
+{"table": "crimedatasets/NVCAdata_tbl_df", "arm": "CM3", "bytes": 74085, "size": 5423, "seconds": 10.2}
+{"table": "Stat2Data/NCbirths", "arm": "CM3", "bytes": 67816, "size": 6004, "seconds": 7.1}
+{"table": "KMsurv/std", "arm": "CM3", "bytes": 47037, "size": 4133, "seconds": 6.6}
+{"table": "mlmRev/ScotsSec", "arm": "CM3", "bytes": 52846, "size": 5815, "seconds": 6.8}
+{"table": "pharmaverseadam/advfq_ophtha", "arm": "CM3, formulas", "bytes": 261850, "size": 2619, "seconds": 24.9}
+{"table": "openintro/loans_full_schema", "arm": "CM3, formulas", "bytes": 261972, "size": 34807, "seconds": 21.5}
+{"table": "pharmaverseadam/adbcva_ophtha", "arm": "CM3, formulas", "bytes": 262051, "size": 4430, "seconds": 23.7}
+{"table": "pharmaversesdtm/oe_ophtha", "arm": "CM3, formulas", "bytes": 261897, "size": 3146, "seconds": 9.0}
+{"table": "pharmaversesdtm/eg", "arm": "CM3, formulas", "bytes": 262093, "size": 3277, "seconds": 10.8}
+{"table": "pharmaversesdtm/tr_onco", "arm": "CM3, formulas", "bytes": 262057, "size": 1983, "seconds": 21.2}
+{"table": "Lahman/People", "arm": "CM3, formulas", "bytes": 262085, "size": 39417, "seconds": 11.2}
+{"table": "pharmaversesdtm/lb", "arm": "CM3, formulas", "bytes": 261979, "size": 5942, "seconds": 16.7}
+{"table": "wooldridge/mathpnl", "arm": "CM3, formulas", "bytes": 261795, "size": 34236, "seconds": 23.7}
+{"table": "crimedatasets/vehiclethefts_tbl_df", "arm": "CM3, formulas", "bytes": 262039, "size": 28605, "seconds": 25.6}
+{"table": "nycflights13/flights", "arm": "CM3, formulas", "bytes": 262082, "size": 24804, "seconds": 25.8}
+{"table": "ggplot2movies/movies", "arm": "CM3, formulas", "bytes": 262139, "size": 37453, "seconds": 22.0}
+{"table": "wooldridge/labsup", "arm": "CM3, formulas", "bytes": 262142, "size": 24380, "seconds": 18.9}
+{"table": "Lahman/Pitching", "arm": "CM3, formulas", "bytes": 262133, "size": 37432, "seconds": 26.0}
+{"table": "nycflights13/weather", "arm": "CM3, formulas", "bytes": 262097, "size": 13202, "seconds": 29.8}
+{"table": "fivethirtyeight/senate_seat_forecast", "arm": "CM3, formulas", "bytes": 262076, "size": 13277, "seconds": 30.0}
+{"table": "ratdat/complete", "arm": "CM3, formulas", "bytes": 262101, "size": 10399, "seconds": 24.7}
+{"table": "openintro/nycflights", "arm": "CM3, formulas", "bytes": 262121, "size": 42116, "seconds": 9.3}
+{"table": "Lahman/Appearances", "arm": "CM3, formulas", "bytes": 262131, "size": 24700, "seconds": 11.8}
+{"table": "Lahman/Fielding", "arm": "CM3, formulas", "bytes": 262110, "size": 30563, "seconds": 10.8}
+{"table": "ggplot2/diamonds", "arm": "CM3, formulas", "bytes": 262129, "size": 23111, "seconds": 13.9}
+{"table": "mlmRev/star", "arm": "CM3, formulas", "bytes": 262143, "size": 21654, "seconds": 12.5}
+{"table": "modeldata/cells", "arm": "CM3, formulas", "bytes": 261912, "size": 80119, "seconds": 21.2}
+{"table": "stevedata/anes_partytherms", "arm": "CM3, formulas", "bytes": 262143, "size": 23111, "seconds": 16.9}
+{"table": "pharmaverseadam/adrs_onco", "arm": "CM3, formulas", "bytes": 261783, "size": 2512, "seconds": 15.5}
+{"table": "wooldridge/alcohol", "arm": "CM3, formulas", "bytes": 262008, "size": 5834, "seconds": 12.1}
+{"table": "camerondata/vietnam_ind", "arm": "CM3, formulas", "bytes": 262127, "size": 25785, "seconds": 21.4}
+{"table": "pharmaverseadam/adppk", "arm": "CM3, formulas", "bytes": 261976, "size": 6287, "seconds": 21.7}
+{"table": "mlmRev/Chem97", "arm": "CM3, formulas", "bytes": 262132, "size": 13462, "seconds": 19.6}
+{"table": "openintro/labor_market_discrimination", "arm": "CM3, formulas", "bytes": 262076, "size": 11957, "seconds": 19.8}
+{"table": "Ecdat/VietNamI", "arm": "CM3, formulas", "bytes": 262109, "size": 24113, "seconds": 24.1}
+{"table": "modeldata/ames", "arm": "CM3, formulas", "bytes": 261782, "size": 15600, "seconds": 17.0}
+{"table": "pharmaversesdtm/cm", "arm": "CM3, formulas", "bytes": 262058, "size": 6013, "seconds": 15.8}
+{"table": "openintro/sp500_1950_2018", "arm": "CM3, formulas", "bytes": 262111, "size": 14477, "seconds": 21.3}
+{"table": "modeldata/check_times", "arm": "CM3, formulas", "bytes": 262111, "size": 51662, "seconds": 12.2}
+{"table": "ratdat/surveys", "arm": "CM3, formulas", "bytes": 262129, "size": 20436, "seconds": 26.1}
+{"table": "COUNT/rwm5yr", "arm": "CM3, formulas", "bytes": 262141, "size": 16768, "seconds": 31.3}
+{"table": "openintro/ames", "arm": "CM3, formulas", "bytes": 262121, "size": 19479, "seconds": 26.3}
+{"table": "crimedatasets/crimOffenders_df", "arm": "CM3, formulas", "bytes": 262113, "size": 20550, "seconds": 11.1}
+{"table": "Lahman/FieldingPost", "arm": "CM3, formulas", "bytes": 262117, "size": 21674, "seconds": 17.3}
+{"table": "Ecdat/BudgetFood", "arm": "CM3, formulas", "bytes": 262143, "size": 74246, "seconds": 17.4}
+{"table": "survival/nafld1", "arm": "CM3, formulas", "bytes": 262121, "size": 68093, "seconds": 22.7}
+{"table": "openintro/yrbss", "arm": "CM3, formulas", "bytes": 262089, "size": 17467, "seconds": 20.6}
+{"table": "modeldata/wa_churn", "arm": "CM3, formulas", "bytes": 262035, "size": 13315, "seconds": 26.8}
+{"table": "pharmaversesdtm/rs_onco", "arm": "CM3, formulas", "bytes": 262101, "size": 1886, "seconds": 25.8}
+{"table": "pharmaversesdtm/pc", "arm": "CM3, formulas", "bytes": 262121, "size": 7679, "seconds": 22.1}
+{"table": "wooldridge/twoyear", "arm": "CM3, formulas", "bytes": 262131, "size": 31159, "seconds": 18.7}
+{"table": "wooldridge/k401ksubs", "arm": "CM3, formulas", "bytes": 262082, "size": 33639, "seconds": 17.3}
+{"table": "Lahman/Teams", "arm": "CM3, formulas", "bytes": 262036, "size": 41647, "seconds": 23.2}
+{"table": "DAAG/cps1", "arm": "CM3, formulas", "bytes": 262110, "size": 50236, "seconds": 23.0}
+{"table": "wooldridge/airfare", "arm": "CM3, formulas", "bytes": 262120, "size": 14046, "seconds": 10.9}
+{"table": "pharmaverseadam/adcoeq_metabolic", "arm": "CM3, formulas", "bytes": 261841, "size": 3218, "seconds": 14.2}
+{"table": "wooldridge/crime4", "arm": "CM3, formulas", "bytes": 261610, "size": 46164, "seconds": 12.8}
+{"table": "Lahman/PitchingPost", "arm": "CM3, formulas", "bytes": 262106, "size": 24099, "seconds": 20.1}
+{"table": "mlmRev/Hsb82", "arm": "CM3, formulas", "bytes": 262122, "size": 13990, "seconds": 12.9}
+{"table": "causaldata/black_politicians", "arm": "CM3, formulas", "bytes": 262068, "size": 54115, "seconds": 21.9}
+{"table": "OncoDataSets/ProstateMethylation_df", "arm": "CM3, formulas", "bytes": 262098, "size": 78414, "seconds": 23.9}
+{"table": "Ecdat/Tuna", "arm": "CM3, formulas", "bytes": 262135, "size": 9362, "seconds": 30.7}
+{"table": "wooldridge/cps91", "arm": "CM3, formulas", "bytes": 262105, "size": 24029, "seconds": 27.3}
+{"table": "fivethirtyeight/governor_state_forecast", "arm": "CM3, formulas", "bytes": 262136, "size": 15303, "seconds": 33.6}
+{"table": "modeldata/mlc_churn", "arm": "CM3, formulas", "bytes": 262061, "size": 32061, "seconds": 22.1}
+{"table": "wooldridge/benefits", "arm": "CM3, formulas", "bytes": 262029, "size": 25048, "seconds": 18.5}
+{"table": "Stat2Data/Kershaw", "arm": "CM3, formulas", "bytes": 262044, "size": 26957, "seconds": 17.3}
+{"table": "causaldata/nhefs", "arm": "CM3, formulas", "bytes": 262012, "size": 20222, "seconds": 11.2}
+{"table": "fivethirtyeight/generic_polllist", "arm": "CM3, formulas", "bytes": 262051, "size": 18510, "seconds": 15.8}
+{"table": "causaldata/nhefs_complete", "arm": "CM3, formulas", "bytes": 262130, "size": 20084, "seconds": 18.0}
+{"table": "dslabs/polls_us_election_2016", "arm": "CM3, formulas", "bytes": 262083, "size": 40134, "seconds": 11.1}
+{"table": "plm/Males", "arm": "CM3, formulas", "bytes": 262091, "size": 15762, "seconds": 15.9}
+{"table": "gt/nuclides", "arm": "CM3, formulas", "bytes": 262112, "size": 32372, "seconds": 17.1}
+{"table": "CardioDataSets/scottish_CVD_df", "arm": "CM3, formulas", "bytes": 262115, "size": 11548, "seconds": 20.4}
+{"table": "plm/Snmesp", "arm": "CM3, formulas", "bytes": 262083, "size": 65396, "seconds": 21.2}
+{"table": "causaldata/castle", "arm": "CM3, formulas", "bytes": 261688, "size": 42034, "seconds": 18.4}
+{"table": "wooldridge/catholic", "arm": "CM3, formulas", "bytes": 262132, "size": 30418, "seconds": 14.5}
+{"table": "Ecdat/Benefits", "arm": "CM3, formulas", "bytes": 262124, "size": 22280, "seconds": 20.5}
+{"table": "mosaicData/Weather", "arm": "CM3, formulas", "bytes": 262069, "size": 22879, "seconds": 15.5}
+{"table": "Ecdat/VietNamH", "arm": "CM3, formulas", "bytes": 262099, "size": 40793, "seconds": 18.6}
+{"table": "wooldridge/elem94_95", "arm": "CM3, formulas", "bytes": 262083, "size": 22133, "seconds": 19.2}
+{"table": "usdatasets/county_tbl_df", "arm": "CM3, formulas", "bytes": 262114, "size": 48431, "seconds": 34.0}
+{"table": "camerondata/laborpanelprec", "arm": "CM3, formulas", "bytes": 262144, "size": 29961, "seconds": 33.6}
+{"table": "stevedata/ESS10NO", "arm": "CM3, formulas", "bytes": 261999, "size": 19542, "seconds": 29.0}
+{"table": "AER/GSS7402", "arm": "CM3, formulas", "bytes": 262114, "size": 21317, "seconds": 35.7}
+{"table": "Ecdat/Schooling", "arm": "CM3, formulas", "bytes": 262084, "size": 15545, "seconds": 39.6}
+{"table": "stevedata/USFAHR", "arm": "CM3, formulas", "bytes": 262132, "size": 58437, "seconds": 36.3}
+{"table": "MLDataR/thyroid_disease", "arm": "CM3, formulas", "bytes": 262093, "size": 17707, "seconds": 43.5}
+{"table": "wooldridge/jtrain3", "arm": "CM3, formulas", "bytes": 262126, "size": 19016, "seconds": 24.7}
+{"table": "crimedatasets/homicides15_tbl_df", "arm": "CM3, formulas", "bytes": 262093, "size": 21356, "seconds": 11.2}
+{"table": "mediation/student", "arm": "CM3, formulas", "bytes": 262144, "size": 18566, "seconds": 35.8}
+{"table": "modeldata/attrition", "arm": "CM3, formulas", "bytes": 262094, "size": 21298, "seconds": 33.7}
+{"table": "mosaicData/Births", "arm": "CM3, formulas", "bytes": 262110, "size": 11051, "seconds": 30.9}
+{"table": "CardioDataSets/muscatine_coronary_risk_df", "arm": "CM3, formulas", "bytes": 262141, "size": 1223, "seconds": 46.9}
+{"table": "bayesrules/coffee_ratings", "arm": "CM3, formulas", "bytes": 259064, "size": 21988, "seconds": 35.9}
+{"table": "stevedata/fakeTSCS", "arm": "CM3, formulas", "bytes": 259916, "size": 33420, "seconds": 39.7}
+{"table": "wooldridge/fertil2", "arm": "CM3, formulas", "bytes": 254848, "size": 21956, "seconds": 73.1}
+{"table": "openintro/epa2021", "arm": "CM3, formulas", "bytes": 251013, "size": 9246, "seconds": 52.6}
+{"table": "DAAG/dengue", "arm": "CM3, formulas", "bytes": 250687, "size": 55076, "seconds": 65.2}
+{"table": "openintro/epa2012", "arm": "CM3, formulas", "bytes": 240946, "size": 8879, "seconds": 39.5}
+{"table": "AER/PSID7682", "arm": "CM3, formulas", "bytes": 233106, "size": 10064, "seconds": 43.6}
+{"table": "Ecdat/DoctorAUS", "arm": "CM3, formulas", "bytes": 226239, "size": 11403, "seconds": 37.3}
+{"table": "folio/intcal20", "arm": "CM3, formulas", "bytes": 216926, "size": 14499, "seconds": 18.9}
+{"table": "wooldridge/charity", "arm": "CM3, formulas", "bytes": 216921, "size": 9159, "seconds": 17.7}
+{"table": "causaldata/adult_services", "arm": "CM3, formulas", "bytes": 207997, "size": 13342, "seconds": 11.7}
+{"table": "fivethirtyeight/bechdel", "arm": "CM3, formulas", "bytes": 207071, "size": 35049, "seconds": 22.7}
+{"table": "mosaicData/BirthsSSA", "arm": "CM3, formulas", "bytes": 199251, "size": 8757, "seconds": 25.0}
+{"table": "Stat2Data/YouthRisk", "arm": "CM3, formulas", "bytes": 182784, "size": 9026, "seconds": 40.9}
+{"table": "modeldata/cat_adoption", "arm": "CM3, formulas", "bytes": 182063, "size": 13386, "seconds": 26.7}
+{"table": "mstate/ebmt4", "arm": "CM3, formulas", "bytes": 173673, "size": 11850, "seconds": 24.9}
+{"table": "wooldridge/fringe", "arm": "CM3, formulas", "bytes": 166493, "size": 14507, "seconds": 21.5}
+{"table": "wooldridge/htv", "arm": "CM3, formulas", "bytes": 171151, "size": 21925, "seconds": 26.4}
+{"table": "COUNT/rwm1984", "arm": "CM3, formulas", "bytes": 164119, "size": 13474, "seconds": 37.2}
+{"table": "mosaicData/TenMileRace", "arm": "CM3, formulas", "bytes": 155617, "size": 22273, "seconds": 37.4}
+{"table": "bayesrules/hotel_bookings", "arm": "CM3, formulas", "bytes": 141859, "size": 10211, "seconds": 35.3}
+{"table": "wooldridge/bwght2", "arm": "CM3, formulas", "bytes": 134677, "size": 11695, "seconds": 23.9}
+{"table": "Ecdat/Tobacco", "arm": "CM3, formulas", "bytes": 132184, "size": 17903, "seconds": 15.7}
+{"table": "carData/CES11", "arm": "CM3, formulas", "bytes": 116567, "size": 6567, "seconds": 13.3}
+{"table": "folio/intcal13", "arm": "CM3, formulas", "bytes": 122769, "size": 9418, "seconds": 18.7}
+{"table": "nlme/Remifentanil", "arm": "CM3, formulas", "bytes": 114961, "size": 7078, "seconds": 8.8}
+{"table": "Stat2Data/MathPlacement", "arm": "CM3, formulas", "bytes": 112955, "size": 15203, "seconds": 8.9}
+{"table": "DAAG/nsw74psid1", "arm": "CM3, formulas", "bytes": 113443, "size": 13844, "seconds": 9.2}
+{"table": "Ecdat/Workinghours", "arm": "CM3, formulas", "bytes": 110507, "size": 16183, "seconds": 9.2}
+{"table": "wooldridge/big9salary", "arm": "CM3, formulas", "bytes": 103807, "size": 12362, "seconds": 7.9}
+{"table": "MLDataR/PreDiabetes", "arm": "CM3, formulas", "bytes": 101661, "size": 16455, "seconds": 9.9}
+{"table": "DAAG/cps2", "arm": "CM3, formulas", "bytes": 91476, "size": 18305, "seconds": 13.4}
+{"table": "plm/RiceFarms", "arm": "CM3, formulas", "bytes": 89514, "size": 11999, "seconds": 17.1}
+{"table": "openintro/email_test", "arm": "CM3, formulas", "bytes": 89051, "size": 8856, "seconds": 16.7}
+{"table": "wooldridge/beauty", "arm": "CM3, formulas", "bytes": 87408, "size": 5305, "seconds": 12.0}
+{"table": "bayesrules/weather_perth", "arm": "CM3, formulas", "bytes": 79176, "size": 12386, "seconds": 11.7}
+{"table": "openintro/mlb_players_18", "arm": "CM3, formulas", "bytes": 83265, "size": 13165, "seconds": 13.7}
+{"table": "OncoDataSets/ColonCancerChemo_df", "arm": "CM3, formulas", "bytes": 75916, "size": 5729, "seconds": 10.3}
+{"table": "Stat2Data/NCbirths", "arm": "CM3, formulas", "bytes": 67816, "size": 5279, "seconds": 11.0}
+{"table": "crimedatasets/NCAdata_tbl_df", "arm": "CM3, formulas", "bytes": 74085, "size": 5616, "seconds": 15.7}
+{"table": "crimedatasets/NVCAdata_tbl_df", "arm": "CM3, formulas", "bytes": 74085, "size": 5505, "seconds": 17.5}
+{"table": "mlmRev/ScotsSec", "arm": "CM3, formulas", "bytes": 52846, "size": 5779, "seconds": 7.5}
+{"table": "KMsurv/std", "arm": "CM3, formulas", "bytes": 47037, "size": 4158, "seconds": 6.3}
+{"table": "wooldridge/labsup", "arm": "paq8px + numbers", "bytes": 262142, "size": 19238, "seconds": 292.0}
+{"table": "nycflights13/weather", "arm": "paq8px + numbers", "bytes": 262097, "size": 10235, "seconds": 293.9}
+{"table": "Lahman/Pitching", "arm": "paq8px + numbers", "bytes": 262133, "size": 35976, "seconds": 315.6}
+{"table": "fivethirtyeight/senate_seat_forecast", "arm": "paq8px + numbers", "bytes": 262076, "size": 9072, "seconds": 250.5}
+{"table": "ratdat/complete", "arm": "paq8px + numbers", "bytes": 262101, "size": 8060, "seconds": 258.6}
+{"table": "openintro/nycflights", "arm": "paq8px + numbers", "bytes": 262121, "size": 38162, "seconds": 301.6}
+{"table": "Lahman/Appearances", "arm": "paq8px + numbers", "bytes": 262131, "size": 20682, "seconds": 545.4}
+{"table": "Lahman/Fielding", "arm": "paq8px + numbers", "bytes": 262110, "size": 26195, "seconds": 633.9}
+{"table": "ggplot2/diamonds", "arm": "paq8px + numbers", "bytes": 262129, "size": 21670, "seconds": 1060.0}
+{"table": "mlmRev/star", "arm": "paq8px + numbers", "bytes": 262143, "size": 16615, "seconds": 883.4}
+{"table": "modeldata/cells", "arm": "paq8px + numbers", "bytes": 261912, "size": 79830, "seconds": 948.8}
+{"table": "stevedata/anes_partytherms", "arm": "paq8px + numbers", "bytes": 262143, "size": 20545, "seconds": 691.6}
+{"table": "pharmaverseadam/adrs_onco", "arm": "paq8px + numbers", "bytes": 261783, "size": 1867, "seconds": 617.5}
+{"table": "camerondata/vietnam_ind", "arm": "paq8px + numbers", "bytes": 262127, "size": 15948, "seconds": 516.2}
+{"table": "pharmaverseadam/adppk", "arm": "paq8px + numbers", "bytes": 261976, "size": 7147, "seconds": 441.4}
+{"table": "wooldridge/alcohol", "arm": "paq8px + numbers", "bytes": 262008, "size": 5164, "seconds": 337.7}
+{"table": "mlmRev/Chem97", "arm": "paq8px + numbers", "bytes": 262132, "size": 10755, "seconds": 346.1}
+{"table": "Ecdat/VietNamI", "arm": "paq8px + numbers", "bytes": 262109, "size": 17553, "seconds": 253.5}
+{"table": "openintro/labor_market_discrimination", "arm": "paq8px + numbers", "bytes": 262076, "size": 7664, "seconds": 173.4}
+{"table": "modeldata/ames", "arm": "paq8px + numbers", "bytes": 261782, "size": 13719, "seconds": 152.7}
+{"table": "openintro/sp500_1950_2018", "arm": "paq8px + numbers", "bytes": 262111, "size": 10814, "seconds": 112.3}
+{"table": "pharmaversesdtm/cm", "arm": "paq8px + numbers", "bytes": 262058, "size": 4285, "seconds": 109.3}
+{"table": "modeldata/check_times", "arm": "paq8px + numbers", "bytes": 262111, "size": 48308, "seconds": 131.2}
+{"table": "COUNT/rwm5yr", "arm": "paq8px + numbers", "bytes": 262141, "size": 11829, "seconds": 120.8}
+{"table": "ratdat/surveys", "arm": "paq8px + numbers", "bytes": 262129, "size": 16924, "seconds": 145.9}
+{"table": "openintro/ames", "arm": "paq8px + numbers", "bytes": 262121, "size": 17311, "seconds": 147.7}
+{"table": "crimedatasets/crimOffenders_df", "arm": "paq8px + numbers", "bytes": 262113, "size": 14034, "seconds": 138.1}
+{"table": "Ecdat/BudgetFood", "arm": "paq8px + numbers", "bytes": 262143, "size": 71654, "seconds": 149.7}
+{"table": "Lahman/FieldingPost", "arm": "paq8px + numbers", "bytes": 262117, "size": 18482, "seconds": 189.2}
+{"table": "survival/nafld1", "arm": "paq8px + numbers", "bytes": 262121, "size": 63324, "seconds": 215.3}
+{"table": "openintro/yrbss", "arm": "paq8px + numbers", "bytes": 262089, "size": 16474, "seconds": 246.5}
+{"table": "modeldata/wa_churn", "arm": "paq8px + numbers", "bytes": 262035, "size": 12667, "seconds": 261.9}
+{"table": "pharmaversesdtm/rs_onco", "arm": "paq8px + numbers", "bytes": 262101, "size": 1201, "seconds": 233.1}
+{"table": "pharmaversesdtm/pc", "arm": "paq8px + numbers", "bytes": 262121, "size": 6309, "seconds": 249.8}
+{"table": "wooldridge/twoyear", "arm": "paq8px + numbers", "bytes": 262131, "size": 20176, "seconds": 244.5}
+{"table": "Lahman/Teams", "arm": "paq8px + numbers", "bytes": 262036, "size": 37026, "seconds": 286.5}
+{"table": "wooldridge/k401ksubs", "arm": "paq8px + numbers", "bytes": 262082, "size": 29500, "seconds": 266.5}
+{"table": "DAAG/cps1", "arm": "paq8px + numbers", "bytes": 262110, "size": 45230, "seconds": 434.2}
+{"table": "wooldridge/airfare", "arm": "paq8px + numbers", "bytes": 262120, "size": 11103, "seconds": 427.9}
+{"table": "Lahman/PitchingPost", "arm": "paq8px + numbers", "bytes": 262106, "size": 23210, "seconds": 440.6}
+{"table": "pharmaverseadam/adcoeq_metabolic", "arm": "paq8px + numbers", "bytes": 261841, "size": 2782, "seconds": 306.6}
+{"table": "wooldridge/crime4", "arm": "paq8px + numbers", "bytes": 261610, "size": 31553, "seconds": 304.8}
+{"table": "OncoDataSets/ProstateMethylation_df", "arm": "paq8px + numbers", "bytes": 262098, "size": 75339, "seconds": 291.2}
+{"table": "causaldata/black_politicians", "arm": "paq8px + numbers", "bytes": 262068, "size": 33814, "seconds": 250.7}
+{"table": "mlmRev/Hsb82", "arm": "paq8px + numbers", "bytes": 262122, "size": 13194, "seconds": 244.7}
+{"table": "Ecdat/Tuna", "arm": "paq8px + numbers", "bytes": 262135, "size": 7617, "seconds": 228.7}
+{"table": "wooldridge/cps91", "arm": "paq8px + numbers", "bytes": 262105, "size": 22132, "seconds": 247.8}
+{"table": "fivethirtyeight/governor_state_forecast", "arm": "paq8px + numbers", "bytes": 262136, "size": 10479, "seconds": 241.0}
+{"table": "modeldata/mlc_churn", "arm": "paq8px + numbers", "bytes": 262061, "size": 30645, "seconds": 258.8}
+{"table": "wooldridge/benefits", "arm": "paq8px + numbers", "bytes": 262029, "size": 22010, "seconds": 184.0}
+{"table": "Stat2Data/Kershaw", "arm": "paq8px + numbers", "bytes": 262044, "size": 22945, "seconds": 179.0}
+{"table": "fivethirtyeight/generic_polllist", "arm": "paq8px + numbers", "bytes": 262051, "size": 14422, "seconds": 126.5}
+{"table": "causaldata/nhefs", "arm": "paq8px + numbers", "bytes": 262012, "size": 17285, "seconds": 127.7}
+{"table": "causaldata/nhefs_complete", "arm": "paq8px + numbers", "bytes": 262130, "size": 17247, "seconds": 120.4}
+{"table": "plm/Males", "arm": "paq8px + numbers", "bytes": 262091, "size": 14235, "seconds": 133.8}
+{"table": "dslabs/polls_us_election_2016", "arm": "paq8px + numbers", "bytes": 262083, "size": 33793, "seconds": 117.4}
+{"table": "CardioDataSets/scottish_CVD_df", "arm": "paq8px + numbers", "bytes": 262115, "size": 8950, "seconds": 110.5}
+{"table": "gt/nuclides", "arm": "paq8px + numbers", "bytes": 262112, "size": 32931, "seconds": 121.1}
+{"table": "causaldata/castle", "arm": "paq8px + numbers", "bytes": 261688, "size": 26400, "seconds": 81.6}
+{"table": "plm/Snmesp", "arm": "paq8px + numbers", "bytes": 262083, "size": 57101, "seconds": 122.2}
+{"table": "Ecdat/Benefits", "arm": "paq8px + numbers", "bytes": 262124, "size": 19702, "seconds": 114.0}
+{"table": "wooldridge/catholic", "arm": "paq8px + numbers", "bytes": 262132, "size": 27530, "seconds": 115.2}
+{"table": "mosaicData/Weather", "arm": "paq8px + numbers", "bytes": 262069, "size": 19473, "seconds": 101.2}
+{"table": "Ecdat/VietNamH", "arm": "paq8px + numbers", "bytes": 262099, "size": 37470, "seconds": 115.7}
+{"table": "usdatasets/county_tbl_df", "arm": "paq8px + numbers", "bytes": 262114, "size": 46069, "seconds": 128.6}
+{"table": "wooldridge/elem94_95", "arm": "paq8px + numbers", "bytes": 262083, "size": 24980, "seconds": 108.2}
+{"table": "camerondata/laborpanelprec", "arm": "paq8px + numbers", "bytes": 262144, "size": 13216, "seconds": 105.3}
+{"table": "stevedata/ESS10NO", "arm": "paq8px + numbers", "bytes": 261999, "size": 15186, "seconds": 104.4}
+{"table": "AER/GSS7402", "arm": "paq8px + numbers", "bytes": 262114, "size": 20182, "seconds": 113.4}
+{"table": "Ecdat/Schooling", "arm": "paq8px + numbers", "bytes": 262084, "size": 14921, "seconds": 107.2}
+{"table": "stevedata/USFAHR", "arm": "paq8px + numbers", "bytes": 262132, "size": 50437, "seconds": 111.8}
+{"table": "MLDataR/thyroid_disease", "arm": "paq8px + numbers", "bytes": 262093, "size": 17216, "seconds": 113.9}
+{"table": "mediation/student", "arm": "paq8px + numbers", "bytes": 262144, "size": 17098, "seconds": 87.6}
+{"table": "wooldridge/jtrain3", "arm": "paq8px + numbers", "bytes": 262126, "size": 21115, "seconds": 102.5}
+{"table": "crimedatasets/homicides15_tbl_df", "arm": "paq8px + numbers", "bytes": 262093, "size": 18446, "seconds": 118.0}
+{"table": "modeldata/attrition", "arm": "paq8px + numbers", "bytes": 262094, "size": 18784, "seconds": 97.0}
+{"table": "CardioDataSets/muscatine_coronary_risk_df", "arm": "paq8px + numbers", "bytes": 262141, "size": 422, "seconds": 114.1}
+{"table": "mosaicData/Births", "arm": "paq8px + numbers", "bytes": 262110, "size": 9706, "seconds": 105.0}
+{"table": "stevedata/fakeTSCS", "arm": "paq8px + numbers", "bytes": 259916, "size": 32096, "seconds": 99.5}
+{"table": "bayesrules/coffee_ratings", "arm": "paq8px + numbers", "bytes": 259064, "size": 19003, "seconds": 108.9}
+{"table": "wooldridge/fertil2", "arm": "paq8px + numbers", "bytes": 254848, "size": 18355, "seconds": 95.3}
+{"table": "openintro/epa2021", "arm": "paq8px + numbers", "bytes": 251013, "size": 7227, "seconds": 109.0}
+{"table": "DAAG/dengue", "arm": "paq8px + numbers", "bytes": 250687, "size": 41811, "seconds": 105.8}
+{"table": "openintro/epa2012", "arm": "paq8px + numbers", "bytes": 240946, "size": 6948, "seconds": 103.6}
+{"table": "AER/PSID7682", "arm": "paq8px + numbers", "bytes": 233106, "size": 8212, "seconds": 99.2}
+{"table": "Ecdat/DoctorAUS", "arm": "paq8px + numbers", "bytes": 226239, "size": 10574, "seconds": 81.7}
+{"table": "folio/intcal20", "arm": "paq8px + numbers", "bytes": 216926, "size": 8535, "seconds": 82.3}
+{"table": "wooldridge/charity", "arm": "paq8px + numbers", "bytes": 216921, "size": 7592, "seconds": 82.5}
+{"table": "causaldata/adult_services", "arm": "paq8px + numbers", "bytes": 207997, "size": 9416, "seconds": 120.4}
+{"table": "fivethirtyeight/bechdel", "arm": "paq8px + numbers", "bytes": 207071, "size": 39379, "seconds": 125.5}
+{"table": "mosaicData/BirthsSSA", "arm": "paq8px + numbers", "bytes": 199251, "size": 7609, "seconds": 134.1}
+{"table": "Stat2Data/YouthRisk", "arm": "paq8px + numbers", "bytes": 182784, "size": 8557, "seconds": 92.6}
+{"table": "modeldata/cat_adoption", "arm": "paq8px + numbers", "bytes": 182063, "size": 12217, "seconds": 102.9}
+{"table": "mstate/ebmt4", "arm": "paq8px + numbers", "bytes": 173673, "size": 8625, "seconds": 106.2}
+{"table": "wooldridge/htv", "arm": "paq8px + numbers", "bytes": 171151, "size": 14906, "seconds": 85.4}
+{"table": "wooldridge/fringe", "arm": "paq8px + numbers", "bytes": 166493, "size": 14930, "seconds": 89.0}
+{"table": "mosaicData/TenMileRace", "arm": "paq8px + numbers", "bytes": 155617, "size": 19419, "seconds": 71.3}
+{"table": "COUNT/rwm1984", "arm": "paq8px + numbers", "bytes": 164119, "size": 10879, "seconds": 98.3}
+{"table": "bayesrules/hotel_bookings", "arm": "paq8px + numbers", "bytes": 141859, "size": 8841, "seconds": 64.4}
+{"table": "wooldridge/bwght2", "arm": "paq8px + numbers", "bytes": 134677, "size": 9013, "seconds": 69.0}
+{"table": "Ecdat/Tobacco", "arm": "paq8px + numbers", "bytes": 132184, "size": 16986, "seconds": 74.2}
+{"table": "folio/intcal13", "arm": "paq8px + numbers", "bytes": 122769, "size": 5554, "seconds": 61.2}
+{"table": "carData/CES11", "arm": "paq8px + numbers", "bytes": 116567, "size": 5448, "seconds": 50.7}
+{"table": "DAAG/nsw74psid1", "arm": "paq8px + numbers", "bytes": 113443, "size": 12236, "seconds": 45.6}
+{"table": "nlme/Remifentanil", "arm": "paq8px + numbers", "bytes": 114961, "size": 5380, "seconds": 60.2}
+{"table": "Ecdat/Workinghours", "arm": "paq8px + numbers", "bytes": 110507, "size": 15120, "seconds": 49.4}
+{"table": "Stat2Data/MathPlacement", "arm": "paq8px + numbers", "bytes": 112955, "size": 13190, "seconds": 54.5}
+{"table": "wooldridge/big9salary", "arm": "paq8px + numbers", "bytes": 103807, "size": 9242, "seconds": 41.6}
+{"table": "DAAG/cps2", "arm": "paq8px + numbers", "bytes": 91476, "size": 15580, "seconds": 36.6}
+{"table": "plm/RiceFarms", "arm": "paq8px + numbers", "bytes": 89514, "size": 10247, "seconds": 36.2}
+{"table": "MLDataR/PreDiabetes", "arm": "paq8px + numbers", "bytes": 101661, "size": 15523, "seconds": 65.5}
+{"table": "openintro/email_test", "arm": "paq8px + numbers", "bytes": 89051, "size": 7909, "seconds": 34.1}
+{"table": "wooldridge/beauty", "arm": "paq8px + numbers", "bytes": 87408, "size": 4881, "seconds": 33.6}
+{"table": "openintro/mlb_players_18", "arm": "paq8px + numbers", "bytes": 83265, "size": 12093, "seconds": 32.3}
+{"table": "OncoDataSets/ColonCancerChemo_df", "arm": "paq8px + numbers", "bytes": 75916, "size": 4308, "seconds": 29.9}
+{"table": "bayesrules/weather_perth", "arm": "paq8px + numbers", "bytes": 79176, "size": 11391, "seconds": 51.6}
+{"table": "crimedatasets/NCAdata_tbl_df", "arm": "paq8px + numbers", "bytes": 74085, "size": 4909, "seconds": 26.3}
+{"table": "crimedatasets/NVCAdata_tbl_df", "arm": "paq8px + numbers", "bytes": 74085, "size": 4776, "seconds": 26.5}
+{"table": "mlmRev/ScotsSec", "arm": "paq8px + numbers", "bytes": 52846, "size": 5226, "seconds": 25.7}
+{"table": "KMsurv/std", "arm": "paq8px + numbers", "bytes": 47037, "size": 3355, "seconds": 24.8}
+{"table": "Stat2Data/NCbirths", "arm": "paq8px + numbers", "bytes": 67816, "size": 4480, "seconds": 34.0}
+{"table": "pharmaverseadam/adbcva_ophtha", "arm": "paq8px + numbers, formulas", "bytes": 262051, "size": 2889, "seconds": 102.0}
+{"table": "pharmaverseadam/advfq_ophtha", "arm": "paq8px + numbers, formulas", "bytes": 261850, "size": 1871, "seconds": 113.1}
+{"table": "openintro/loans_full_schema", "arm": "paq8px + numbers, formulas", "bytes": 261972, "size": 30658, "seconds": 125.4}
+{"table": "pharmaversesdtm/tr_onco", "arm": "paq8px + numbers, formulas", "bytes": 262057, "size": 1213, "seconds": 93.4}
+{"table": "pharmaversesdtm/eg", "arm": "paq8px + numbers, formulas", "bytes": 262093, "size": 2297, "seconds": 83.8}
+{"table": "pharmaversesdtm/oe_ophtha", "arm": "paq8px + numbers, formulas", "bytes": 261897, "size": 2062, "seconds": 115.9}
+{"table": "wooldridge/mathpnl", "arm": "paq8px + numbers, formulas", "bytes": 261795, "size": 19218, "seconds": 74.9}
+{"table": "pharmaversesdtm/lb", "arm": "paq8px + numbers, formulas", "bytes": 261979, "size": 4061, "seconds": 108.3}
+{"table": "Lahman/People", "arm": "paq8px + numbers, formulas", "bytes": 262085, "size": 33157, "seconds": 99.3}
+{"table": "crimedatasets/vehiclethefts_tbl_df", "arm": "paq8px + numbers, formulas", "bytes": 262039, "size": 25579, "seconds": 85.8}
+{"table": "ggplot2movies/movies", "arm": "paq8px + numbers, formulas", "bytes": 262139, "size": 33512, "seconds": 92.9}
+{"table": "nycflights13/flights", "arm": "paq8px + numbers, formulas", "bytes": 262082, "size": 18505, "seconds": 98.6}
+{"table": "wooldridge/labsup", "arm": "paq8px + numbers, formulas", "bytes": 262142, "size": 17398, "seconds": 85.6}
+{"table": "Lahman/Pitching", "arm": "paq8px + numbers, formulas", "bytes": 262133, "size": 33049, "seconds": 100.0}
+{"table": "nycflights13/weather", "arm": "paq8px + numbers, formulas", "bytes": 262097, "size": 10636, "seconds": 106.4}
+{"table": "fivethirtyeight/senate_seat_forecast", "arm": "paq8px + numbers, formulas", "bytes": 262076, "size": 9247, "seconds": 91.7}
+{"table": "ratdat/complete", "arm": "paq8px + numbers, formulas", "bytes": 262101, "size": 8363, "seconds": 114.1}
+{"table": "openintro/nycflights", "arm": "paq8px + numbers, formulas", "bytes": 262121, "size": 37717, "seconds": 105.3}
+{"table": "Lahman/Appearances", "arm": "paq8px + numbers, formulas", "bytes": 262131, "size": 20602, "seconds": 136.5}
+{"table": "ggplot2/diamonds", "arm": "paq8px + numbers, formulas", "bytes": 262129, "size": 20760, "seconds": 75.7}
+{"table": "Lahman/Fielding", "arm": "paq8px + numbers, formulas", "bytes": 262110, "size": 26497, "seconds": 116.7}
+{"table": "mlmRev/star", "arm": "paq8px + numbers, formulas", "bytes": 262143, "size": 18379, "seconds": 84.7}
+{"table": "modeldata/cells", "arm": "paq8px + numbers, formulas", "bytes": 261912, "size": 70765, "seconds": 89.7}
+{"table": "stevedata/anes_partytherms", "arm": "paq8px + numbers, formulas", "bytes": 262143, "size": 20720, "seconds": 84.8}
+{"table": "pharmaverseadam/adrs_onco", "arm": "paq8px + numbers, formulas", "bytes": 261783, "size": 1894, "seconds": 85.6}
+{"table": "camerondata/vietnam_ind", "arm": "paq8px + numbers, formulas", "bytes": 262127, "size": 16043, "seconds": 95.8}
+{"table": "pharmaverseadam/adppk", "arm": "paq8px + numbers, formulas", "bytes": 261976, "size": 4589, "seconds": 72.3}
+{"table": "wooldridge/alcohol", "arm": "paq8px + numbers, formulas", "bytes": 262008, "size": 4632, "seconds": 59.3}
+{"table": "Ecdat/VietNamI", "arm": "paq8px + numbers, formulas", "bytes": 262109, "size": 19777, "seconds": 92.0}
+{"table": "mlmRev/Chem97", "arm": "paq8px + numbers, formulas", "bytes": 262132, "size": 10805, "seconds": 112.8}
+{"table": "openintro/labor_market_discrimination", "arm": "paq8px + numbers, formulas", "bytes": 262076, "size": 7687, "seconds": 102.1}
+{"table": "openintro/sp500_1950_2018", "arm": "paq8px + numbers, formulas", "bytes": 262111, "size": 10855, "seconds": 80.5}
+{"table": "modeldata/ames", "arm": "paq8px + numbers, formulas", "bytes": 261782, "size": 13565, "seconds": 98.1}
+{"table": "pharmaversesdtm/cm", "arm": "paq8px + numbers, formulas", "bytes": 262058, "size": 4419, "seconds": 135.1}
+{"table": "COUNT/rwm5yr", "arm": "paq8px + numbers, formulas", "bytes": 262141, "size": 12002, "seconds": 83.8}
+{"table": "modeldata/check_times", "arm": "paq8px + numbers, formulas", "bytes": 262111, "size": 48435, "seconds": 92.8}
+{"table": "crimedatasets/crimOffenders_df", "arm": "paq8px + numbers, formulas", "bytes": 262113, "size": 17074, "seconds": 55.0}
+{"table": "openintro/ames", "arm": "paq8px + numbers, formulas", "bytes": 262121, "size": 16583, "seconds": 80.1}
+{"table": "ratdat/surveys", "arm": "paq8px + numbers, formulas", "bytes": 262129, "size": 17354, "seconds": 121.1}
+{"table": "Ecdat/BudgetFood", "arm": "paq8px + numbers, formulas", "bytes": 262143, "size": 71769, "seconds": 83.2}
+{"table": "Lahman/FieldingPost", "arm": "paq8px + numbers, formulas", "bytes": 262117, "size": 18763, "seconds": 87.3}
+{"table": "survival/nafld1", "arm": "paq8px + numbers, formulas", "bytes": 262121, "size": 62363, "seconds": 83.0}
+{"table": "openintro/yrbss", "arm": "paq8px + numbers, formulas", "bytes": 262089, "size": 16442, "seconds": 87.5}
+{"table": "modeldata/wa_churn", "arm": "paq8px + numbers, formulas", "bytes": 262035, "size": 12180, "seconds": 91.2}
+{"table": "pharmaversesdtm/rs_onco", "arm": "paq8px + numbers, formulas", "bytes": 262101, "size": 1222, "seconds": 109.2}
+{"table": "pharmaversesdtm/pc", "arm": "paq8px + numbers, formulas", "bytes": 262121, "size": 6129, "seconds": 80.8}
+{"table": "wooldridge/twoyear", "arm": "paq8px + numbers, formulas", "bytes": 262131, "size": 19937, "seconds": 83.9}
+{"table": "wooldridge/k401ksubs", "arm": "paq8px + numbers, formulas", "bytes": 262082, "size": 23916, "seconds": 74.7}
+{"table": "Lahman/Teams", "arm": "paq8px + numbers, formulas", "bytes": 262036, "size": 36615, "seconds": 117.1}
+{"table": "wooldridge/airfare", "arm": "paq8px + numbers, formulas", "bytes": 262120, "size": 7919, "seconds": 44.2}
+{"table": "DAAG/cps1", "arm": "paq8px + numbers, formulas", "bytes": 262110, "size": 45584, "seconds": 106.6}
+{"table": "wooldridge/crime4", "arm": "paq8px + numbers, formulas", "bytes": 261610, "size": 21604, "seconds": 100.1}
+{"table": "Lahman/PitchingPost", "arm": "paq8px + numbers, formulas", "bytes": 262106, "size": 21577, "seconds": 143.2}
+{"table": "pharmaverseadam/adcoeq_metabolic", "arm": "paq8px + numbers, formulas", "bytes": 261841, "size": 2191, "seconds": 151.8}
+{"table": "mlmRev/Hsb82", "arm": "paq8px + numbers, formulas", "bytes": 262122, "size": 12591, "seconds": 229.8}
+{"table": "OncoDataSets/ProstateMethylation_df", "arm": "paq8px + numbers, formulas", "bytes": 262098, "size": 75773, "seconds": 278.3}
+{"table": "causaldata/black_politicians", "arm": "paq8px + numbers, formulas", "bytes": 262068, "size": 33971, "seconds": 284.5}
+{"table": "wooldridge/cps91", "arm": "paq8px + numbers, formulas", "bytes": 262105, "size": 20348, "seconds": 160.7}
+{"table": "Ecdat/Tuna", "arm": "paq8px + numbers, formulas", "bytes": 262135, "size": 7606, "seconds": 189.7}
+{"table": "fivethirtyeight/governor_state_forecast", "arm": "paq8px + numbers, formulas", "bytes": 262136, "size": 10431, "seconds": 163.3}
+{"table": "wooldridge/benefits", "arm": "paq8px + numbers, formulas", "bytes": 262029, "size": 18561, "seconds": 97.7}
+{"table": "modeldata/mlc_churn", "arm": "paq8px + numbers, formulas", "bytes": 262061, "size": 30822, "seconds": 210.2}
+{"table": "Stat2Data/Kershaw", "arm": "paq8px + numbers, formulas", "bytes": 262044, "size": 23396, "seconds": 289.1}
+{"table": "fivethirtyeight/generic_polllist", "arm": "paq8px + numbers, formulas", "bytes": 262051, "size": 14026, "seconds": 424.2}
+{"table": "causaldata/nhefs", "arm": "paq8px + numbers, formulas", "bytes": 262012, "size": 16612, "seconds": 366.4}
+{"table": "causaldata/nhefs_complete", "arm": "paq8px + numbers, formulas", "bytes": 262130, "size": 16458, "seconds": 399.5}
+{"table": "plm/Males", "arm": "paq8px + numbers, formulas", "bytes": 262091, "size": 14273, "seconds": 336.9}
+{"table": "dslabs/polls_us_election_2016", "arm": "paq8px + numbers, formulas", "bytes": 262083, "size": 34249, "seconds": 325.9}
+{"table": "CardioDataSets/scottish_CVD_df", "arm": "paq8px + numbers, formulas", "bytes": 262115, "size": 9478, "seconds": 245.1}
+{"table": "gt/nuclides", "arm": "paq8px + numbers, formulas", "bytes": 262112, "size": 27440, "seconds": 250.2}
+{"table": "causaldata/castle", "arm": "paq8px + numbers, formulas", "bytes": 261688, "size": 23381, "seconds": 257.2}
+{"table": "plm/Snmesp", "arm": "paq8px + numbers, formulas", "bytes": 262083, "size": 57594, "seconds": 330.4}
+{"table": "Ecdat/Benefits", "arm": "paq8px + numbers, formulas", "bytes": 262124, "size": 19880, "seconds": 249.6}
+{"table": "mosaicData/Weather", "arm": "paq8px + numbers, formulas", "bytes": 262069, "size": 20927, "seconds": 238.4}
+{"table": "wooldridge/catholic", "arm": "paq8px + numbers, formulas", "bytes": 262132, "size": 27637, "seconds": 269.8}
+{"table": "Ecdat/VietNamH", "arm": "paq8px + numbers, formulas", "bytes": 262099, "size": 37625, "seconds": 388.1}
+{"table": "wooldridge/elem94_95", "arm": "paq8px + numbers, formulas", "bytes": 262083, "size": 19416, "seconds": 290.4}
+{"table": "usdatasets/county_tbl_df", "arm": "paq8px + numbers, formulas", "bytes": 262114, "size": 45562, "seconds": 420.8}
+{"table": "camerondata/laborpanelprec", "arm": "paq8px + numbers, formulas", "bytes": 262144, "size": 13170, "seconds": 275.6}
+{"table": "stevedata/ESS10NO", "arm": "paq8px + numbers, formulas", "bytes": 261999, "size": 15055, "seconds": 264.9}
+{"table": "AER/GSS7402", "arm": "paq8px + numbers, formulas", "bytes": 262114, "size": 20306, "seconds": 287.0}
+{"table": "Ecdat/Schooling", "arm": "paq8px + numbers, formulas", "bytes": 262084, "size": 14525, "seconds": 264.1}
+{"table": "stevedata/USFAHR", "arm": "paq8px + numbers, formulas", "bytes": 262132, "size": 49540, "seconds": 306.9}
+{"table": "MLDataR/thyroid_disease", "arm": "paq8px + numbers, formulas", "bytes": 262093, "size": 16374, "seconds": 350.8}
+{"table": "wooldridge/jtrain3", "arm": "paq8px + numbers, formulas", "bytes": 262126, "size": 13649, "seconds": 327.7}
+{"table": "mediation/student", "arm": "paq8px + numbers, formulas", "bytes": 262144, "size": 17152, "seconds": 395.5}
+{"table": "crimedatasets/homicides15_tbl_df", "arm": "paq8px + numbers, formulas", "bytes": 262093, "size": 18537, "seconds": 438.1}
+{"table": "modeldata/attrition", "arm": "paq8px + numbers, formulas", "bytes": 262094, "size": 19224, "seconds": 300.7}
+{"table": "stevedata/fakeTSCS", "arm": "paq8px + numbers, formulas", "bytes": 259916, "size": 31869, "seconds": 253.8}
+{"table": "mosaicData/Births", "arm": "paq8px + numbers, formulas", "bytes": 262110, "size": 9759, "seconds": 288.9}
+{"table": "CardioDataSets/muscatine_coronary_risk_df", "arm": "paq8px + numbers, formulas", "bytes": 262141, "size": 437, "seconds": 646.8}
+{"table": "bayesrules/coffee_ratings", "arm": "paq8px + numbers, formulas", "bytes": 259064, "size": 18950, "seconds": 364.2}
+{"table": "wooldridge/fertil2", "arm": "paq8px + numbers, formulas", "bytes": 254848, "size": 18780, "seconds": 341.0}
+{"table": "openintro/epa2021", "arm": "paq8px + numbers, formulas", "bytes": 251013, "size": 7247, "seconds": 303.8}
+{"table": "openintro/epa2012", "arm": "paq8px + numbers, formulas", "bytes": 240946, "size": 6995, "seconds": 304.2}
+{"table": "DAAG/dengue", "arm": "paq8px + numbers, formulas", "bytes": 250687, "size": 42882, "seconds": 322.7}
+{"table": "AER/PSID7682", "arm": "paq8px + numbers, formulas", "bytes": 233106, "size": 8316, "seconds": 310.0}
+{"table": "folio/intcal20", "arm": "paq8px + numbers, formulas", "bytes": 216926, "size": 8752, "seconds": 139.2}
+{"table": "Ecdat/DoctorAUS", "arm": "paq8px + numbers, formulas", "bytes": 226239, "size": 10577, "seconds": 177.9}
+{"table": "wooldridge/charity", "arm": "paq8px + numbers, formulas", "bytes": 216921, "size": 7569, "seconds": 163.7}
+{"table": "causaldata/adult_services", "arm": "paq8px + numbers, formulas", "bytes": 207997, "size": 9106, "seconds": 126.1}
+{"table": "fivethirtyeight/bechdel", "arm": "paq8px + numbers, formulas", "bytes": 207071, "size": 31193, "seconds": 113.8}
+{"table": "mosaicData/BirthsSSA", "arm": "paq8px + numbers, formulas", "bytes": 199251, "size": 7604, "seconds": 106.1}
+{"table": "Stat2Data/YouthRisk", "arm": "paq8px + numbers, formulas", "bytes": 182784, "size": 8577, "seconds": 98.0}
+{"table": "modeldata/cat_adoption", "arm": "paq8px + numbers, formulas", "bytes": 182063, "size": 12261, "seconds": 104.3}
+{"table": "mstate/ebmt4", "arm": "paq8px + numbers, formulas", "bytes": 173673, "size": 8917, "seconds": 79.9}
+{"table": "wooldridge/htv", "arm": "paq8px + numbers, formulas", "bytes": 171151, "size": 11986, "seconds": 64.0}
+{"table": "wooldridge/fringe", "arm": "paq8px + numbers, formulas", "bytes": 166493, "size": 9582, "seconds": 49.9}
+{"table": "COUNT/rwm1984", "arm": "paq8px + numbers, formulas", "bytes": 164119, "size": 10995, "seconds": 76.4}
+{"table": "mosaicData/TenMileRace", "arm": "paq8px + numbers, formulas", "bytes": 155617, "size": 19953, "seconds": 51.2}
+{"table": "bayesrules/hotel_bookings", "arm": "paq8px + numbers, formulas", "bytes": 141859, "size": 9025, "seconds": 49.8}
+{"table": "wooldridge/bwght2", "arm": "paq8px + numbers, formulas", "bytes": 134677, "size": 10155, "seconds": 45.4}
+{"table": "folio/intcal13", "arm": "paq8px + numbers, formulas", "bytes": 122769, "size": 5612, "seconds": 35.3}
+{"table": "Ecdat/Tobacco", "arm": "paq8px + numbers, formulas", "bytes": 132184, "size": 17027, "seconds": 40.6}
+{"table": "carData/CES11", "arm": "paq8px + numbers, formulas", "bytes": 116567, "size": 5844, "seconds": 37.5}
+{"table": "nlme/Remifentanil", "arm": "paq8px + numbers, formulas", "bytes": 114961, "size": 5400, "seconds": 35.9}
+{"table": "DAAG/nsw74psid1", "arm": "paq8px + numbers, formulas", "bytes": 113443, "size": 12256, "seconds": 34.9}
+{"table": "wooldridge/big9salary", "arm": "paq8px + numbers, formulas", "bytes": 103807, "size": 6809, "seconds": 24.4}
+{"table": "Stat2Data/MathPlacement", "arm": "paq8px + numbers, formulas", "bytes": 112955, "size": 13337, "seconds": 37.4}
+{"table": "Ecdat/Workinghours", "arm": "paq8px + numbers, formulas", "bytes": 110507, "size": 15289, "seconds": 37.2}
+{"table": "MLDataR/PreDiabetes", "arm": "paq8px + numbers, formulas", "bytes": 101661, "size": 15446, "seconds": 30.9}
+{"table": "DAAG/cps2", "arm": "paq8px + numbers, formulas", "bytes": 91476, "size": 15638, "seconds": 29.2}
+{"table": "plm/RiceFarms", "arm": "paq8px + numbers, formulas", "bytes": 89514, "size": 10527, "seconds": 30.1}
+{"table": "wooldridge/beauty", "arm": "paq8px + numbers, formulas", "bytes": 87408, "size": 4199, "seconds": 19.3}
+{"table": "openintro/email_test", "arm": "paq8px + numbers, formulas", "bytes": 89051, "size": 7900, "seconds": 27.4}
+{"table": "bayesrules/weather_perth", "arm": "paq8px + numbers, formulas", "bytes": 79176, "size": 11486, "seconds": 21.5}
+{"table": "openintro/mlb_players_18", "arm": "paq8px + numbers, formulas", "bytes": 83265, "size": 11939, "seconds": 33.5}
+{"table": "OncoDataSets/ColonCancerChemo_df", "arm": "paq8px + numbers, formulas", "bytes": 75916, "size": 4383, "seconds": 24.2}
+{"table": "crimedatasets/NVCAdata_tbl_df", "arm": "paq8px + numbers, formulas", "bytes": 74085, "size": 4826, "seconds": 20.7}
+{"table": "crimedatasets/NCAdata_tbl_df", "arm": "paq8px + numbers, formulas", "bytes": 74085, "size": 4961, "seconds": 25.8}
+{"table": "Stat2Data/NCbirths", "arm": "paq8px + numbers, formulas", "bytes": 67816, "size": 4493, "seconds": 17.7}
+{"table": "mlmRev/ScotsSec", "arm": "paq8px + numbers, formulas", "bytes": 52846, "size": 5249, "seconds": 15.5}
+{"table": "KMsurv/std", "arm": "paq8px + numbers, formulas", "bytes": 47037, "size": 3381, "seconds": 12.9}
