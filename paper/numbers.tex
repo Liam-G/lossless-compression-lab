@@ -8,6 +8,9 @@
 \usepackage[numbers,sort&compress]{natbib}
 \usepackage[colorlinks,linkcolor=black,citecolor=black,urlcolor=blue!50!black]{hyperref}
 \usepackage{cleveref}
+\hypersetup{pdftitle={Digits from Densities: Predicting Printed Numbers as Numbers Inside a Context Mixer}, pdfauthor={Liam-G}}
+\renewcommand{\topfraction}{0.85}\renewcommand{\bottomfraction}{0.6}\renewcommand{\textfraction}{0.12}\renewcommand{\floatpagefraction}{0.75}
+\setcounter{topnumber}{3}\setcounter{totalnumber}{4}
 \input{generated/line-numbers}
 
 \title{Digits from Densities:\\Predicting Printed Numbers as Numbers\\Inside a Context Mixer}
@@ -24,8 +27,9 @@ The strongest lossless compressors predict a file bit by bit from the characters
 character by summing over all values that start with the characters read so far, and gives them to the mixer. A second part, which we call \emph{origins}, does the same with the
 lattices behind long decimals: 32-bit floats, fractions, logarithms, roots, and counts divided by another cell of the row. Nothing is stored in the archive. We put the model into paq8px, a
 mixer that we did not write, and tested it once, with code fixed in advance, on \openml\ tables of two public benchmark suites: the archives shrink by \maintotalSaved\ in total and \mainmeanSaved\ on average, and
-\mainwins\ of \mainn\ tables get smaller ($p=\mainp$). Nearly all of this comes from the densities; in our own mixer, where we could separate them, origins add \originstotalSaved, from a few tables. On ten synthetic columns the archives come within \knownpaqworst\ of the entropy of the source; without the model, paq8px needs \longbefore\ times the entropy
-on the six of them that hold long decimals.
+\mainwins\ of \mainn\ tables get smaller ($p=\mainp$). The densities alone give \paqvaluestotalSaved; origins add \paqoriginstotalSaved, from a few tables. On ten synthetic columns the archives come within \knownpaqworst\ of the entropy of the source; without the model, paq8px needs \longbefore\ times the entropy
+on the six of them that hold long decimals. A columnar file that stores the same tables as numbers, coded by pcodec, is \colxztotalSaved\ smaller than xz and \colmaingrowth\ larger than paq8px with the model. On the \bign\ tables longer than 2\,MiB the model saves \bigpaqtotalSaved\ at 2\,MiB and \smallpaqtotalSaved\ at 256\,KiB, on two tables of 24\,MiB \powerpaqnumbersgainSaved\ and \forestpaqnumbersgainSaved, and on the first 256\,KiB of \thirdn\ tables that an earlier study held out, from the collection the model was designed on but never read for the design, \thirdtotalSaved, again in every table.
+The LSTM of paq8px does not replace the model, which saves \nettotalSaved\ on top of it on the first 75\,kB of the same tables, in all \netn. cmix, which has no such model, is level with paq8px on these tables, and paq8px with the model is \bigmixmodeltotalSaved\ smaller than cmix on the first 256\,KiB, in \bigmixmodelwins\ of \mainn\ tables. Put into cmix as well, the model saves \bigmixintotalSaved\ there, in all \bigmixinwins\ tables. In our own mixer, with the predictors of the model left out one at a time nothing changes by more than \cutnearestplain; with the cell above as the only predictor the model keeps \cutkept\ of its saving, so most of it comes from relating a number to the numbers around it.
 \end{abstract}
 
 \section{Introduction}
@@ -35,13 +39,13 @@ the right view. For numbers it is not. After a cell $20.01$, a good guess for th
 one of them. And the characters of a long decimal such as $0.838241696357727$ look random after the eighth digit, although the number is a 32-bit float and its first nine digits determine all the others.
 
 Compressors for numeric columns know this, but they work on binary values and store residuals or parameters~\citep{alp,btrblocks,pcodec}. A mixer has something to lose from that: once a cell is replaced by its residual,
-the contexts that recognise repeated values or text no longer work, as we saw in earlier work on formulas between columns (\texttt{main.pdf} in the same repository). Here we keep the text as it is and give the mixer a better opinion about it.
+the contexts that recognise repeated values or text no longer work, as an earlier study of formulas between columns found~\citep{formulas}. Here we keep the text as it is and give the mixer a better opinion about it.
 
 Three things are new, as far as we know:
 \begin{enumerate}[nosep]
 \item a model that converts densities over values into probabilities of the next \emph{decimal character}, for numbers of variable length and format, inside a general context mixer (\cref{sec:line});
 \item lattices of \emph{origins}, learnt online, that recognise where a long decimal comes from while it is being read (\cref{sec:origins});
-\item a test in a strong mixer written by others, against sources of known entropy and on a set of tables fixed in advance (\cref{sec:results}).
+\item a test in a strong mixer written by others: against sources of known entropy, on a set of tables fixed in advance, against the same tables stored as numbers with a codec made for them, against the neural network of that mixer, and with its predictors left out in turn (\cref{sec:results}).
 \end{enumerate}
 
 \section{Related work}
@@ -52,11 +56,13 @@ bisection, with branch probabilities from a cumulative distribution. In lossless
 predictions. The closest mechanism is inside paq8px itself~\citep{paqpx}: for 8-bit images it keeps histograms of the prediction error and obtains the next bit from
 two intervals of the histogram. A pixel is one byte and its bits are the binary digits of its value. We do this for decimal text, where a value has many lengths and formats and its characters are not its binary digits.
 
+\paragraph{Numbers in text compressors.} paq8px reads a number by its shape. Its word model treats a run of digits as a token and keeps of each digit only whether it is zero, another model collapses a run of digits into one symbol, and further contexts are the position in the line and the character above~\citep{paqpx}. That is enough to learn a format and to recognise a value that returns. It has no notion of two values being close. Large language models used as compressors~\citep{deletang} also see a number as a sequence of tokens. OpenZL~\citep{openzl} takes the other route: a description of the format splits the data into typed fields, and numeric fields go through codecs chosen for them. This is the route of the columnar formats below, and it gives up the text.
+
 \paragraph{Origins of numbers.} ALP~\citep{alp} and the pseudodecimal encoding of BtrBlocks~\citep{btrblocks} recognise binary doubles that began as short decimals. This is the mirror image of our case, decimals that began as binary floats. Pcodec~\citep{pcodec} detects floats that are
 multiples of a base, and 16-bit floats stored as 32-bit ones, and declares the mode for each chunk. Looking for the closed form of a given constant is an old pastime with a
 statistical theory: \citet{odrzywolek} shows that a match means something only while the number of formulas tried is below the inverse of the relative error. Our weights follow the same logic, with every candidate paying for the density of its lattice.
 
-\paragraph{Tables.} Virtual~\citep{virtual}, Corra~\citep{corra} and Squish~\citep{squish} use relations between columns; the earlier paper in this repository finds nonlinear formulas between them. The present model needs no search and no
+\paragraph{Tables.} Virtual~\citep{virtual}, Corra~\citep{corra} and Squish~\citep{squish} use relations between columns, and the earlier paper~\citep{formulas} finds nonlinear formulas between them. The present model needs no search and no
 header, and \cref{sec:results} compares the two.
 
 \section{The number line}
@@ -69,8 +75,11 @@ header, and \cref{sec:results} compares the two.
 \label{fig:principle}
 \end{figure}
 
-\paragraph{Cells.} The model follows the cells of a delimited table (comma, tab, semicolon; bar or space if the first row has none of these; a delimiter inside quotes does not count). A column is \emph{numeric} if enough of its recent cells are
-plain decimal numbers. Its \emph{line} is the set of multiples of $10^{-D}$, where $D$ is the number of decimals that 95\% of its cells do not exceed.
+\paragraph{Cells.} The model follows the cells of a delimited table (comma, tab, semicolon; bar or space if the first row has none of these; a delimiter inside quotes does not count). A cell is a \emph{number} if it is an optional minus sign, digits, and
+optionally a point and more digits, with at most 17 digits in all; spaces and quotes around it are allowed. Exponents, signs written as plus and separators of thousands make a cell text, and the model says nothing about it. A column is \emph{numeric} if enough of its recent cells are
+numbers. Its \emph{line} is the set of multiples of $10^{-D}$, where $D$ is the number of decimals that 95\% of its cells do not exceed; $D$ is updated after every cell.
+
+\paragraph{Formats.} One value can be printed in more than one way, and the model must give each printed form its own probability. A column either pads its cells with zeros to $D$ decimals or drops them; the model learns which from the cells seen and predicts that form only. Exceptions are left to the other models of the mixer, like the digits beyond the $D$th of a cell that has more: such a cell is predicted up to the $D$th decimal, with a learnt probability that it goes on.
 
 \paragraph{From density to digits.} Let $F$ be a distribution on the line and $V(t)$ the set of values whose text starts with $t$. The probability of the next character $s$ after the characters $t$ is
 \begin{equation}
@@ -103,7 +112,7 @@ an origin has only a few points in $I$, each point $v$ is printed in the usual f
 \label{eq:origin}
 \end{equation}
 where $h$ is how often this origin has explained a cell of the column, $\delta$ the spacing of its points and $\rho$ the local density of $F$ relative to its mean over $I$. The other $1-\sum h$ stays with the line. From then on the points that disagree with a character are dropped, and
-\cref{eq:chain} is applied to the sum of both.
+\cref{eq:chain} is applied to the sum of both. The mixer also receives the prediction of the points alone, as an eleventh input.
 
 The factor $\delta/|I|$ keeps the count honest. An origin with a dense lattice has a point near everything, but the point gets little weight. A sparse lattice that has a point where the digits lead becomes
 almost certain after a few more digits. If a cell comes from a known origin with $N$ equally likely values, the cost is close to $\log_2 N$ bits, however long the text is. Nothing is declared; a column that changes its origin halfway is not an error.
@@ -143,52 +152,168 @@ These columns were made by us to contain what the model looks for. They show tha
 \paragraph{Set-up.} The model was designed on 24 tables of the Rdatasets collection~\citep{rdatasets}, from the part set aside for development in the earlier paper, cut to 75\,kB. For the evaluation we took
 two suites that others assembled for machine learning, OpenML-CC18~\citep{ccsuite} and OpenML-CTR23~\citep{ctrsuite}, under the size rule of the earlier paper. This leaves \openml\ tables, of which we use the first 256\,KiB
 (\openmlmb\,MB together). Before the run we fixed the code, the primary comparison and the analysis script, with hashes in the repository, and had looked at names and sizes only. Every table was run once.
+The run did not go entirely as planned: a time limit interrupted it and it was resumed, partial results were read in between, and three defects were corrected in the code afterwards. \texttt{PROTOCOL.md} in the repository describes each of these. With the corrected code we made the \remaden\ archives of the primary comparison again: \remadesame\ have the size recorded in the run. The same tables then served nine more times: for a columnar reference, for a second look at 2\,MiB and at the two parts of the model, for the predictors left out in turn, for the LSTM of paq8px, for four everyday tools, for cmix at 75\,kB and again at 256\,KiB, for cmix with the model, and for Virtual. The protocol was extended before each, with what we expected, and the text says where a result comes from these later uses and where an expectation failed.
 
 \begin{table}[t]
 \centering\small
 \input{generated/line-openml}
 \caption{The \openml\ OpenML tables. Change in total size (\%), change in the geometric mean with a bootstrap interval, tables that get smaller, the worst table, and a two-sided Wilcoxon signed-rank test on the log ratio. The first line is the
-comparison fixed as primary. The three indented steps multiply to the line above them.}
+comparison fixed as primary. The indented steps multiply to the line above them. Lines with $\ddagger$ were made after the run, with the expectation written before (use 7 of the protocol).}
 \label{tab:openml}
 \end{table}
 
-\begin{figure}[p]
+\begin{figure}[t]
 \centering
 \includegraphics[width=\linewidth]{generated/line-openml}
 \caption{Change of the paq8px archive when the number model is added, for every table of the second population.}
 \label{fig:openml}
 \end{figure}
 
-\paragraph{The primary comparison.} The expectation holds (\cref{tab:openml}, \cref{fig:openml}). With the number model the archives of paq8px are \maintotalSaved\ smaller in total (\mainold\ bytes without, \mainnew\ with) and \mainmeanSaved\ on geometric average, with a 95\% interval of
+\begin{table}[t]
+\centering\small
+\input{generated/line-scale}
+\caption{The main arms and eight references on the first 256\,KiB of the \openml\ tables (\scaleraw\ bytes): archive bytes in total, bits per byte of table, change against xz, and the number of tables in which the program has the smallest archive of the \scaleprograms. The four everyday tools besides xz were run afterwards, for scale (use 13 of the protocol), and cmix last, without the model and with it (uses 14 and 15).}
+\label{tab:scale}
+\end{table}
+
+\paragraph{The primary comparison.} The expectation holds (\cref{tab:openml}, \cref{fig:openml}). For scale, xz at its strongest setting needs \xzbytes\ bytes for these tables and paq8px \paqxzSaved\ less; \cref{tab:scale} places the main arms among everyday tools and beside cmix, which we ran last (\cref{sec:sizes}). With the number model the archives of paq8px are a further \maintotalSaved\ smaller in total (\mainold\ bytes without, \mainnew\ with) and \mainmeanSaved\ on geometric average, with a 95\% interval of
 \mainci. All \mainwins\ of \mainn\ tables get smaller ($p=\mainp$): the least by \mainleastSaved, the most by \mainbestSaved, the median table by \mainmedianSaved. The gain is smaller than on the development tables (\devtotalSaved), as one expects from a model tuned on those. Five of the six largest gains belong to one family, software metrics
 of NASA projects; without these \familyn\ tables the total still falls by \resttotalSaved, and all \restwins\ of the other \restn\ get smaller (computed afterwards). Coding and decoding
 together took \paqslower\ longer.
 
 \paragraph{In our own mixer.} CM3 gains about the same, \owntotalSaved\ in total, and again every table gets smaller. The three steps of \cref{tab:openml} are unequal. Reading delimiters inside quotes changes nothing, because no table of this population has one. The number line of \cref{sec:line}
-saves \valuestotalSaved\ and helps every table. Origins add \originstotalSaved\ in total, but that is the work of a few tables: \originswins\ get smaller, one of them by \originsbestSaved, and \originslosses\ get larger, by at most \originsworstplain. Per table the test sees no difference ($p=\originsp$). In the table
-that gains most, \texttt{space\_ga}, four of the seven columns are logarithms of whole numbers printed with 15 digits. Origins are therefore a model for a kind of column that is rare in these suites and expensive when it occurs. CM3 alone is \basetotalplain\ larger than paq8px. With the number model it
-is \crosstotalSaved\ smaller than paq8px without it, but still larger in \crosslosses\ tables. We made this separation in CM3 only; the patch for paq8px was tested as a whole.
+saves \valuestotalSaved\ and helps every table. Origins add \originstotalSaved\ in total, but that is the work of a few tables: \originswins\ get smaller, one of them by \originsbestSaved, and \originslosses\ get larger, by at most \originsworstplain. Per table the signed-rank test sees no difference ($p=\originsp$), although the interval of the mean in \cref{tab:openml} excludes zero: the mean is moved by a few large gains, and the test counts tables. In the table
+that gains most, \texttt{\originstop}, which holds \originstopshare\ of the bytes that origins save, four of the seven columns are logarithms of whole numbers printed with 15 digits. Origins are therefore a model for a kind of column that is rare in these suites and expensive when it occurs. CM3 alone is \basetotalplain\ larger than paq8px. With the number model it
+is \crosstotalSaved\ smaller than paq8px without it, but still larger in \crosslosses\ tables. The run tested the patch for paq8px as a whole. We separated its two parts afterwards (use 7 of the protocol), and the picture is the same as in CM3: the number line saves \paqvaluestotalSaved\ and helps every table, and origins add \paqoriginstotalSaved, with \paqoriginswins\ tables smaller and \paqoriginslosses\ larger, none by more than \paqoriginsworstplain\ ($p=\paqoriginsp$).
 
 \paragraph{Formulas.} The formula search of the earlier paper, with hints, saves \formulastotalSaved\ on these tables when used alone, less than the number model alone. On top of the number model it still saves \bothtotalSaved\ ($p=\bothp$): \bothwins\ tables get smaller and \bothlosses\ larger. The regression inside the model
 finds linear relations by itself, and cheaply. In the tables where the search still gains most, the formulas it keeps are quotients and products of columns, such as $c_{24}=c_{19}/c_{18}$ in a table of software metrics, which a linear regression cannot express. The smallest total of all arms is
 that of CM3 with the number model and formulas, \bestown\ bytes, just below paq8px with the number model, although the latter is smaller in \bestpaqwins\ of the \mainn\ tables (compared afterwards).
 
-\subsection{Against the LSTM, and at other sizes}
+\begin{table}[t]
+\centering\small
+\input{generated/line-columnar}
+\caption{The same \coln\ tables as a columnar file with a codec for numbers: for each column the smallest of text, whole numbers and 64-bit floats, numbers coded by pcodec and text by LZMA2. The file was made after the main run under rules written before it; the line in bold was fixed as primary. Columns as in \cref{tab:openml}.}
+\label{tab:columnar}
+\end{table}
+
+\paragraph{Numbers stored as numbers.} Every arm so far compresses text. The usual way to store a table of numbers is another one: parse the cells and give each column to a codec for numbers. After the main run we built such a file for the same tables, under rules written down before (use 8 of the protocol).
+For each column it keeps the smallest of five forms: the cells as text, as whole numbers or as 64-bit floats, the numbers coded by pcodec~\citep{pcodec} at one of two levels. A cell that a numeric form would not give back exactly stays text beside the numbers, all text of a table goes through LZMA2 at the setting of xz, and the file carries no names, types or statistics.
+Every table comes back byte for byte. Of the \colfields\ columns, \colnumeric\ are stored as numbers, and the streams of pcodec make up \colcodec\ of the bytes.
+
+Storing numbers as numbers is worth \colxztotalSaved\ against xz on the text: the columnar files have \colbytes\ bytes together (\cref{tab:columnar}). paq8px, which reads characters only, is \colpaqtotalSaved\ smaller than the columnar file, and smaller in every table. With the number model it is \colmaintotalSaved\ smaller, again in all \colmainwins\ tables, where we had expected at least 50, and by \colmainworstSaved\ in the table where the two are closest.
+Nor does the difference lie in the text columns, which the columnar file gives to LZMA2 and not to a mixer: the streams of pcodec alone, \colcodecbytes\ bytes that hold nothing but numbers, are larger than the whole archives of paq8px with the model, in total and in \colcodecmore\ of the \coln\ tables (computed afterwards).
+
+The comparison is not one of equals. A codec for numbers is faster than a context mixer by orders of magnitude, and a columnar file can be read one column at a time; in exchange it codes each column by itself, while a mixer also sees the rest of the row. The comparison answers a narrower question. What the number model adds to a mixer is not what a format for numbers would have given anyway: the mixer that is told the values is ahead of the mixer that reads text and of the codec that reads numbers.
+
+\subsection{At other sizes, and against the LSTM}\label{sec:sizes}
 
 \begin{table}[t]
 \centering\small
 \input{generated/line-development}
-\caption{paq8px on development tables, archive bytes and change (\%). All of them guided the design.}
+\caption{paq8px on development tables, archive bytes and change (\%). All of them guided the design. The first line is all 24 tables; each pair of lines below it is one set of eight tables under two conditions.}
 \label{tab:development}
 \end{table}
 
-\Cref{tab:development} gives the development tables. The gain is larger at 256\,KiB than at 75\,kB. One might expect a neural network to learn the digits by itself. On \lstmn\ of the tables, chosen before for quick tests, we ran paq8px at level 8 with its LSTM. Compared with
-level 6 the archives change by \lstmalone, against \sixsame\ for the number model at level 6, and the model gains the same on top of the LSTM. At this length the network does not find the relation between a prefix of digits and a value.
+\Cref{tab:development} gives the development tables. Eight of them were also cut at 256\,KiB instead of 75\,kB. The model then saves \longtotalSaved, against \longshorttotalSaved\ on the same eight tables at 75\,kB; the gain is larger in \longmore\ of them and smaller in \longless. From 75\,kB to 256\,KiB the gain therefore does not grow.
 
-At 24\,MiB we have one measurement, in CM3: the table of household electricity~\citep{power} of the earlier paper takes \powerplain\ bytes without the number model, \powerhinted\ with the formula hints of that paper, and \powernumbers\ with the number
-model alone (\powergain). A second table and the combination with hints did not finish in the time we had.
+\begin{table}[t]
+\centering\small
+\input{generated/line-long}
+\caption{The \bign\ tables of the second population that are longer than 2\,MiB, at two cuts. The lines at 2\,MiB were made after the main run, with the comparisons written before (uses 7 and 8 of the protocol). Columns as in \cref{tab:openml}, with the bytes of both sides.}
+\label{tab:long}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics{generated/line-long}
+\caption{Change of the paq8px archive when the number model is added, for the \bign\ long tables at both cuts. A table on the dashed line gains the same at both.}
+\label{fig:long}
+\end{figure}
+
+The second population answers the same question over a wider range. \bign\ of its tables are longer than 2\,MiB. We ran their first 2\,MiB, \bigmb\,MB together, with the published code, after writing down the comparison (use 7 of the protocol; \cref{tab:long}, \cref{fig:long}).
+With the number model the archives of paq8px are \bigpaqtotalSaved\ smaller in total, and all \bigpaqwins\ tables get smaller, as expected ($p=\bigpaqp$). On the first 256\,KiB of the same tables the gain is \smallpaqtotalSaved: the long tables gain less than the \openml\ taken together, at either cut.
+Per table the gain is larger at 2\,MiB in \paqmore\ tables and smaller in \paqless\ ($p=\paqlengthp$); in CM3 in \ownmore\ and \ownless\ ($p=\ownlengthp$). Over a factor of eight in length the gain neither grows nor wears off.
+
+The columnar file keeps its distance too. At 2\,MiB paq8px with the model is \bigcoltotalSaved\ smaller than it, in all \bigcolwins\ tables, against \smallcoltotalSaved\ at 256\,KiB. What a codec writes once for each column therefore does not explain the difference. Against xz the columnar file gains \bigcolxztotalSaved\ at 2\,MiB and \smallcolxztotalSaved\ at 256\,KiB.
+
+\begin{table}[t]
+\centering\small\setlength{\tabcolsep}{4.2pt}
+\input{generated/line-lstm}
+\caption{The LSTM of paq8px on the first 75\,kB of the \netn\ tables: four archives of each table, at level 6 and at level 8 with the LSTM, without and with the number model. \emph{Model}: with the number model against without, at the same level. \emph{LSTM}: level 8 with the LSTM against level 6.
+Last line: the model at level 6 against the LSTM at level 8 without it. Made after the main run, with the line in bold written before as primary (use 11 of the protocol). Columns as in \cref{tab:long}.}
+\label{tab:lstm}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics{generated/line-lstm}
+\caption{Change of the paq8px archive when the number model is added, for the \netn\ tables at 75\,kB: at level 6, and at level 8 with the LSTM. A table on the dashed line gains the same with and without the network.}
+\label{fig:lstm}
+\end{figure}
+
+\paragraph{Against the LSTM.} One might expect a neural network to learn the digits by itself. paq8px has one: at level 8 it can add an LSTM to its models. On \lstmn\ development tables, chosen before for quick tests, the LSTM changed the archives by \lstmalone\ and the number model gained as much on top of it
+(\lstmtotalSaved) as at level 6 (\sixsame; \cref{tab:development}). We then ran the whole second population in the same way, the first 75\,kB of each table as for the development tables, with four archives for each (use 11 of the protocol; \cref{tab:lstm}, \cref{fig:lstm}).
+With the LSTM the number model makes the archives \nettotalSaved\ smaller in total, and all \netwins\ of the \netn\ tables get smaller ($p=\netp$); at level 6 it saves \sixtotalSaved\ on the same bytes. All three expectations written before the run held.
+The LSTM, together with the larger memory of level 8, saves \netalonetotalSaved\ when the model is absent, at about \netpermb\ seconds per megabyte on a machine busy with other runs, and the model at level 6 is \modelnettotalSaved\ smaller than the LSTM at level 8 without it.
+The two overlap a little. With the model in place the LSTM saves \netontoptotalSaved\ instead of \netalonetotalSaved, and the model gains less with the network than without it in \netless\ of the \netn\ tables ($p=\netshiftp$): the network learns a small part of what the model knows.
+In 75\,kB it does not find the relation between a prefix of digits and a value. Whether a larger network or a longer table would, these runs do not say.
+
+\begin{table}[t]
+\centering\small\setlength{\tabcolsep}{4.2pt}
+\input{generated/line-cmix}
+\caption{cmix 21 on the first 75\,kB of the \netn\ tables, beside the four archives of paq8px of \cref{tab:lstm}. Each line reads the first program against the second: \emph{level 6} and \emph{LSTM} are paq8px without the model, \emph{Model} is paq8px with it at level 6, \emph{In cmix} is cmix with the model added. Made last, with the lines in bold written before as primary (uses 14 and 15 of the protocol). Columns as in \cref{tab:long}.}
+\label{tab:cmix}
+\end{table}
+
+\paragraph{Against cmix.} paq8px is not the only strong mixer. cmix~\citep{knoll} mixes more models, an LSTM among them, and the programs at the top of the open benchmark for text are built on it~\citep{ltcb}; it has no model of numbers either. We ran cmix 21 last, first on the same 75\,kB of the \netn\ tables (use 14 of the protocol; \cref{tab:cmix}).
+paq8px with the number model at level 6 is \mixmodeltotalSaved\ smaller than cmix in total, and smaller in \mixmodelwins\ of the \netn\ tables ($p=\mixmodelp$); with its LSTM as well it is \mixbothtotalSaved\ smaller, in all \mixbothwins. In no table is the archive of cmix the smallest of the five.
+One of the three expectations failed. We had expected cmix to be smaller than paq8px with its LSTM, and it is \mixnetplain\ larger, smaller in \mixnetwins\ tables only; against paq8px at level 6 the two are level (\mixsixtotal, $p=\mixsixp$).
+On these tables the two general mixers are within one percent of each other, and the number model moves the archives by more than ten times that. We then gave cmix the 256\,KiB of the main run, which took it \bigmixhours\ hours (\cref{tab:scale}); both expectations held, but they were written when the result at 75\,kB was known. There cmix is \bigmixtotalSaved\ smaller than paq8px without the model ($p=\bigmixp$), and paq8px with the model is \bigmixmodeltotalSaved\ smaller than cmix, in \bigmixmodelwins\ of the \mainn\ tables ($p=\bigmixmodelp$); in the one table where cmix is ahead the difference is \bigmixmodelworst\ of its archive.
+Last, we put the model into cmix: the same three header files, one model that hands the mixers the predictions of the next bit, and two mixers that choose their weights by the place in the table, tried on eight development tables and then fixed (use 15 of the protocol). All three expectations held; they were written knowing what the model saves in paq8px on these tables.
+cmix with the model is \mixintotalSaved\ smaller than cmix at 75\,kB and \bigmixintotalSaved\ smaller at 256\,KiB, in all \bigmixinwins\ tables at both sizes ($p=\bigmixinp$); the smallest gain at 256\,KiB is \bigmixinworstSaved. The gain is a little less than in paq8px (\maintotalSaved\ at 256\,KiB), and smaller in \bigmixinless\ of the \mainn\ tables.
+With the model, the two mixers end \bigmixinpaqplain\ apart at 256\,KiB, cmix the larger in total and in \bigmixinpaqlosses\ tables, and \mixinnetplain\ apart at 75\,kB against paq8px with its LSTM. So the model is not tied to the mixer it was first put into: it gives a second one, which we did not write either, about nine tenths of the same saving.
+
+\begin{table}[t]
+\centering\small
+\input{generated/line-24mib}
+\caption{Two tables at 24\,MiB: archive bytes, and the change against the same program without hints and without the number model. The columns \emph{CM3} and \emph{two hints} are records of the earlier paper~\citep{formulas}; the others were made for this one (use 9 of the protocol). Each cell is one archive, decoded and compared.}
+\label{tab:24mib}
+\end{table}
+
+\paragraph{A third set of tables.} For the earlier paper we gave paq8px the first 256\,KiB of the \thirdn\ held-out tables of Rdatasets in which its search had kept a formula (\thirdmib\,MiB; use 12 of the protocol), and ran the number model on them too. They come from the collection the model was designed on, but from the part that the design never read,
+and they were chosen for another purpose, so this is not a comparison fixed for the model. It makes them \thirdtotalSaved\ smaller in total and \thirdmeanSaved\ on geometric average (\thirdci), and all \thirdwins\ get smaller, the least by \thirdleastSaved. On these tables, where formulas between columns are known to exist, the model alone is \thirdovertotalSaved\ smaller than paq8px given the formulas as ranks,
+and the ranks add \thirdrankstotalSaved\ on top of the model, from the tables whose formulas are exact~\citep{formulas}.
+
+\paragraph{Two tables at 24\,MiB.} At many megabytes we have the two long tables of the earlier paper, household electricity~\citep{power} and forest cover~\citep{covertype}, each as a single measurement (use 9 of the protocol; \cref{tab:24mib}).
+Neither guided the design of the number model; forest cover had guided that of the formula hints. On household electricity the model saves \powerpaqnumbersgainSaved\ in paq8px and \powernumbersgainSaved\ in CM3, about what the long tables of the second population gain (\bigpaqtotalSaved\ and \bigowntotalSaved).
+On forest cover it saves \forestpaqnumbersgainSaved\ in paq8px and \forestnumbersgainSaved\ in CM3. We had written down the opposite order: the 55 columns of forest cover are whole numbers of at most four digits, 44 of them 0 or 1, and no long decimal occurs.
+But ten of its columns are measurements of one terrain, heights, slopes, distances and the shade at three hours of the day, and they are tied to each other and to the row above. A look at its first 2\,MiB in CM3, made afterwards with the switch of \cref{sec:ablation}, agrees: there the model saves \forestcutgainSaved, with the cell above as its only predictor it keeps \forestcutkept\ of that, and leaving out the nearest row alone costs \forestcutnearest, several times what any single predictor costs on the second population.
+These 2\,MiB are the first rows of a file that is not shuffled, coded with a smaller table of contexts, so the two savings do not measure what length does.
+The model alone is ahead of the formula hints of the earlier paper on this table (\forestnumbers\ against \foresthinted\ bytes in CM3), although those include a formula for the shade. Without the model paq8px is the larger of the two mixers here (\forestpaq\ against \forestplain\ bytes), with it the smaller. With the formula hints and the model together CM3 reaches \forestboth\ bytes on forest cover, \forestbothbestSaved\ below the model alone, and \powerboth\ on household electricity, \powerbothbestSaved\ below it: as we had expected the two add up, by much where a formula says what a regression cannot, and hardly at all elsewhere.
+
 
 On text without tables the model should do nothing. The \plainn\ text files of the Canterbury corpus take \plainold\ bytes without it and \plainnew\ with it, and \plainlarger\ of them gets larger.
+
+\subsection{Which predictors carry the gain}
+\label{sec:ablation}
+
+\begin{table}[t]
+\centering\small\setlength{\tabcolsep}{3.6pt}
+\input{generated/line-ablation}
+\caption{CM3 on the \cutn\ tables with parts of the number model left out, against the model with all its predictors: change in total size and in the geometric mean (\%), tables that get larger, and the signed-rank test. Made after the main run, with the expectations written before (use 10 of the protocol).}
+\label{tab:ablation}
+\end{table}
+
+The model mixes nine predictors, and the comparisons so far do not say which of them the saving depends on. CM3 therefore got a switch that leaves a predictor out, and coded the \cutn\ tables \cutarms\ times (use 10 of the protocol; \cref{tab:ablation}).
+A predictor that is left out gets no weight in the mixture, gives nothing to the mixer and keeps no record of its errors, like a predictor that has nothing to say for a cell. What it is built on stays: the regressions are still fitted, and the nearest row is still found with their weights, so leaving out the regressions removes two guesses and not the fit. The formula hint, the ninth, is absent in all these arms. The three arms that existed already came out with the sizes of the main run in every table.
+
+No single predictor is needed. The one whose absence costs most is the nearest row, \cutnearestplain\ in total; without the cell above, the simplest of all, the archives grow by \cutaboveplain. When one predictor is missing another takes its place, as we had expected.
+Groups of predictors are another matter. Without both regressions the total grows by \cutregressionsplain, and without the regressions and the nearest row by \cutrelationsplain: these three guess a cell from the other cells of its row and of the row above, and they stand in for one another.
+The two predictors that look up earlier rows with the same cell to the left matter little on these tables (\cutgroupsplain).
+
+One expectation failed. We had written that the model would keep more than half of its saving with the cell above as its only predictor, on the view that the saving comes mostly from coding digits out of a density at all. It keeps \cutkept\ of it, and the archives are \cutonlyaboveplain\ larger than with all predictors.
+The two regressions alone keep \cutkeptfit. Where the density is centred matters more than that there is one: most of what the model saves on these tables is the relation between a number and the numbers around it, which a mixer of characters sees only as a relation between strings of digits.
 
 \section{What did not help}
 
@@ -199,10 +324,13 @@ In CM3 it helps, because CM3 mixes with less resolution near certainty. In paq8p
 \section{Limitations}
 
 \begin{itemize}[nosep]
-\item \textbf{Speed.} A context mixer is slow: paq8px codes about 2\,kB per second here. On the tables of 256\,KiB the model adds \paqslower\ to its time, and \ownslower\ to that of CM3, which is faster. On the table of 24\,MiB CM3 with the model was several times slower than without, on a machine that was busy with other work; we did not measure this properly. None of this is meant for a database that must answer queries.
-\item \textbf{Size.} The main test uses the first 256\,KiB of each table. The development tables gave larger gains at 256\,KiB than at 75\,kB (\cref{tab:development}), but at many megabytes there is one table in CM3 and none in paq8px.
+\item \textbf{Speed.} A context mixer is slow. On the tables of 256\,KiB, coding and decoding together took paq8px \paqpermb\ seconds per megabyte and CM3 \ownpermb, with four or five processes at once on a machine shared with other work. The model added \modelpaq\ seconds per megabyte to paq8px (\paqslower) and \modelown\ to CM3 (\ownslower). On the table of 24\,MiB, where CM3 alone needs \powerpermb\ seconds per megabyte, the model added \powermodel\ on a busy machine: next to a fast mixer it takes most of the time. paq8px needed about \longpaqhours\ hours to code and decode one table of 24\,MiB, on a machine shared with other runs; that is what the experiment cost and not a measurement of speed. None of this is meant for a database that must answer queries.
+\item \textbf{Size.} The main test uses the first 256\,KiB of each table. On the \bign\ tables that are long enough the gain is the same at 2\,MiB (\cref{tab:long}). At 24\,MiB there are two tables, each a single measurement, and their gains are far apart (\cref{tab:24mib}). The LSTM was tested on the first 75\,kB only.
+\item \textbf{Repeated use.} The \openml\ tables were a first look only in the main run. Everything else came later, on tables whose results we knew: the columnar file, the test at 2\,MiB, the split of the model inside paq8px, the predictors left out, the LSTM, cmix, Virtual. Each has its expectation written before the run, and two of them failed, but none is a first look; the run of Virtual that counts came after one that had misread the files, whose totals we had seen.
 \item \textbf{Same task, similar tables.} The suites were assembled for machine learning. Their tables contain more measured and computed quantities, and less text, than an average file. Several come from one source.
 \item \textbf{Format as found.} We compress the text of the files as they were uploaded. How a number was written, for example a 32-bit float with ten digits, is the choice of whoever uploaded it, and part of the gain comes from undoing that choice.
+\item \textbf{One columnar reference.} The columnar file of \cref{tab:columnar} is our own, with one codec for numbers that codes each column by itself. A format that also uses relations between columns~\citep{corra,virtual} would come closer, but on these tables not by much. Virtual~\citep{virtual}, given the same 256\,KiB last of all (use 16 of the protocol), read \virtualn\ of the \mainn\ tables, found a function in \virtualfound\ of them, and made the columns of its Parquet files \virtualcolumnsSaved\ smaller in total than without functions (\virtualzstdSaved\ when both are written again with zstd); the file it writes also holds the functions and a schema, a fixed cost that at 256\,KiB makes it \virtualwritten\ larger than the plain one. Its files hold typed columns and not the text, and with the package as we installed it (version 0.2.2, on files to which we had added a line of names) the numbers read back differ by more than rounding in \virtualwrong\ tables, so they are not set among the archives. In the table with the most columns our columnar file is \colxzworstplain\ larger than xz. What a codec writes once for each column is not the reason: at 2\,MiB the distance to paq8px with the model is the same (\cref{tab:long}).
+\item \textbf{Missing baselines.} cmix was run on the first 256\,KiB at most, where a table took it \bigmixminutes\ minutes, and 12\,GB of memory on the one table where we measured that; the model inside it was shaped on eight development tables only. Squish~\citep{squish} was run on one table only, forest cover, which holds whole numbers alone (use 17 of the protocol): its type for decimals writes six places back whatever the text was, and for text it has a simple model. With every tolerance set to 0 it gave back all \squishrows\ rows within the first 24\,MiB, though not in the order of the file, which it does not keep, in \squishbytes\ bytes; we had expected the description of the columns that comes with it to lose a few rows, as a like one had on a development table, and it lost none. That is \squishtimesmodel\ times paq8px with the model and \squishtimespaq\ times paq8px without (\cref{tab:24mib}), before anything is added for the order, which would cost at most \squishorder\ bytes more. It does not rank Squish: the file is not shuffled and its neighbouring rows are alike, which a program that reads the rows in order can use, and Squish, built for rows in any order and for a tolerance, does not. For Corra~\citep{corra} we found no public code; Virtual is reported under the columnar reference above. So paq8px with the model is the smallest in total among the programs we ran, and we claim no more than that. Nor is there a published size to set beside ours: forest cover appears in earlier work on tables~\citep{spartan,squish}, but coded with a tolerance on its numerical columns, with the results drawn in figures.
 \item \textbf{A fixed list of origins.} The model knows seven kinds. A constant multiple of a float or a sum of two logarithms is not found.
 \item \textbf{Floating point.} As with other mixers of this kind, an archive must be decoded by the same binary on the same type of processor. The printing and reading of numbers is exact in both directions.
 \end{itemize}
@@ -211,9 +339,9 @@ In CM3 it helps, because CM3 mixes with less resolution near certainty. In paq8p
 \section{Conclusion}
 
 A context mixer that reads numbers as characters spends about a tenth more than it needs on the numeric tables we tested, and far more where long decimals hide short origins. The remedy needs no new file format and no transform of the data: one model that
-thinks in values and speaks in digits. It works in a mixer that was not built for it, on tables that neither we nor the model had seen. What remains open is the same question at the scale of many megabytes, and a list of origins that is learnt instead of written down.
+thinks in values and speaks in digits. It works in a mixer that was not built for it, on tables that neither we nor the model had seen; put afterwards into a second such mixer, cmix, it saves about nine tenths as much on the same tables. The gain is the same at 2\,MiB as at 256\,KiB, a columnar file with a codec for numbers does not reach it, and the neural network of the same mixer does not find it. Most of it is not the density itself but where the density is put: the relation between a number and the numbers around it. What remains open is a population of tables at tens of megabytes, where we have two tables that gain \powerpaqnumbersgainSaved\ and \forestpaqnumbersgainSaved, a larger network, and a list of origins that is learnt instead of written down.
 
-\paragraph{Availability.} The model is three header files without dependencies. They, the patch for paq8px, the protocol, and the records behind every number are in the repository that contains this document
+\paragraph{Availability.} The model is three header files without dependencies. They, the patches for paq8px and cmix, the protocol, and the records behind every number are in the repository that contains this document
 (\url{https://github.com/Liam-G/lossless-compression-lab}).
 
 \bibliographystyle{plainnat}

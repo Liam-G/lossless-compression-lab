@@ -9,6 +9,9 @@
 \usepackage[colorlinks,linkcolor=black,citecolor=black,urlcolor=blue!50!black]{hyperref}
 \usepackage{cleveref}
 \usetikzlibrary{arrows.meta,positioning}
+\hypersetup{pdftitle={Formulas as Side Information: Lossless Compression of Tables with Automatically Discovered Column Dependencies}, pdfauthor={Liam-G}}
+\renewcommand{\topfraction}{0.85}\renewcommand{\bottomfraction}{0.6}\renewcommand{\textfraction}{0.12}\renewcommand{\floatpagefraction}{0.75}
+\setcounter{topnumber}{3}\setcounter{totalnumber}{4}
 \input{generated/numbers}
 \newcommand{\dev}{$^\dagger$}
 
@@ -26,8 +29,8 @@ relations by itself, as short closed formulas with nonlinear terms, and compare 
 among the printable values sorted by distance to the prediction. The second leaves the cell in place and gives the prediction to a context-mixing
 compressor as a \emph{hint}: the decoder can compute it too, so it costs nothing beyond the formula. On \heldout\ held-out tables from a public collection, the search keeps
 a formula in \found. Ranks shrink the archives of these \found\ tables by \ranksHallSaved\ in total and hints by \hintsHallSaved, against the same
-compressor told the column structure; per table the two do not differ significantly ($p=\pHall$). On the \fullok\ held-out tables longer than 2\,MiB, compressed up to 24\,MiB with a comparison fixed in advance, hints save \fullhintsSaved\ and ranks \fullranksSaved, and hints are smaller in \fullwins\ of \fullok\ ($p=\fullp$); most of that advantage is already there when the same tables are cut at 2\,MiB. When the search is applied to data that no formula made,
-it returns coincidences, which save about as many bits as it takes to name them.
+compressor told the column structure; per table the two do not differ significantly ($p=\pHall$). On the \fullok\ held-out tables longer than 2\,MiB, compressed up to 24\,MiB with a comparison fixed in advance, hints save \fullhintsSaved\ and ranks \fullranksSaved, and hints are smaller in \fullwins\ of \fullok\ ($p=\fullp$); most of that advantage is already there when the same tables are cut at 2\,MiB. The gain does not depend on our mixer: in paq8px, a stronger one by other authors, ranks save \pqtotalSaved\ on the first 256\,KiB of the \found\ tables, against \cmrankstotalSaved\ in ours on the same bytes. Once that mixer also has a model that reads numbers as values, \pqmodeltotalSaved\ is left, from the tables whose formulas are exact. When the search is applied to data that no formula made,
+it returns coincidences, which save about as many bits as it takes to name them. The four smallest published archives of Wikipedia text, searched window by window with five families of rules, give what random bytes give, apart from a few bytes in the containers of their programs.
 \end{abstract}
 
 \section{Introduction}
@@ -46,9 +49,9 @@ This paper makes three contributions.
 \item A search for sparse formulas with nonlinear terms between the columns of a delimited table, accepted only if the archive of the whole table, formula
       included, gets smaller, with a decoder that evaluates them in exact arithmetic (\cref{sec:method}).
 \item A comparison, with the same formulas and the same context mixer, between storing ranks and giving hints. They are level over all
-      tables cut at 2\,MiB, and hints are better on those that are longer than that, in a test whose comparison was fixed before the run (\cref{sec:hints,sec:long,sec:full}).
+      tables cut at 2\,MiB, and hints are better on those that are longer than that, in a test whose comparison was fixed before the run (\cref{sec:hints,sec:long,sec:full}). The ranks are also given to paq8px, to see whether a stronger mixer needs the formulas at all (\cref{sec:stronger}).
 \item Controls at every step: formulas replaced by a lookup table or a constant, tables with shuffled columns, hints given to the wrong rows, and
-      a measurement of what the same kind of search returns when there is nothing to find (\cref{sec:limit}).
+      a measurement of what the same kind of search returns when there is nothing to find, up to the four smallest archives of a text benchmark (\cref{sec:limit}).
 \end{enumerate}
 
 All reported sizes are those of real archives that were decoded and compared with the input, unless a control is marked otherwise.
@@ -115,6 +118,7 @@ saving must also exceed that of two replacements: a constant in place of the for
 rounded decimals for $\log$ and $\exp$. The only exception is the number line of columns printed as binary floats, which uses IEEE-754 conversion.
 
 \subsection{Ranks}
+\label{sec:ranks}
 
 The prediction is placed on the number line of the target and the cell is replaced by its rank among the printable values, sorted by distance from the prediction: $0$ is the nearest value, $1$ the next, and so on. A
 formula that is exact up to rounding gives a column of zeros. The mapping is a bijection on numeric cells; others are escaped.
@@ -156,7 +160,7 @@ removing identical files. A hash of the name assigns \development\ to developmen
 table are used, except in \cref{sec:long,sec:full}. The first of these also uses the first 24\,MiB of two larger tables from the UCI repository: forest
 cover~\citep{covertype,blackard}, which was used to design the method, and household electricity~\citep{power}.
 
-\paragraph{Protocol.} Code and analysis scripts were frozen before each run on the held-out tables; \texttt{PROTOCOL.md} in the repository lists every use. The held-out tables were used five times,
+\paragraph{Protocol.} Code and analysis scripts were frozen before each run on the held-out tables; \texttt{PROTOCOL.md} in the repository lists every use. The held-out tables were used six times,
 so \emph{held-out} here means that they did not guide the design, not that they were seen once.
 
 \paragraph{Statistics.} We report the change in total size, dominated by the larger tables, with 95\% bootstrap intervals over tables (10{,}000 resamples), and a two-sided Wilcoxon
@@ -239,6 +243,31 @@ and on the development tables ranks are slightly ahead in total. Split by kind, 
 The gain comes from the hint's content: hints given to the wrong rows save little more than moving the columns. The lookup hint
 adds almost nothing to the formula hint here. Choosing the smallest of the table as it is, ranks and hints for each table saves \smallestSaved; that choice was added after the run.
 
+\subsection{Under a stronger mixer, exact formulas keep their value}
+\label{sec:stronger}
+
+\begin{table}[t]
+\centering\footnotesize\setlength{\tabcolsep}{3.6pt}
+\input{generated/stronger}
+\caption{Ranks under paq8px, on the first 256\,KiB of the \pqn\ held-out tables with a formula: bytes of both sides, change in total size and in the geometric mean (\%) with a bootstrap interval, tables that get smaller, and the Wilcoxon test.
+The line in bold was fixed as primary before the run. CM3 is told the columns and was run again on the same bytes; paq8px$^{+}$ is paq8px with the number model of the sequel~\citep{digits}.}
+\label{tab:stronger}
+\end{table}
+
+Every gain so far is measured against CM3, our own mixer. A stronger one might find the same relations without being given formulas, and the gains would then say more about our baseline than about the formulas. We therefore gave the \pqn\ held-out tables with a formula to paq8px~\citep{paqpx} (v217, level 6), which we did not write,
+after writing down the comparison (use 12 of the protocol in the repository). paq8px takes no hints, so this is a test of ranks: each table goes in as it is and as the stream of \cref{sec:ranks}. Because paq8px needs minutes for a megabyte, we used the first 256\,KiB of each table (\pqcut\ are longer; \pqmib\,MiB together),
+with the formulas found on the first 2\,MiB, and ran CM3 again on the same bytes.
+
+paq8px is the stronger mixer here. On the tables as they are it is \pqbasetotalSaved\ smaller than CM3 told the columns, and smaller in \pqbasewins\ of the \pqbasen. The formulas keep their value all the same (\cref{tab:stronger}). In paq8px the stream is \pqtotalSaved\ smaller than the table in total,
+against \cmrankstotalSaved\ in CM3 on the same bytes: \pqshare\ of the saving is left, where we had expected at least half. \pqwins\ tables get smaller and \pqlosses\ larger (\pqptext). As in CM3, the gain lies where a formula is exact: those \pqexactn\ tables shrink by \pqexacttotalSaved, and the \pqestimatesn\ with estimates only by
+\pqestimatestotalSaved\ (\pqestimatesptext). A mixer that reads these tables better than ours still does not discover that one column is the product of two others.
+
+The sequel to this paper~\citep{digits} gives a mixer a model of numbers, with two regressions on the other cells of the row that it learns while coding. Under the same protocol entry we ran paq8px with that model as well, and the picture changes.
+The model alone makes the tables \pqnumberstotalSaved\ smaller, all \pqnumberswins\ of them, and it is \pqagainsttotalSaved\ ahead of the ranks alone, in \pqagainstwins\ tables. We had expected the ranks to be ahead, on tables that were chosen because a formula was found.
+With the model in place the ranks save a further \pqmodeltotalSaved\ in total, \pqmodelshare\ of what they save in CM3, and more tables get larger (\pqmodellosses) than smaller (\pqmodelwins; \pqmodelptext).
+What is left belongs to the exact formulas: their tables still shrink by \pqmodelexacttotalSaved\ (\pqmodelexactptext), while the tables with estimates stay as they are in total (\pqmodelestimatestotal) and get larger in \pqmodelestimateslosses\ of \pqmodelestimatesn.
+A regression that the mixer learns by itself replaces a formula that was only an estimate. It does not replace the knowledge that a column is exactly a product or a quotient of two others.
+
 \subsection{Two long tables suggest that hints scale better}
 \label{sec:long}
 
@@ -284,7 +313,7 @@ moved, and this alone costs more than the hints return.
 \section{When there is no formula to find}
 \label{sec:limit}
 
-\begin{figure}[t]
+\begin{figure}[bt]
 \centering
 \includegraphics{generated/search-limit}
 \caption{Longest exact match found by exhaustive search in families of rules (digits of irrational numbers, automata, recurrences, seeds of generators) against the bits needed to name the best rule. Real data are text, compressed files and
@@ -298,12 +327,55 @@ so the best of $G$ reaches $k\approx\log_2 G$, which is also the number of bits 
 We measured this in \limitn\ searches over families of $2^{20}$ to $2^{36}$ rules, on Wikipedia text, on the output of strong compressors and on random bytes (\cref{fig:limit}). The bits found differ from the bits needed by \limitworst\ to \limitbest. Data planted by a rule of the family are found every time. Formula
 search therefore works on tables because tables contain columns that were computed. We found no use for it on text or on data that are already compressed; the repository lists these attempts.
 
+\begin{table}[t]
+\centering\small
+\input{generated/record}
+
+\medskip
+\input{generated/record-search}
+\caption{The smallest archive of Wikipedia text as a target. Above: bytes added by the best of five general tools (xz, zstd with a long window, bzip2, brotli, PPMd) and change in percent under two context mixers. CM3 read whole parts, and the first 8\,MiB of the coded text; paq8px read the first 256\,KiB of a part, and three such pieces of the coded text. The compressor is a second file, with a program of its own.
+Below: bits saved by the best rule of each family on its best window of \recordwindow\ bits, after the rule and the window are named; every window of the three parts was searched. Random bytes, as many as the coded text has, and one window made by a rule of each family are the controls.}
+\label{tab:record}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics{generated/record-law}
+\caption{All \recordcodedwindows\ windows of the coded text, and as many of random bytes, in the two families for which the law of fair bits is known exactly. Left: how far the output of the one seed that gives the first 32 bits of a window agrees with it after them. Right: length of the shortest linear recurrence that makes the window.}
+\label{fig:recordlaw}
+\end{figure}
+
+\paragraph{The record holder as a target.} The strictest test of this kind is the best archive there is. On 29 December 2026 the smallest archive in the Large Text Compression Benchmark~\citep{ltcb} was that of cmix-max-flex 1.2~\citep{maxflex}: \recordarchive\ bytes for the first $10^9$ bytes of Wikipedia,
+made of a packed program, the weights of its network and the coded text. The entry was a week old and the benchmark listed it as pending: its authors had not finished decoding the archive, and neither have we. We read the published files as bytes and ran nothing of them (\cref{tab:record}).
+
+No tool makes the weights or the coded text smaller. The best general tool leaves the coded text \recordcodedadded\ bytes longer, and the two context mixers add \recordcodedown\ and \recordcodedpaq, as they do on random bytes. The one gain in the table is in the two programs, from which paq8px takes \recordprogramshorter\ and \recordcompressorshorter\ bytes. The program is also the one part of the archive whose bytes are measurably not uniform: its pairs of neighbouring bytes lie \recordprogrampairs\ standard deviations from an even spread, where no count of bytes, pairs or one bits in the other two parts lies more than \recordothersz\ away.
+The principle of this paper and of its sequel~\citep{digits} is to give the compressor a second view of the data, so we also wrote \tablecodedbytes\ bytes of the coded text as a table of decimal numbers, eight to a line. The table has \tablecodedtext\ bytes. The formula search keeps no formula in it, and its smallest archive, from paq8px with the number model of the sequel, has \tablecodedbest\ bytes: \tablecodedover\ more than the bytes it was made from.
+The two published files together do shrink, by \recordpairsaved\ bytes under a long window. These are the weights, \recordweights\ bytes, and nearly all of the program, which the compressor and the archive both contain. The archive alone does not shrink.
+
+For the coincidences we cut the three parts into windows of \recordwindow\ bits, \recordwindows\ in all, and searched five families in every window: the seeds of a generator, the binary digits of square roots, linear recurrences of any length through the Berlekamp--Massey algorithm, fractions through continued fractions, and powers plus a remainder.
+After the rule and its window are named, the best rule of a family saves between \recordsearchworst\ and \recordsearchbest\ bits on the record holder and between \recordrandomworst\ and \recordsearchrandom\ on the random bytes, while a window planted by a rule of the family is found every time, with at least \recordplantedleast\ bits saved. The program as one number of \recordnumber\ bits, written as a power plus a remainder, costs \recordnumbercost\ bits more than the number.
+Where the law of fair bits is known exactly, the coded text follows it over five orders of magnitude (\cref{fig:recordlaw}). The archive behaves as the argument above says a good archive must.
+
+\begin{table}[t]
+\centering\small
+\input{generated/record-others}
+\caption{The three entries below the record holder on 31 December 2026, each archive read whole. Bytes added by the best of the five general tools; change in percent under CM3 (the middle 8\,MiB) and under paq8px (the middle 256\,KiB); the same 256\,KiB written as a table of decimal numbers, smallest archive against the bytes it was made from, in percent; bits saved by the best rule of the five families on its best window, after rule and window are named; bits saved by writing the whole archive as one number, a power plus a remainder. The one rule that saves more than a few bits lies in the directory of a ZIP file at the front of the archive.}
+\label{tab:others}
+\end{table}
+
+\paragraph{The entries below it.} One archive could be a special case. On 31 December 2026 we therefore read in the same way the three entries that stood below the record holder in the benchmark: eternal-sunshine 1.0~\citep{sunshine}, which fits networks to the text while it decodes and has, by its author's account, not yet been decoded in full, cmix-harbor 1.0~\citep{harbor} and cmix-ma77e F3b~\citep{ma77e}. We did not take these files apart. Each archive was read whole, the program at its front included (\cref{tab:others}).
+
+The result is the same. The best of the five tools leaves each archive \othersaddedleast\ or \othersaddedmost\ bytes longer, CM3 adds \othersownmost\ to the middle 8\,MiB and paq8px \otherspaqmost\ to the middle 256\,KiB, and those 256\,KiB written as a table of numbers come back \othersoverleast\ above the bytes they were made from. As on the record holder, the one gain is where the programs and their container are. paq8px takes about 200 bytes from the first 256\,KiB of the two archives and the two compressors derived from cmix. From the first 256\,KiB of eternal-sunshine, which begin with Python sources in a ZIP file and a native decoder, it takes \othersfrontsunshine\ bytes, \othersfrontshare\ of the archive, and \otherslastsunshine\ from the last, which end in the directory of that ZIP file. None of the five general tools finds this gain, and an archive that used it would have to hold the decoder of paq8px. A compressor and its archive together shrink by \otherssavedleast\ and \otherssavedmost\,MB, nearly the whole compressor, most of which the archive holds again, and stay above the archive alone.
+
+In the \otherswindows\ windows of the three archives the five families save at most \othersrulerest\ bits, with one exception: a fraction saves \othersrule\ bits on the window at byte \othersruleat\ of eternal-sunshine. That window lies in the directory of a second ZIP file near the front, whose entries have fields of zero bytes: about three bytes saved in a container, and none in the coded text. Last, we read every published file of the four entries as one number, the archives having up to \othersnumberbits\ million bits, and wrote it as a power plus a remainder. Each file costs \othersnumberleast\ to \othersnumbermost\ bits more than the number, random bytes of that length cost \othersnumberrandom, and a fourth power plus a small number of that length is found.
+
+\FloatBarrier
 \section{Limitations}
 
 \begin{itemize}[nosep]
-\item \textbf{Missing baselines.} We did not run paq8px, cmix, Squish or Virtual on these tables. A stronger mixer might find some of these relations without formulas, so the gains hold relative to CM3 only. A later study in this repository (\texttt{numbers.pdf}) runs paq8px on 59 other tables: there CM3 is 3.5\% larger than paq8px, and formula hints still save 6.4\% relative to CM3.
+\item \textbf{Missing baselines.} We did not run cmix or Virtual on these tables; the sequel~\citep{digits} runs cmix on 59 other tables, where it is level with paq8px, and Virtual, whose functions change its own files little there. It also runs Squish with every tolerance at 0 on forest cover, a long table of whole numbers: Squish keeps the rows and not their order, and needs 1.7 times the bytes of CM3 told the columns. That is a scale and not a ranking, since Squish was built for rows in any order and this file is not shuffled. paq8px was run afterwards, on the first 256\,KiB only and with ranks only, because it takes no hints (\cref{sec:stronger}): there the saving of ranks is \pqshare\ of what it is in CM3, and \pqmodelshare\ once paq8px has the number model of the sequel. The comparison between hints and ranks holds relative to CM3 only. A later study~\citep{digits} runs paq8px on 59 other tables: there CM3 is 3.5\% larger than paq8px, and formula hints still save 6.4\% relative to CM3.
 \item \textbf{One collection.} Rdatasets favours clean teaching data. Tables with many computed columns are probably more frequent there than elsewhere.
-\item \textbf{Repeated use.} The held-out tables served several experiments, and the hints experiment reuses formulas whose effect with ranks was already known. Tables from the same source are not independent, which makes the intervals and $p$-values optimistic.
+\item \textbf{Repeated use.} The held-out tables served several experiments, the hints experiment reuses formulas whose effect with ranks was already known, and the run with paq8px came last, on tables whose results in CM3 we knew. Tables from the same source are not independent, which makes the intervals and $p$-values optimistic.
 \item \textbf{Speed.} The median search takes \searchmedian\ seconds and the longest \searchmax\ minutes. The mixer is slow in both directions: \texttt{enwik8}, with the LSTM that only this file uses, took 1.7 hours each way, about 16\,kB/s.
 \item \textbf{Portability.} Formulas are evaluated exactly, but the mixer uses floating point. An archive must be decoded with the same binary on the same type of processor.
 \item \textbf{A faulty control, corrected.} In an earlier version two of the four contexts of the control in \cref{tab:columns} were duplicates of existing contexts because of a parsing error. The table shows the corrected runs; the original records are kept in the repository.
@@ -312,8 +384,8 @@ search therefore works on tables because tables contain columns that were comput
 \FloatBarrier
 \section{Conclusion}
 
-A compressor can find by itself the formulas behind many columns of real tables and profit from them, even when it is already a context mixer that knows the columns. Giving the mixer the prediction as a hint is level with storing the residual on tables cut at 2\,MiB and better on the longer tables we tested. What the search cannot do is create structure: where no formula
-made the data, naming what it finds costs what it saves.
+A compressor can find by itself the formulas behind many columns of real tables and profit from them, even when it is already a context mixer that knows the columns, and nearly as much when it is paq8px, a stronger mixer that we did not write. A model of numbers inside the mixer takes over the formulas that were estimates; the exact ones keep their value. Giving the mixer the prediction as a hint is level with storing the residual on tables cut at 2\,MiB and better on the longer tables we tested. What the search cannot do is create structure: where no formula
+made the data, naming what it finds costs what it saves. The best archive of Wikipedia text that we could find is such data: nothing we have, and no rule in five families, made its weights or its coded text shorter.
 
 \paragraph{Availability.} Code, the records behind every number, and the script that turns them into the tables and figures of this paper are in the repository that contains this document
 (\url{https://github.com/Liam-G/lossless-compression-lab}).

@@ -1,0 +1,12 @@
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Effect of & Old bytes & New bytes & Total & Mean & 95\% CI & Smaller & $p$ \\
+\midrule
+Model at level 6 & 775\,679 & 685\,910 & $-11.6$ & $-12.1$ & $[-14.8, -9.5]$ & 59/59 & $2\times10^{-11}$ \\
+\textbf{Model with the LSTM} & 767\,856 & 684\,796 & $-10.8$ & $-11.3$ & $[-13.9, -8.9]$ & 59/59 & $2\times10^{-11}$ \\
+\midrule
+LSTM without the model & 775\,679 & 767\,856 & $-1.0$ & $-1.1$ & $[-1.4, -0.8]$ & 49/59 & $1\times10^{-9}$ \\
+LSTM with the model & 685\,910 & 684\,796 & $-0.2$ & $-0.2$ & $[-0.5, -0.1]$ & 37/59 & $6\times10^{-5}$ \\
+Model / LSTM & 767\,856 & 685\,910 & $-10.7$ & $-11.1$ & $[-13.7, -8.6]$ & 57/59 & $4\times10^{-11}$ \\
+\bottomrule
+\end{tabular}
